@@ -7,12 +7,14 @@
 // see is listed in the ADR.
 
 import { createdPageHideOf } from '../lib/created-page-hide.js'
+import { EMDASH_LOGO_SETTINGS, WORDPRESS_LOGO_OPTIONS } from '../lib/template-kit/logo-write-path.js'
 import { emptyVideoButtonsOf } from '../lib/empty-video-buttons.js'
 import { hiddenPageLinksOf } from '../lib/hidden-page-links.js'
 import { selfLinkButtonsOf } from '../lib/self-link-buttons.js'
 import { ownerStep, stepName } from '../lib/site-build-steps.js'
 import { contentMapKey } from '../lib/site-copy/contract-mapping.js'
 import { hasMarkup, markupFaults } from './look-guard-markup.js'
+import { navigationFaults } from './look-guard-navigation.js'
 import { batchFaults, updateFaults } from './look-guard-rows.js'
 import { SOCIAL_ICONS_REASON, SOCIAL_ICONS_RULE, socialIconsAllowed } from './look-guard-social.js'
 import { MARK } from './page-create-lines.js'
@@ -74,6 +76,8 @@ const PARAMS = {
       'evidence'
     ],
     'blocks.unpublish': ['operation', 'apply_id', 'request_id', 'expected_revision', 'blocks'],
+    // EmDash: the page entries a plan drops, made drafts (sites/emdash-contract.js).
+    'pages.unpublish': ['operation', 'apply_id', 'pages'],
     'rows.remove': ['operation', 'apply_id', 'request_id', 'expected_revision', 'slots', 'keep'],
     'phone.link': [
       'operation',
@@ -90,8 +94,11 @@ const PARAMS = {
   'template.siteSettings': { set: ['operation', 'template', 'fields', 'profiles', 'apply_id'] },
   'template.languageOverrides': { setSource: ['operation', 'apply_id', 'template', 'strings'] },
   'site.identity': { set: ['operation', 'fields', 'apply_id'] },
+  // EmDash's logo and favicon settings, and the picture field of a template entry (the brand stage's EmDash writer).
+  'emdash.settings': { set: ['operation', 'fields', 'apply_id'] },
+  'emdash.entryField': { set: ['operation', 'collection', 'slug', 'field', 'label', 'media', 'apply_id'] },
   'media.upload': { [undefined]: ['path', 'content_b64', 'apply_id', 'sha256'] },
-  'content.update': { [undefined]: ['apply_id', 'kind', 'id', 'fields'] },
+  'content.update': { [undefined]: ['apply_id', 'kind', 'id', 'key', 'fields', 'expected_body_revision'] },
   'content.batch': { [undefined]: ['apply_id', 'request_id', 'operations'] }
 }
 
@@ -110,6 +117,81 @@ function settingsOf(kit) {
   for (const slot of each(kit?.site?.settingSlots))
     if (slot?.writeTo?.action === 'template.siteSettings' && slot.writeTo.key) pictures.add(slot.writeTo.key)
   return { pictures, words }
+}
+
+/**
+ * The WordPress options this kit names for its brand pictures: a logo spot's `setting` that is an option the Site Logo
+ * block or the theme reads (`site_logo`, `tracy_logo_dark`), and the tab icon's `option site_icon`. Each holds the id of an
+ * attachment (brand-writes.js `writeWordpressOptions`).
+ */
+function wordpressOptionsOf(kit) {
+  const options = new Set(
+    each(kit?.site?.logoSpots)
+      .map((spot) => spot?.setting)
+      .filter((setting) => WORDPRESS_LOGO_OPTIONS.has(setting))
+  )
+  const icon = /^option (site_icon)$/.exec(String(kit?.site?.favicon?.mechanism?.setting ?? ''))?.[1]
+  if (icon) options.add(icon)
+  return options
+}
+
+/** A brand option is one the kit names, written whole as the id of an attachment, or 0 for none. */
+function optionFaults(params, options) {
+  const what = `option ${params.key}`
+  if (!options.has(params.key))
+    return [channelFault(what, `only the brand options the kit names are open, and not ${params.key}`)]
+  const fields = Object.keys(params.fields ?? {})
+  const value = params.fields?.value
+  if (Number(params.id ?? 0) !== 0 || fields.join() !== 'value' || !Number.isInteger(value) || value < 0)
+    return [fault(WRITE, what, `${params.key} holds the id of a picture, as its one value`)]
+  return []
+}
+
+/**
+ * The EmDash brand places this kit names (brand-writes.js `writeEmdashSettings`): `settings.logo` and `chrome.logo_dark`
+ * from its logo spots, `settings.favicon` from its tab icon. Each holds one media reference.
+ */
+function emdashBrandKeysOf(kit) {
+  const keys = new Set(
+    each(kit?.site?.logoSpots)
+      .map((spot) => spot?.setting)
+      .filter((setting) => EMDASH_LOGO_SETTINGS.has(setting))
+  )
+  if (kit?.site?.favicon?.mechanism?.setting === 'settings.favicon') keys.add('settings.favicon')
+  return keys
+}
+
+/** A media reference the EmDash library answers for an upload (a ULID or a like id): no path, no markup. */
+const MEDIA_ID = /^[A-Za-z0-9._:-]{1,200}$/
+
+/** `emdash.settings` set: core settings the kit names, each `{mediaId}` alone. */
+function emdashSettingFaults(params, keys) {
+  return Object.entries(params.fields ?? {}).flatMap(([name, value]) => {
+    const what = `EmDash setting ${name}`
+    if (!keys.has(`settings.${name}`))
+      return [channelFault(what, `only the brand settings the kit names are open, and not ${name}`)]
+    const one = value && typeof value === 'object' && Object.keys(value).join() === 'mediaId'
+    return one && MEDIA_ID.test(String(value.mediaId))
+      ? []
+      : [fault(WRITE, what, `${name} holds one media reference`)]
+  })
+}
+
+/** `emdash.entryField` set: the picture field the kit names on its singleton entry (`chrome/chrome`), one media reference. */
+function entryFieldFaults(params, keys) {
+  const key = `${params.collection}.${params.field}`
+  const what = `EmDash entry field ${key}`
+  if (!keys.has(key) || params.slug !== params.collection)
+    return [
+      channelFault(what, `only the brand fields the kit names are open, and not ${key} of ${params.slug}`)
+    ]
+  if (
+    !MEDIA_ID.test(String(params.media ?? '')) ||
+    typeof params.label !== 'string' ||
+    hasMarkup(params.label)
+  )
+    return [fault(WRITE, what, `${key} holds one media reference, labelled in words`)]
+  return []
 }
 
 /** The columns of rows this kit names as its setting slots. */
@@ -141,6 +223,8 @@ function settingFaults(params, settings) {
 export function lookGuard({ kit, contentMap = null }) {
   const settings = settingsOf(kit)
   const named = kitColumns(kit)
+  const options = wordpressOptionsOf(kit)
+  const emdashKeys = emdashBrandKeysOf(kit)
   const map = new Map(each(contentMap?.slots).map((s) => [s?.key, s]))
   const state = {
     rows: new Map(),
@@ -184,6 +268,10 @@ export function lookGuard({ kit, contentMap = null }) {
         : [fault(step, key, `${key} holds a picture, and this is not one`)]
     if (slot?.type === 'url')
       return ADDRESS_NOT.test(text) ? [fault(step, key, `${key} holds an address, and this is not one`)] : []
+    // An emptied slot is the plan's hide decision (decision 2), as `empty_slots` is: no words, so no markup to judge. The
+    // Claude Cowork for WordPress empties a slot by writing `''` (site-doors/wordpress.js), where Joomla names it in
+    // `empty_slots`; judged as words, every emptied heading read as taking off its template classes.
+    if (text === '') return []
     const sample = slot?.sample ?? slot?.current ?? ''
     const { kept, allowed: through } = socialIconsAllowed({
       sample,
@@ -259,13 +347,29 @@ export function lookGuard({ kit, contentMap = null }) {
       UPLOAD.test(String(p.path))
         ? []
         : [fault(WRITE, `upload ${p.path}`, `an upload is a picture under images/, and ${p.path} is not`)],
-    'content.update': (p) => updateFaults(p, state, named),
-    'content.batch': (p) => batchFaults(p, state)
+    'content.update': (p) => {
+      if (p.kind === 'option') return optionFaults(p, options)
+      // A WordPress navigation post, for its labels and the items the plan takes off (look-guard-navigation.js).
+      if (p.kind === 'post') return navigationFaults(p, state)
+      // `key` names an option only: on a row it would be a way nobody listed.
+      if ('key' in p)
+        return [channelFault(`content.update ${p.kind} key`, 'only an option is named by its key')]
+      return updateFaults(p, state, named)
+    },
+    'content.batch': (p) => batchFaults(p, state),
+    'emdash.settings': (p) => emdashSettingFaults(p, emdashKeys),
+    'emdash.entryField': (p) => entryFieldFaults(p, emdashKeys)
   }
 
   const isRead = ({ action, params }) =>
     READ_ACTIONS.has(action) ||
-    (['content.contract', 'template.siteSettings', 'site.identity'].includes(action) &&
+    ([
+      'content.contract',
+      'template.siteSettings',
+      'site.identity',
+      'emdash.settings',
+      'emdash.entryField'
+    ].includes(action) &&
       READ_OPERATIONS.has(params?.operation))
 
   /** What this write would be refused for: an action, operation or parameter off the list, or what its judge finds. */
@@ -285,7 +389,10 @@ export function lookGuard({ kit, contentMap = null }) {
       return extra.map((name) =>
         channelFault(`${action} ${name}`, `the parameter ${name} of ${action} is not open to the write step`)
       )
-    return JUDGES[action](params)
+    // An action listed with no judge is held back: an unjudged write never goes out, and never ends the run (27/11).
+    const judge = JUDGES[action]
+    if (!judge) return [channelFault(action, `the action ${action} has no judge in the look guard`)]
+    return judge(params)
   }
 
   /** `sent`: whether the call goes out all the same (a finding on a value) or is held back (a channel nobody listed). */

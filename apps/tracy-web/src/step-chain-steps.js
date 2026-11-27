@@ -17,8 +17,9 @@ import { brandRunDir } from './brand-step/brand-wiring.js'
 import { hostCall } from './host/client.js'
 import { CHAIN_BENCH_CHECK_FAILED, chainBenchFailure } from './lib/chain-bench-verdict.js'
 import { openContentMap } from './lib/content-map-source.js'
-import { defaultContracts } from './lib/contracts.js'
+import { contractFor, defaultContracts } from './lib/contracts.js'
 import { readReleases, templateOfTag } from './lib/quickstart-releases.js'
+import { kitContracts } from './lib/template-kit-contracts.js'
 import { openKit, readableKits } from './lib/template-kit-source.js'
 import { demoSelfNames } from './ops/quickstarts.js'
 import { contractBaselineStore } from './site-check/demo-baseline.js'
@@ -33,6 +34,7 @@ import { stepNineDiagnostics } from './step-chain-write-diagnostics.js'
 import { mintSeatSession } from './workspace/seat-door.js'
 import { httpSiteDoor } from './write-step/bench-site-door.js'
 import { siteFileReader } from './write-step/site-file.js'
+import { readingOnPlatform } from './write-step/site-doors/index.js'
 import { probeSiteHome, runWithSiteRecovery } from './write-step/site-recovery.js'
 import { sitePageReader, siteSheetsReader } from './write-step/site-sheets.js'
 import { standInBrand, standInCopy, standInPlan } from './write-step/stand-in-files.js'
@@ -349,6 +351,18 @@ export function createStepChainSteps(deps) {
   }
 
   return {
+    /**
+     * A finished bench run's files, taken out the way the chain takes them (`get`). The chain build replay
+     * (step-chain-replay.js) reads a past build's inputs so, and writes exactly what that build wrote. Like the chain,
+     * it reads the files `get` wrote whatever its exit code: a run whose mapping has problems still writes it (the
+     * picture bench says them and ends 3), and the caller looks for the files it needs.
+     * @param {'brand' | 'plan' | 'copy' | 'pictures'} name @param {string} runId @param {string} dir
+     * @returns {Promise<{ code: number, out: string[], err: string[] }>}
+     */
+    async filesOf(name, runId, dir) {
+      await mkdir(dir, { recursive: true })
+      return command(name, ['get', runId, '--out', dir])
+    },
     async validateBase(ctx) {
       const site = await siteByKey(pool, ctx.siteKey)
       const point = site
@@ -366,7 +380,12 @@ export function createStepChainSteps(deps) {
     // The template kit (the template profile the release is sealed with), fetched and checked before anything forks.
     async kit(ctx) {
       await trialsOf(ctx)
-      const ref = ctx.contract?.id
+      // An EmDash release has a kit and a content map but no profile that seals it, so a run on one carries no contract (the
+      // site needs no Claude Cowork plugin): its kit is the kit index's at the site's release and version.
+      const site = ctx.contract?.id ? null : await siteOf(ctx.siteKey)
+      const ref =
+        ctx.contract?.id ??
+        (site ? contractFor(kitContracts(), site.quickstart_tag, site.quickstart_version)?.id : undefined)
       if (!ref || !readableKits().some((k) => k.ref === ref))
         throw stepError(`no readable template kit for ${ref ?? ctx.quickstart}`)
       const kit = openKit(ref)
@@ -374,7 +393,7 @@ export function createStepChainSteps(deps) {
       if (!images.ok) throw stepError(`the kit ${ref} images: ${images.code}: ${images.reason}`)
       const map = openContentMap(ref)
       if (map?.invalid) throw stepError(`the kit ${ref} content map: ${map.invalid}`)
-      return { value: { ref, doc: kit.doc, contentMap: map?.doc ?? null }, usd: 0 }
+      return { value: { ref, platform: kit.platform, doc: kit.doc, contentMap: map?.doc ?? null }, usd: 0 }
     },
 
     async brand(ctx, { kit }, { signal }) {
@@ -542,7 +561,9 @@ export function createStepChainSteps(deps) {
       // The comment requests and turn undo of 9b go through the web app's own doors as the site owner; every Apply call of
       // the step, the write and the site check's reads, goes through the setup door under this run's id.
       const http = ownerSiteDoor(ctx, site)
-      const siteDoor = { ...http, apply: door.apply }
+      // Every answer read as every CMS answers it (the WordPress plugin's inspect as a list of slots), for the write and the
+      // site check alike (write-step/site-doors/index.js `readingOnPlatform`).
+      const siteDoor = readingOnPlatform({ ...http, apply: door.apply }, inputs.kit.platform)
       const manifest = inputs.pictures
         ? JSON.parse(await readFile(inputs.pictures.manifest, 'utf8').catch(() => 'null'))
         : null
@@ -551,7 +572,7 @@ export function createStepChainSteps(deps) {
         host,
         door: siteDoor,
         siteKey: ctx.siteKey,
-        kit: { ref: inputs.kit.ref, doc: inputs.kit.doc },
+        kit: { ref: inputs.kit.ref, doc: inputs.kit.doc, platform: inputs.kit.platform },
         contentMap: inputs.kit.contentMap,
         files: {
           plan: planFile,
@@ -609,8 +630,8 @@ export function createStepChainSteps(deps) {
             baselines: contractBaselineStore({ index: defaultContracts() }),
             pageHtml: (page) => pageHtml({ siteKey: ctx.siteKey, path: page }),
             limits,
-            // A chain build runs 9b only when it could leave the site clean (write-step-nine.js cannotFinish).
-            repairOnlyWhenItCanFinish: true,
+            // A chain build runs 9b when it has a fault to send, and skips it with none (write-step-nine.js nothingToSend).
+            repairOnlyWhatItCanSend: true,
             saveFile: (name, data) => writeFile(path.join(out, name), data),
             log: { warn: (line) => log.warn?.(`[step-chain] ${ctx.siteKey}: ${line}`) }
           })

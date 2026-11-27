@@ -8,7 +8,9 @@
 // (main-menu.js) into `extras.mainMenu.hide` for step 9, which the write door does not take today.
 //
 // The kit's platform chooses the door: `platform: 'wordpress'` maps to the WordPress content contract door
-// (contract-mapping-wordpress.js), with the same extras; any other platform keeps the Joomla mapping above.
+// (contract-mapping-wordpress.js), with the same extras; any other platform keeps the mapping above, keyed by content
+// map key. On EmDash the main menu labels are slots of the site's contract too (`menu.<name>.<position>.label`, the
+// contract the Apply door answers there: sites/emdash-contract.js), so they go with the other words.
 import { readCopy } from '../site-copy-view.js'
 import { mainMenuOf } from './main-menu.js'
 import { contentMapKey } from '../content-map-key.js'
@@ -21,12 +23,24 @@ import { articleExportProblems } from './article-provenance.js'
 
 const BULLET_ALL = (slot) => Number(slot?.bullets) > 0 && !(Number(slot?.paragraphs) > 0)
 
+/**
+ * Whether a content map slot is one text node of an HTML value (its `xpath` ends in `text()`): the words of one element,
+ * which hold no paragraph or list of their own. Written as paragraphs, they nest a `<p>` in the element that holds them,
+ * and the parser splits it: JA Diner's reservation text `<p>words</p>` was stored as `<p></p><p>…</p><p>…</p><p>…</p><p></p>`,
+ * so the slot's xpath matched three text nodes and every inspect after it answered `contract_failed` ("HTML slot is
+ * missing or ambiguous"): the whole final check went unmeasured (dev arabian-tea-lat34 and lat36, 2026-11-25/26).
+ * @param {{ xpath?: unknown } | null | undefined} slot
+ */
+export const isTextNodeSlot = (slot) => /\/text\(\)(?:\[\d+\])?$/.test(String(slot?.xpath ?? ''))
+
 // A content map stores markup as plain text with doubled round brackets: a paragraph is `((p))text((/p))`, a bullet
 // list `((ul))` with one `((li))text((/li))` per item (see the ja-tour and ja-seven content maps). A slot written as
 // one string is exported as is. A list of strings is joined by the slot's format: bullets when the kit shows only
-// bullets, otherwise paragraphs. Without a kit, a list is read as paragraphs, the common case.
-export function joinItems(items, kitSlot, sample = '') {
+// bullets, otherwise paragraphs. Without a kit, a list is read as paragraphs, the common case. A slot that is one text
+// node (`isTextNodeSlot`) takes every item as one paragraph, a space between them, whatever count the kit allows.
+export function joinItems(items, kitSlot, sample = '', contentSlot = null) {
   if (items.length === 1) return items[0]
+  if (isTextNodeSlot(contentSlot)) return items.join(' ')
   const form = listFormOf(sample)
   if (form) {
     const lead = form.lead ? [`${form.lead}${items[0]}((/p))`] : []
@@ -110,7 +124,7 @@ export function mainMenuExport({ plan, kit, contentMap, copy }) {
  * @param {{ copy: object, contract: string, revision: string, kit?: object, brief?: { facts?: {id:string,value:string}[] },
  *   plan?: object, contentMap?: object | null, platform?: string }} input with `plan` and `contentMap`,
  *   `extras.mainMenu` carries the main menu labels and the items to hide (mainMenuExport); `platform` is the kit's
- *   (openKit), "wordpress" for the WordPress door, else the Joomla one
+ *   (openKit), "wordpress" for the WordPress door, else the content map keyed one (Joomla, EmDash)
  * @returns {{ mapping: object, extras: { alts: Record<string,string>, pageMeta: Record<string,{title:string,description:string}>, pages: Record<string,{title:string,body:string[]}>, mainMenu?: object }, problems: object[] }}
  */
 export function exportContractMapping({ copy, contract, revision, kit, brief, plan, contentMap, platform }) {
@@ -144,7 +158,8 @@ export function exportContractMapping({ copy, contract, revision, kit, brief, pl
       revision,
       brief,
       contentMap,
-      menuSlots: new Set((mainMenu?.items ?? []).map((i) => i.slot))
+      menuSlots: new Set((mainMenu?.items ?? []).map((i) => i.slot)),
+      kit
     })
     return {
       mapping: out.mapping,
@@ -153,21 +168,27 @@ export function exportContractMapping({ copy, contract, revision, kit, brief, pl
     }
   }
   const kitSlots = kitSlotIndex(kit)
-  const samples = new Map((contentMap?.slots ?? []).map((c) => [c?.key, c?.sample]))
+  const contentSlots = new Map((contentMap?.slots ?? []).map((c) => [c?.key, c]))
   const facts = new Map((brief?.facts ?? []).map((f) => [f.id, f.value]))
+  const mainMenu = plan && contentMap ? mainMenuExport({ plan, kit, contentMap, copy }) : null
   const changes = {}
   const evidence = {}
   for (const s of view.slots) {
     const key = contentMapKey(s.slot)
     // The writer's emphasis is wrapped in the demo's span; a slot whose demo marks no span ignores it (ADR 0042 section 11).
     const kitSlot = kitSlots.get(s.slot)
-    changes[key] = joinItems(withEmphasis(s.items, s.emphasis, kitSlot), kitSlot, samples.get(key))
+    const contentSlot = contentSlots.get(key)
+    changes[key] = joinItems(
+      withEmphasis(s.items, s.emphasis, kitSlot),
+      kitSlot,
+      contentSlot?.sample,
+      contentSlot
+    )
     if (s.factIds.length) {
       const cited = s.factIds.map((id) => (facts.has(id) ? `${id}: ${facts.get(id)}` : id))
       evidence[key] = `Brief facts: ${cited.join('; ')}`
     }
   }
-  const mainMenu = plan && contentMap ? mainMenuExport({ plan, kit, contentMap, copy }) : null
   return {
     mapping: { contract, revision, changes, evidence, pending: [], emptyLinks: [] },
     extras: extrasOf({ view, plan, kit, mainMenu }),

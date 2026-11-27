@@ -446,6 +446,41 @@ write step's own drawing code (`lib/picture-paint/icons/icon-pick.js`). The door
 files it measures from the site folder, then uploads the drawn files with `media.upload` and writes every slot in one
 `content.contract apply`, both through Apply as above, so the change is in Changes and `apply.revert` undoes it.
 
+**c3. The content contract on EmDash (`content.contract`, `info`).** EmDash has no Tracy component, so the Apply door
+answers `content.contract` itself (`apps/tracy-web/src/sites/emdash-contract.js`, 25/11/2026): the contract is the
+release's content map (found by `site.quickstart_tag` + `quickstart_version` in the kit index), each slot one field of an
+entry, one field of a repeater row, a site setting or a term's label, plus one label slot per item of each menu the map
+lists (`menu.<name>.<position>.label`: changed in place, emptied = the item leaves the menu, both by `menu_set_items`).
+`pages.unpublish` makes the page entries a plan drops drafts. The brand stage's `emdash.settings` (logo, favicon) and
+`emdash.entryField` (a template entry's picture field) go the same road. `inspect` reads every mapped entity and answers the
+slots, the pages and a revision made of every entry's `_rev`, the mapped settings, the terms and the menus; `apply` reads them again,
+refuses a moved revision (`revision_mismatch`), checks every slot and picture first and writes nothing when one is
+refused (`errors[]` by slot), then writes one `content_update` per entry (a published entry is published again at once,
+a draft stays a draft), `settings_update` and `taxonomy_update_term`. The site's own MCP tools are called by its host
+(`POST /_host/emdash-content`, `apps/tracy-host/src/emdash-content.js`): one `docker exec` in `<label>-web-1` reads the
+agent token from its root-only mount and makes the calls on the container's loopback, from a fixed list of content tools
+(no schema, delete, import, user or upload tool; of the media library only `media_get` and `media_list`), so tracy-web
+still holds only its read-only PAT. A picture is named by the path `media.upload` placed it under: the door keeps the id
+that upload answered, or finds the file name in the library. The audit, lease and `site_write` row are the Apply door's
+own, so a chain build's writes fold into its "Tracy setup" row. `info` answers what the write step's stages may ask
+(`EMDASH_INFO`). The write step reaches an EmDash site through this door alone: its EmDash site door
+(`write-step/site-doors/emdash.js`) answers any other action itself, by name, and never sends it.
+On WordPress the write step writes through the Claude Cowork for WordPress's own `content.contract` (inspect, then one
+`apply` of plain-text changes keyed by content map slot, as the seeder does: `write-step/site-doors/wordpress.js`). What
+that plugin does not take yet is refused by slot before anything is sent (a picture taken off). Its pictures go to
+the plugin's own folder (`wp-content/uploads/tracy-content/<sha256>.<ext>`), an address slot takes a link, and an emptied
+text or address slot is written `''`, so the hide stage and the closing rule empty demo words there too. The brand
+stage's logo, dark-background logo and tab icon are the options `site_logo`, `tracy_logo_dark` and `site_icon`, each the id
+of an attachment uploaded to `wp-content/uploads/tracy-brand/` (`content.update {kind: "option"}`, as the Apply popup's
+WordPress writer does), when the theme's header prints a Site Logo block; the door and the look guard open no other
+option. The main menu is the header's `wp_navigation` post, read and written whole through `content.list` / `content.get` /
+`content.update {kind: "post"}` under the body revision it was read at (`write-step/site-doors/wordpress-menu.js`): the
+writer's labels are set, the items the plan does not keep are cut out, and a dropdown left empty becomes a plain link. No
+contract entity is that post. The look guard opens a post write only for a navigation read in the same run, for those
+changes alone. The calls of Joomla stages are answered by the door itself. On every CMS, a line that failed only for
+want of a door is `skipped` with the words `not on <CMS> yet: …` (`notOnPlatform`), so the site check never reads it
+as a refusal of the site.
+
 **d. Writes outside Apply, reported afterwards.** Three kinds of write do not go through Apply: EmDash's own MCP
 (`tracy_emdash`), look changes via file tools, and `look.revert`. `tracy-site-tools` reports each
 success to `POST /api/sites/:key/changed`. Since 20/10/2026: before **every** EmDash write
@@ -2617,7 +2652,7 @@ look-call metadata. It never transfers a passing verdict, another question's alt
 A trial bench for step 9 of the new build flow, run only from `apps/tracy-web/scripts/write-step-bench.mjs` inside the
 tracy-web container; no customer flow reaches it. `create-site` makes a trial site by the customer's doors and records it.
 `run` takes frozen files and one of those sites and writes them through the Apply door as the bench account, in the
-command's own process: no worker and no server route of its own. It checks the files and builds the owner table first, so
+command's own process: no worker, and no server route of its own except the chain build replay below. It checks the files and builds the owner table first, so
 a bad file or a dispute writes nothing, then sends one `content.contract` apply. Slots the plugin refuses are dropped and
 the rest sent again, since that door is all or nothing; a refusal that names no slot stops the run. This slice writes the
 site copy's mapping only: hide decisions, link targets and the export's extras are reported as `skipped`. The result is the
@@ -2625,6 +2660,22 @@ write report `site-write-report/1`, kept on the run row. `cancel` sets a flag on
 row of a run silent for 10 minutes is ended by the cancel itself. Code: `apps/tracy-web/src/write-step/`, its command line
 `apps/tracy-web/src/write-step-bench-cli.js`; what it shares with the other steps is in `apps/tracy-web/src/lib/`
 (`site-copy/`, `brand-accent/`, `picture-paint/`).
+
+**Chain build replay** (25/11/2026). An owner or admin of the staff workspace starts
+`POST /api/ops/wo/chain-builds/:siteKey/replay` (same Origin). tracy-web then runs this bench in its own process
+(`apps/tracy-web/src/step-chain-replay.js`; the wiring is shared with the command line in `write-step-bench-deps.js`).
+- **Inputs:** the last chain build of the site, read from its own bench runs: the planner's last plan, `get` of the
+  brand, copy and picture runs, and the research revision. A step that made nothing gets the chain's stand-in.
+- **Steps:** `create-site --by chain-replay --keep-others` (removes only the earlier replay site, never another bench
+  line's trial site), then `run`, then `check`.
+- **Result:** the write and its site check, summed up as the chain builds door sums up a build. It is kept in memory
+  only (`GET /api/ops/wo/chain-replays[/:id]`, last 20) and is gone after a restart.
+
+One replay runs at a time, with no model call and no 9b pass: the same inputs give the same write, so a write step or
+site check change is measured on inputs that do not move. A bench run's pictures (the brand's spots, the picture files)
+live in tracy-web's own folders, which a redeploy empties while `TRACY_READINESS_DIR` and `TRACY_PICTURE_BENCH_DIR` are
+unset. A build older than the last deploy therefore replays with the chain's stand-ins for those two steps, and the
+replay names them (`inputs.gone`).
 
 Dropped Joomla article pages are also unpublished through the existing `content.update` door, using the exact native
 article owner declared by the kit body. Removing a menu item alone does not remove an article from category lists or
@@ -2700,13 +2751,14 @@ step deadline, but the native turn's execution window starts only after its prom
 HTML reads of the exact same path are shared across groups, including failures; the next check reads fresh pages.
 
 **The step chain as one build** (#483, spec #472). A build of an allow-listed template (`apps/tracy-web/src/lib/step-chain-switch.js`:
-the template list is repo config, and `STEP_CHAIN_ENABLED=1` is the environment's master switch) reaches `POST /api/sites` with
+the template list is repo config, and `STEP_CHAIN_ENABLED=1` is the environment's master switch; `STEP_CHAIN_STAFF_TEMPLATES` are
+on it only for an account seated in the `tracy_admin` workspace, while they are measured) reaches `POST /api/sites` with
 `workflow: 'step-chain/1'` and `researchRevisionId` (a `wo_revision` of the caller's own; no `brief`). The door refuses before
 anything is claimed when the template is not enabled (409 `STEP_CHAIN_OFF`) or the revision is not the caller's (404); otherwise
 the host creates the base site from the quickstart and the brief-build run frame (`sites/brief-build.js`) starts with the revision
 as the row's brief. The frame picks the step chain engine (`sites/brief-engines/step-chain.js`) for it, with no per-step caps (#478): the
 frame's 25 minute run and apply cuts, the USD budgets of the planner, writer and picture steps, the brand cost cap and the 9b windows do not
-apply to it (its bench runs start with `--no-caps`; step 9 gets `chainRepairLimits`). The ten-minute native repair-turn cap still applies independently. A 2 hour outer deadline bounds the
+apply to it (its bench runs start with `--no-caps`; step 9 gets `chainRepairLimits`). Step 9b runs whenever the first check holds a blocking fault of a kind it sends, beside faults it never sends; with none to send it does not start (`write-step-nine.js` `nothingToSend`). The ten-minute native repair-turn cap still applies independently. A 2 hour outer deadline bounds the
 steps: a step still going then is stopped, its best version used, no new 9b work starts, and the Write step still runs inside a
 15 minute window (a soft failure; the run's hard stop is about 2 h 15 min). Lost-run
 detection (stale lease, the queue's attempt count) is unchanged. While the host creates the site, the engine fetches and checks the template kit, then runs the brand step

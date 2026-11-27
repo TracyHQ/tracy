@@ -25,11 +25,10 @@
 
 import { menuRows } from '../lib/joomla-menu-rows.js'
 import { planShapeProblems } from '../lib/plan-shape.js'
-import { seeder } from '../lib/seeder.js'
 import { contentMapKey, exportContractMapping } from '../lib/site-copy/contract-mapping.js'
 import { indexInputs } from '../lib/site-copy/inputs-index.js'
 import { readCopy } from '../lib/site-copy-view.js'
-import { prepareBrandStage } from './brand-stage.js'
+import { kitSiteLogoBlock, prepareBrandStage } from './brand-stage.js'
 import { closeDemoLeft, withClosing } from './closing-ladder.js'
 import { writeContract } from './contract-write.js'
 import { hideOnCreatedPages } from './created-page-hide-stage.js'
@@ -66,6 +65,7 @@ import { runPrintedStage } from './printed-stage.js'
 import { writeRecordAlts } from './record-alt-stage.js'
 import { followRenamedLinks, rewriteRenamedLinks } from './renamed-link-stage.js'
 import { hideSelfLinkButtons } from './self-link-buttons-stage.js'
+import { notOnPlatform, onPlatform, platformStop, siteDoorFor } from './site-doors/index.js'
 import { doorCall } from './settings-door.js'
 import { runShareStage } from './share-stage.js'
 import { correctionsReader, galleryAlts, pictureAltsOf } from './slot-corrections.js'
@@ -121,7 +121,8 @@ function siteProblem({ reading, contract, changes }) {
 }
 
 /**
- * @param {{ door: { apply: Function }, siteKey: string, kit: { ref: string, doc: object }, contentMap?: object | null,
+ * @param {{ door: { apply: Function }, siteKey: string, kit: { ref: string, doc: object, platform: string },
+ *   contentMap?: object | null,
  *   files: { plan: string, copy: string, brief?: string, brand?: string, pictures?: string },
  *   last?: object | null, lastRun?: string | null,
  *   accentPlace?: (slotContract: string) => Promise<object | null>, isCancelled?: () => Promise<boolean>,
@@ -142,9 +143,10 @@ const IMAGE_PATH = /^\/?images\/\S+$/i
 
 export async function runWriteStep(input) {
   const { siteKey, kit, contentMap = null, files } = input
-  // Every write of the run goes through this door (look-guard.js), and what it refuses is never sent.
+  // Every write of the run goes through this door (look-guard.js), and what it refuses is never sent; nor is a call the
+  // site's CMS has no door for (site-doors/index.js `onPlatform`).
   const guard = lookGuard({ kit: kit.doc, contentMap })
-  const door = guard.door(input.door)
+  const door = guard.door(onPlatform(input.door, kit.platform))
   const {
     isCancelled = async () => false,
     onPhase = async () => {},
@@ -255,6 +257,9 @@ export async function runWriteStep(input) {
     const followedForms = followClosedForms(lines, kit.doc, formLines)
     const discharged = new Set(followedForms.filter((line, i) => line !== lines[i]).map((line) => line.slot))
     lines = followedForms
+    // A stage the site's CMS has no door for says so on its line, which is then skipped, never a refusal of the site
+    // (site-doors/index.js `notOnPlatform`; the three CMS plan, decision 3).
+    lines = lines.map((line) => notOnPlatform(line, kit.platform))
     if (report.noWayOut) report.noWayOut = report.noWayOut.filter((item) => !discharged.has(item.slot))
     if (closing.length) report.closing = closing
     if (emphasis.size)
@@ -278,6 +283,11 @@ export async function runWriteStep(input) {
     return report
   }
   const stopped = (cause) => finish('stopped', cause)
+  // The site's CMS chooses the door its contract is read and written through (site-doors/index.js). A kit whose platform has
+  // no door that writes stops here, before any file is read or any call is sent.
+  const unwritable = platformStop(kit)
+  if (unwritable) return stopped(unwritable)
+  const siteDoor = siteDoorFor(kit.platform)
   // A page the run gave its demo address back and did not rename again is said to be at the demo address, never carried as renamed.
   const pageRouteLines = () =>
     renamedLines ??
@@ -321,7 +331,8 @@ export async function runWriteStep(input) {
       kit: headKit,
       accentPlace: input.accentPlace,
       last,
-      templateSheets: input.templateSheets && (() => input.templateSheets({ door, siteKey }))
+      templateSheets: input.templateSheets && (() => input.templateSheets({ door, siteKey })),
+      siteLogoBlock: input.siteLogoBlock ?? kitSiteLogoBlock(kit)
     })
     if (brand.stop) return { stop: brand.stop }
     leaveOut(brand.unaddressable ?? [])
@@ -360,7 +371,9 @@ export async function runWriteStep(input) {
       kit: kit.doc,
       brief,
       plan,
-      contentMap
+      contentMap,
+      // A WordPress contract takes plain text keyed by slot (contract-mapping-wordpress.js); the others take the markup.
+      platform: kit.platform
     })
     const provenanceProblems = exported.problems.filter((p) => p.code === 'ARTICLE_PROVENANCE')
     const refusedCopy = new Set(provenanceProblems.map((p) => p.where))
@@ -664,10 +677,9 @@ export async function runWriteStep(input) {
 
   const apply = (call) => door.apply(call)
   const inspected = await timed('inspect', async () => {
-    const { doorRefusal } = await seeder('apply-joomla-contract')
     try {
       const reading = await apply({ siteKey, action: 'content.contract', params: { operation: 'inspect' } })
-      if (!reading?.ok) return { stop: { code: 'INSPECT_REFUSED', reason: doorRefusal(reading) } }
+      if (!reading?.ok) return { stop: { code: 'INSPECT_REFUSED', reason: await siteDoor.refusal(reading) } }
       // A slot the site does not have has nothing to write to: it is left out, and its owner's step is named.
       const missing =
         reading.contract === contract ? missingOnSite({ reading, changes: mapping.changes }) : []
@@ -803,6 +815,8 @@ export async function runWriteStep(input) {
       heldWords,
       linked: links?.overHides ?? new Set(),
       doorOf: links?.doorOf ?? null,
+      menuOwnsPage: siteDoor.menuOwnsPage ?? !siteDoor.menuInContract,
+      ...(siteDoor.dropPages ? { dropPages: (args) => siteDoor.dropPages({ ...args, contentMap }) } : {}),
       onNoWayOut: async (named) => {
         report.noWayOut = named
         await onNoWayOut(named)
@@ -812,6 +826,18 @@ export async function runWriteStep(input) {
   if (hiding.stop) return stopped(hiding.stop)
   hide = hiding
   mapping.emptySlots = [...new Set([...hide.emptySlots, ...(links?.emptySlots ?? [])])]
+  // Where the menus are slots of the contract (EmDash, site-doors/emdash.js `menuInContract`), a main menu item the plan does
+  // not keep leaves with its label slot in the one contract call, instead of being unpublished as a Joomla menu item.
+  const menuGone = siteDoor.menuInContract
+    ? (hide.settingsExtras?.mainMenu?.hide ?? []).filter((h) =>
+        (inspected.reading.slots ?? []).some((s) => s?.key === h.slot)
+      )
+    : []
+  if (siteDoor.menuInContract && hide.settingsExtras?.mainMenu) {
+    for (const h of menuGone) delete mapping.changes[h.slot]
+    mapping.emptySlots = [...new Set([...mapping.emptySlots, ...menuGone.map((h) => h.slot)])]
+    hide.settingsExtras = { ...hide.settingsExtras, mainMenu: { ...hide.settingsExtras.mainMenu, hide: [] } }
+  }
   for (const [key, value] of Object.entries(hide.restored ?? {})) {
     mapping.changes[key] = value
     ordered[key] = value
@@ -888,10 +914,9 @@ export async function runWriteStep(input) {
     delete mapping.changes[key]
     delete mapping.evidence?.[key]
   }
-  const { applyJoomlaContract } = await seeder('apply-joomla-contract')
   const wrote = await timed('write', () =>
     writeContract({
-      applyJoomlaContract,
+      applyContract: siteDoor.applyContract,
       apply,
       siteKey,
       reading,
@@ -930,7 +955,7 @@ export async function runWriteStep(input) {
     inspect: () => apply({ siteKey, action: 'content.contract', params: { operation: 'inspect' } }),
     send: (order) =>
       writeContract({
-        applyJoomlaContract,
+        applyContract: siteDoor.applyContract,
         apply,
         siteKey,
         reading: order.reading,
@@ -956,6 +981,20 @@ export async function runWriteStep(input) {
   })
   // A heading whose demo value is HTML takes its emphasis as real tags, after the contract call wrote its words (emphasis-stage.js).
   emphasis = await runEmphasisStage({ door, siteKey, contentMap, written: wrote.written, ordered })
+  // On WordPress the main menu is its navigation post, which the site door writes itself (site-doors/wordpress-menu.js):
+  // the writer's labels and the items the plan takes off. The page settings stage, which writes Joomla menu items, gets
+  // none of its hides.
+  let menuWritten = []
+  if (siteDoor.writeMenu && hide.settingsExtras?.mainMenu) {
+    const wrote = await siteDoor.writeMenu({
+      apply: door.apply,
+      siteKey,
+      applyId: `menu-${Date.now().toString(36)}`,
+      mainMenu: hide.settingsExtras.mainMenu
+    })
+    menuWritten = [...wrote]
+    hide.settingsExtras = { ...hide.settingsExtras, mainMenu: { ...hide.settingsExtras.mainMenu, hide: [] } }
+  }
   // Last: the page settings, which the contract door does not take (page-settings-stage.js).
   const settings = await timed('settings', () =>
     runPageSettings({
@@ -971,7 +1010,20 @@ export async function runWriteStep(input) {
     })
   )
   settingLines = settings.lines ?? []
-  settled = new Map([...recordAlts, ...settings.results, ...hide.held, ...created.results, ...strandedLabels])
+  settled = new Map([
+    ...recordAlts,
+    ...settings.results,
+    ...hide.held,
+    ...created.results,
+    ...strandedLabels,
+    ...menuWritten,
+    ...menuGone.map((h) => [
+      h.item,
+      emptied.includes(h.slot)
+        ? { status: 'written', ordered: '', reason: `${h.why}: the item was taken off the menu` }
+        : { status: 'failed', reason: `${h.why}, but the item could not be taken off the menu` }
+    ])
+  ])
   if (settings.cancelled) return finish('cancelled', null, written, wrote.refused)
   // Then the share pictures, from what the picture and brand stages say they wrote (share-stage.js).
   // It has no phase of its own: it makes a few calls, and the phase list is what callers already know.
@@ -1060,10 +1112,9 @@ export async function runWriteStep(input) {
         siteKey,
         routes: out.routes,
         hosts: input.siteHosts ?? [],
-        writeSlots: async ({ reading, changes, evidence }) => {
-          const { applyJoomlaContract } = await seeder('apply-joomla-contract')
-          return writeContract({
-            applyJoomlaContract,
+        writeSlots: async ({ reading, changes, evidence }) =>
+          writeContract({
+            applyContract: siteDoor.applyContract,
             apply,
             siteKey,
             reading,
@@ -1071,7 +1122,6 @@ export async function runWriteStep(input) {
             isCancelled,
             sleep
           })
-        }
       })
       return out
     })
