@@ -1166,8 +1166,8 @@
     }
   },
   "tracy-morgan": {
-    "revision": 36,
-    "sourceSha256": "2f965d03df8c13eedfac92bb8613bda562c029aca5baa8afcd34543f6cf09de5",
+    "revision": 37,
+    "sourceSha256": "c50932ce9a52055c7284175d4b062dbf14bd94f3fd0300a90bbf9c472409746a",
     "collections": {
       "en:chrome": [
         "/",

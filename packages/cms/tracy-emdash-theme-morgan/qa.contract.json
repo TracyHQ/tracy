@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "id": "tracy-morgan",
-  "revision": 36,
+  "revision": 37,
   "pending": [],
   "locales": [
     "en"
@@ -4380,8 +4380,7 @@
         "section-title",
         "card-title",
         "member-name",
-        "masthead-title",
-        "masthead-desc"
+        "masthead-title"
       ],
       "parity": [
         "nav",
@@ -4395,7 +4394,7 @@
           "selector": ".mg-masthead-title >> nth=0",
           "source": "index.php/about-us/index.html",
           "owner": "field",
-          "binding": "masthead/about-us.title",
+          "binding": "pages/about-us.title",
           "attribute": "text",
           "expected": "About Us"
         }

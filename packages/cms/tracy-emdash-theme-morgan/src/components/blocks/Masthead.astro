@@ -13,8 +13,10 @@ interface Props {
   describe?: boolean
   /** the source's blog and search bands: a 500 px block, centred on the page, its text flush left */
   left?: boolean
+  /** the stamp of the field that prints `title` when it is not the entry's (the page's own title) */
+  titleStamp?: Record<string, string>
 }
-const { entry, title, describe = false, left = false } = Astro.props
+const { entry, title, describe = false, left = false, titleStamp = {} } = Astro.props
 const $m = stampFor(Astro.request, 'masthead', entry ? { id: entry.id, slug: entry.slug } : null)
 const bg = mediaUrl(entry?.background)
 const heading = title ?? entry?.title
@@ -24,7 +26,7 @@ const heading = title ?? entry?.title
 	<div class="mg-masthead mg-sec-masthead" style={bg ? `background-image:url('${bg}')` : undefined}>
 		<div class="mg-container">
 			<div class:list={['mg-masthead-detail', left && 'is-left']}>
-				{title ? <h1 class="mg-masthead-title">{heading}</h1> : <h1 class="mg-masthead-title" {...$m('title')}>{heading}</h1>}
+				{title ? <h1 class="mg-masthead-title" {...titleStamp}>{heading}</h1> : <h1 class="mg-masthead-title" {...$m('title')}>{heading}</h1>}
 				{(!title || describe) && entry.description && <p class="mg-masthead-desc" {...$m('description')}>{entry.description}</p>}
 				<slot />
 			</div>

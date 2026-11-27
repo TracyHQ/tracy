@@ -1069,7 +1069,28 @@
       "label": "Title",
       "role": "editorial.heading",
       "fit": {
-        "measured": false
+        "measured": true,
+        "boxes": {
+          "desktop": {
+            "width": 66,
+            "height": 90
+          },
+          "phone": {
+            "width": 360,
+            "height": 46
+          }
+        },
+        "lines": {
+          "desktop": 1,
+          "phone": 1
+        },
+        "maxChars": {
+          "desktop": 8,
+          "phone": 18
+        },
+        "maxCharacters": 8,
+        "casing": "none",
+        "overflow": "rewrite"
       }
     },
     {
@@ -6957,6 +6978,8 @@
       "label": "Items 1 \u2014 Font icon",
       "role": "editorial.design_element",
       "customize": "keep",
+      "nonVisual": true,
+      "nonVisualFrom": "kept from the source's icon class and read by no component of this template: the icons are the picture field img_icon (FeaturesCards.astro prints description, img, link, title)",
       "fit": {
         "measured": false
       }
@@ -6997,6 +7020,8 @@
       "sample": "",
       "label": "Items 1 \u2014 Content align",
       "role": "editorial.paragraph",
+      "nonVisual": true,
+      "nonVisualFrom": "stored by the collection's repeater but not printed by FeaturesCards.astro, which prints description, img, link, title: no box draws it in this section",
       "fit": {
         "measured": false
       }
@@ -7015,6 +7040,8 @@
       "sample": "",
       "label": "Items 1 \u2014 Content bg",
       "role": "editorial.paragraph",
+      "nonVisual": true,
+      "nonVisualFrom": "stored by the collection's repeater but not printed by FeaturesCards.astro, which prints description, img, link, title: no box draws it in this section",
       "fit": {
         "measured": false
       }
@@ -7056,6 +7083,8 @@
       "label": "Items 1 \u2014 Ft link title",
       "role": "editorial.navigation_url",
       "customize": "keep",
+      "nonVisual": true,
+      "nonVisualFrom": "stored by the collection's repeater but not printed by FeaturesCards.astro, which prints description, img, link, title: no box draws it in this section",
       "fit": {
         "measured": false
       }
@@ -7193,6 +7222,8 @@
       "label": "Items 2 \u2014 Font icon",
       "role": "editorial.design_element",
       "customize": "keep",
+      "nonVisual": true,
+      "nonVisualFrom": "kept from the source's icon class and read by no component of this template: the icons are the picture field img_icon (FeaturesCards.astro prints description, img, link, title)",
       "fit": {
         "measured": false
       }
@@ -7233,6 +7264,8 @@
       "sample": "",
       "label": "Items 2 \u2014 Content align",
       "role": "editorial.paragraph",
+      "nonVisual": true,
+      "nonVisualFrom": "stored by the collection's repeater but not printed by FeaturesCards.astro, which prints description, img, link, title: no box draws it in this section",
       "fit": {
         "measured": false
       }
@@ -7251,6 +7284,8 @@
       "sample": "",
       "label": "Items 2 \u2014 Content bg",
       "role": "editorial.paragraph",
+      "nonVisual": true,
+      "nonVisualFrom": "stored by the collection's repeater but not printed by FeaturesCards.astro, which prints description, img, link, title: no box draws it in this section",
       "fit": {
         "measured": false
       }
@@ -7292,6 +7327,8 @@
       "label": "Items 2 \u2014 Ft link title",
       "role": "editorial.navigation_url",
       "customize": "keep",
+      "nonVisual": true,
+      "nonVisualFrom": "stored by the collection's repeater but not printed by FeaturesCards.astro, which prints description, img, link, title: no box draws it in this section",
       "fit": {
         "measured": false
       }
@@ -7636,6 +7673,8 @@
       "label": "Items 1 \u2014 Font icon",
       "role": "editorial.design_element",
       "customize": "keep",
+      "nonVisual": true,
+      "nonVisualFrom": "kept from the source's icon class and read by no component of this template: the icons are the picture field img_icon (FeaturesBox.astro prints description, img_icon, title)",
       "fit": {
         "measured": false
       }
@@ -7694,6 +7733,8 @@
       "sample": "",
       "label": "Items 1 \u2014 Content align",
       "role": "editorial.paragraph",
+      "nonVisual": true,
+      "nonVisualFrom": "stored by the collection's repeater but not printed by FeaturesBox.astro, which prints description, img_icon, title: no box draws it in this section",
       "fit": {
         "measured": false
       }
@@ -7712,6 +7753,8 @@
       "sample": "",
       "label": "Items 1 \u2014 Content bg",
       "role": "editorial.paragraph",
+      "nonVisual": true,
+      "nonVisualFrom": "stored by the collection's repeater but not printed by FeaturesBox.astro, which prints description, img_icon, title: no box draws it in this section",
       "fit": {
         "measured": false
       }
@@ -7753,6 +7796,8 @@
       "label": "Items 1 \u2014 Ft link title",
       "role": "editorial.navigation_url",
       "customize": "keep",
+      "nonVisual": true,
+      "nonVisualFrom": "stored by the collection's repeater but not printed by FeaturesBox.astro, which prints description, img_icon, title: no box draws it in this section",
       "fit": {
         "measured": false
       }
@@ -7872,6 +7917,8 @@
       "label": "Items 2 \u2014 Font icon",
       "role": "editorial.design_element",
       "customize": "keep",
+      "nonVisual": true,
+      "nonVisualFrom": "kept from the source's icon class and read by no component of this template: the icons are the picture field img_icon (FeaturesBox.astro prints description, img_icon, title)",
       "fit": {
         "measured": false
       }
@@ -7930,6 +7977,8 @@
       "sample": "",
       "label": "Items 2 \u2014 Content align",
       "role": "editorial.paragraph",
+      "nonVisual": true,
+      "nonVisualFrom": "stored by the collection's repeater but not printed by FeaturesBox.astro, which prints description, img_icon, title: no box draws it in this section",
       "fit": {
         "measured": false
       }
@@ -7948,6 +7997,8 @@
       "sample": "",
       "label": "Items 2 \u2014 Content bg",
       "role": "editorial.paragraph",
+      "nonVisual": true,
+      "nonVisualFrom": "stored by the collection's repeater but not printed by FeaturesBox.astro, which prints description, img_icon, title: no box draws it in this section",
       "fit": {
         "measured": false
       }
@@ -7989,6 +8040,8 @@
       "label": "Items 2 \u2014 Ft link title",
       "role": "editorial.navigation_url",
       "customize": "keep",
+      "nonVisual": true,
+      "nonVisualFrom": "stored by the collection's repeater but not printed by FeaturesBox.astro, which prints description, img_icon, title: no box draws it in this section",
       "fit": {
         "measured": false
       }
@@ -8108,6 +8161,8 @@
       "label": "Items 3 \u2014 Font icon",
       "role": "editorial.design_element",
       "customize": "keep",
+      "nonVisual": true,
+      "nonVisualFrom": "kept from the source's icon class and read by no component of this template: the icons are the picture field img_icon (FeaturesBox.astro prints description, img_icon, title)",
       "fit": {
         "measured": false
       }
@@ -8166,6 +8221,8 @@
       "sample": "",
       "label": "Items 3 \u2014 Content align",
       "role": "editorial.paragraph",
+      "nonVisual": true,
+      "nonVisualFrom": "stored by the collection's repeater but not printed by FeaturesBox.astro, which prints description, img_icon, title: no box draws it in this section",
       "fit": {
         "measured": false
       }
@@ -8184,6 +8241,8 @@
       "sample": "",
       "label": "Items 3 \u2014 Content bg",
       "role": "editorial.paragraph",
+      "nonVisual": true,
+      "nonVisualFrom": "stored by the collection's repeater but not printed by FeaturesBox.astro, which prints description, img_icon, title: no box draws it in this section",
       "fit": {
         "measured": false
       }
@@ -8225,6 +8284,8 @@
       "label": "Items 3 \u2014 Ft link title",
       "role": "editorial.navigation_url",
       "customize": "keep",
+      "nonVisual": true,
+      "nonVisualFrom": "stored by the collection's repeater but not printed by FeaturesBox.astro, which prints description, img_icon, title: no box draws it in this section",
       "fit": {
         "measured": false
       }
@@ -8344,6 +8405,8 @@
       "label": "Items 4 \u2014 Font icon",
       "role": "editorial.design_element",
       "customize": "keep",
+      "nonVisual": true,
+      "nonVisualFrom": "kept from the source's icon class and read by no component of this template: the icons are the picture field img_icon (FeaturesBox.astro prints description, img_icon, title)",
       "fit": {
         "measured": false
       }
@@ -8402,6 +8465,8 @@
       "sample": "",
       "label": "Items 4 \u2014 Content align",
       "role": "editorial.paragraph",
+      "nonVisual": true,
+      "nonVisualFrom": "stored by the collection's repeater but not printed by FeaturesBox.astro, which prints description, img_icon, title: no box draws it in this section",
       "fit": {
         "measured": false
       }
@@ -8420,6 +8485,8 @@
       "sample": "",
       "label": "Items 4 \u2014 Content bg",
       "role": "editorial.paragraph",
+      "nonVisual": true,
+      "nonVisualFrom": "stored by the collection's repeater but not printed by FeaturesBox.astro, which prints description, img_icon, title: no box draws it in this section",
       "fit": {
         "measured": false
       }
@@ -8461,6 +8528,8 @@
       "label": "Items 4 \u2014 Ft link title",
       "role": "editorial.navigation_url",
       "customize": "keep",
+      "nonVisual": true,
+      "nonVisualFrom": "stored by the collection's repeater but not printed by FeaturesBox.astro, which prints description, img_icon, title: no box draws it in this section",
       "fit": {
         "measured": false
       }
@@ -9839,6 +9908,8 @@
       "label": "Items 1 \u2014 Font icon",
       "role": "editorial.design_element",
       "customize": "keep",
+      "nonVisual": true,
+      "nonVisualFrom": "kept from the source's icon class and read by no component of this template: the icons are the picture field img_icon (FeaturesCards.astro prints description, img, link, title)",
       "fit": {
         "measured": false
       }
@@ -9879,6 +9950,8 @@
       "sample": "",
       "label": "Items 1 \u2014 Content align",
       "role": "editorial.paragraph",
+      "nonVisual": true,
+      "nonVisualFrom": "stored by the collection's repeater but not printed by FeaturesCards.astro, which prints description, img, link, title: no box draws it in this section",
       "fit": {
         "measured": false
       }
@@ -9897,6 +9970,8 @@
       "sample": "",
       "label": "Items 1 \u2014 Content bg",
       "role": "editorial.paragraph",
+      "nonVisual": true,
+      "nonVisualFrom": "stored by the collection's repeater but not printed by FeaturesCards.astro, which prints description, img, link, title: no box draws it in this section",
       "fit": {
         "measured": false
       }
@@ -9938,6 +10013,8 @@
       "label": "Items 1 \u2014 Ft link title",
       "role": "editorial.navigation_url",
       "customize": "keep",
+      "nonVisual": true,
+      "nonVisualFrom": "stored by the collection's repeater but not printed by FeaturesCards.astro, which prints description, img, link, title: no box draws it in this section",
       "fit": {
         "measured": false
       }
@@ -10075,6 +10152,8 @@
       "label": "Items 2 \u2014 Font icon",
       "role": "editorial.design_element",
       "customize": "keep",
+      "nonVisual": true,
+      "nonVisualFrom": "kept from the source's icon class and read by no component of this template: the icons are the picture field img_icon (FeaturesCards.astro prints description, img, link, title)",
       "fit": {
         "measured": false
       }
@@ -10115,6 +10194,8 @@
       "sample": "",
       "label": "Items 2 \u2014 Content align",
       "role": "editorial.paragraph",
+      "nonVisual": true,
+      "nonVisualFrom": "stored by the collection's repeater but not printed by FeaturesCards.astro, which prints description, img, link, title: no box draws it in this section",
       "fit": {
         "measured": false
       }
@@ -10133,6 +10214,8 @@
       "sample": "",
       "label": "Items 2 \u2014 Content bg",
       "role": "editorial.paragraph",
+      "nonVisual": true,
+      "nonVisualFrom": "stored by the collection's repeater but not printed by FeaturesCards.astro, which prints description, img, link, title: no box draws it in this section",
       "fit": {
         "measured": false
       }
@@ -10174,6 +10257,8 @@
       "label": "Items 2 \u2014 Ft link title",
       "role": "editorial.navigation_url",
       "customize": "keep",
+      "nonVisual": true,
+      "nonVisualFrom": "stored by the collection's repeater but not printed by FeaturesCards.astro, which prints description, img, link, title: no box draws it in this section",
       "fit": {
         "measured": false
       }
@@ -10311,6 +10396,8 @@
       "label": "Items 3 \u2014 Font icon",
       "role": "editorial.design_element",
       "customize": "keep",
+      "nonVisual": true,
+      "nonVisualFrom": "kept from the source's icon class and read by no component of this template: the icons are the picture field img_icon (FeaturesCards.astro prints description, img, link, title)",
       "fit": {
         "measured": false
       }
@@ -10351,6 +10438,8 @@
       "sample": "",
       "label": "Items 3 \u2014 Content align",
       "role": "editorial.paragraph",
+      "nonVisual": true,
+      "nonVisualFrom": "stored by the collection's repeater but not printed by FeaturesCards.astro, which prints description, img, link, title: no box draws it in this section",
       "fit": {
         "measured": false
       }
@@ -10369,6 +10458,8 @@
       "sample": "",
       "label": "Items 3 \u2014 Content bg",
       "role": "editorial.paragraph",
+      "nonVisual": true,
+      "nonVisualFrom": "stored by the collection's repeater but not printed by FeaturesCards.astro, which prints description, img, link, title: no box draws it in this section",
       "fit": {
         "measured": false
       }
@@ -10410,6 +10501,8 @@
       "label": "Items 3 \u2014 Ft link title",
       "role": "editorial.navigation_url",
       "customize": "keep",
+      "nonVisual": true,
+      "nonVisualFrom": "stored by the collection's repeater but not printed by FeaturesCards.astro, which prints description, img, link, title: no box draws it in this section",
       "fit": {
         "measured": false
       }
@@ -10547,6 +10640,8 @@
       "label": "Items 4 \u2014 Font icon",
       "role": "editorial.design_element",
       "customize": "keep",
+      "nonVisual": true,
+      "nonVisualFrom": "kept from the source's icon class and read by no component of this template: the icons are the picture field img_icon (FeaturesCards.astro prints description, img, link, title)",
       "fit": {
         "measured": false
       }
@@ -10587,6 +10682,8 @@
       "sample": "",
       "label": "Items 4 \u2014 Content align",
       "role": "editorial.paragraph",
+      "nonVisual": true,
+      "nonVisualFrom": "stored by the collection's repeater but not printed by FeaturesCards.astro, which prints description, img, link, title: no box draws it in this section",
       "fit": {
         "measured": false
       }
@@ -10605,6 +10702,8 @@
       "sample": "",
       "label": "Items 4 \u2014 Content bg",
       "role": "editorial.paragraph",
+      "nonVisual": true,
+      "nonVisualFrom": "stored by the collection's repeater but not printed by FeaturesCards.astro, which prints description, img, link, title: no box draws it in this section",
       "fit": {
         "measured": false
       }
@@ -10646,6 +10745,8 @@
       "label": "Items 4 \u2014 Ft link title",
       "role": "editorial.navigation_url",
       "customize": "keep",
+      "nonVisual": true,
+      "nonVisualFrom": "stored by the collection's repeater but not printed by FeaturesCards.astro, which prints description, img, link, title: no box draws it in this section",
       "fit": {
         "measured": false
       }
@@ -10906,6 +11007,8 @@
       "label": "Items 1 \u2014 Font icon",
       "role": "editorial.design_element",
       "customize": "keep",
+      "nonVisual": true,
+      "nonVisualFrom": "kept from the source's icon class and read by no component of this template: the icons are the picture field img_icon (FeaturesTiles.astro prints content_align, content_bg, description, ft_link, ft_link_title, img_icon, img_intro, title)",
       "fit": {
         "measured": false
       }
@@ -10964,6 +11067,8 @@
       "sample": "right",
       "label": "Items 1 \u2014 Content align",
       "role": "editorial.paragraph",
+      "nonVisual": true,
+      "nonVisualFrom": "a layout switch, not a text: FeaturesTiles.astro puts the picture first when it reads `left` (is-pic-first); the word is never drawn",
       "fit": {
         "measured": false
       }
@@ -10982,6 +11087,8 @@
       "sample": "bg-lv-3",
       "label": "Items 1 \u2014 Content bg",
       "role": "editorial.paragraph",
+      "nonVisual": true,
+      "nonVisualFrom": "the colour class of the text tile (bg-lv-N, FeaturesTiles.astro): a CSS class name, the word is never drawn",
       "fit": {
         "measured": false
       }
@@ -11181,6 +11288,8 @@
       "label": "Items 2 \u2014 Font icon",
       "role": "editorial.design_element",
       "customize": "keep",
+      "nonVisual": true,
+      "nonVisualFrom": "kept from the source's icon class and read by no component of this template: the icons are the picture field img_icon (FeaturesTiles.astro prints content_align, content_bg, description, ft_link, ft_link_title, img_icon, img_intro, title)",
       "fit": {
         "measured": false
       }
@@ -11239,6 +11348,8 @@
       "sample": "right",
       "label": "Items 2 \u2014 Content align",
       "role": "editorial.paragraph",
+      "nonVisual": true,
+      "nonVisualFrom": "a layout switch, not a text: FeaturesTiles.astro puts the picture first when it reads `left` (is-pic-first); the word is never drawn",
       "fit": {
         "measured": false
       }
@@ -11257,6 +11368,8 @@
       "sample": "bg-lv-2",
       "label": "Items 2 \u2014 Content bg",
       "role": "editorial.paragraph",
+      "nonVisual": true,
+      "nonVisualFrom": "the colour class of the text tile (bg-lv-N, FeaturesTiles.astro): a CSS class name, the word is never drawn",
       "fit": {
         "measured": false
       }
@@ -11456,6 +11569,8 @@
       "label": "Items 3 \u2014 Font icon",
       "role": "editorial.design_element",
       "customize": "keep",
+      "nonVisual": true,
+      "nonVisualFrom": "kept from the source's icon class and read by no component of this template: the icons are the picture field img_icon (FeaturesTiles.astro prints content_align, content_bg, description, ft_link, ft_link_title, img_icon, img_intro, title)",
       "fit": {
         "measured": false
       }
@@ -11514,6 +11629,8 @@
       "sample": "left",
       "label": "Items 3 \u2014 Content align",
       "role": "editorial.paragraph",
+      "nonVisual": true,
+      "nonVisualFrom": "a layout switch, not a text: FeaturesTiles.astro puts the picture first when it reads `left` (is-pic-first); the word is never drawn",
       "fit": {
         "measured": false
       }
@@ -11532,6 +11649,8 @@
       "sample": "bg-lv-4",
       "label": "Items 3 \u2014 Content bg",
       "role": "editorial.paragraph",
+      "nonVisual": true,
+      "nonVisualFrom": "the colour class of the text tile (bg-lv-N, FeaturesTiles.astro): a CSS class name, the word is never drawn",
       "fit": {
         "measured": false
       }
@@ -11731,6 +11850,8 @@
       "label": "Items 4 \u2014 Font icon",
       "role": "editorial.design_element",
       "customize": "keep",
+      "nonVisual": true,
+      "nonVisualFrom": "kept from the source's icon class and read by no component of this template: the icons are the picture field img_icon (FeaturesTiles.astro prints content_align, content_bg, description, ft_link, ft_link_title, img_icon, img_intro, title)",
       "fit": {
         "measured": false
       }
@@ -11789,6 +11910,8 @@
       "sample": "left",
       "label": "Items 4 \u2014 Content align",
       "role": "editorial.paragraph",
+      "nonVisual": true,
+      "nonVisualFrom": "a layout switch, not a text: FeaturesTiles.astro puts the picture first when it reads `left` (is-pic-first); the word is never drawn",
       "fit": {
         "measured": false
       }
@@ -11807,6 +11930,8 @@
       "sample": "bg-lv-3",
       "label": "Items 4 \u2014 Content bg",
       "role": "editorial.paragraph",
+      "nonVisual": true,
+      "nonVisualFrom": "the colour class of the text tile (bg-lv-N, FeaturesTiles.astro): a CSS class name, the word is never drawn",
       "fit": {
         "measured": false
       }
@@ -12647,6 +12772,8 @@
       "sample": "",
       "label": "Items 1 \u2014 Content",
       "role": "editorial.paragraph",
+      "nonVisual": true,
+      "nonVisualFrom": "stored by the collection's repeater but not printed by Cases.astro, which prints desc, img, label, link, title: no box draws it in this section",
       "fit": {
         "measured": false
       }
@@ -12687,6 +12814,8 @@
       "sample": "",
       "label": "Items 1 \u2014 Name",
       "role": "editorial.heading",
+      "nonVisual": true,
+      "nonVisualFrom": "stored by the collection's repeater but not printed by Cases.astro, which prints desc, img, label, link, title: no box draws it in this section",
       "fit": {
         "measured": false
       }
@@ -12705,6 +12834,8 @@
       "sample": "",
       "label": "Items 1 \u2014 Name position",
       "role": "editorial.heading",
+      "nonVisual": true,
+      "nonVisualFrom": "stored by the collection's repeater but not printed by Cases.astro, which prints desc, img, label, link, title: no box draws it in this section",
       "fit": {
         "measured": false
       }
@@ -12723,6 +12854,8 @@
       "sample": "",
       "label": "Items 1 \u2014 Member description",
       "role": "editorial.paragraph",
+      "nonVisual": true,
+      "nonVisualFrom": "stored by the collection's repeater but not printed by Cases.astro, which prints desc, img, label, link, title: no box draws it in this section",
       "fit": {
         "measured": false
       }
@@ -12741,6 +12874,8 @@
       "sample": "",
       "label": "Items 1 \u2014 Member position",
       "role": "editorial.paragraph",
+      "nonVisual": true,
+      "nonVisualFrom": "stored by the collection's repeater but not printed by Cases.astro, which prints desc, img, label, link, title: no box draws it in this section",
       "fit": {
         "measured": false
       }
@@ -12900,6 +13035,8 @@
       "sample": "",
       "label": "Items 2 \u2014 Content",
       "role": "editorial.paragraph",
+      "nonVisual": true,
+      "nonVisualFrom": "stored by the collection's repeater but not printed by Cases.astro, which prints desc, img, label, link, title: no box draws it in this section",
       "fit": {
         "measured": false
       }
@@ -12940,6 +13077,8 @@
       "sample": "",
       "label": "Items 2 \u2014 Name",
       "role": "editorial.heading",
+      "nonVisual": true,
+      "nonVisualFrom": "stored by the collection's repeater but not printed by Cases.astro, which prints desc, img, label, link, title: no box draws it in this section",
       "fit": {
         "measured": false
       }
@@ -12958,6 +13097,8 @@
       "sample": "",
       "label": "Items 2 \u2014 Name position",
       "role": "editorial.heading",
+      "nonVisual": true,
+      "nonVisualFrom": "stored by the collection's repeater but not printed by Cases.astro, which prints desc, img, label, link, title: no box draws it in this section",
       "fit": {
         "measured": false
       }
@@ -12976,6 +13117,8 @@
       "sample": "",
       "label": "Items 2 \u2014 Member description",
       "role": "editorial.paragraph",
+      "nonVisual": true,
+      "nonVisualFrom": "stored by the collection's repeater but not printed by Cases.astro, which prints desc, img, label, link, title: no box draws it in this section",
       "fit": {
         "measured": false
       }
@@ -12994,6 +13137,8 @@
       "sample": "",
       "label": "Items 2 \u2014 Member position",
       "role": "editorial.paragraph",
+      "nonVisual": true,
+      "nonVisualFrom": "stored by the collection's repeater but not printed by Cases.astro, which prints desc, img, label, link, title: no box draws it in this section",
       "fit": {
         "measured": false
       }
@@ -13174,6 +13319,8 @@
       "sample": "",
       "label": "Items 3 \u2014 Content",
       "role": "editorial.paragraph",
+      "nonVisual": true,
+      "nonVisualFrom": "stored by the collection's repeater but not printed by Cases.astro, which prints desc, img, label, link, title: no box draws it in this section",
       "fit": {
         "measured": false
       }
@@ -13214,6 +13361,8 @@
       "sample": "",
       "label": "Items 3 \u2014 Name",
       "role": "editorial.heading",
+      "nonVisual": true,
+      "nonVisualFrom": "stored by the collection's repeater but not printed by Cases.astro, which prints desc, img, label, link, title: no box draws it in this section",
       "fit": {
         "measured": false
       }
@@ -13232,6 +13381,8 @@
       "sample": "",
       "label": "Items 3 \u2014 Name position",
       "role": "editorial.heading",
+      "nonVisual": true,
+      "nonVisualFrom": "stored by the collection's repeater but not printed by Cases.astro, which prints desc, img, label, link, title: no box draws it in this section",
       "fit": {
         "measured": false
       }
@@ -13250,6 +13401,8 @@
       "sample": "",
       "label": "Items 3 \u2014 Member description",
       "role": "editorial.paragraph",
+      "nonVisual": true,
+      "nonVisualFrom": "stored by the collection's repeater but not printed by Cases.astro, which prints desc, img, label, link, title: no box draws it in this section",
       "fit": {
         "measured": false
       }
@@ -13268,6 +13421,8 @@
       "sample": "",
       "label": "Items 3 \u2014 Member position",
       "role": "editorial.paragraph",
+      "nonVisual": true,
+      "nonVisualFrom": "stored by the collection's repeater but not printed by Cases.astro, which prints desc, img, label, link, title: no box draws it in this section",
       "fit": {
         "measured": false
       }
@@ -13391,6 +13546,8 @@
       "sample": "",
       "label": "Items 4 \u2014 Content",
       "role": "editorial.paragraph",
+      "nonVisual": true,
+      "nonVisualFrom": "stored by the collection's repeater but not printed by Cases.astro, which prints desc, img, label, link, title: no box draws it in this section",
       "fit": {
         "measured": false
       }
@@ -13431,6 +13588,8 @@
       "sample": "",
       "label": "Items 4 \u2014 Name",
       "role": "editorial.heading",
+      "nonVisual": true,
+      "nonVisualFrom": "stored by the collection's repeater but not printed by Cases.astro, which prints desc, img, label, link, title: no box draws it in this section",
       "fit": {
         "measured": false
       }
@@ -13449,6 +13608,8 @@
       "sample": "",
       "label": "Items 4 \u2014 Name position",
       "role": "editorial.heading",
+      "nonVisual": true,
+      "nonVisualFrom": "stored by the collection's repeater but not printed by Cases.astro, which prints desc, img, label, link, title: no box draws it in this section",
       "fit": {
         "measured": false
       }
@@ -13467,6 +13628,8 @@
       "sample": "",
       "label": "Items 4 \u2014 Member description",
       "role": "editorial.paragraph",
+      "nonVisual": true,
+      "nonVisualFrom": "stored by the collection's repeater but not printed by Cases.astro, which prints desc, img, label, link, title: no box draws it in this section",
       "fit": {
         "measured": false
       }
@@ -13485,6 +13648,8 @@
       "sample": "",
       "label": "Items 4 \u2014 Member position",
       "role": "editorial.paragraph",
+      "nonVisual": true,
+      "nonVisualFrom": "stored by the collection's repeater but not printed by Cases.astro, which prints desc, img, label, link, title: no box draws it in this section",
       "fit": {
         "measured": false
       }
@@ -13614,6 +13779,8 @@
       "sample": "",
       "label": "Items 1 \u2014 Label",
       "role": "editorial.button_label",
+      "nonVisual": true,
+      "nonVisualFrom": "stored by the collection's repeater but not printed by FooterQuote.astro, which prints avatar, content, name, name_position: no box draws it in this section",
       "fit": {
         "measured": false
       }
@@ -13632,6 +13799,8 @@
       "sample": "",
       "label": "Items 1 \u2014 Title",
       "role": "editorial.heading",
+      "nonVisual": true,
+      "nonVisualFrom": "stored by the collection's repeater but not printed by FooterQuote.astro, which prints avatar, content, name, name_position: no box draws it in this section",
       "fit": {
         "measured": false
       }
@@ -13769,6 +13938,8 @@
       "sample": "",
       "label": "Items 1 \u2014 Member description",
       "role": "editorial.paragraph",
+      "nonVisual": true,
+      "nonVisualFrom": "stored by the collection's repeater but not printed by FooterQuote.astro, which prints avatar, content, name, name_position: no box draws it in this section",
       "fit": {
         "measured": false
       }
@@ -13787,6 +13958,8 @@
       "sample": "",
       "label": "Items 1 \u2014 Member position",
       "role": "editorial.paragraph",
+      "nonVisual": true,
+      "nonVisualFrom": "stored by the collection's repeater but not printed by FooterQuote.astro, which prints avatar, content, name, name_position: no box draws it in this section",
       "fit": {
         "measured": false
       }
@@ -13827,6 +14000,8 @@
       "sample": "",
       "label": "Items 2 \u2014 Label",
       "role": "editorial.button_label",
+      "nonVisual": true,
+      "nonVisualFrom": "stored by the collection's repeater but not printed by FooterQuote.astro, which prints avatar, content, name, name_position: no box draws it in this section",
       "fit": {
         "measured": false
       }
@@ -13845,6 +14020,8 @@
       "sample": "",
       "label": "Items 2 \u2014 Title",
       "role": "editorial.heading",
+      "nonVisual": true,
+      "nonVisualFrom": "stored by the collection's repeater but not printed by FooterQuote.astro, which prints avatar, content, name, name_position: no box draws it in this section",
       "fit": {
         "measured": false
       }
@@ -13982,6 +14159,8 @@
       "sample": "",
       "label": "Items 2 \u2014 Member description",
       "role": "editorial.paragraph",
+      "nonVisual": true,
+      "nonVisualFrom": "stored by the collection's repeater but not printed by FooterQuote.astro, which prints avatar, content, name, name_position: no box draws it in this section",
       "fit": {
         "measured": false
       }
@@ -14000,6 +14179,8 @@
       "sample": "",
       "label": "Items 2 \u2014 Member position",
       "role": "editorial.paragraph",
+      "nonVisual": true,
+      "nonVisualFrom": "stored by the collection's repeater but not printed by FooterQuote.astro, which prints avatar, content, name, name_position: no box draws it in this section",
       "fit": {
         "measured": false
       }
@@ -14231,6 +14412,8 @@
       "sample": "",
       "label": "Items 1 \u2014 Label",
       "role": "editorial.button_label",
+      "nonVisual": true,
+      "nonVisualFrom": "stored by the collection's repeater but not printed by Cases.astro, which prints desc, img, label, link, title: no box draws it in this section",
       "fit": {
         "measured": false
       }
@@ -14313,6 +14496,8 @@
       "sample": "",
       "label": "Items 1 \u2014 Content",
       "role": "editorial.paragraph",
+      "nonVisual": true,
+      "nonVisualFrom": "stored by the collection's repeater but not printed by Cases.astro, which prints desc, img, label, link, title: no box draws it in this section",
       "fit": {
         "measured": false
       }
@@ -14353,6 +14538,8 @@
       "sample": "",
       "label": "Items 1 \u2014 Name",
       "role": "editorial.heading",
+      "nonVisual": true,
+      "nonVisualFrom": "stored by the collection's repeater but not printed by Cases.astro, which prints desc, img, label, link, title: no box draws it in this section",
       "fit": {
         "measured": false
       }
@@ -14371,6 +14558,8 @@
       "sample": "",
       "label": "Items 1 \u2014 Name position",
       "role": "editorial.heading",
+      "nonVisual": true,
+      "nonVisualFrom": "stored by the collection's repeater but not printed by Cases.astro, which prints desc, img, label, link, title: no box draws it in this section",
       "fit": {
         "measured": false
       }
@@ -14389,6 +14578,8 @@
       "sample": "",
       "label": "Items 1 \u2014 Member description",
       "role": "editorial.paragraph",
+      "nonVisual": true,
+      "nonVisualFrom": "stored by the collection's repeater but not printed by Cases.astro, which prints desc, img, label, link, title: no box draws it in this section",
       "fit": {
         "measured": false
       }
@@ -14407,6 +14598,8 @@
       "sample": "",
       "label": "Items 1 \u2014 Member position",
       "role": "editorial.paragraph",
+      "nonVisual": true,
+      "nonVisualFrom": "stored by the collection's repeater but not printed by Cases.astro, which prints desc, img, label, link, title: no box draws it in this section",
       "fit": {
         "measured": false
       }
@@ -14465,6 +14658,8 @@
       "sample": "",
       "label": "Items 2 \u2014 Label",
       "role": "editorial.button_label",
+      "nonVisual": true,
+      "nonVisualFrom": "stored by the collection's repeater but not printed by Cases.astro, which prints desc, img, label, link, title: no box draws it in this section",
       "fit": {
         "measured": false
       }
@@ -14547,6 +14742,8 @@
       "sample": "",
       "label": "Items 2 \u2014 Content",
       "role": "editorial.paragraph",
+      "nonVisual": true,
+      "nonVisualFrom": "stored by the collection's repeater but not printed by Cases.astro, which prints desc, img, label, link, title: no box draws it in this section",
       "fit": {
         "measured": false
       }
@@ -14587,6 +14784,8 @@
       "sample": "",
       "label": "Items 2 \u2014 Name",
       "role": "editorial.heading",
+      "nonVisual": true,
+      "nonVisualFrom": "stored by the collection's repeater but not printed by Cases.astro, which prints desc, img, label, link, title: no box draws it in this section",
       "fit": {
         "measured": false
       }
@@ -14605,6 +14804,8 @@
       "sample": "",
       "label": "Items 2 \u2014 Name position",
       "role": "editorial.heading",
+      "nonVisual": true,
+      "nonVisualFrom": "stored by the collection's repeater but not printed by Cases.astro, which prints desc, img, label, link, title: no box draws it in this section",
       "fit": {
         "measured": false
       }
@@ -14623,6 +14824,8 @@
       "sample": "",
       "label": "Items 2 \u2014 Member description",
       "role": "editorial.paragraph",
+      "nonVisual": true,
+      "nonVisualFrom": "stored by the collection's repeater but not printed by Cases.astro, which prints desc, img, label, link, title: no box draws it in this section",
       "fit": {
         "measured": false
       }
@@ -14641,6 +14844,8 @@
       "sample": "",
       "label": "Items 2 \u2014 Member position",
       "role": "editorial.paragraph",
+      "nonVisual": true,
+      "nonVisualFrom": "stored by the collection's repeater but not printed by Cases.astro, which prints desc, img, label, link, title: no box draws it in this section",
       "fit": {
         "measured": false
       }
@@ -14699,6 +14904,8 @@
       "sample": "",
       "label": "Items 3 \u2014 Label",
       "role": "editorial.button_label",
+      "nonVisual": true,
+      "nonVisualFrom": "stored by the collection's repeater but not printed by Cases.astro, which prints desc, img, label, link, title: no box draws it in this section",
       "fit": {
         "measured": false
       }
@@ -14781,6 +14988,8 @@
       "sample": "",
       "label": "Items 3 \u2014 Content",
       "role": "editorial.paragraph",
+      "nonVisual": true,
+      "nonVisualFrom": "stored by the collection's repeater but not printed by Cases.astro, which prints desc, img, label, link, title: no box draws it in this section",
       "fit": {
         "measured": false
       }
@@ -14821,6 +15030,8 @@
       "sample": "",
       "label": "Items 3 \u2014 Name",
       "role": "editorial.heading",
+      "nonVisual": true,
+      "nonVisualFrom": "stored by the collection's repeater but not printed by Cases.astro, which prints desc, img, label, link, title: no box draws it in this section",
       "fit": {
         "measured": false
       }
@@ -14839,6 +15050,8 @@
       "sample": "",
       "label": "Items 3 \u2014 Name position",
       "role": "editorial.heading",
+      "nonVisual": true,
+      "nonVisualFrom": "stored by the collection's repeater but not printed by Cases.astro, which prints desc, img, label, link, title: no box draws it in this section",
       "fit": {
         "measured": false
       }
@@ -14857,6 +15070,8 @@
       "sample": "",
       "label": "Items 3 \u2014 Member description",
       "role": "editorial.paragraph",
+      "nonVisual": true,
+      "nonVisualFrom": "stored by the collection's repeater but not printed by Cases.astro, which prints desc, img, label, link, title: no box draws it in this section",
       "fit": {
         "measured": false
       }
@@ -14875,6 +15090,8 @@
       "sample": "",
       "label": "Items 3 \u2014 Member position",
       "role": "editorial.paragraph",
+      "nonVisual": true,
+      "nonVisualFrom": "stored by the collection's repeater but not printed by Cases.astro, which prints desc, img, label, link, title: no box draws it in this section",
       "fit": {
         "measured": false
       }
@@ -15043,6 +15260,8 @@
       "sample": "",
       "label": "Items 1 \u2014 Label",
       "role": "editorial.button_label",
+      "nonVisual": true,
+      "nonVisualFrom": "stored by the collection's repeater but not printed by Praise.astro, which prints img, member_description, member_position, name: no box draws it in this section",
       "fit": {
         "measured": false
       }
@@ -15061,6 +15280,8 @@
       "sample": "",
       "label": "Items 1 \u2014 Title",
       "role": "editorial.heading",
+      "nonVisual": true,
+      "nonVisualFrom": "stored by the collection's repeater but not printed by Praise.astro, which prints img, member_description, member_position, name: no box draws it in this section",
       "fit": {
         "measured": false
       }
@@ -15104,6 +15325,8 @@
       "sample": "",
       "label": "Items 1 \u2014 Content",
       "role": "editorial.paragraph",
+      "nonVisual": true,
+      "nonVisualFrom": "stored by the collection's repeater but not printed by Praise.astro, which prints img, member_description, member_position, name: no box draws it in this section",
       "fit": {
         "measured": false
       }
@@ -15183,6 +15406,8 @@
       "sample": "",
       "label": "Items 1 \u2014 Name position",
       "role": "editorial.heading",
+      "nonVisual": true,
+      "nonVisualFrom": "stored by the collection's repeater but not printed by Praise.astro, which prints img, member_description, member_position, name: no box draws it in this section",
       "fit": {
         "measured": false
       }
@@ -15298,6 +15523,8 @@
       "sample": "",
       "label": "Items 2 \u2014 Label",
       "role": "editorial.button_label",
+      "nonVisual": true,
+      "nonVisualFrom": "stored by the collection's repeater but not printed by Praise.astro, which prints img, member_description, member_position, name: no box draws it in this section",
       "fit": {
         "measured": false
       }
@@ -15316,6 +15543,8 @@
       "sample": "",
       "label": "Items 2 \u2014 Title",
       "role": "editorial.heading",
+      "nonVisual": true,
+      "nonVisualFrom": "stored by the collection's repeater but not printed by Praise.astro, which prints img, member_description, member_position, name: no box draws it in this section",
       "fit": {
         "measured": false
       }
@@ -15359,6 +15588,8 @@
       "sample": "",
       "label": "Items 2 \u2014 Content",
       "role": "editorial.paragraph",
+      "nonVisual": true,
+      "nonVisualFrom": "stored by the collection's repeater but not printed by Praise.astro, which prints img, member_description, member_position, name: no box draws it in this section",
       "fit": {
         "measured": false
       }
@@ -15438,6 +15669,8 @@
       "sample": "",
       "label": "Items 2 \u2014 Name position",
       "role": "editorial.heading",
+      "nonVisual": true,
+      "nonVisualFrom": "stored by the collection's repeater but not printed by Praise.astro, which prints img, member_description, member_position, name: no box draws it in this section",
       "fit": {
         "measured": false
       }
@@ -15532,6 +15765,8 @@
       "sample": "",
       "label": "Items 3 \u2014 Label",
       "role": "editorial.button_label",
+      "nonVisual": true,
+      "nonVisualFrom": "stored by the collection's repeater but not printed by Praise.astro, which prints img, member_description, member_position, name: no box draws it in this section",
       "fit": {
         "measured": false
       }
@@ -15550,6 +15785,8 @@
       "sample": "",
       "label": "Items 3 \u2014 Title",
       "role": "editorial.heading",
+      "nonVisual": true,
+      "nonVisualFrom": "stored by the collection's repeater but not printed by Praise.astro, which prints img, member_description, member_position, name: no box draws it in this section",
       "fit": {
         "measured": false
       }
@@ -15593,6 +15830,8 @@
       "sample": "",
       "label": "Items 3 \u2014 Content",
       "role": "editorial.paragraph",
+      "nonVisual": true,
+      "nonVisualFrom": "stored by the collection's repeater but not printed by Praise.astro, which prints img, member_description, member_position, name: no box draws it in this section",
       "fit": {
         "measured": false
       }
@@ -15672,6 +15911,8 @@
       "sample": "",
       "label": "Items 3 \u2014 Name position",
       "role": "editorial.heading",
+      "nonVisual": true,
+      "nonVisualFrom": "stored by the collection's repeater but not printed by Praise.astro, which prints img, member_description, member_position, name: no box draws it in this section",
       "fit": {
         "measured": false
       }
@@ -15787,6 +16028,8 @@
       "sample": "",
       "label": "Items 4 \u2014 Label",
       "role": "editorial.button_label",
+      "nonVisual": true,
+      "nonVisualFrom": "stored by the collection's repeater but not printed by Praise.astro, which prints img, member_description, member_position, name: no box draws it in this section",
       "fit": {
         "measured": false
       }
@@ -15805,6 +16048,8 @@
       "sample": "",
       "label": "Items 4 \u2014 Title",
       "role": "editorial.heading",
+      "nonVisual": true,
+      "nonVisualFrom": "stored by the collection's repeater but not printed by Praise.astro, which prints img, member_description, member_position, name: no box draws it in this section",
       "fit": {
         "measured": false
       }
@@ -15848,6 +16093,8 @@
       "sample": "",
       "label": "Items 4 \u2014 Content",
       "role": "editorial.paragraph",
+      "nonVisual": true,
+      "nonVisualFrom": "stored by the collection's repeater but not printed by Praise.astro, which prints img, member_description, member_position, name: no box draws it in this section",
       "fit": {
         "measured": false
       }
@@ -15929,6 +16176,8 @@
       "sample": "",
       "label": "Items 4 \u2014 Name position",
       "role": "editorial.heading",
+      "nonVisual": true,
+      "nonVisualFrom": "stored by the collection's repeater but not printed by Praise.astro, which prints img, member_description, member_position, name: no box draws it in this section",
       "fit": {
         "measured": false
       }
@@ -16027,6 +16276,8 @@
       "sample": "",
       "label": "Items 5 \u2014 Label",
       "role": "editorial.button_label",
+      "nonVisual": true,
+      "nonVisualFrom": "stored by the collection's repeater but not printed by Praise.astro, which prints img, member_description, member_position, name: no box draws it in this section",
       "fit": {
         "measured": false
       }
@@ -16045,6 +16296,8 @@
       "sample": "",
       "label": "Items 5 \u2014 Title",
       "role": "editorial.heading",
+      "nonVisual": true,
+      "nonVisualFrom": "stored by the collection's repeater but not printed by Praise.astro, which prints img, member_description, member_position, name: no box draws it in this section",
       "fit": {
         "measured": false
       }
@@ -16088,6 +16341,8 @@
       "sample": "",
       "label": "Items 5 \u2014 Content",
       "role": "editorial.paragraph",
+      "nonVisual": true,
+      "nonVisualFrom": "stored by the collection's repeater but not printed by Praise.astro, which prints img, member_description, member_position, name: no box draws it in this section",
       "fit": {
         "measured": false
       }
@@ -16169,6 +16424,8 @@
       "sample": "",
       "label": "Items 5 \u2014 Name position",
       "role": "editorial.heading",
+      "nonVisual": true,
+      "nonVisualFrom": "stored by the collection's repeater but not printed by Praise.astro, which prints img, member_description, member_position, name: no box draws it in this section",
       "fit": {
         "measured": false
       }
@@ -18032,6 +18289,8 @@
       "sample": "",
       "label": "Items 1 \u2014 Client name",
       "role": "editorial.heading",
+      "nonVisual": true,
+      "nonVisualFrom": "used only as the alt text of the logo (Clients.astro, `alt={it.client_name}`): no page draws it in a box",
       "fit": {
         "measured": false
       }
@@ -18090,6 +18349,8 @@
       "sample": "",
       "label": "Items 2 \u2014 Client name",
       "role": "editorial.heading",
+      "nonVisual": true,
+      "nonVisualFrom": "used only as the alt text of the logo (Clients.astro, `alt={it.client_name}`): no page draws it in a box",
       "fit": {
         "measured": false
       }
@@ -18148,6 +18409,8 @@
       "sample": "",
       "label": "Items 3 \u2014 Client name",
       "role": "editorial.heading",
+      "nonVisual": true,
+      "nonVisualFrom": "used only as the alt text of the logo (Clients.astro, `alt={it.client_name}`): no page draws it in a box",
       "fit": {
         "measured": false
       }
@@ -18206,6 +18469,8 @@
       "sample": "",
       "label": "Items 4 \u2014 Client name",
       "role": "editorial.heading",
+      "nonVisual": true,
+      "nonVisualFrom": "used only as the alt text of the logo (Clients.astro, `alt={it.client_name}`): no page draws it in a box",
       "fit": {
         "measured": false
       }
@@ -18264,6 +18529,8 @@
       "sample": "",
       "label": "Items 5 \u2014 Client name",
       "role": "editorial.heading",
+      "nonVisual": true,
+      "nonVisualFrom": "used only as the alt text of the logo (Clients.astro, `alt={it.client_name}`): no page draws it in a box",
       "fit": {
         "measured": false
       }
@@ -18322,6 +18589,8 @@
       "sample": "",
       "label": "Items 6 \u2014 Client name",
       "role": "editorial.heading",
+      "nonVisual": true,
+      "nonVisualFrom": "used only as the alt text of the logo (Clients.astro, `alt={it.client_name}`): no page draws it in a box",
       "fit": {
         "measured": false
       }
@@ -18495,32 +18764,13 @@
         "field": "title"
       },
       "type": "text",
-      "sample": "About Us",
+      "sample": "",
       "label": "Title",
       "role": "editorial.heading",
+      "maxCharacters": 20,
+      "maxCharactersFrom": "declared by the theme: the band title is the same box as masthead.services.title (Masthead.astro, the same `.mg-masthead-title` CSS): 20 characters, measured there by the kit's frame reading at 1440, 768 and 390 px; the About band prints the page's own title (pages.about-us.title) until this field is filled",
       "fit": {
-        "measured": true,
-        "boxes": {
-          "desktop": {
-            "width": 66,
-            "height": 90
-          },
-          "phone": {
-            "width": 360,
-            "height": 46
-          }
-        },
-        "lines": {
-          "desktop": 1,
-          "phone": 1
-        },
-        "maxChars": {
-          "desktop": 8,
-          "phone": 18
-        },
-        "maxCharacters": 8,
-        "casing": "none",
-        "overflow": "rewrite"
+        "measured": false
       }
     },
     {

@@ -108,7 +108,7 @@ const PAGES = [
     identity: '.mg-masthead',
     cols: ['chrome', 'footer_links', 'pages', 'masthead', 'features_intro', 'teams', 'clients'],
     rules: [...BASE, 'masthead-title', 'masthead-desc', 'section-label', 'section-title', 'card-title', 'member-name'],
-    content: [['title', '.mg-masthead-title', 'field', 'masthead/about-us.title', 'About Us']]
+    content: [['title', '.mg-masthead-title', 'field', 'pages/about-us.title', 'About Us']]
   },
   {
     id: 'en-services',

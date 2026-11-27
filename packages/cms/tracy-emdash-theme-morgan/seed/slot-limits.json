@@ -145,6 +145,631 @@
       "slot": "testimonials.services-praise.items[4].name",
       "maxCharacters": 47,
       "from": "the person's name under a praise card's picture (Praise.astro, `strong` in a centred column); filled with running text until it gains a row beyond today's one row (Playwright, Chromium, 1440 / 768 / 390 px, the live site of this package (perf/slot-measure.mjs)): 57 characters at 1440 and 768 px, 47 at 390 px"
+    },
+    {
+      "slot": "features_intro.home-intro.items[0].font_icon",
+      "nonVisual": true,
+      "from": "kept from the source's icon class and read by no component of this template: the icons are the picture field img_icon (FeaturesCards.astro prints description, img, link, title)"
+    },
+    {
+      "slot": "features_intro.home-intro.items[0].content_align",
+      "nonVisual": true,
+      "from": "stored by the collection's repeater but not printed by FeaturesCards.astro, which prints description, img, link, title: no box draws it in this section"
+    },
+    {
+      "slot": "features_intro.home-intro.items[0].content_bg",
+      "nonVisual": true,
+      "from": "stored by the collection's repeater but not printed by FeaturesCards.astro, which prints description, img, link, title: no box draws it in this section"
+    },
+    {
+      "slot": "features_intro.home-intro.items[0].ft_link_title",
+      "nonVisual": true,
+      "from": "stored by the collection's repeater but not printed by FeaturesCards.astro, which prints description, img, link, title: no box draws it in this section"
+    },
+    {
+      "slot": "features_intro.home-intro.items[1].font_icon",
+      "nonVisual": true,
+      "from": "kept from the source's icon class and read by no component of this template: the icons are the picture field img_icon (FeaturesCards.astro prints description, img, link, title)"
+    },
+    {
+      "slot": "features_intro.home-intro.items[1].content_align",
+      "nonVisual": true,
+      "from": "stored by the collection's repeater but not printed by FeaturesCards.astro, which prints description, img, link, title: no box draws it in this section"
+    },
+    {
+      "slot": "features_intro.home-intro.items[1].content_bg",
+      "nonVisual": true,
+      "from": "stored by the collection's repeater but not printed by FeaturesCards.astro, which prints description, img, link, title: no box draws it in this section"
+    },
+    {
+      "slot": "features_intro.home-intro.items[1].ft_link_title",
+      "nonVisual": true,
+      "from": "stored by the collection's repeater but not printed by FeaturesCards.astro, which prints description, img, link, title: no box draws it in this section"
+    },
+    {
+      "slot": "features_intro.home-services.items[0].font_icon",
+      "nonVisual": true,
+      "from": "kept from the source's icon class and read by no component of this template: the icons are the picture field img_icon (FeaturesBox.astro prints description, img_icon, title)"
+    },
+    {
+      "slot": "features_intro.home-services.items[0].content_align",
+      "nonVisual": true,
+      "from": "stored by the collection's repeater but not printed by FeaturesBox.astro, which prints description, img_icon, title: no box draws it in this section"
+    },
+    {
+      "slot": "features_intro.home-services.items[0].content_bg",
+      "nonVisual": true,
+      "from": "stored by the collection's repeater but not printed by FeaturesBox.astro, which prints description, img_icon, title: no box draws it in this section"
+    },
+    {
+      "slot": "features_intro.home-services.items[0].ft_link_title",
+      "nonVisual": true,
+      "from": "stored by the collection's repeater but not printed by FeaturesBox.astro, which prints description, img_icon, title: no box draws it in this section"
+    },
+    {
+      "slot": "features_intro.home-services.items[1].font_icon",
+      "nonVisual": true,
+      "from": "kept from the source's icon class and read by no component of this template: the icons are the picture field img_icon (FeaturesBox.astro prints description, img_icon, title)"
+    },
+    {
+      "slot": "features_intro.home-services.items[1].content_align",
+      "nonVisual": true,
+      "from": "stored by the collection's repeater but not printed by FeaturesBox.astro, which prints description, img_icon, title: no box draws it in this section"
+    },
+    {
+      "slot": "features_intro.home-services.items[1].content_bg",
+      "nonVisual": true,
+      "from": "stored by the collection's repeater but not printed by FeaturesBox.astro, which prints description, img_icon, title: no box draws it in this section"
+    },
+    {
+      "slot": "features_intro.home-services.items[1].ft_link_title",
+      "nonVisual": true,
+      "from": "stored by the collection's repeater but not printed by FeaturesBox.astro, which prints description, img_icon, title: no box draws it in this section"
+    },
+    {
+      "slot": "features_intro.home-services.items[2].font_icon",
+      "nonVisual": true,
+      "from": "kept from the source's icon class and read by no component of this template: the icons are the picture field img_icon (FeaturesBox.astro prints description, img_icon, title)"
+    },
+    {
+      "slot": "features_intro.home-services.items[2].content_align",
+      "nonVisual": true,
+      "from": "stored by the collection's repeater but not printed by FeaturesBox.astro, which prints description, img_icon, title: no box draws it in this section"
+    },
+    {
+      "slot": "features_intro.home-services.items[2].content_bg",
+      "nonVisual": true,
+      "from": "stored by the collection's repeater but not printed by FeaturesBox.astro, which prints description, img_icon, title: no box draws it in this section"
+    },
+    {
+      "slot": "features_intro.home-services.items[2].ft_link_title",
+      "nonVisual": true,
+      "from": "stored by the collection's repeater but not printed by FeaturesBox.astro, which prints description, img_icon, title: no box draws it in this section"
+    },
+    {
+      "slot": "features_intro.home-services.items[3].font_icon",
+      "nonVisual": true,
+      "from": "kept from the source's icon class and read by no component of this template: the icons are the picture field img_icon (FeaturesBox.astro prints description, img_icon, title)"
+    },
+    {
+      "slot": "features_intro.home-services.items[3].content_align",
+      "nonVisual": true,
+      "from": "stored by the collection's repeater but not printed by FeaturesBox.astro, which prints description, img_icon, title: no box draws it in this section"
+    },
+    {
+      "slot": "features_intro.home-services.items[3].content_bg",
+      "nonVisual": true,
+      "from": "stored by the collection's repeater but not printed by FeaturesBox.astro, which prints description, img_icon, title: no box draws it in this section"
+    },
+    {
+      "slot": "features_intro.home-services.items[3].ft_link_title",
+      "nonVisual": true,
+      "from": "stored by the collection's repeater but not printed by FeaturesBox.astro, which prints description, img_icon, title: no box draws it in this section"
+    },
+    {
+      "slot": "testimonials.home-cases.items[0].content",
+      "nonVisual": true,
+      "from": "stored by the collection's repeater but not printed by Cases.astro, which prints desc, img, label, link, title: no box draws it in this section"
+    },
+    {
+      "slot": "testimonials.home-cases.items[0].name",
+      "nonVisual": true,
+      "from": "stored by the collection's repeater but not printed by Cases.astro, which prints desc, img, label, link, title: no box draws it in this section"
+    },
+    {
+      "slot": "testimonials.home-cases.items[0].name_position",
+      "nonVisual": true,
+      "from": "stored by the collection's repeater but not printed by Cases.astro, which prints desc, img, label, link, title: no box draws it in this section"
+    },
+    {
+      "slot": "testimonials.home-cases.items[0].member_description",
+      "nonVisual": true,
+      "from": "stored by the collection's repeater but not printed by Cases.astro, which prints desc, img, label, link, title: no box draws it in this section"
+    },
+    {
+      "slot": "testimonials.home-cases.items[0].member_position",
+      "nonVisual": true,
+      "from": "stored by the collection's repeater but not printed by Cases.astro, which prints desc, img, label, link, title: no box draws it in this section"
+    },
+    {
+      "slot": "testimonials.home-cases.items[1].content",
+      "nonVisual": true,
+      "from": "stored by the collection's repeater but not printed by Cases.astro, which prints desc, img, label, link, title: no box draws it in this section"
+    },
+    {
+      "slot": "testimonials.home-cases.items[1].name",
+      "nonVisual": true,
+      "from": "stored by the collection's repeater but not printed by Cases.astro, which prints desc, img, label, link, title: no box draws it in this section"
+    },
+    {
+      "slot": "testimonials.home-cases.items[1].name_position",
+      "nonVisual": true,
+      "from": "stored by the collection's repeater but not printed by Cases.astro, which prints desc, img, label, link, title: no box draws it in this section"
+    },
+    {
+      "slot": "testimonials.home-cases.items[1].member_description",
+      "nonVisual": true,
+      "from": "stored by the collection's repeater but not printed by Cases.astro, which prints desc, img, label, link, title: no box draws it in this section"
+    },
+    {
+      "slot": "testimonials.home-cases.items[1].member_position",
+      "nonVisual": true,
+      "from": "stored by the collection's repeater but not printed by Cases.astro, which prints desc, img, label, link, title: no box draws it in this section"
+    },
+    {
+      "slot": "testimonials.home-cases.items[2].content",
+      "nonVisual": true,
+      "from": "stored by the collection's repeater but not printed by Cases.astro, which prints desc, img, label, link, title: no box draws it in this section"
+    },
+    {
+      "slot": "testimonials.home-cases.items[2].name",
+      "nonVisual": true,
+      "from": "stored by the collection's repeater but not printed by Cases.astro, which prints desc, img, label, link, title: no box draws it in this section"
+    },
+    {
+      "slot": "testimonials.home-cases.items[2].name_position",
+      "nonVisual": true,
+      "from": "stored by the collection's repeater but not printed by Cases.astro, which prints desc, img, label, link, title: no box draws it in this section"
+    },
+    {
+      "slot": "testimonials.home-cases.items[2].member_description",
+      "nonVisual": true,
+      "from": "stored by the collection's repeater but not printed by Cases.astro, which prints desc, img, label, link, title: no box draws it in this section"
+    },
+    {
+      "slot": "testimonials.home-cases.items[2].member_position",
+      "nonVisual": true,
+      "from": "stored by the collection's repeater but not printed by Cases.astro, which prints desc, img, label, link, title: no box draws it in this section"
+    },
+    {
+      "slot": "testimonials.home-cases.items[3].content",
+      "nonVisual": true,
+      "from": "stored by the collection's repeater but not printed by Cases.astro, which prints desc, img, label, link, title: no box draws it in this section"
+    },
+    {
+      "slot": "testimonials.home-cases.items[3].name",
+      "nonVisual": true,
+      "from": "stored by the collection's repeater but not printed by Cases.astro, which prints desc, img, label, link, title: no box draws it in this section"
+    },
+    {
+      "slot": "testimonials.home-cases.items[3].name_position",
+      "nonVisual": true,
+      "from": "stored by the collection's repeater but not printed by Cases.astro, which prints desc, img, label, link, title: no box draws it in this section"
+    },
+    {
+      "slot": "testimonials.home-cases.items[3].member_description",
+      "nonVisual": true,
+      "from": "stored by the collection's repeater but not printed by Cases.astro, which prints desc, img, label, link, title: no box draws it in this section"
+    },
+    {
+      "slot": "testimonials.home-cases.items[3].member_position",
+      "nonVisual": true,
+      "from": "stored by the collection's repeater but not printed by Cases.astro, which prints desc, img, label, link, title: no box draws it in this section"
+    },
+    {
+      "slot": "clients.clients.items[0].client_name",
+      "nonVisual": true,
+      "from": "used only as the alt text of the logo (Clients.astro, `alt={it.client_name}`): no page draws it in a box"
+    },
+    {
+      "slot": "clients.clients.items[1].client_name",
+      "nonVisual": true,
+      "from": "used only as the alt text of the logo (Clients.astro, `alt={it.client_name}`): no page draws it in a box"
+    },
+    {
+      "slot": "clients.clients.items[2].client_name",
+      "nonVisual": true,
+      "from": "used only as the alt text of the logo (Clients.astro, `alt={it.client_name}`): no page draws it in a box"
+    },
+    {
+      "slot": "clients.clients.items[3].client_name",
+      "nonVisual": true,
+      "from": "used only as the alt text of the logo (Clients.astro, `alt={it.client_name}`): no page draws it in a box"
+    },
+    {
+      "slot": "clients.clients.items[4].client_name",
+      "nonVisual": true,
+      "from": "used only as the alt text of the logo (Clients.astro, `alt={it.client_name}`): no page draws it in a box"
+    },
+    {
+      "slot": "clients.clients.items[5].client_name",
+      "nonVisual": true,
+      "from": "used only as the alt text of the logo (Clients.astro, `alt={it.client_name}`): no page draws it in a box"
+    },
+    {
+      "slot": "testimonials.footer-quote.items[0].label",
+      "nonVisual": true,
+      "from": "stored by the collection's repeater but not printed by FooterQuote.astro, which prints avatar, content, name, name_position: no box draws it in this section"
+    },
+    {
+      "slot": "testimonials.footer-quote.items[0].title",
+      "nonVisual": true,
+      "from": "stored by the collection's repeater but not printed by FooterQuote.astro, which prints avatar, content, name, name_position: no box draws it in this section"
+    },
+    {
+      "slot": "testimonials.footer-quote.items[0].member_description",
+      "nonVisual": true,
+      "from": "stored by the collection's repeater but not printed by FooterQuote.astro, which prints avatar, content, name, name_position: no box draws it in this section"
+    },
+    {
+      "slot": "testimonials.footer-quote.items[0].member_position",
+      "nonVisual": true,
+      "from": "stored by the collection's repeater but not printed by FooterQuote.astro, which prints avatar, content, name, name_position: no box draws it in this section"
+    },
+    {
+      "slot": "testimonials.footer-quote.items[1].label",
+      "nonVisual": true,
+      "from": "stored by the collection's repeater but not printed by FooterQuote.astro, which prints avatar, content, name, name_position: no box draws it in this section"
+    },
+    {
+      "slot": "testimonials.footer-quote.items[1].title",
+      "nonVisual": true,
+      "from": "stored by the collection's repeater but not printed by FooterQuote.astro, which prints avatar, content, name, name_position: no box draws it in this section"
+    },
+    {
+      "slot": "testimonials.footer-quote.items[1].member_description",
+      "nonVisual": true,
+      "from": "stored by the collection's repeater but not printed by FooterQuote.astro, which prints avatar, content, name, name_position: no box draws it in this section"
+    },
+    {
+      "slot": "testimonials.footer-quote.items[1].member_position",
+      "nonVisual": true,
+      "from": "stored by the collection's repeater but not printed by FooterQuote.astro, which prints avatar, content, name, name_position: no box draws it in this section"
+    },
+    {
+      "slot": "features_intro.about-intro.items[0].font_icon",
+      "nonVisual": true,
+      "from": "kept from the source's icon class and read by no component of this template: the icons are the picture field img_icon (FeaturesCards.astro prints description, img, link, title)"
+    },
+    {
+      "slot": "features_intro.about-intro.items[0].content_align",
+      "nonVisual": true,
+      "from": "stored by the collection's repeater but not printed by FeaturesCards.astro, which prints description, img, link, title: no box draws it in this section"
+    },
+    {
+      "slot": "features_intro.about-intro.items[0].content_bg",
+      "nonVisual": true,
+      "from": "stored by the collection's repeater but not printed by FeaturesCards.astro, which prints description, img, link, title: no box draws it in this section"
+    },
+    {
+      "slot": "features_intro.about-intro.items[0].ft_link_title",
+      "nonVisual": true,
+      "from": "stored by the collection's repeater but not printed by FeaturesCards.astro, which prints description, img, link, title: no box draws it in this section"
+    },
+    {
+      "slot": "features_intro.about-intro.items[1].font_icon",
+      "nonVisual": true,
+      "from": "kept from the source's icon class and read by no component of this template: the icons are the picture field img_icon (FeaturesCards.astro prints description, img, link, title)"
+    },
+    {
+      "slot": "features_intro.about-intro.items[1].content_align",
+      "nonVisual": true,
+      "from": "stored by the collection's repeater but not printed by FeaturesCards.astro, which prints description, img, link, title: no box draws it in this section"
+    },
+    {
+      "slot": "features_intro.about-intro.items[1].content_bg",
+      "nonVisual": true,
+      "from": "stored by the collection's repeater but not printed by FeaturesCards.astro, which prints description, img, link, title: no box draws it in this section"
+    },
+    {
+      "slot": "features_intro.about-intro.items[1].ft_link_title",
+      "nonVisual": true,
+      "from": "stored by the collection's repeater but not printed by FeaturesCards.astro, which prints description, img, link, title: no box draws it in this section"
+    },
+    {
+      "slot": "features_intro.about-intro.items[2].font_icon",
+      "nonVisual": true,
+      "from": "kept from the source's icon class and read by no component of this template: the icons are the picture field img_icon (FeaturesCards.astro prints description, img, link, title)"
+    },
+    {
+      "slot": "features_intro.about-intro.items[2].content_align",
+      "nonVisual": true,
+      "from": "stored by the collection's repeater but not printed by FeaturesCards.astro, which prints description, img, link, title: no box draws it in this section"
+    },
+    {
+      "slot": "features_intro.about-intro.items[2].content_bg",
+      "nonVisual": true,
+      "from": "stored by the collection's repeater but not printed by FeaturesCards.astro, which prints description, img, link, title: no box draws it in this section"
+    },
+    {
+      "slot": "features_intro.about-intro.items[2].ft_link_title",
+      "nonVisual": true,
+      "from": "stored by the collection's repeater but not printed by FeaturesCards.astro, which prints description, img, link, title: no box draws it in this section"
+    },
+    {
+      "slot": "features_intro.about-intro.items[3].font_icon",
+      "nonVisual": true,
+      "from": "kept from the source's icon class and read by no component of this template: the icons are the picture field img_icon (FeaturesCards.astro prints description, img, link, title)"
+    },
+    {
+      "slot": "features_intro.about-intro.items[3].content_align",
+      "nonVisual": true,
+      "from": "stored by the collection's repeater but not printed by FeaturesCards.astro, which prints description, img, link, title: no box draws it in this section"
+    },
+    {
+      "slot": "features_intro.about-intro.items[3].content_bg",
+      "nonVisual": true,
+      "from": "stored by the collection's repeater but not printed by FeaturesCards.astro, which prints description, img, link, title: no box draws it in this section"
+    },
+    {
+      "slot": "features_intro.about-intro.items[3].ft_link_title",
+      "nonVisual": true,
+      "from": "stored by the collection's repeater but not printed by FeaturesCards.astro, which prints description, img, link, title: no box draws it in this section"
+    },
+    {
+      "slot": "features_intro.services-tiles.items[0].font_icon",
+      "nonVisual": true,
+      "from": "kept from the source's icon class and read by no component of this template: the icons are the picture field img_icon (FeaturesTiles.astro prints content_align, content_bg, description, ft_link, ft_link_title, img_icon, img_intro, title)"
+    },
+    {
+      "slot": "features_intro.services-tiles.items[0].content_align",
+      "nonVisual": true,
+      "from": "a layout switch, not a text: FeaturesTiles.astro puts the picture first when it reads `left` (is-pic-first); the word is never drawn"
+    },
+    {
+      "slot": "features_intro.services-tiles.items[0].content_bg",
+      "nonVisual": true,
+      "from": "the colour class of the text tile (bg-lv-N, FeaturesTiles.astro): a CSS class name, the word is never drawn"
+    },
+    {
+      "slot": "features_intro.services-tiles.items[1].font_icon",
+      "nonVisual": true,
+      "from": "kept from the source's icon class and read by no component of this template: the icons are the picture field img_icon (FeaturesTiles.astro prints content_align, content_bg, description, ft_link, ft_link_title, img_icon, img_intro, title)"
+    },
+    {
+      "slot": "features_intro.services-tiles.items[1].content_align",
+      "nonVisual": true,
+      "from": "a layout switch, not a text: FeaturesTiles.astro puts the picture first when it reads `left` (is-pic-first); the word is never drawn"
+    },
+    {
+      "slot": "features_intro.services-tiles.items[1].content_bg",
+      "nonVisual": true,
+      "from": "the colour class of the text tile (bg-lv-N, FeaturesTiles.astro): a CSS class name, the word is never drawn"
+    },
+    {
+      "slot": "features_intro.services-tiles.items[2].font_icon",
+      "nonVisual": true,
+      "from": "kept from the source's icon class and read by no component of this template: the icons are the picture field img_icon (FeaturesTiles.astro prints content_align, content_bg, description, ft_link, ft_link_title, img_icon, img_intro, title)"
+    },
+    {
+      "slot": "features_intro.services-tiles.items[2].content_align",
+      "nonVisual": true,
+      "from": "a layout switch, not a text: FeaturesTiles.astro puts the picture first when it reads `left` (is-pic-first); the word is never drawn"
+    },
+    {
+      "slot": "features_intro.services-tiles.items[2].content_bg",
+      "nonVisual": true,
+      "from": "the colour class of the text tile (bg-lv-N, FeaturesTiles.astro): a CSS class name, the word is never drawn"
+    },
+    {
+      "slot": "features_intro.services-tiles.items[3].font_icon",
+      "nonVisual": true,
+      "from": "kept from the source's icon class and read by no component of this template: the icons are the picture field img_icon (FeaturesTiles.astro prints content_align, content_bg, description, ft_link, ft_link_title, img_icon, img_intro, title)"
+    },
+    {
+      "slot": "features_intro.services-tiles.items[3].content_align",
+      "nonVisual": true,
+      "from": "a layout switch, not a text: FeaturesTiles.astro puts the picture first when it reads `left` (is-pic-first); the word is never drawn"
+    },
+    {
+      "slot": "features_intro.services-tiles.items[3].content_bg",
+      "nonVisual": true,
+      "from": "the colour class of the text tile (bg-lv-N, FeaturesTiles.astro): a CSS class name, the word is never drawn"
+    },
+    {
+      "slot": "testimonials.services-cases.items[0].label",
+      "nonVisual": true,
+      "from": "stored by the collection's repeater but not printed by Cases.astro, which prints desc, img, label, link, title: no box draws it in this section"
+    },
+    {
+      "slot": "testimonials.services-cases.items[0].content",
+      "nonVisual": true,
+      "from": "stored by the collection's repeater but not printed by Cases.astro, which prints desc, img, label, link, title: no box draws it in this section"
+    },
+    {
+      "slot": "testimonials.services-cases.items[0].name",
+      "nonVisual": true,
+      "from": "stored by the collection's repeater but not printed by Cases.astro, which prints desc, img, label, link, title: no box draws it in this section"
+    },
+    {
+      "slot": "testimonials.services-cases.items[0].name_position",
+      "nonVisual": true,
+      "from": "stored by the collection's repeater but not printed by Cases.astro, which prints desc, img, label, link, title: no box draws it in this section"
+    },
+    {
+      "slot": "testimonials.services-cases.items[0].member_description",
+      "nonVisual": true,
+      "from": "stored by the collection's repeater but not printed by Cases.astro, which prints desc, img, label, link, title: no box draws it in this section"
+    },
+    {
+      "slot": "testimonials.services-cases.items[0].member_position",
+      "nonVisual": true,
+      "from": "stored by the collection's repeater but not printed by Cases.astro, which prints desc, img, label, link, title: no box draws it in this section"
+    },
+    {
+      "slot": "testimonials.services-cases.items[1].label",
+      "nonVisual": true,
+      "from": "stored by the collection's repeater but not printed by Cases.astro, which prints desc, img, label, link, title: no box draws it in this section"
+    },
+    {
+      "slot": "testimonials.services-cases.items[1].content",
+      "nonVisual": true,
+      "from": "stored by the collection's repeater but not printed by Cases.astro, which prints desc, img, label, link, title: no box draws it in this section"
+    },
+    {
+      "slot": "testimonials.services-cases.items[1].name",
+      "nonVisual": true,
+      "from": "stored by the collection's repeater but not printed by Cases.astro, which prints desc, img, label, link, title: no box draws it in this section"
+    },
+    {
+      "slot": "testimonials.services-cases.items[1].name_position",
+      "nonVisual": true,
+      "from": "stored by the collection's repeater but not printed by Cases.astro, which prints desc, img, label, link, title: no box draws it in this section"
+    },
+    {
+      "slot": "testimonials.services-cases.items[1].member_description",
+      "nonVisual": true,
+      "from": "stored by the collection's repeater but not printed by Cases.astro, which prints desc, img, label, link, title: no box draws it in this section"
+    },
+    {
+      "slot": "testimonials.services-cases.items[1].member_position",
+      "nonVisual": true,
+      "from": "stored by the collection's repeater but not printed by Cases.astro, which prints desc, img, label, link, title: no box draws it in this section"
+    },
+    {
+      "slot": "testimonials.services-cases.items[2].label",
+      "nonVisual": true,
+      "from": "stored by the collection's repeater but not printed by Cases.astro, which prints desc, img, label, link, title: no box draws it in this section"
+    },
+    {
+      "slot": "testimonials.services-cases.items[2].content",
+      "nonVisual": true,
+      "from": "stored by the collection's repeater but not printed by Cases.astro, which prints desc, img, label, link, title: no box draws it in this section"
+    },
+    {
+      "slot": "testimonials.services-cases.items[2].name",
+      "nonVisual": true,
+      "from": "stored by the collection's repeater but not printed by Cases.astro, which prints desc, img, label, link, title: no box draws it in this section"
+    },
+    {
+      "slot": "testimonials.services-cases.items[2].name_position",
+      "nonVisual": true,
+      "from": "stored by the collection's repeater but not printed by Cases.astro, which prints desc, img, label, link, title: no box draws it in this section"
+    },
+    {
+      "slot": "testimonials.services-cases.items[2].member_description",
+      "nonVisual": true,
+      "from": "stored by the collection's repeater but not printed by Cases.astro, which prints desc, img, label, link, title: no box draws it in this section"
+    },
+    {
+      "slot": "testimonials.services-cases.items[2].member_position",
+      "nonVisual": true,
+      "from": "stored by the collection's repeater but not printed by Cases.astro, which prints desc, img, label, link, title: no box draws it in this section"
+    },
+    {
+      "slot": "testimonials.services-praise.items[0].label",
+      "nonVisual": true,
+      "from": "stored by the collection's repeater but not printed by Praise.astro, which prints img, member_description, member_position, name: no box draws it in this section"
+    },
+    {
+      "slot": "testimonials.services-praise.items[0].title",
+      "nonVisual": true,
+      "from": "stored by the collection's repeater but not printed by Praise.astro, which prints img, member_description, member_position, name: no box draws it in this section"
+    },
+    {
+      "slot": "testimonials.services-praise.items[0].content",
+      "nonVisual": true,
+      "from": "stored by the collection's repeater but not printed by Praise.astro, which prints img, member_description, member_position, name: no box draws it in this section"
+    },
+    {
+      "slot": "testimonials.services-praise.items[0].name_position",
+      "nonVisual": true,
+      "from": "stored by the collection's repeater but not printed by Praise.astro, which prints img, member_description, member_position, name: no box draws it in this section"
+    },
+    {
+      "slot": "testimonials.services-praise.items[1].label",
+      "nonVisual": true,
+      "from": "stored by the collection's repeater but not printed by Praise.astro, which prints img, member_description, member_position, name: no box draws it in this section"
+    },
+    {
+      "slot": "testimonials.services-praise.items[1].title",
+      "nonVisual": true,
+      "from": "stored by the collection's repeater but not printed by Praise.astro, which prints img, member_description, member_position, name: no box draws it in this section"
+    },
+    {
+      "slot": "testimonials.services-praise.items[1].content",
+      "nonVisual": true,
+      "from": "stored by the collection's repeater but not printed by Praise.astro, which prints img, member_description, member_position, name: no box draws it in this section"
+    },
+    {
+      "slot": "testimonials.services-praise.items[1].name_position",
+      "nonVisual": true,
+      "from": "stored by the collection's repeater but not printed by Praise.astro, which prints img, member_description, member_position, name: no box draws it in this section"
+    },
+    {
+      "slot": "testimonials.services-praise.items[2].label",
+      "nonVisual": true,
+      "from": "stored by the collection's repeater but not printed by Praise.astro, which prints img, member_description, member_position, name: no box draws it in this section"
+    },
+    {
+      "slot": "testimonials.services-praise.items[2].title",
+      "nonVisual": true,
+      "from": "stored by the collection's repeater but not printed by Praise.astro, which prints img, member_description, member_position, name: no box draws it in this section"
+    },
+    {
+      "slot": "testimonials.services-praise.items[2].content",
+      "nonVisual": true,
+      "from": "stored by the collection's repeater but not printed by Praise.astro, which prints img, member_description, member_position, name: no box draws it in this section"
+    },
+    {
+      "slot": "testimonials.services-praise.items[2].name_position",
+      "nonVisual": true,
+      "from": "stored by the collection's repeater but not printed by Praise.astro, which prints img, member_description, member_position, name: no box draws it in this section"
+    },
+    {
+      "slot": "testimonials.services-praise.items[3].label",
+      "nonVisual": true,
+      "from": "stored by the collection's repeater but not printed by Praise.astro, which prints img, member_description, member_position, name: no box draws it in this section"
+    },
+    {
+      "slot": "testimonials.services-praise.items[3].title",
+      "nonVisual": true,
+      "from": "stored by the collection's repeater but not printed by Praise.astro, which prints img, member_description, member_position, name: no box draws it in this section"
+    },
+    {
+      "slot": "testimonials.services-praise.items[3].content",
+      "nonVisual": true,
+      "from": "stored by the collection's repeater but not printed by Praise.astro, which prints img, member_description, member_position, name: no box draws it in this section"
+    },
+    {
+      "slot": "testimonials.services-praise.items[3].name_position",
+      "nonVisual": true,
+      "from": "stored by the collection's repeater but not printed by Praise.astro, which prints img, member_description, member_position, name: no box draws it in this section"
+    },
+    {
+      "slot": "testimonials.services-praise.items[4].label",
+      "nonVisual": true,
+      "from": "stored by the collection's repeater but not printed by Praise.astro, which prints img, member_description, member_position, name: no box draws it in this section"
+    },
+    {
+      "slot": "testimonials.services-praise.items[4].title",
+      "nonVisual": true,
+      "from": "stored by the collection's repeater but not printed by Praise.astro, which prints img, member_description, member_position, name: no box draws it in this section"
+    },
+    {
+      "slot": "testimonials.services-praise.items[4].content",
+      "nonVisual": true,
+      "from": "stored by the collection's repeater but not printed by Praise.astro, which prints img, member_description, member_position, name: no box draws it in this section"
+    },
+    {
+      "slot": "testimonials.services-praise.items[4].name_position",
+      "nonVisual": true,
+      "from": "stored by the collection's repeater but not printed by Praise.astro, which prints img, member_description, member_position, name: no box draws it in this section"
+    },
+    {
+      "slot": "masthead.about-us.title",
+      "maxCharacters": 20,
+      "from": "the band title is the same box as masthead.services.title (Masthead.astro, the same `.mg-masthead-title` CSS): 20 characters, measured there by the kit's frame reading at 1440, 768 and 390 px; the About band prints the page's own title (pages.about-us.title) until this field is filled"
     }
   ]
 }

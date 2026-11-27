@@ -7,10 +7,10 @@
   "platform": "emdash",
   "contract": {
     "id": "tracy-morgan/emdash-0.x/0.1.0",
-    "contentMapSha256": "ae46cbcc62b7744a1a6a44a60c7db0980985d1058ed00bf0b18fad2a668d10f6",
+    "contentMapSha256": "a823fbff54952303f6386f4ef471b427c738c88cff9c608c15ceec71d507f885",
     "presentationLockSha256": null
   },
-  "measuredAt": "2026-11-24T22:24:36.111Z",
+  "measuredAt": "2026-11-27T21:58:11.533Z",
   "viewports": [
     "desktop",
     "phone"

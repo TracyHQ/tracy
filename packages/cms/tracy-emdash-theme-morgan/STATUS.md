@@ -2,7 +2,10 @@
 
 Version 0.1.0, unreleased, nothing pushed. Sessions 1 and 2 ended at their time limits. Evidence lives outside the repo in `/home/agent/out/morgan/` (see the end).
 
-## Where it stands
+## Session 5 (merge of develop and kit re-cut)
+- Merged `origin/develop` (language-policy rows regenerated). Kit re-cut with `build --full --reread-sections` on a fresh clean install: errors 10 -> 10 (136 in between, then fixed), lists 0 -> 41, `notListed` 426 -> 253, `kit-sections-check` 0. 124 repeater slots no component prints are `nonVisual` in `seed/slot-limits.json`; the About band now prints the page's own title (one title slot, contract revision 37, render-map row updated). The release, pack and ten receipts below are of the PREVIOUS state (pack-10) and are stale: pack hash and contract revision changed. Fast Gate fg-43 passes and all 63 tiles are byte-identical to fg-42.
+
+## Where it stands (before session 5)
 - **Template, P0-P7 done on the final state.** Fast Gate `qa/fg-42` passed (0 notes, contract revision 36); four stage runs on the QA site (`qa/y-*`) read by lens readers (Sonnet 5.5; layout also by Opus 5.5), no note raised; forms + mail, admin round trip and recovery pass (`p7c10/`); an independent verifier built pack-10 on its own port (`indep5/report.md`, four minor doc gaps: positional arguments of `forms-check.mjs`, flags of `recovery-check.mjs` and its self-restart, masthead id pick).
 - **Release chain passed on pack-10** (`chain-10/`: qa with ten receipts in `reviews-10/`, content-api, release). The release folder is `chain-10/release.2`, cut with `--tag tracy-morgan/emdash-0.x` from a fresh clean install (`chain17-site`); it carries `design-system-roles.json` (unresolved 0) and `tracy_setting.json` (`languages: ["en"]`).
 - **Kit** unchanged: `contracts/0.1.0/template-kit.json` (77 blocks, 10 errors, all EmDash-inherent), `kit-sections-check` 0 on 30 pages, looks current (0 shots need a look). A rebuild with the same options gave the same gap list; the repo copy was kept. No approval: the owner approves.

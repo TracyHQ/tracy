@@ -36,7 +36,7 @@ const live = await liveLinks(Astro.request, locale, linkUrls([intro, careers, pe
 <Base chrome={chrome} title={page.title ?? masthead?.title ?? ''} currentPath="/about-us" content={pageEntry ? { collection: 'pages', id: page.id, slug: 'about-us', toPath: () => '/about-us' } : null}>
 	<main id="main">
 		<PageOwner stamp={$page} />
-		<Masthead entry={masthead} />
+		<Masthead entry={masthead} title={masthead?.title ? undefined : page.title} titleStamp={$page('title')} describe />
 		{intro && <FeaturesCards entry={intro} name="about-intro" locale={locale} live={live} />}
 		{careers && <FeaturesSplit entry={careers} name="careers" locale={locale} live={live} />}
 		{people && <FeaturesSplit entry={people} name="people" locale={locale} live={live} />}
