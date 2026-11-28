@@ -2,6 +2,11 @@
 
 Version 0.1.0, unreleased, nothing pushed. Sessions 1 and 2 ended at their time limits. Evidence lives outside the repo in `/home/agent/out/morgan/` (see the end).
 
+## Session 6 (release evidence on the re-cut tree) — all green, kit unapproved
+- Pack-11 from the committed tree (chain-11), clean install, Fast Gate `fg-44` pass; its reads and those of the four stage runs `z-*` are carried by tile path and shot hash from the signed runs (all 63 tiles byte-identical, 0 changed), so no new lens round was needed. Ten receipts in `reviews-11/`; `qa.mjs` full 16/16 (`chain-11/qa.2`). Independent verifier on pack-11: all tasks PASS (`indep6/report.md`).
+- Release `chain-11/release.2` (tag `tracy-morgan/emdash-0.x`, cut from a fresh clean install `chain20-site`) with `tracy_setting.json` and `design-system-roles.json` (unresolved 0). Content coverage measured last on a clean install of the released zip: 0 unaccepted holes. Design system re-measured there (flow 64/64, preview light and dark); readiness 46 PASS, 0 FAIL; `road-precheck --stage release`: CLEAR.
+- Left: the owner approves the kit; then the PR and the publish step.
+
 ## Session 5 (merge of develop and kit re-cut)
 - Merged `origin/develop` (language-policy rows regenerated). Kit re-cut with `build --full --reread-sections` on a fresh clean install: errors 10 -> 10 (136 in between, then fixed), lists 0 -> 41, `notListed` 426 -> 253, `kit-sections-check` 0. 124 repeater slots no component prints are `nonVisual` in `seed/slot-limits.json`; the About band now prints the page's own title (one title slot, contract revision 37, render-map row updated). The release, pack and ten receipts below are of the PREVIOUS state (pack-10) and are stale: pack hash and contract revision changed. Fast Gate fg-43 passes and all 63 tiles are byte-identical to fg-42.
 
