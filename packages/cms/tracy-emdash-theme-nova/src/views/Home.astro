@@ -1,0 +1,29 @@
+---
+/** The home page: the sections of `page-layout.json` for `/`, the hero first and the green news band among them. */
+import Base from '@/layouts/Base.astro'
+import PageOwner from '@/components/site/PageOwner.astro'
+import Sections from '@/components/blocks/Sections.astro'
+import NotFound from '@/views/NotFound.astro'
+import { section } from '@/lib/content'
+import { stampFor } from '@/lib/stamps'
+
+const { chrome, locale, path } = Astro.props
+const page = await section('pages', 'home', locale)
+const $p = stampFor(Astro.request, 'pages', page)
+const title = page?.title || chrome.site.brand_name
+// the hero carries the page's one h1; the page title is a hidden h1 only when the hero draws none
+const hero = await section('hero', 'home-hero', locale)
+const heroHasH1 = Boolean(hero?.title)
+const $hero = stampFor(Astro.request, 'hero', hero)
+---
+
+{!page ? <NotFound chrome={chrome} locale={locale} path={path} /> : (
+	<Base chrome={chrome} title={title} description={page.summary || null} currentPath="/" content={{ collection: 'pages', id: page.id, slug: 'home', toPath: () => '/' }}>
+		<main id="main" class="nv-pg nv-pg--home">
+			<PageOwner stamp={$p} />
+			{!heroHasH1 && <h1 class="sr-only" {...$p('title')}>{title}</h1>}
+			{!heroHasH1 && <p class="sr-only" {...$hero('desc')}>{hero?.desc}</p>}
+			<Sections chrome={chrome} path="/" />
+		</main>
+	</Base>
+)}

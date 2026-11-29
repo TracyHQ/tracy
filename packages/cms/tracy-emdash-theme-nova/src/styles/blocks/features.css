@@ -1,0 +1,387 @@
+/*
+ * JA Nova — shared section pieces and the Features Intro module in its seven styles.
+ * Source: scss/_acm.scss (`.acm-features`), scss/_styles.scss (section spacing), scss/_typo.scss (coloured words), css/darkmode.css.
+ * Sections: 1 grid and buttons · 2 section wrapper (space, band) · 3 coloured heading words · 4 styles 1..7.
+ * Colours: tokens of ../tokens.css; the few the tokens lack are read here as `--ds-c-<role>` with the template's own value as the fallback.
+ */
+
+/* ---- 1. grid (the source's Bootstrap 5 container, row, col) and buttons -------------------------------------------------- */
+.nv-hero, .nv-features {
+	--nv-gutter: 16px;
+	--nv-card: var(--ds-c-surface-warm, #f7f7f7);
+	--nv-card-strong: var(--color-surface);
+	--nv-rule: var(--ds-c-border-soft, rgba(0, 0, 0, 0.1));
+	--nv-orange: var(--ds-c-accent-text, #fd7e14);
+	--nv-cyan: var(--ds-c-accent-text, #2dc3f5);
+	--nv-btn-light: var(--color-band);
+	--nv-btn-light-hover: var(--ds-c-surface-warm, #d2d2d2);
+}
+html[data-theme="dark"] .nv-hero, html[data-theme="dark"] .nv-features {
+	--nv-card: var(--color-band);
+	--nv-card-strong: var(--color-surface);
+	--nv-rule: var(--color-line);
+	--nv-btn-light: var(--ds-c-surface-warm, #262c36);
+	--nv-btn-light-hover: var(--color-accent);
+}
+
+.nv-hero .nv-fcont, .nv-features .nv-fcont { width: 100%; margin-inline: auto; padding-inline: var(--nv-gutter); }
+@media (min-width: 576px) { .nv-hero .nv-fcont, .nv-features .nv-fcont { max-width: 540px; } }
+@media (min-width: 768px) { .nv-hero .nv-fcont, .nv-features .nv-fcont { max-width: 720px; } }
+@media (min-width: 992px) { .nv-hero .nv-fcont, .nv-features .nv-fcont { max-width: 960px; } }
+@media (min-width: 1200px) { .nv-hero .nv-fcont, .nv-features .nv-fcont { max-width: 1140px; } }
+@media (min-width: 1400px) { .nv-hero .nv-fcont, .nv-features .nv-fcont { max-width: 1376px; } }
+
+.nv-features .nv-frow { display: flex; flex-wrap: wrap; margin-inline: calc(var(--nv-gutter) * -1); }
+.nv-features .nv-frow > * { flex-shrink: 0; width: 100%; max-width: 100%; padding-inline: var(--nv-gutter); }
+.nv-features .nv-center { justify-content: center; }
+.nv-features .nv-start { align-items: flex-start; }
+.nv-features .nv-fgut { margin-block: -16px; }
+.nv-features .nv-fgut > * { padding-block: 16px; }
+@media (max-width: 767.98px) {
+	.nv-features .nv-fgut { margin-block: -8px; }
+	.nv-features .nv-fgut > * { padding-block: 8px; }
+}
+@media (min-width: 768px) { .nv-features .nv-fcol-md-6 { width: 50%; } }
+@media (min-width: 992px) {
+	.nv-features .nv-fcol-lg-3, .nv-features .nv-fcol[data-span="3"] { width: 25%; }
+	.nv-features .nv-fcol-lg-4, .nv-features .nv-fcol[data-span="4"] { width: 33.33333333%; }
+	.nv-features .nv-fcol-lg-5, .nv-features .nv-fcol[data-span="5"] { width: 41.66666667%; }
+	.nv-features .nv-fcol-lg-6, .nv-features .nv-fcol[data-span="6"] { width: 50%; }
+	.nv-features .nv-fcol-lg-7, .nv-features .nv-fcol[data-span="7"] { width: 58.33333333%; }
+	.nv-features .nv-fcol-lg-8, .nv-features .nv-fcol[data-span="8"] { width: 66.66666667%; }
+	.nv-features .nv-fcol-lg-9, .nv-features .nv-fcol[data-span="9"] { width: 75%; }
+	.nv-features .nv-fcol-lg-12, .nv-features .nv-fcol[data-span="12"] { width: 100%; }
+}
+.nv-features .nv-mb-0 { margin-bottom: 0; }
+.nv-features .nv-my-0 { margin-block: 0; }
+.nv-features .nv-mb-2 { margin-bottom: .5rem; }
+.nv-features .nv-text-end { text-align: right; }
+.nv-features .nv-text-center { text-align: center; }
+.nv-features .nv-text-right { text-align: right; }
+
+/* headings drawn by a class (the source's `.h2`, `.h3`, `.h4`) */
+.nv-hero .nv-h4, .nv-features :is(.nv-h2, .nv-h3, .nv-h4) { font-family: var(--font-display); font-weight: var(--ds-weight-heading, 700); line-height: 1.2; color: var(--color-heading); }
+.nv-features .nv-h2 { font-size: 2rem; font-weight: 700; margin-block: 1rem .5rem; }
+.nv-features .nv-h3 { font-size: 1.75rem; margin-block: 1rem .5rem; }
+.nv-hero .nv-h4, .nv-features .nv-h4 { font-size: 1.5rem; margin-block: .5rem; }
+.nv-features h2 { margin-block: 1rem .5rem; }
+.nv-features h3 { margin-block: 1rem .5rem; }
+.nv-features h4 { margin-block: .5rem; }
+@media (max-width: 767.98px) { .nv-features .nv-h2 { font-size: 28px; } .nv-features .nv-h3, .nv-features h3 { font-size: 22px; } }
+@media (max-width: 575.98px) { .nv-features .nv-h2 { font-size: 24px; } .nv-hero .nv-h4, .nv-features .nv-h4 { font-size: 18px; } }
+
+/* buttons: source `.btn` (padding 1.125rem 2rem, line-height 1.63, radius 1rem) */
+.nv-hero .nv-btn, .nv-features .nv-btn {
+	display: inline-block; padding: 1.125rem 2rem; font-family: inherit; font-size: 1rem; font-weight: var(--ds-weight-button, 500); line-height: 1.63;
+	text-align: center; vertical-align: middle; cursor: pointer; border: 1px solid transparent; border-radius: var(--ds-btn-radius, 1rem);
+	background: transparent; color: var(--color-fg); transition: color .15s ease-in-out, background-color .15s ease-in-out, border-color .15s ease-in-out;
+}
+@media (max-width: 575.98px) { .nv-hero .nv-btn, .nv-features .nv-btn { padding: 1rem; } }
+.nv-hero .nv-btn-primary, .nv-features .nv-btn-primary { background: var(--color-accent); border-color: var(--color-accent); color: var(--color-accent-on); }
+.nv-hero .nv-btn-primary:hover, .nv-features .nv-btn-primary:hover { background: var(--color-accent-hover); border-color: var(--color-accent-hover); color: var(--color-accent-on); }
+.nv-hero .nv-btn-light, .nv-features .nv-btn-light { background: var(--nv-btn-light); border-color: var(--ds-c-border-soft, var(--nv-btn-light)); color: var(--ds-c-fg, #000); }
+.nv-hero .nv-btn-light:hover, .nv-features .nv-btn-light:hover { background: var(--nv-btn-light-hover); border-color: var(--ds-c-border, var(--nv-btn-light-hover)); color: var(--ds-c-fg, #000); }
+html[data-theme="dark"] .nv-hero .nv-btn-light, html[data-theme="dark"] .nv-features .nv-btn-light { border-color: var(--color-line); color: var(--color-heading); }
+html[data-theme="dark"] .nv-hero .nv-btn-light:hover, html[data-theme="dark"] .nv-features .nv-btn-light:hover { border-color: var(--color-accent); color: var(--color-accent-on); }
+.nv-hero .nv-btn-secondary, .nv-features .nv-btn-secondary { background: var(--color-band); border-color: var(--color-band); color: var(--color-heading); }
+.nv-hero .nv-btn-secondary:hover, .nv-features .nv-btn-secondary:hover { background: var(--color-line); border-color: var(--color-line); }
+
+/* ---- 2. section wrapper: space above and below, background band (classes of lib/section-style.ts) ------------------------ */
+.nv-mod { position: relative; }
+.nv-mod.nv-top-large { padding-top: 128px; }
+.nv-mod.nv-top-medium { padding-top: 64px; }
+.nv-mod.nv-top-normal { padding-top: 36px; }
+.nv-mod.nv-top-small { padding-top: 24px; }
+.nv-mod.nv-bottom-large { padding-bottom: 128px; }
+.nv-mod.nv-bottom-medium { padding-bottom: 64px; }
+.nv-mod.nv-bottom-normal { padding-bottom: 36px; }
+.nv-mod.nv-bottom-small { padding-bottom: 24px; }
+@media (max-width: 1199.98px) {
+	.nv-mod.nv-top-large { padding-top: 64px; }
+	.nv-mod.nv-top-medium { padding-top: 32px; }
+	.nv-mod.nv-bottom-large { padding-bottom: 64px; }
+	.nv-mod.nv-bottom-medium { padding-bottom: 32px; }
+}
+@media (max-width: 767.98px) {
+	.nv-mod.nv-top-large { padding-top: 32px; }
+	.nv-mod.nv-bottom-large, .nv-mod.nv-bottom-medium { padding-bottom: 32px; }
+}
+@media (max-width: 575.98px) { .nv-mod.nv-bottom-small { padding-bottom: 16px; } }
+
+.nv-mod.nv-bg-purple { background-color: var(--color-accent); }
+.nv-mod.nv-bg-purple-light { background-color: var(--color-accent-light); }
+.nv-mod.nv-bg-green { background-color: var(--color-green); }
+.nv-mod.nv-bg-green-light { background-color: var(--color-green-light); }
+.nv-mod.nv-bg-yellow { background-color: var(--color-yellow); }
+.nv-mod.nv-bg-red { background-color: var(--color-red); }
+.nv-mod.nv-bg-cyan { background-color: var(--color-cyan); }
+.nv-mod.nv-bg-light { background-color: var(--ds-c-surface-warm, #f7f7f7); }
+html[data-theme="dark"] .nv-mod.nv-bg-purple-light, html[data-theme="dark"] .nv-mod.nv-bg-green-light, html[data-theme="dark"] .nv-mod.nv-bg-light { background-color: var(--color-band); }
+
+/* a full colour band: white headings, white 75% words, white 10% rules */
+.nv-mod.nv-bg-color, html[data-theme="dark"] .nv-mod.nv-bg-color {
+	--nv-rule: color-mix(in srgb, var(--color-on-ink) 10%, transparent);
+	color: color-mix(in srgb, var(--color-on-ink) 90%, transparent);
+}
+.nv-mod.nv-bg-color :is(h1, h2, h3, h4, h5, h6, .nv-h2, .nv-h3, .nv-h4) { color: var(--color-on-ink); }
+/* a band painted with the accent: words on it use the accent's own on-colour (a system's accent is not always dark enough for white) */
+html .nv-mod.nv-bg-color.nv-bg-purple { color: var(--ds-c-accent-on, color-mix(in srgb, var(--color-on-ink) 90%, transparent)); }
+.nv-features-1.nv-bg-purple .nv-svg-intro { color: var(--ds-c-accent-on, var(--color-on-ink)); }
+.nv-mod.nv-bg-purple :is(h1, h2, h3, h4, h5, h6, .nv-h2, .nv-h3, .nv-h4) { color: var(--ds-c-accent-on, var(--color-on-ink)); }
+.nv-features.nv-bg-purple .nv-hl-green { color: var(--ds-c-accent-on, var(--color-green)); }
+.nv-features.nv-bg-purple .nv-hl-purple { color: var(--ds-c-accent-on, var(--color-accent-text)); }
+.nv-features.nv-bg-purple .nv-hl-cyan { color: var(--ds-c-accent-on, #5ad3fb); } /* 3.5:1 on the purple band (the brand cyan is 2.99:1) */
+.nv-features.nv-bg-purple .nv-hl-red { color: var(--ds-c-accent-on, var(--color-red)); }
+.nv-features.nv-bg-purple .nv-hl-yellow { color: var(--ds-c-accent-on, var(--color-yellow)); }
+.nv-features.nv-bg-purple .nv-hl-orange { color: var(--ds-c-accent-on, var(--nv-orange)); }
+.nv-features.nv-bg-yellow .nv-hl-black, .nv-teams.nv-bg-yellow .nv-hl-black { color: color-mix(in srgb, var(--ds-c-bg, #000) 92%, var(--ds-c-fg, #000)); } /* dark words on the yellow band: a status colour is tuned to read as words on the page, so the words on that fill are the page's own ground colour (on a light page the warn fill is dark, on a dark page light) */
+.nv-features.nv-bg-purple .nv-hl-black { color: var(--ds-c-accent-on, var(--ds-c-heading, #000)); }
+
+/* ---- 3. coloured words of a heading (heading-html.ts) -------------------------------------------------------------------- */
+.nv-hl-green { color: var(--nv-t-green); }
+.nv-hl-purple { color: var(--color-accent-text); }
+.nv-hl-cyan { color: var(--nv-t-cyan); }
+.nv-hl-red { color: var(--ds-c-accent-text, var(--color-red)); }
+.nv-hl-yellow { color: var(--nv-t-yellow); }
+.nv-hl-orange { color: var(--nv-t-orange); }
+.nv-hl-black { color: var(--ds-c-heading, #000); }
+/* inside the blocks of this file a coloured word wins over the heading colour of the element it sits on */
+:is(.nv-hero, .nv-features) .nv-hl-green { color: var(--nv-t-green); }
+:is(.nv-hero, .nv-features) .nv-hl-purple { color: var(--color-accent-text); }
+:is(.nv-hero, .nv-features) .nv-hl-cyan { color: var(--nv-t-cyan); }
+:is(.nv-hero, .nv-features) .nv-hl-red { color: var(--ds-c-accent-text, var(--color-red)); }
+:is(.nv-hero, .nv-features) .nv-hl-yellow { color: var(--nv-t-yellow); }
+:is(.nv-hero, .nv-features) .nv-hl-orange { color: var(--nv-t-orange); }
+:is(.nv-hero, .nv-features) .nv-hl-black { color: var(--ds-c-heading, #000); }
+span[class*="nv-hl-icon-"] { display: inline-block; }
+span[class*="nv-hl-icon-"]::before { content: ""; background-size: 100%; display: inline-block; margin-right: 10px; }
+span.nv-hl-right[class*="nv-hl-icon-"]::before { float: right; margin-left: 10px; margin-right: 0; }
+@media (min-width: 1200px) {
+	.nv-hl-icon-1::before { background-image: url("/nova/icon-decor/item-1.png"); height: 59px; width: 59px; }
+	.nv-hl-icon-2::before { background-image: url("/nova/icon-decor/item-2.png"); height: 80px; width: 80px; }
+	.nv-hl-icon-3::before { background-image: url("/nova/icon-decor/item-3.png"); height: 80px; width: 80px; }
+	.nv-hl-icon-4::before { background-image: url("/nova/icon-decor/item-4.png"); height: 64px; width: 48px; }
+}
+
+/* main title of a section (source: t4section `main-section`: centred, 700px, 64px below) */
+.nv-features .nv-fmod-title { max-width: 700px; text-align: center; margin: 0 auto 4rem; }
+@media (max-width: 767.98px) { .nv-features .nv-fmod-title { margin-bottom: 2rem; } }
+@media (max-width: 575.98px) { .nv-features .nv-fmod-title { margin-bottom: 1rem; } }
+.nv-features .nv-main-title { margin: 0; }
+
+.nv-features .nv-fsection-bottom-desc { max-width: 650px; margin: 2rem auto 0; text-align: center; font-size: 1.125rem; font-weight: 300; line-height: 1.5; }
+.nv-features .nv-fbottom-actions { text-align: center; margin-top: 4rem; }
+@media (max-width: 1199.98px) { .nv-features .nv-fsection-bottom-desc { margin-top: 1rem; } .nv-features .nv-fbottom-actions { margin-top: 2rem; } }
+@media (max-width: 991.98px) { .nv-features .nv-fsection-bottom-desc { margin-top: 1.5rem; } .nv-features .nv-fbottom-actions { margin-top: 1rem; } }
+
+/* dark: the grey cards of every style take the band colour (source css/darkmode.css section 6) */
+html[data-theme="dark"] .nv-features .nv-features-item, html[data-theme="dark"] .nv-features .nv-features-inner { background-color: var(--color-band); }
+html[data-theme="dark"] .nv-features-6 .nv-features-item { background-color: var(--color-surface); }
+/* the value row of style 4 has no box in light: its items stay flat in dark too (the band fill above is for the card styles) */
+html[data-theme="dark"] .nv-features-4 .nv-features-inner { background-color: transparent; }
+/* the divider above the tag chips follows the section rule colour in dark, not the light border fallback */
+html[data-theme="dark"] .nv-features-6 .nv-list-features { border-top-color: var(--nv-rule); }
+
+/* ---- 4a. style 1: picture + text -------------------------------------------------------------------------------------------- */
+.nv-hero img, .nv-features img { display: inline; vertical-align: middle; }
+@media (min-width: 992px) {
+	.nv-features-1 .nv-align-right { flex-direction: row-reverse; }
+	.nv-features-1 .nv-align-left .nv-info-wrap { margin-left: auto; }
+	.nv-features-1 .nv-info-wrap { max-width: 600px; }
+}
+.nv-features-1 .nv-info-title { margin-bottom: 2rem; }
+@media (max-width: 767.98px) { .nv-features-1 .nv-info-title { margin-bottom: 1rem; } }
+.nv-features-1 .nv-info-title h2 { font-size: 2rem; font-weight: 700; }
+@media (max-width: 767.98px) { .nv-features-1 .nv-info-title h2 { font-size: 28px; } }
+@media (max-width: 575.98px) { .nv-features-1 .nv-info-title h2 { font-size: 24px; } }
+.nv-features-1 .nv-item { display: flex; align-items: flex-start; margin-top: 1rem; }
+.nv-features-1 .nv-item.nv-media-image { margin-top: 2rem; }
+.nv-features-1 .nv-svg-intro { margin-right: .5rem; line-height: 1.3; color: var(--color-on-ink); }
+.nv-features-1 .nv-svg-intro svg { display: inline-block; vertical-align: middle; }
+.nv-features-1 .nv-bg-normal .nv-svg-intro, .nv-features-1.nv-bg-nomal .nv-svg-intro { color: var(--color-green); }
+.nv-features-1 .nv-media-intro { margin-right: 2rem; flex: 0 0 100px; max-width: 100px; }
+@media (max-width: 575.98px) { .nv-features-1 .nv-media-intro { flex-basis: 60px; max-width: 60px; } }
+.nv-features-1 .nv-feature-list h4 { margin-top: 0; }
+.nv-features-1 .nv-action {
+	border-top: 1px solid var(--nv-rule); align-items: center; display: flex; flex-wrap: wrap; justify-content: space-between;
+	padding-top: 2rem; margin-top: 2rem;
+}
+.nv-features-1 .nv-more-info { display: flex; align-items: center; max-width: 270px; margin-bottom: 1rem; }
+.nv-features-1 .nv-more-info .nv-icon { margin-right: 1rem; flex: 0 0 64px; max-width: 64px; }
+
+/* ---- 4b. style 2: cards ------------------------------------------------------------------------------------------------------- */
+.nv-features-2 .nv-frow > .nv-card-col { width: 100%; }
+@media (min-width: 576px) { .nv-features-2 .nv-frow > .nv-card-col { width: 50%; } }
+.nv-features-2 .nv-cols-3 > .nv-card-col { width: 100%; }
+@media (min-width: 768px) { .nv-features-2 .nv-cols-3 > .nv-card-col { width: 50%; } }
+@media (min-width: 992px) {
+	.nv-features-2 .nv-cols-1 > .nv-card-col { width: 100%; }
+	.nv-features-2 .nv-cols-2 > .nv-card-col { width: 50%; }
+	.nv-features-2 .nv-cols-3 > .nv-card-col { width: 33.33333333%; }
+	.nv-features-2 .nv-cols-4 > .nv-card-col { width: 50%; }
+}
+@media (min-width: 1200px) {
+	.nv-features-2 .nv-cols-4 > .nv-card-col { width: 25%; }
+	.nv-features-2 .nv-cols-1 > [data-highlight], .nv-features-2 .nv-cols-2 > [data-highlight] { width: 100%; }
+	.nv-features-2 .nv-cols-3 > [data-highlight] { width: 66.66666667%; }
+	.nv-features-2 .nv-cols-4 > [data-highlight] { width: 50%; }
+}
+.nv-features-2 .nv-features-item { background: var(--nv-card); border-radius: var(--ds-card-radius, 1rem); padding: 4rem; height: 100%; position: relative; }
+@media (max-width: 1199.98px) { .nv-features-2 .nv-features-item { padding: 2rem; } }
+@media (max-width: 575.98px) { .nv-features-2 .nv-features-item { padding: 2rem 1.5rem; } }
+.nv-features-2 .nv-link-mask { border-radius: var(--ds-card-radius, 1rem); position: absolute; top: 0; left: 0; height: 100%; width: 100%; transition: 500ms all; }
+.nv-features-2 .nv-link-mask:hover { box-shadow: 0 0 10px rgba(0, 0, 0, 0.14); } /* ds-keep: neutral black shadow */
+.nv-features-2 .nv-img-icon { margin-bottom: 2rem; }
+@media (max-width: 767.98px) { .nv-features-2 .nv-img-icon { margin-bottom: 1rem; } .nv-features-2 .nv-img-icon img { max-height: 80px; width: auto; } }
+.nv-features-2 .nv-features-item h4 { margin-top: 0; margin-bottom: 1rem; }
+.nv-features-2 .nv-features-item p { margin-bottom: 0; }
+.nv-features-2 [data-highlight] .nv-features-item {
+	color: color-mix(in srgb, var(--color-accent-on) 75%, transparent);
+	background-color: var(--color-accent);
+	background-image: url("/nova/icon-decor/bg-1.png"); background-repeat: no-repeat; background-position: right top;
+}
+.nv-features-2 [data-highlight] .nv-features-item h4 { color: var(--color-accent-on); }
+/* the dark side paints the card with the band colour, not the accent, so its words read on that band (the accent's own on-colour belongs to the accent fill) */
+html[data-theme="dark"] .nv-features-2 [data-highlight] .nv-features-item { color: color-mix(in srgb, var(--ds-c-fg, var(--color-accent-on)) 75%, transparent); }
+html[data-theme="dark"] .nv-features-2 [data-highlight] .nv-features-item h4 { color: var(--ds-c-heading, var(--color-accent-on)); }
+
+/* ---- 4c. style 3: counters ---------------------------------------------------------------------------------------------------- */
+.nv-features-3 .nv-stat-col, .nv-features-4 .nv-stat-col { width: 100%; }
+@media (min-width: 768px) { .nv-features-3 .nv-stat-col, .nv-features-4 .nv-stat-col { width: 50%; } }
+@media (min-width: 1200px) {
+	.nv-features-3 .nv-cols-4 > .nv-stat-col, .nv-features-4 .nv-cols-4 > .nv-stat-col { width: 25%; }
+	.nv-features-3 .nv-cols-3 > .nv-stat-col, .nv-features-4 .nv-cols-3 > .nv-stat-col { width: 33.33333333%; }
+	.nv-features-3 .nv-cols-2 > .nv-stat-col, .nv-features-4 .nv-cols-2 > .nv-stat-col { width: 50%; }
+	.nv-features-3 .nv-cols-1 > .nv-stat-col, .nv-features-4 .nv-cols-1 > .nv-stat-col { width: 100%; }
+}
+.nv-features-3 .nv-features-inner { background: var(--nv-card); border-radius: var(--ds-card-radius, 2rem); padding: 4rem; height: 100%; }
+@media (max-width: 991.98px) { .nv-features-3 .nv-features-inner { padding: 2rem; } }
+.nv-features-3 .nv-title { margin-bottom: 1rem; }
+@media (max-width: 991.98px) { .nv-features-3 .nv-title { margin-bottom: .5rem; } }
+.nv-features-3 .nv-desc { opacity: .7; }
+
+/* ---- 4d. style 4: values ------------------------------------------------------------------------------------------------------ */
+.nv-features-4 .nv-bottom-info { border-top: 1px solid var(--nv-rule); padding-top: 2rem; margin-top: 2rem; }
+.nv-features-4 .nv-section-title { margin-top: 0; }
+.nv-features-4 .nv-features-inner { display: flex; align-items: flex-start; }
+.nv-features-4 .nv-text-number.nv-hl-red { color: var(--ds-c-accent-text, #d62553); }
+html[data-theme="dark"] .nv-features-4 .nv-text-number.nv-hl-red { color: var(--ds-c-accent-text, #ef3867); }
+.nv-features-4 .nv-text-number.nv-hl-green { color: var(--ds-c-accent-text, var(--nv-s-green)); }
+.nv-features-4 .nv-text-number.nv-hl-yellow { color: var(--ds-c-accent-text, var(--nv-s-yellow)); }
+.nv-features-4 .nv-text-number { font-size: 1.5rem; font-weight: 500; margin-right: 1rem; }
+@media (max-width: 767.98px) { .nv-features-4 .nv-text-number { margin-right: .5rem; } }
+@media (max-width: 575.98px) { .nv-features-4 .nv-text-number { font-size: 18px; } }
+.nv-features-4 .nv-title { margin-bottom: 1rem; }
+@media (max-width: 767.98px) { .nv-features-4 .nv-title { margin-bottom: .25rem; } }
+.nv-features-4 .nv-features-inner .nv-title .nv-h3 { margin-block: 1rem .5rem; }
+
+/* ---- 4e. style 5: video intro ------------------------------------------------------------------------------------------------- */
+.nv-features-5 .nv-video-intro { position: relative; }
+.nv-features-5 .nv-video-intro img { border-radius: var(--ds-card-radius, 2rem); }
+.nv-features-5 .nv-ic-play { position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%); font-size: 30px; }
+.nv-features-5 .nv-play-btn { display: block; padding: 0; border: 0; background: none; color: inherit; cursor: pointer; }
+.nv-features-5 .nv-play-btn .nv-icon {
+	display: flex; align-items: center; justify-content: center; background: rgba(255, 255, 255, 0.2); color: var(--color-on-ink); /* ds-keep: translucent white chip over a coloured band */
+	border-radius: 50%; height: 120px; width: 120px;
+}
+.nv-features-5 .nv-play-btn .nv-icon svg { margin-left: 6px; }
+.nv-features-5 .nv-play-btn:hover .nv-icon { opacity: .85; }
+@media (max-width: 575.98px) { .nv-features-5 .nv-play-btn .nv-icon { height: 70px; width: 70px; } .nv-features-5 .nv-play-btn .nv-icon svg { width: 20px; height: 24px; margin-left: 4px; } }
+.nv-features-5 .nv-video-modal { border: 0; padding: 0 16px; margin: 0; max-width: 100%; max-height: 100%; width: 100%; height: 100%; background: transparent; }
+.nv-features-5 .nv-video-modal[open] { display: flex; align-items: center; justify-content: center; }
+.nv-features-5 .nv-video-modal::backdrop { background: var(--ds-c-ink, rgba(0, 0, 0, 0.9)); }
+.nv-features-5 .nv-modal-dialog { position: relative; width: 900px; max-width: 100%; }
+.nv-features-5 .nv-modal-close {
+	position: absolute; top: 10px; right: 10px; z-index: 2; font-size: 22px; border: 2px solid var(--color-on-ink); background: #000; color: var(--color-on-ink); /* ds-keep: black play badge over a photograph */
+	border-radius: 50%; line-height: 20px; width: 28px; height: 28px; padding: 0; cursor: pointer;
+}
+.nv-features-5 .nv-video-wrapper { position: relative; padding-bottom: 56.25%; height: 0; overflow: hidden; }
+.nv-features-5 .nv-video-wrapper iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
+
+/* ---- 4f. style 6: expertise cards --------------------------------------------------------------------------------------------- */
+.nv-features-6 .nv-features-item { background: var(--nv-card-strong); border-radius: var(--ds-card-radius, 2rem); padding: 4rem; height: 100%; }
+@media (max-width: 1199.98px) { .nv-features-6 .nv-features-item { padding: 2rem; } }
+@media (max-width: 575.98px) { .nv-features-6 .nv-features-item { padding: 2rem 1.5rem; } }
+.nv-features-6 .nv-dot-decor { position: relative; margin-bottom: 2rem; height: 24px; width: 24px; }
+@media (max-width: 767.98px) { .nv-features-6 .nv-dot-decor { margin-bottom: 1rem; } }
+.nv-features-6 .nv-dot-decor span { border-radius: 50%; position: absolute; top: 0; left: 0; height: 100%; width: 100%; opacity: .2; }
+.nv-features-6 .nv-dot-decor span.nv-mask { top: 50%; left: 50%; margin-left: -6px; margin-top: -6px; width: 12px; height: 12px; opacity: 1; }
+.nv-features-6 .nv-bg-purple { background-color: var(--color-accent); }
+.nv-features-6 .nv-bg-green { background-color: var(--color-green); }
+.nv-features-6 .nv-bg-yellow { background-color: var(--color-yellow); }
+.nv-features-6 .nv-bg-red { background-color: var(--color-red); }
+.nv-features-6 .nv-bg-cyan { background-color: var(--color-cyan); }
+.nv-features-6 .nv-bg-orange { background-color: var(--nv-orange); }
+.nv-features-6 .nv-features-item h3 { margin-top: 0; }
+.nv-features-6 .nv-sub-title { text-transform: uppercase; font-size: 1.25rem; font-weight: 500; }
+.nv-features-6 .nv-list-features { border-top: 1px solid var(--ds-c-border, #e9ecef); padding-top: 2rem; margin-top: 2rem; }
+@media (max-width: 991.98px) { .nv-features-6 .nv-list-features { padding-top: 1rem; margin-top: 1rem; } }
+.nv-features-6 .nv-list-features ul { display: flex; flex-wrap: wrap; list-style: none; padding: 0; margin: 0; }
+.nv-features-6 .nv-list-features li:not(:has(> a)), .nv-features-6 .nv-list-features a {
+	background: var(--nv-card); border-radius: var(--ds-pill-radius, 40px); color: var(--color-line-strong); display: inline-block;
+	font-weight: 600; padding: .5rem 1rem; margin: .5rem .5rem 0 0;
+}
+html[data-theme="dark"] .nv-features-6 .nv-list-features li:not(:has(> a)), html[data-theme="dark"] .nv-features-6 .nv-list-features a { background: color-mix(in srgb, var(--color-fg) 10%, var(--color-surface)); color: var(--color-fg); }
+.nv-features-6 .nv-list-features a:hover { background: var(--color-accent); color: var(--color-accent-on); }
+
+/* ---- 4g. style 7: open positions ---------------------------------------------------------------------------------------------- */
+.nv-features-7 .nv-features-inner { align-items: center; background: var(--nv-card); border-radius: var(--ds-card-radius, 1rem); padding: 2rem; margin-bottom: 2rem; }
+@media (max-width: 767.98px) { .nv-features-7 .nv-features-inner { padding: 2rem 1rem; } }
+.nv-features-7 .nv-job-info { display: flex; }
+.nv-features-7 .nv-job-info > div { margin-right: 2rem; }
+.nv-features-7 .nv-fa { display: inline-block; color: var(--color-accent); margin-right: 1rem; vertical-align: -2px; }
+@media (max-width: 1199.98px) { .nv-features-7 .nv-fa { margin-right: .5rem; } }
+.nv-features-7 .nv-pos-row > .nv-fcol { padding-inline: var(--nv-gutter); }
+.nv-features-7 .nv-desc { margin-top: 1rem; padding-right: 2rem; }
+.nv-features-7 .nv-collapse[hidden] { display: none; }
+.nv-features-7 .nv-collapse { width: 100%; padding-inline: var(--nv-gutter); }
+.nv-features-7 .nv-card-body { margin-top: 1rem; }
+.nv-features-7 .nv-card-body ul { padding-left: 0; }
+.nv-features-7 .nv-card-body li { list-style: none; padding-left: 1.5rem; position: relative; }
+.nv-features-7 .nv-card-body li::before { content: ""; display: inline-block; width: 6px; height: 6px; border-radius: 50%; background: var(--color-accent); position: absolute; left: 0; top: 10px; }
+.nv-features-7 .nv-card-body li + li { margin-top: 10px; }
+.nv-features-7 .nv-show-more { display: none; }
+.nv-features-7 .nv-collapsed .nv-show-less { display: none; }
+.nv-features-7 .nv-collapsed .nv-show-more { display: block; }
+
+@media (min-width: 768px) {
+	.nv-features-1 .nv-columns-2 > .nv-item-col { width: 50%; }
+	.nv-features-1 .nv-columns-3 > .nv-item-col { width: 33.33333333%; }
+}
+
+/* ---- 4c. the cards inside a service article (source: the module placed by the `{loadmoduleid}` token) -------------------------------- */
+.nv-article-slot { margin-top: 2.5rem; }
+.nv-article-cards .nv-fcont { max-width: none; padding-inline: 0; }
+.nv-article-cards .nv-features-item, .nv-features-2.nv-article-cards .nv-features-item { padding: 2rem; }
+.nv-article-cards .nv-img-icon { margin-bottom: 2rem; }
+.nv-article-cards .nv-img-icon img { max-height: 80px; width: auto; }
+@media (max-width: 767.98px) { .nv-article-cards .nv-img-icon { margin-bottom: 1rem; } }
+
+/* the picture / heading + list row of an article body: two columns from 992px (the source's `row` with two `col-lg-6`) */
+.nv-article-split { display: flex; flex-wrap: wrap; margin-inline: -1rem; }
+.nv-article-split > * { width: 100%; padding-inline: 1rem; }
+.nv-article-split .nv-split-pic { margin-top: 2rem; }
+.nv-article-split .nv-split-pic img { display: block; max-width: 100%; height: auto; }
+.nv-article-split .nv-split-text { margin-top: 2rem; }
+.nv-article-split .nv-split-text h3 { margin-top: 0; }
+/* the source's last paragraph in the text column has no bottom margin */
+.nv-article-split .nv-split-text > p:last-child { margin-bottom: 0; }
+/* the source's paragraph before the split row has no bottom margin (the row's mt-5 alone makes the gap) */
+.nv-article:not(.is-side) .nv-article-body p:has(+ .nv-article-split) { margin-bottom: 0; }
+@media (min-width: 992px) { .nv-article-split > * { width: 50%; } }
+/* the source's body headings carry `mt-5 mb-4`; the first of them `mt-0` */
+.nv-pg--service .nv-article-body > h3 { margin-top: 2rem; }
+.nv-pg--service .nv-article-body > h3:first-of-type { margin-top: 0; }
+
+/* dark: the stats cards take the surface token and a line so they read as cards on the band */
+html[data-theme="dark"] .nv-features-3 .nv-stat-col .nv-features-inner { background: var(--color-surface); border: 1px solid var(--color-line); }
+/* dark: the "Verified Teacher" card is a translucent part of the picture; a white backing makes it match its white siblings */
+html[data-theme="dark"] .nv-features-home-intro-2 .nv-intro-img { position: relative; }
+html[data-theme="dark"] .nv-features-home-intro-2 .nv-intro-img::before { content: ""; position: absolute; left: 68%; top: 14.7%; width: 32%; height: 39%; border-radius: var(--ds-card-radius, 16px); background: var(--ds-c-fg, #ffffff); }
+html[data-theme="dark"] .nv-features-home-intro-2 .nv-intro-img img { position: relative; }
+
+/* coloured pictures drawn in the template's own hues (icons, the hero decoration): under a system they are drawn in grey, so no second palette sits beside the system's */
+html[data-ds-worn] :is(.nv-icon, .nv-media-intro, .nv-img-icon) img, html[data-ds-worn] span[class*="nv-hl-icon-"]::before { filter: grayscale(1); }
+html[data-ds-worn] .nv-hero .nv-hero-item { position: relative; isolation: isolate; background-image: none; }
+html[data-ds-worn] .nv-hero .nv-hero-item::before { content: ""; position: absolute; inset: 0; z-index: -1; background: var(--nv-hero-decor, none) center / 100% auto no-repeat; filter: grayscale(1); pointer-events: none; }
+@media (max-width: 767.98px) { html[data-ds-worn] .nv-hero .nv-hero-item::before { display: none; } }

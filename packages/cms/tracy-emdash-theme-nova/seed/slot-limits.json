@@ -1,0 +1,1065 @@
+{
+  "$comment": "Limits of text slots that no visible box measures (read by packages/cms/tracy-quickstart-tools/content-coverage/emdash-content-map.mjs into the content map). A number needs a real source: a box that was measured (how is said in `from`; Playwright, Chromium, 1440 / 768 / 390 px, on the running site of this theme) or a field's schema maxLength (none of these fields declares one). A text no page draws in a box has no number: it is declared `nonVisual` with where it is used, and the kit asks no limit of it.",
+  "limits": [
+    {
+      "slot": "settings.title",
+      "nonVisual": true,
+      "from": "the site title is used only in the document `<title>` and `og:site_name` (Base.astro) and as the logo's alt text when neither the logo nor the business name has one: no page draws it in a box and the setting declares no maxLength, so it has no limit (the business name the footer prints is its own slot, chrome.brand_name, which is measured)"
+    },
+    {
+      "slot": "chrome.chrome.brand_name",
+      "maxCharacters": 62,
+      "from": "the business name is printed as words only in the footer copyright line (Footer.astro, `{name}` of `copyright`, 39 fixed characters around it); the line is one row at 1440 and 768 px and may take two rows at 390 px; filled with Latin running text until the line gains a row beyond that (Playwright, Chromium, the running site, 1440 / 768 / 390 px): the whole line takes 194 characters at 1440 px, 101 at 768 px (one row), 102 at 390 px (two rows), so 101 minus the fixed 39 = 62"
+    },
+    {
+      "slot": "chrome.chrome.copyright",
+      "maxCharacters": 101,
+      "from": "the whole copyright line is one paragraph in the footer's bottom band; filled with Latin running text until it gains a row beyond today's (one row at 1440 and 768 px, two rows allowed at 390 px; Playwright, Chromium, the running site): 194 characters at 1440 px, 101 at 768 px, 102 at 390 px, counted as printed (`{year}` and `{name}` filled)"
+    },
+    {
+      "slot": "chrome.chrome.skip_label",
+      "nonVisual": true,
+      "from": "the label is only the accessible name (`aria-label` of the skip link, drawn visually hidden until focused (Base.astro)) and prints no words in a box (a sr-only link, an icon or glyph control, a landmark): no page draws it, so it has no limit"
+    },
+    {
+      "slot": "chrome.chrome.menu_label",
+      "nonVisual": true,
+      "from": "the label is only the accessible name (`aria-label` of the menu icon button and its dialog (Header.astro, OffCanvas.astro)) and prints no words in a box (a sr-only link, an icon or glyph control, a landmark): no page draws it, so it has no limit"
+    },
+    {
+      "slot": "chrome.chrome.close_label",
+      "nonVisual": true,
+      "from": "the label is only the accessible name (`aria-label` of a close glyph button (OffCanvas.astro, Style5.astro)) and prints no words in a box (a sr-only link, an icon or glyph control, a landmark): no page draws it, so it has no limit"
+    },
+    {
+      "slot": "chrome.chrome.theme_toggle_label",
+      "nonVisual": true,
+      "from": "the label is only the accessible name (`aria-label` and tooltip of the light/dark icon button (ThemeToggle.astro)) and prints no words in a box (a sr-only link, an icon or glyph control, a landmark): no page draws it, so it has no limit"
+    },
+    {
+      "slot": "chrome.chrome.nav_label",
+      "nonVisual": true,
+      "from": "the label is only the accessible name (`aria-label` of the main navigation (Header.astro)) and prints no words in a box (a sr-only link, an icon or glyph control, a landmark): no page draws it, so it has no limit"
+    },
+    {
+      "slot": "chrome.chrome.breadcrumb_label",
+      "nonVisual": true,
+      "from": "the label is only the accessible name (`aria-label` of the breadcrumb navigation (Breadcrumbs.astro)) and prints no words in a box (a sr-only link, an icon or glyph control, a landmark): no page draws it, so it has no limit"
+    },
+    {
+      "slot": "chrome.chrome.project_tabs_nav_label",
+      "nonVisual": true,
+      "from": "the label is only the accessible name (`aria-label` of the project category tabs (CategoryTabs.astro)) and prints no words in a box (a sr-only link, an icon or glyph control, a landmark): no page draws it, so it has no limit"
+    },
+    {
+      "slot": "chrome.chrome.article_nav_label",
+      "nonVisual": true,
+      "from": "the label is only the accessible name (`aria-label` of the previous/next article navigation (PostNav.astro)) and prints no words in a box (a sr-only link, an icon or glyph control, a landmark): no page draws it, so it has no limit"
+    },
+    {
+      "slot": "chrome.chrome.pager_nav_label",
+      "nonVisual": true,
+      "from": "the label is only the accessible name (`aria-label` of the pagination (Pager.astro)) and prints no words in a box (a sr-only link, an icon or glyph control, a landmark): no page draws it, so it has no limit"
+    },
+    {
+      "slot": "chrome.chrome.pager_first_label",
+      "nonVisual": true,
+      "from": "the label is only the accessible name (`aria-label` of an icon link (Pager.astro)) and prints no words in a box (a sr-only link, an icon or glyph control, a landmark): no page draws it, so it has no limit"
+    },
+    {
+      "slot": "chrome.chrome.pager_prev_label",
+      "nonVisual": true,
+      "from": "the label is only the accessible name (`aria-label` of an icon link (Pager.astro)) and prints no words in a box (a sr-only link, an icon or glyph control, a landmark): no page draws it, so it has no limit"
+    },
+    {
+      "slot": "chrome.chrome.pager_next_label",
+      "nonVisual": true,
+      "from": "the label is only the accessible name (`aria-label` of an icon link (Pager.astro)) and prints no words in a box (a sr-only link, an icon or glyph control, a landmark): no page draws it, so it has no limit"
+    },
+    {
+      "slot": "chrome.chrome.pager_last_label",
+      "nonVisual": true,
+      "from": "the label is only the accessible name (`aria-label` of an icon link (Pager.astro)) and prints no words in a box (a sr-only link, an icon or glyph control, a landmark): no page draws it, so it has no limit"
+    },
+    {
+      "slot": "chrome.chrome.play_video_label",
+      "nonVisual": true,
+      "from": "the label is only the accessible name (`aria-label` of the round play button (Style5.astro)) and prints no words in a box (a sr-only link, an icon or glyph control, a landmark): no page draws it, so it has no limit"
+    },
+    {
+      "slot": "chrome.chrome.share_facebook_label",
+      "nonVisual": true,
+      "from": "the label is only the accessible name (`aria-label` of a share icon link (ShareRow.astro)) and prints no words in a box (a sr-only link, an icon or glyph control, a landmark): no page draws it, so it has no limit"
+    },
+    {
+      "slot": "chrome.chrome.share_twitter_label",
+      "nonVisual": true,
+      "from": "the label is only the accessible name (`aria-label` of a share icon link (ShareRow.astro)) and prints no words in a box (a sr-only link, an icon or glyph control, a landmark): no page draws it, so it has no limit"
+    },
+    {
+      "slot": "chrome.chrome.share_reddit_label",
+      "nonVisual": true,
+      "from": "the label is only the accessible name (`aria-label` of a share icon link (ShareRow.astro)) and prints no words in a box (a sr-only link, an icon or glyph control, a landmark): no page draws it, so it has no limit"
+    },
+    {
+      "slot": "contact.contact-layout.name_label",
+      "from": "the word is the placeholder of a one-line field (the visible label is hidden for the eye and kept for readers): 248 px of text at 1440 px and 294 px at 390 px, 16 px Golos Text, running Latin text fills 32 characters of the narrowest box; measured on a clean install of this theme (Playwright, Chromium, the running site) with every pane or panel shown",
+      "maxCharacters": 32
+    },
+    {
+      "slot": "contact.contact-layout.email_field_label",
+      "from": "the word is the placeholder of a one-line field (the visible label is hidden for the eye and kept for readers): 248 px of text at 1440 px and 294 px at 390 px, 16 px Golos Text, running Latin text fills 32 characters of the narrowest box; measured on a clean install of this theme (Playwright, Chromium, the running site) with every pane or panel shown",
+      "maxCharacters": 32
+    },
+    {
+      "slot": "contact.contact-layout.phone_field_label",
+      "from": "the word is the placeholder of a one-line field (the visible label is hidden for the eye and kept for readers): 248 px of text at 1440 px and 294 px at 390 px, 16 px Golos Text, running Latin text fills 32 characters of the narrowest box; measured on a clean install of this theme (Playwright, Chromium, the running site) with every pane or panel shown",
+      "maxCharacters": 32
+    },
+    {
+      "slot": "contact.contact-layout.subject_label",
+      "from": "the word is the placeholder of a one-line field (the visible label is hidden for the eye and kept for readers): 248 px of text at 1440 px and 294 px at 390 px, 16 px Golos Text, running Latin text fills 32 characters of the narrowest box; measured on a clean install of this theme (Playwright, Chromium, the running site) with every pane or panel shown",
+      "maxCharacters": 32
+    },
+    {
+      "slot": "contact.contact-layout.message_label",
+      "from": "the word is the placeholder of the message field: 592 px of text at 1440 px (77 characters) and 294 px at 390 px (38 characters), one row; measured on a clean install of this theme (Playwright, Chromium, the running site) with every pane or panel shown",
+      "maxCharacters": 38
+    },
+    {
+      "slot": "chrome.chrome.search_placeholder",
+      "from": "the placeholder of the search field: 783 px of text at 1440 px (101 characters) and 294 px at 390 px (38 characters), one row; measured on a clean install of this theme (Playwright, Chromium, the running site) with every pane or panel shown",
+      "maxCharacters": 38
+    },
+    {
+      "slot": "chrome.chrome.prev_article_label",
+      "from": "the words are only the accessible name of the previous-article link (a visually hidden span before the article title in PostNav.astro); the link draws the step word chrome.prev_label instead: no page draws it, so it has no limit",
+      "nonVisual": true
+    },
+    {
+      "slot": "chrome.chrome.next_article_label",
+      "from": "the words are only the accessible name of the next-article link (a visually hidden span before the article title in PostNav.astro); the link draws the step word chrome.next_label instead: no page draws it, so it has no limit",
+      "nonVisual": true
+    },
+    {
+      "slot": "pricing.pricing.items[*].desc",
+      "from": "the plan line sits under the price in the panel: 472 px of 24 px bold text at 1440 px (40 characters on one row) and 326 px at 390 px (36 characters a row, a second row allowed); the demo plans hold up to 38; measured on a clean install of this theme (Playwright, Chromium, the running site) with every pane or panel shown",
+      "maxCharacters": 38
+    },
+    {
+      "slot": "pricing.pricing.items[*].price",
+      "from": "the price is one row of 32 px bold text; the first plan's measured box holds 19 characters at 1440 px and at 390 px; measured on a clean install of this theme (Playwright, Chromium, the running site) with every pane or panel shown",
+      "maxCharacters": 19
+    },
+    {
+      "slot": "pricing.pricing.items[*].btn_title",
+      "from": "the plan button grows with its words: a second row appears at 34 characters at 390 px (50 at 1440 px), filled with running Latin text until the button gains a row beyond today's; measured on a clean install of this theme (Playwright, Chromium, the running site) with every pane or panel shown",
+      "maxCharacters": 34
+    },
+    {
+      "slot": "pricing.pricing.items[*].plan_list",
+      "from": "the feature list of a plan grows the panel downwards, so no box caps it; the limit counts the field's HTML (tags included) and is the longest demo list (287 characters) plus a margin of three; filled with running Latin text over the same six rows the panel gained its first extra row at 287 text characters at 1440 px (Playwright, Chromium, the running site, every panel shown)",
+      "maxCharacters": 290
+    },
+    {
+      "slot": "features_intro.about-expertise.items[*].list_features",
+      "from": "the bullet list under a tile text grows the tile downwards, so no box caps it; the limit counts the field's HTML (tags included) and is the longest demo list (100 characters); filled with running Latin text over the same three rows the tile gained its first extra row at 63 text characters at 1440 px and 99 at 390 px (Playwright, Chromium, the running site)",
+      "maxCharacters": 100
+    },
+    {
+      "slot": "accordion.faq.items[*].accordion_desc",
+      "from": "the answer of a question grows the open panel downwards; filled with running Latin text until the panel gains a row beyond today's: 190 characters at 390 px and 218 at 1440 px; the demo answers have 182, the limit is that number; measured on a clean install of this theme (Playwright, Chromium, the running site) with every pane or panel shown",
+      "maxCharacters": 182
+    },
+    {
+      "slot": "posts.brochure-flyer-design.project_budget",
+      "from": "the project budget is one row in the project facts list; this project shows none, its sibling projects hold 31 characters at 1440 px and 20 at 390 px in the same box (landing-page-design, measured by the audit), so the smaller number applies",
+      "maxCharacters": 20
+    },
+    {
+      "slot": "features_intro.home-intro-1.items[*].highlight",
+      "nonVisual": true,
+      "from": "`items.highlight` of a row is a choice that picks a style (a CSS modifier class or a column count) in features/Style2.astro and prints no words: no box holds it, so it has no limit"
+    },
+    {
+      "slot": "features_intro.home-intro-1.items[*].description",
+      "nonVisual": true,
+      "from": "`items.description` of a row is read by features/Style2.astro, features/Style3.astro, features/Style4.astro, features/Style6.astro; `home-intro-1` is drawn by features/Style1.astro (`style-1`, `src/lib/page-layout.json`), which does not print it (the captured page carries no stamp of it for this entry), so no page draws this field of this entry and it has no limit"
+    },
+    {
+      "slot": "features_intro.home-intro-1.items[*].stt_color",
+      "nonVisual": true,
+      "from": "`items.stt_color` of a row is a choice that picks a style (a CSS modifier class or a column count) in features/Style3.astro and prints no words: no box holds it, so it has no limit"
+    },
+    {
+      "slot": "features_intro.home-intro-1.items[*].number",
+      "nonVisual": true,
+      "from": "`items.number` of a row is read by features/Style3.astro; `home-intro-1` is drawn by features/Style1.astro (`style-1`, `src/lib/page-layout.json`), which does not print it (the captured page carries no stamp of it for this entry), so no page draws this field of this entry and it has no limit"
+    },
+    {
+      "slot": "features_intro.home-intro-1.items[*].background_type",
+      "nonVisual": true,
+      "from": "`items.background_type` of a row is a choice that picks a style (a CSS modifier class or a column count) in features/Style4.astro and prints no words: no box holds it, so it has no limit"
+    },
+    {
+      "slot": "features_intro.home-intro-1.items[*].columns",
+      "nonVisual": true,
+      "from": "`items.columns` of a row is a choice that picks a style (a CSS modifier class or a column count) in Teams.astro, features/Style1.astro, features/Style2.astro, features/Style3.astro, features/Style4.astro, features/Style6.astro and prints no words: no box holds it, so it has no limit"
+    },
+    {
+      "slot": "features_intro.home-intro-1.items[*].dot_color",
+      "nonVisual": true,
+      "from": "`items.dot_color` of a row is a choice that picks a style (a CSS modifier class or a column count) in features/Style6.astro and prints no words: no box holds it, so it has no limit"
+    },
+    {
+      "slot": "features_intro.home-intro-1.items[*].sub_title",
+      "nonVisual": true,
+      "from": "`items.sub_title` of a row is read by features/Style6.astro; `home-intro-1` is drawn by features/Style1.astro (`style-1`, `src/lib/page-layout.json`), which does not print it (the captured page carries no stamp of it for this entry), so no page draws this field of this entry and it has no limit"
+    },
+    {
+      "slot": "features_intro.home-intro-1.items[*].list_features",
+      "nonVisual": true,
+      "from": "`items.list_features` of a row is read by features/Style6.astro; `home-intro-1` is drawn by features/Style1.astro (`style-1`, `src/lib/page-layout.json`), which does not print it (the captured page carries no stamp of it for this entry), so no page draws this field of this entry and it has no limit"
+    },
+    {
+      "slot": "features_intro.home-intro-1.items[*].full_desc",
+      "nonVisual": true,
+      "from": "`items.full_desc` of a row is read by features/Style7.astro; `home-intro-1` is drawn by features/Style1.astro (`style-1`, `src/lib/page-layout.json`), which does not print it (the captured page carries no stamp of it for this entry), so no page draws this field of this entry and it has no limit"
+    },
+    {
+      "slot": "features_intro.home-intro-1.items[*].apply_position",
+      "nonVisual": true,
+      "from": "`items.apply_position` of a row is read by features/Style7.astro; `home-intro-1` is drawn by features/Style1.astro (`style-1`, `src/lib/page-layout.json`), which does not print it (the captured page carries no stamp of it for this entry), so no page draws this field of this entry and it has no limit"
+    },
+    {
+      "slot": "features_intro.home-intro-1.items[*].apply_time",
+      "nonVisual": true,
+      "from": "`items.apply_time` of a row is read by features/Style7.astro; `home-intro-1` is drawn by features/Style1.astro (`style-1`, `src/lib/page-layout.json`), which does not print it (the captured page carries no stamp of it for this entry), so no page draws this field of this entry and it has no limit"
+    },
+    {
+      "slot": "features_intro.home-intro-1.items[*].btn_title",
+      "nonVisual": true,
+      "from": "`items.btn_title` of a row is read by Pricing.astro, features/Style7.astro; `home-intro-1` is drawn by features/Style1.astro (`style-1`, `src/lib/page-layout.json`), which does not print it (the captured page carries no stamp of it for this entry), so no page draws this field of this entry and it has no limit"
+    },
+    {
+      "slot": "features_intro.home-intro-1.items[*].btn_type",
+      "nonVisual": true,
+      "from": "`items.btn_type` of a row is a choice that picks a style (a CSS modifier class or a column count) in Accordion.astro, Cta.astro, Hero.astro, Pricing.astro, features/Style1.astro, features/Style7.astro and prints no words: no box holds it, so it has no limit"
+    },
+    {
+      "slot": "features_intro.products-cards.items[*].desc",
+      "nonVisual": true,
+      "from": "`items.desc` of a row is read by Hero.astro, Pricing.astro, features/Style1.astro, features/Style7.astro; `products-cards` is drawn by features/Style2.astro (`style-2`, `src/lib/page-layout.json`), which does not print it (the captured page carries no stamp of it for this entry), so no page draws this field of this entry and it has no limit"
+    },
+    {
+      "slot": "features_intro.products-cards.items[*].highlight",
+      "nonVisual": true,
+      "from": "`items.highlight` of a row is a choice that picks a style (a CSS modifier class or a column count) in features/Style2.astro and prints no words: no box holds it, so it has no limit"
+    },
+    {
+      "slot": "features_intro.products-cards.items[*].stt_color",
+      "nonVisual": true,
+      "from": "`items.stt_color` of a row is a choice that picks a style (a CSS modifier class or a column count) in features/Style3.astro and prints no words: no box holds it, so it has no limit"
+    },
+    {
+      "slot": "features_intro.products-cards.items[*].number",
+      "nonVisual": true,
+      "from": "`items.number` of a row is read by features/Style3.astro; `products-cards` is drawn by features/Style2.astro (`style-2`, `src/lib/page-layout.json`), which does not print it (the captured page carries no stamp of it for this entry), so no page draws this field of this entry and it has no limit"
+    },
+    {
+      "slot": "features_intro.products-cards.items[*].background_type",
+      "nonVisual": true,
+      "from": "`items.background_type` of a row is a choice that picks a style (a CSS modifier class or a column count) in features/Style4.astro and prints no words: no box holds it, so it has no limit"
+    },
+    {
+      "slot": "features_intro.products-cards.items[*].columns",
+      "nonVisual": true,
+      "from": "`items.columns` of a row is a choice that picks a style (a CSS modifier class or a column count) in Teams.astro, features/Style1.astro, features/Style2.astro, features/Style3.astro, features/Style4.astro, features/Style6.astro and prints no words: no box holds it, so it has no limit"
+    },
+    {
+      "slot": "features_intro.products-cards.items[*].dot_color",
+      "nonVisual": true,
+      "from": "`items.dot_color` of a row is a choice that picks a style (a CSS modifier class or a column count) in features/Style6.astro and prints no words: no box holds it, so it has no limit"
+    },
+    {
+      "slot": "features_intro.products-cards.items[*].sub_title",
+      "nonVisual": true,
+      "from": "`items.sub_title` of a row is read by features/Style6.astro; `products-cards` is drawn by features/Style2.astro (`style-2`, `src/lib/page-layout.json`), which does not print it (the captured page carries no stamp of it for this entry), so no page draws this field of this entry and it has no limit"
+    },
+    {
+      "slot": "features_intro.products-cards.items[*].list_features",
+      "nonVisual": true,
+      "from": "`items.list_features` of a row is read by features/Style6.astro; `products-cards` is drawn by features/Style2.astro (`style-2`, `src/lib/page-layout.json`), which does not print it (the captured page carries no stamp of it for this entry), so no page draws this field of this entry and it has no limit"
+    },
+    {
+      "slot": "features_intro.products-cards.items[*].full_desc",
+      "nonVisual": true,
+      "from": "`items.full_desc` of a row is read by features/Style7.astro; `products-cards` is drawn by features/Style2.astro (`style-2`, `src/lib/page-layout.json`), which does not print it (the captured page carries no stamp of it for this entry), so no page draws this field of this entry and it has no limit"
+    },
+    {
+      "slot": "features_intro.products-cards.items[*].apply_position",
+      "nonVisual": true,
+      "from": "`items.apply_position` of a row is read by features/Style7.astro; `products-cards` is drawn by features/Style2.astro (`style-2`, `src/lib/page-layout.json`), which does not print it (the captured page carries no stamp of it for this entry), so no page draws this field of this entry and it has no limit"
+    },
+    {
+      "slot": "features_intro.products-cards.items[*].apply_time",
+      "nonVisual": true,
+      "from": "`items.apply_time` of a row is read by features/Style7.astro; `products-cards` is drawn by features/Style2.astro (`style-2`, `src/lib/page-layout.json`), which does not print it (the captured page carries no stamp of it for this entry), so no page draws this field of this entry and it has no limit"
+    },
+    {
+      "slot": "features_intro.products-cards.items[*].btn_title",
+      "nonVisual": true,
+      "from": "`items.btn_title` of a row is read by Pricing.astro, features/Style7.astro; `products-cards` is drawn by features/Style2.astro (`style-2`, `src/lib/page-layout.json`), which does not print it (the captured page carries no stamp of it for this entry), so no page draws this field of this entry and it has no limit"
+    },
+    {
+      "slot": "features_intro.products-cards.items[*].btn_type",
+      "nonVisual": true,
+      "from": "`items.btn_type` of a row is a choice that picks a style (a CSS modifier class or a column count) in Accordion.astro, Cta.astro, Hero.astro, Pricing.astro, features/Style1.astro, features/Style7.astro and prints no words: no box holds it, so it has no limit"
+    },
+    {
+      "slot": "cta.home-cta.items[*].btn_type",
+      "nonVisual": true,
+      "from": "`items.btn_type` of a row is a choice that picks a style (a CSS modifier class or a column count) in Accordion.astro, Cta.astro, Hero.astro, Pricing.astro, features/Style1.astro, features/Style7.astro and prints no words: no box holds it, so it has no limit"
+    },
+    {
+      "slot": "features_intro.home-intro-2.items[*].highlight",
+      "nonVisual": true,
+      "from": "`items.highlight` of a row is a choice that picks a style (a CSS modifier class or a column count) in features/Style2.astro and prints no words: no box holds it, so it has no limit"
+    },
+    {
+      "slot": "features_intro.home-intro-2.items[*].description",
+      "nonVisual": true,
+      "from": "`items.description` of a row is read by features/Style2.astro, features/Style3.astro, features/Style4.astro, features/Style6.astro; `home-intro-2` is drawn by features/Style1.astro (`style-1`, `src/lib/page-layout.json`), which does not print it (the captured page carries no stamp of it for this entry), so no page draws this field of this entry and it has no limit"
+    },
+    {
+      "slot": "features_intro.home-intro-2.items[*].stt_color",
+      "nonVisual": true,
+      "from": "`items.stt_color` of a row is a choice that picks a style (a CSS modifier class or a column count) in features/Style3.astro and prints no words: no box holds it, so it has no limit"
+    },
+    {
+      "slot": "features_intro.home-intro-2.items[*].number",
+      "nonVisual": true,
+      "from": "`items.number` of a row is read by features/Style3.astro; `home-intro-2` is drawn by features/Style1.astro (`style-1`, `src/lib/page-layout.json`), which does not print it (the captured page carries no stamp of it for this entry), so no page draws this field of this entry and it has no limit"
+    },
+    {
+      "slot": "features_intro.home-intro-2.items[*].background_type",
+      "nonVisual": true,
+      "from": "`items.background_type` of a row is a choice that picks a style (a CSS modifier class or a column count) in features/Style4.astro and prints no words: no box holds it, so it has no limit"
+    },
+    {
+      "slot": "features_intro.home-intro-2.items[*].columns",
+      "nonVisual": true,
+      "from": "`items.columns` of a row is a choice that picks a style (a CSS modifier class or a column count) in Teams.astro, features/Style1.astro, features/Style2.astro, features/Style3.astro, features/Style4.astro, features/Style6.astro and prints no words: no box holds it, so it has no limit"
+    },
+    {
+      "slot": "features_intro.home-intro-2.items[*].dot_color",
+      "nonVisual": true,
+      "from": "`items.dot_color` of a row is a choice that picks a style (a CSS modifier class or a column count) in features/Style6.astro and prints no words: no box holds it, so it has no limit"
+    },
+    {
+      "slot": "features_intro.home-intro-2.items[*].sub_title",
+      "nonVisual": true,
+      "from": "`items.sub_title` of a row is read by features/Style6.astro; `home-intro-2` is drawn by features/Style1.astro (`style-1`, `src/lib/page-layout.json`), which does not print it (the captured page carries no stamp of it for this entry), so no page draws this field of this entry and it has no limit"
+    },
+    {
+      "slot": "features_intro.home-intro-2.items[*].list_features",
+      "nonVisual": true,
+      "from": "`items.list_features` of a row is read by features/Style6.astro; `home-intro-2` is drawn by features/Style1.astro (`style-1`, `src/lib/page-layout.json`), which does not print it (the captured page carries no stamp of it for this entry), so no page draws this field of this entry and it has no limit"
+    },
+    {
+      "slot": "features_intro.home-intro-2.items[*].full_desc",
+      "nonVisual": true,
+      "from": "`items.full_desc` of a row is read by features/Style7.astro; `home-intro-2` is drawn by features/Style1.astro (`style-1`, `src/lib/page-layout.json`), which does not print it (the captured page carries no stamp of it for this entry), so no page draws this field of this entry and it has no limit"
+    },
+    {
+      "slot": "features_intro.home-intro-2.items[*].apply_position",
+      "nonVisual": true,
+      "from": "`items.apply_position` of a row is read by features/Style7.astro; `home-intro-2` is drawn by features/Style1.astro (`style-1`, `src/lib/page-layout.json`), which does not print it (the captured page carries no stamp of it for this entry), so no page draws this field of this entry and it has no limit"
+    },
+    {
+      "slot": "features_intro.home-intro-2.items[*].apply_time",
+      "nonVisual": true,
+      "from": "`items.apply_time` of a row is read by features/Style7.astro; `home-intro-2` is drawn by features/Style1.astro (`style-1`, `src/lib/page-layout.json`), which does not print it (the captured page carries no stamp of it for this entry), so no page draws this field of this entry and it has no limit"
+    },
+    {
+      "slot": "features_intro.home-intro-2.items[*].btn_title",
+      "nonVisual": true,
+      "from": "`items.btn_title` of a row is read by Pricing.astro, features/Style7.astro; `home-intro-2` is drawn by features/Style1.astro (`style-1`, `src/lib/page-layout.json`), which does not print it (the captured page carries no stamp of it for this entry), so no page draws this field of this entry and it has no limit"
+    },
+    {
+      "slot": "features_intro.home-intro-2.items[*].btn_type",
+      "nonVisual": true,
+      "from": "`items.btn_type` of a row is a choice that picks a style (a CSS modifier class or a column count) in Accordion.astro, Cta.astro, Hero.astro, Pricing.astro, features/Style1.astro, features/Style7.astro and prints no words: no box holds it, so it has no limit"
+    },
+    {
+      "slot": "features_intro.home-intro-3.items[*].highlight",
+      "nonVisual": true,
+      "from": "`items.highlight` of a row is a choice that picks a style (a CSS modifier class or a column count) in features/Style2.astro and prints no words: no box holds it, so it has no limit"
+    },
+    {
+      "slot": "features_intro.home-intro-3.items[*].description",
+      "nonVisual": true,
+      "from": "`items.description` of a row is read by features/Style2.astro, features/Style3.astro, features/Style4.astro, features/Style6.astro; `home-intro-3` is drawn by features/Style1.astro (`style-1`, `src/lib/page-layout.json`), which does not print it (the captured page carries no stamp of it for this entry), so no page draws this field of this entry and it has no limit"
+    },
+    {
+      "slot": "features_intro.home-intro-3.items[*].stt_color",
+      "nonVisual": true,
+      "from": "`items.stt_color` of a row is a choice that picks a style (a CSS modifier class or a column count) in features/Style3.astro and prints no words: no box holds it, so it has no limit"
+    },
+    {
+      "slot": "features_intro.home-intro-3.items[*].number",
+      "nonVisual": true,
+      "from": "`items.number` of a row is read by features/Style3.astro; `home-intro-3` is drawn by features/Style1.astro (`style-1`, `src/lib/page-layout.json`), which does not print it (the captured page carries no stamp of it for this entry), so no page draws this field of this entry and it has no limit"
+    },
+    {
+      "slot": "features_intro.home-intro-3.items[*].background_type",
+      "nonVisual": true,
+      "from": "`items.background_type` of a row is a choice that picks a style (a CSS modifier class or a column count) in features/Style4.astro and prints no words: no box holds it, so it has no limit"
+    },
+    {
+      "slot": "features_intro.home-intro-3.items[*].columns",
+      "nonVisual": true,
+      "from": "`items.columns` of a row is a choice that picks a style (a CSS modifier class or a column count) in Teams.astro, features/Style1.astro, features/Style2.astro, features/Style3.astro, features/Style4.astro, features/Style6.astro and prints no words: no box holds it, so it has no limit"
+    },
+    {
+      "slot": "features_intro.home-intro-3.items[*].dot_color",
+      "nonVisual": true,
+      "from": "`items.dot_color` of a row is a choice that picks a style (a CSS modifier class or a column count) in features/Style6.astro and prints no words: no box holds it, so it has no limit"
+    },
+    {
+      "slot": "features_intro.home-intro-3.items[*].sub_title",
+      "nonVisual": true,
+      "from": "`items.sub_title` of a row is read by features/Style6.astro; `home-intro-3` is drawn by features/Style1.astro (`style-1`, `src/lib/page-layout.json`), which does not print it (the captured page carries no stamp of it for this entry), so no page draws this field of this entry and it has no limit"
+    },
+    {
+      "slot": "features_intro.home-intro-3.items[*].list_features",
+      "nonVisual": true,
+      "from": "`items.list_features` of a row is read by features/Style6.astro; `home-intro-3` is drawn by features/Style1.astro (`style-1`, `src/lib/page-layout.json`), which does not print it (the captured page carries no stamp of it for this entry), so no page draws this field of this entry and it has no limit"
+    },
+    {
+      "slot": "features_intro.home-intro-3.items[*].full_desc",
+      "nonVisual": true,
+      "from": "`items.full_desc` of a row is read by features/Style7.astro; `home-intro-3` is drawn by features/Style1.astro (`style-1`, `src/lib/page-layout.json`), which does not print it (the captured page carries no stamp of it for this entry), so no page draws this field of this entry and it has no limit"
+    },
+    {
+      "slot": "features_intro.home-intro-3.items[*].apply_position",
+      "nonVisual": true,
+      "from": "`items.apply_position` of a row is read by features/Style7.astro; `home-intro-3` is drawn by features/Style1.astro (`style-1`, `src/lib/page-layout.json`), which does not print it (the captured page carries no stamp of it for this entry), so no page draws this field of this entry and it has no limit"
+    },
+    {
+      "slot": "features_intro.home-intro-3.items[*].apply_time",
+      "nonVisual": true,
+      "from": "`items.apply_time` of a row is read by features/Style7.astro; `home-intro-3` is drawn by features/Style1.astro (`style-1`, `src/lib/page-layout.json`), which does not print it (the captured page carries no stamp of it for this entry), so no page draws this field of this entry and it has no limit"
+    },
+    {
+      "slot": "features_intro.home-intro-3.items[*].btn_title",
+      "nonVisual": true,
+      "from": "`items.btn_title` of a row is read by Pricing.astro, features/Style7.astro; `home-intro-3` is drawn by features/Style1.astro (`style-1`, `src/lib/page-layout.json`), which does not print it (the captured page carries no stamp of it for this entry), so no page draws this field of this entry and it has no limit"
+    },
+    {
+      "slot": "features_intro.home-intro-3.items[*].btn_type",
+      "nonVisual": true,
+      "from": "`items.btn_type` of a row is a choice that picks a style (a CSS modifier class or a column count) in Accordion.astro, Cta.astro, Hero.astro, Pricing.astro, features/Style1.astro, features/Style7.astro and prints no words: no box holds it, so it has no limit"
+    },
+    {
+      "slot": "features_intro.home-stats.items[*].desc",
+      "nonVisual": true,
+      "from": "`items.desc` of a row is read by Hero.astro, Pricing.astro, features/Style1.astro, features/Style7.astro; `home-stats` is drawn by features/Style3.astro (`style-3`, `src/lib/page-layout.json`), which does not print it (the captured page carries no stamp of it for this entry), so no page draws this field of this entry and it has no limit"
+    },
+    {
+      "slot": "features_intro.home-stats.items[*].highlight",
+      "nonVisual": true,
+      "from": "`items.highlight` of a row is a choice that picks a style (a CSS modifier class or a column count) in features/Style2.astro and prints no words: no box holds it, so it has no limit"
+    },
+    {
+      "slot": "features_intro.home-stats.items[*].stt_color",
+      "nonVisual": true,
+      "from": "`items.stt_color` of a row is a choice that picks a style (a CSS modifier class or a column count) in features/Style3.astro and prints no words: no box holds it, so it has no limit"
+    },
+    {
+      "slot": "features_intro.home-stats.items[*].background_type",
+      "nonVisual": true,
+      "from": "`items.background_type` of a row is a choice that picks a style (a CSS modifier class or a column count) in features/Style4.astro and prints no words: no box holds it, so it has no limit"
+    },
+    {
+      "slot": "features_intro.home-stats.items[*].columns",
+      "nonVisual": true,
+      "from": "`items.columns` of a row is a choice that picks a style (a CSS modifier class or a column count) in Teams.astro, features/Style1.astro, features/Style2.astro, features/Style3.astro, features/Style4.astro, features/Style6.astro and prints no words: no box holds it, so it has no limit"
+    },
+    {
+      "slot": "features_intro.home-stats.items[*].dot_color",
+      "nonVisual": true,
+      "from": "`items.dot_color` of a row is a choice that picks a style (a CSS modifier class or a column count) in features/Style6.astro and prints no words: no box holds it, so it has no limit"
+    },
+    {
+      "slot": "features_intro.home-stats.items[*].sub_title",
+      "nonVisual": true,
+      "from": "`items.sub_title` of a row is read by features/Style6.astro; `home-stats` is drawn by features/Style3.astro (`style-3`, `src/lib/page-layout.json`), which does not print it (the captured page carries no stamp of it for this entry), so no page draws this field of this entry and it has no limit"
+    },
+    {
+      "slot": "features_intro.home-stats.items[*].list_features",
+      "nonVisual": true,
+      "from": "`items.list_features` of a row is read by features/Style6.astro; `home-stats` is drawn by features/Style3.astro (`style-3`, `src/lib/page-layout.json`), which does not print it (the captured page carries no stamp of it for this entry), so no page draws this field of this entry and it has no limit"
+    },
+    {
+      "slot": "features_intro.home-stats.items[*].full_desc",
+      "nonVisual": true,
+      "from": "`items.full_desc` of a row is read by features/Style7.astro; `home-stats` is drawn by features/Style3.astro (`style-3`, `src/lib/page-layout.json`), which does not print it (the captured page carries no stamp of it for this entry), so no page draws this field of this entry and it has no limit"
+    },
+    {
+      "slot": "features_intro.home-stats.items[*].apply_position",
+      "nonVisual": true,
+      "from": "`items.apply_position` of a row is read by features/Style7.astro; `home-stats` is drawn by features/Style3.astro (`style-3`, `src/lib/page-layout.json`), which does not print it (the captured page carries no stamp of it for this entry), so no page draws this field of this entry and it has no limit"
+    },
+    {
+      "slot": "features_intro.home-stats.items[*].apply_time",
+      "nonVisual": true,
+      "from": "`items.apply_time` of a row is read by features/Style7.astro; `home-stats` is drawn by features/Style3.astro (`style-3`, `src/lib/page-layout.json`), which does not print it (the captured page carries no stamp of it for this entry), so no page draws this field of this entry and it has no limit"
+    },
+    {
+      "slot": "features_intro.home-stats.items[*].btn_title",
+      "nonVisual": true,
+      "from": "`items.btn_title` of a row is read by Pricing.astro, features/Style7.astro; `home-stats` is drawn by features/Style3.astro (`style-3`, `src/lib/page-layout.json`), which does not print it (the captured page carries no stamp of it for this entry), so no page draws this field of this entry and it has no limit"
+    },
+    {
+      "slot": "features_intro.home-stats.items[*].btn_type",
+      "nonVisual": true,
+      "from": "`items.btn_type` of a row is a choice that picks a style (a CSS modifier class or a column count) in Accordion.astro, Cta.astro, Hero.astro, Pricing.astro, features/Style1.astro, features/Style7.astro and prints no words: no box holds it, so it has no limit"
+    },
+    {
+      "slot": "pricing.pricing.items[*].btn_type",
+      "nonVisual": true,
+      "from": "`items.btn_type` of a row is a choice that picks a style (a CSS modifier class or a column count) in Accordion.astro, Cta.astro, Hero.astro, Pricing.astro, features/Style1.astro, features/Style7.astro and prints no words: no box holds it, so it has no limit"
+    },
+    {
+      "slot": "features_intro.about-intro.items[*].desc",
+      "nonVisual": true,
+      "from": "`items.desc` of a row is read by Hero.astro, Pricing.astro, features/Style1.astro, features/Style7.astro; `about-intro` is drawn by features/Style4.astro (`style-4`, `src/lib/page-layout.json`), which does not print it (the captured page carries no stamp of it for this entry), so no page draws this field of this entry and it has no limit"
+    },
+    {
+      "slot": "features_intro.about-intro.items[*].highlight",
+      "nonVisual": true,
+      "from": "`items.highlight` of a row is a choice that picks a style (a CSS modifier class or a column count) in features/Style2.astro and prints no words: no box holds it, so it has no limit"
+    },
+    {
+      "slot": "features_intro.about-intro.items[*].stt_color",
+      "nonVisual": true,
+      "from": "`items.stt_color` of a row is a choice that picks a style (a CSS modifier class or a column count) in features/Style3.astro and prints no words: no box holds it, so it has no limit"
+    },
+    {
+      "slot": "features_intro.about-intro.items[*].number",
+      "nonVisual": true,
+      "from": "`items.number` of a row is read by features/Style3.astro; `about-intro` is drawn by features/Style4.astro (`style-4`, `src/lib/page-layout.json`), which does not print it (the captured page carries no stamp of it for this entry), so no page draws this field of this entry and it has no limit"
+    },
+    {
+      "slot": "features_intro.about-intro.items[*].background_type",
+      "nonVisual": true,
+      "from": "`items.background_type` of a row is a choice that picks a style (a CSS modifier class or a column count) in features/Style4.astro and prints no words: no box holds it, so it has no limit"
+    },
+    {
+      "slot": "features_intro.about-intro.items[*].columns",
+      "nonVisual": true,
+      "from": "`items.columns` of a row is a choice that picks a style (a CSS modifier class or a column count) in Teams.astro, features/Style1.astro, features/Style2.astro, features/Style3.astro, features/Style4.astro, features/Style6.astro and prints no words: no box holds it, so it has no limit"
+    },
+    {
+      "slot": "features_intro.about-intro.items[*].dot_color",
+      "nonVisual": true,
+      "from": "`items.dot_color` of a row is a choice that picks a style (a CSS modifier class or a column count) in features/Style6.astro and prints no words: no box holds it, so it has no limit"
+    },
+    {
+      "slot": "features_intro.about-intro.items[*].sub_title",
+      "nonVisual": true,
+      "from": "`items.sub_title` of a row is read by features/Style6.astro; `about-intro` is drawn by features/Style4.astro (`style-4`, `src/lib/page-layout.json`), which does not print it (the captured page carries no stamp of it for this entry), so no page draws this field of this entry and it has no limit"
+    },
+    {
+      "slot": "features_intro.about-intro.items[*].list_features",
+      "nonVisual": true,
+      "from": "`items.list_features` of a row is read by features/Style6.astro; `about-intro` is drawn by features/Style4.astro (`style-4`, `src/lib/page-layout.json`), which does not print it (the captured page carries no stamp of it for this entry), so no page draws this field of this entry and it has no limit"
+    },
+    {
+      "slot": "features_intro.about-intro.items[*].full_desc",
+      "nonVisual": true,
+      "from": "`items.full_desc` of a row is read by features/Style7.astro; `about-intro` is drawn by features/Style4.astro (`style-4`, `src/lib/page-layout.json`), which does not print it (the captured page carries no stamp of it for this entry), so no page draws this field of this entry and it has no limit"
+    },
+    {
+      "slot": "features_intro.about-intro.items[*].apply_position",
+      "nonVisual": true,
+      "from": "`items.apply_position` of a row is read by features/Style7.astro; `about-intro` is drawn by features/Style4.astro (`style-4`, `src/lib/page-layout.json`), which does not print it (the captured page carries no stamp of it for this entry), so no page draws this field of this entry and it has no limit"
+    },
+    {
+      "slot": "features_intro.about-intro.items[*].apply_time",
+      "nonVisual": true,
+      "from": "`items.apply_time` of a row is read by features/Style7.astro; `about-intro` is drawn by features/Style4.astro (`style-4`, `src/lib/page-layout.json`), which does not print it (the captured page carries no stamp of it for this entry), so no page draws this field of this entry and it has no limit"
+    },
+    {
+      "slot": "features_intro.about-intro.items[*].btn_title",
+      "nonVisual": true,
+      "from": "`items.btn_title` of a row is read by Pricing.astro, features/Style7.astro; `about-intro` is drawn by features/Style4.astro (`style-4`, `src/lib/page-layout.json`), which does not print it (the captured page carries no stamp of it for this entry), so no page draws this field of this entry and it has no limit"
+    },
+    {
+      "slot": "features_intro.about-intro.items[*].btn_type",
+      "nonVisual": true,
+      "from": "`items.btn_type` of a row is a choice that picks a style (a CSS modifier class or a column count) in Accordion.astro, Cta.astro, Hero.astro, Pricing.astro, features/Style1.astro, features/Style7.astro and prints no words: no box holds it, so it has no limit"
+    },
+    {
+      "slot": "features_intro.about-intro-2.items[*].highlight",
+      "nonVisual": true,
+      "from": "`items.highlight` of a row is a choice that picks a style (a CSS modifier class or a column count) in features/Style2.astro and prints no words: no box holds it, so it has no limit"
+    },
+    {
+      "slot": "features_intro.about-intro-2.items[*].description",
+      "nonVisual": true,
+      "from": "`items.description` of a row is read by features/Style2.astro, features/Style3.astro, features/Style4.astro, features/Style6.astro; `about-intro-2` is drawn by features/Style1.astro (`style-1`, `src/lib/page-layout.json`), which does not print it (the captured page carries no stamp of it for this entry), so no page draws this field of this entry and it has no limit"
+    },
+    {
+      "slot": "features_intro.about-intro-2.items[*].stt_color",
+      "nonVisual": true,
+      "from": "`items.stt_color` of a row is a choice that picks a style (a CSS modifier class or a column count) in features/Style3.astro and prints no words: no box holds it, so it has no limit"
+    },
+    {
+      "slot": "features_intro.about-intro-2.items[*].number",
+      "nonVisual": true,
+      "from": "`items.number` of a row is read by features/Style3.astro; `about-intro-2` is drawn by features/Style1.astro (`style-1`, `src/lib/page-layout.json`), which does not print it (the captured page carries no stamp of it for this entry), so no page draws this field of this entry and it has no limit"
+    },
+    {
+      "slot": "features_intro.about-intro-2.items[*].background_type",
+      "nonVisual": true,
+      "from": "`items.background_type` of a row is a choice that picks a style (a CSS modifier class or a column count) in features/Style4.astro and prints no words: no box holds it, so it has no limit"
+    },
+    {
+      "slot": "features_intro.about-intro-2.items[*].columns",
+      "nonVisual": true,
+      "from": "`items.columns` of a row is a choice that picks a style (a CSS modifier class or a column count) in Teams.astro, features/Style1.astro, features/Style2.astro, features/Style3.astro, features/Style4.astro, features/Style6.astro and prints no words: no box holds it, so it has no limit"
+    },
+    {
+      "slot": "features_intro.about-intro-2.items[*].dot_color",
+      "nonVisual": true,
+      "from": "`items.dot_color` of a row is a choice that picks a style (a CSS modifier class or a column count) in features/Style6.astro and prints no words: no box holds it, so it has no limit"
+    },
+    {
+      "slot": "features_intro.about-intro-2.items[*].sub_title",
+      "nonVisual": true,
+      "from": "`items.sub_title` of a row is read by features/Style6.astro; `about-intro-2` is drawn by features/Style1.astro (`style-1`, `src/lib/page-layout.json`), which does not print it (the captured page carries no stamp of it for this entry), so no page draws this field of this entry and it has no limit"
+    },
+    {
+      "slot": "features_intro.about-intro-2.items[*].list_features",
+      "nonVisual": true,
+      "from": "`items.list_features` of a row is read by features/Style6.astro; `about-intro-2` is drawn by features/Style1.astro (`style-1`, `src/lib/page-layout.json`), which does not print it (the captured page carries no stamp of it for this entry), so no page draws this field of this entry and it has no limit"
+    },
+    {
+      "slot": "features_intro.about-intro-2.items[*].full_desc",
+      "nonVisual": true,
+      "from": "`items.full_desc` of a row is read by features/Style7.astro; `about-intro-2` is drawn by features/Style1.astro (`style-1`, `src/lib/page-layout.json`), which does not print it (the captured page carries no stamp of it for this entry), so no page draws this field of this entry and it has no limit"
+    },
+    {
+      "slot": "features_intro.about-intro-2.items[*].apply_position",
+      "nonVisual": true,
+      "from": "`items.apply_position` of a row is read by features/Style7.astro; `about-intro-2` is drawn by features/Style1.astro (`style-1`, `src/lib/page-layout.json`), which does not print it (the captured page carries no stamp of it for this entry), so no page draws this field of this entry and it has no limit"
+    },
+    {
+      "slot": "features_intro.about-intro-2.items[*].apply_time",
+      "nonVisual": true,
+      "from": "`items.apply_time` of a row is read by features/Style7.astro; `about-intro-2` is drawn by features/Style1.astro (`style-1`, `src/lib/page-layout.json`), which does not print it (the captured page carries no stamp of it for this entry), so no page draws this field of this entry and it has no limit"
+    },
+    {
+      "slot": "features_intro.about-intro-2.items[*].btn_title",
+      "nonVisual": true,
+      "from": "`items.btn_title` of a row is read by Pricing.astro, features/Style7.astro; `about-intro-2` is drawn by features/Style1.astro (`style-1`, `src/lib/page-layout.json`), which does not print it (the captured page carries no stamp of it for this entry), so no page draws this field of this entry and it has no limit"
+    },
+    {
+      "slot": "features_intro.about-intro-2.items[*].btn_type",
+      "nonVisual": true,
+      "from": "`items.btn_type` of a row is a choice that picks a style (a CSS modifier class or a column count) in Accordion.astro, Cta.astro, Hero.astro, Pricing.astro, features/Style1.astro, features/Style7.astro and prints no words: no box holds it, so it has no limit"
+    },
+    {
+      "slot": "features_intro.about-expertise.items[*].desc",
+      "nonVisual": true,
+      "from": "`items.desc` of a row is read by Hero.astro, Pricing.astro, features/Style1.astro, features/Style7.astro; `about-expertise` is drawn by features/Style6.astro (`style-6`, `src/lib/page-layout.json`), which does not print it (the captured page carries no stamp of it for this entry), so no page draws this field of this entry and it has no limit"
+    },
+    {
+      "slot": "features_intro.about-expertise.items[*].highlight",
+      "nonVisual": true,
+      "from": "`items.highlight` of a row is a choice that picks a style (a CSS modifier class or a column count) in features/Style2.astro and prints no words: no box holds it, so it has no limit"
+    },
+    {
+      "slot": "features_intro.about-expertise.items[*].stt_color",
+      "nonVisual": true,
+      "from": "`items.stt_color` of a row is a choice that picks a style (a CSS modifier class or a column count) in features/Style3.astro and prints no words: no box holds it, so it has no limit"
+    },
+    {
+      "slot": "features_intro.about-expertise.items[*].number",
+      "nonVisual": true,
+      "from": "`items.number` of a row is read by features/Style3.astro; `about-expertise` is drawn by features/Style6.astro (`style-6`, `src/lib/page-layout.json`), which does not print it (the captured page carries no stamp of it for this entry), so no page draws this field of this entry and it has no limit"
+    },
+    {
+      "slot": "features_intro.about-expertise.items[*].background_type",
+      "nonVisual": true,
+      "from": "`items.background_type` of a row is a choice that picks a style (a CSS modifier class or a column count) in features/Style4.astro and prints no words: no box holds it, so it has no limit"
+    },
+    {
+      "slot": "features_intro.about-expertise.items[*].columns",
+      "nonVisual": true,
+      "from": "`items.columns` of a row is a choice that picks a style (a CSS modifier class or a column count) in Teams.astro, features/Style1.astro, features/Style2.astro, features/Style3.astro, features/Style4.astro, features/Style6.astro and prints no words: no box holds it, so it has no limit"
+    },
+    {
+      "slot": "features_intro.about-expertise.items[*].dot_color",
+      "nonVisual": true,
+      "from": "`items.dot_color` of a row is a choice that picks a style (a CSS modifier class or a column count) in features/Style6.astro and prints no words: no box holds it, so it has no limit"
+    },
+    {
+      "slot": "features_intro.about-expertise.items[*].full_desc",
+      "nonVisual": true,
+      "from": "`items.full_desc` of a row is read by features/Style7.astro; `about-expertise` is drawn by features/Style6.astro (`style-6`, `src/lib/page-layout.json`), which does not print it (the captured page carries no stamp of it for this entry), so no page draws this field of this entry and it has no limit"
+    },
+    {
+      "slot": "features_intro.about-expertise.items[*].apply_position",
+      "nonVisual": true,
+      "from": "`items.apply_position` of a row is read by features/Style7.astro; `about-expertise` is drawn by features/Style6.astro (`style-6`, `src/lib/page-layout.json`), which does not print it (the captured page carries no stamp of it for this entry), so no page draws this field of this entry and it has no limit"
+    },
+    {
+      "slot": "features_intro.about-expertise.items[*].apply_time",
+      "nonVisual": true,
+      "from": "`items.apply_time` of a row is read by features/Style7.astro; `about-expertise` is drawn by features/Style6.astro (`style-6`, `src/lib/page-layout.json`), which does not print it (the captured page carries no stamp of it for this entry), so no page draws this field of this entry and it has no limit"
+    },
+    {
+      "slot": "features_intro.about-expertise.items[*].btn_title",
+      "nonVisual": true,
+      "from": "`items.btn_title` of a row is read by Pricing.astro, features/Style7.astro; `about-expertise` is drawn by features/Style6.astro (`style-6`, `src/lib/page-layout.json`), which does not print it (the captured page carries no stamp of it for this entry), so no page draws this field of this entry and it has no limit"
+    },
+    {
+      "slot": "features_intro.about-expertise.items[*].btn_type",
+      "nonVisual": true,
+      "from": "`items.btn_type` of a row is a choice that picks a style (a CSS modifier class or a column count) in Accordion.astro, Cta.astro, Hero.astro, Pricing.astro, features/Style1.astro, features/Style7.astro and prints no words: no box holds it, so it has no limit"
+    },
+    {
+      "slot": "features_intro.about-stats.items[*].desc",
+      "nonVisual": true,
+      "from": "`items.desc` of a row is read by Hero.astro, Pricing.astro, features/Style1.astro, features/Style7.astro; `about-stats` is drawn by features/Style3.astro (`style-3`, `src/lib/page-layout.json`), which does not print it (the captured page carries no stamp of it for this entry), so no page draws this field of this entry and it has no limit"
+    },
+    {
+      "slot": "features_intro.about-stats.items[*].highlight",
+      "nonVisual": true,
+      "from": "`items.highlight` of a row is a choice that picks a style (a CSS modifier class or a column count) in features/Style2.astro and prints no words: no box holds it, so it has no limit"
+    },
+    {
+      "slot": "features_intro.about-stats.items[*].stt_color",
+      "nonVisual": true,
+      "from": "`items.stt_color` of a row is a choice that picks a style (a CSS modifier class or a column count) in features/Style3.astro and prints no words: no box holds it, so it has no limit"
+    },
+    {
+      "slot": "features_intro.about-stats.items[*].background_type",
+      "nonVisual": true,
+      "from": "`items.background_type` of a row is a choice that picks a style (a CSS modifier class or a column count) in features/Style4.astro and prints no words: no box holds it, so it has no limit"
+    },
+    {
+      "slot": "features_intro.about-stats.items[*].columns",
+      "nonVisual": true,
+      "from": "`items.columns` of a row is a choice that picks a style (a CSS modifier class or a column count) in Teams.astro, features/Style1.astro, features/Style2.astro, features/Style3.astro, features/Style4.astro, features/Style6.astro and prints no words: no box holds it, so it has no limit"
+    },
+    {
+      "slot": "features_intro.about-stats.items[*].dot_color",
+      "nonVisual": true,
+      "from": "`items.dot_color` of a row is a choice that picks a style (a CSS modifier class or a column count) in features/Style6.astro and prints no words: no box holds it, so it has no limit"
+    },
+    {
+      "slot": "features_intro.about-stats.items[*].sub_title",
+      "nonVisual": true,
+      "from": "`items.sub_title` of a row is read by features/Style6.astro; `about-stats` is drawn by features/Style3.astro (`style-3`, `src/lib/page-layout.json`), which does not print it (the captured page carries no stamp of it for this entry), so no page draws this field of this entry and it has no limit"
+    },
+    {
+      "slot": "features_intro.about-stats.items[*].list_features",
+      "nonVisual": true,
+      "from": "`items.list_features` of a row is read by features/Style6.astro; `about-stats` is drawn by features/Style3.astro (`style-3`, `src/lib/page-layout.json`), which does not print it (the captured page carries no stamp of it for this entry), so no page draws this field of this entry and it has no limit"
+    },
+    {
+      "slot": "features_intro.about-stats.items[*].full_desc",
+      "nonVisual": true,
+      "from": "`items.full_desc` of a row is read by features/Style7.astro; `about-stats` is drawn by features/Style3.astro (`style-3`, `src/lib/page-layout.json`), which does not print it (the captured page carries no stamp of it for this entry), so no page draws this field of this entry and it has no limit"
+    },
+    {
+      "slot": "features_intro.about-stats.items[*].apply_position",
+      "nonVisual": true,
+      "from": "`items.apply_position` of a row is read by features/Style7.astro; `about-stats` is drawn by features/Style3.astro (`style-3`, `src/lib/page-layout.json`), which does not print it (the captured page carries no stamp of it for this entry), so no page draws this field of this entry and it has no limit"
+    },
+    {
+      "slot": "features_intro.about-stats.items[*].apply_time",
+      "nonVisual": true,
+      "from": "`items.apply_time` of a row is read by features/Style7.astro; `about-stats` is drawn by features/Style3.astro (`style-3`, `src/lib/page-layout.json`), which does not print it (the captured page carries no stamp of it for this entry), so no page draws this field of this entry and it has no limit"
+    },
+    {
+      "slot": "features_intro.about-stats.items[*].btn_title",
+      "nonVisual": true,
+      "from": "`items.btn_title` of a row is read by Pricing.astro, features/Style7.astro; `about-stats` is drawn by features/Style3.astro (`style-3`, `src/lib/page-layout.json`), which does not print it (the captured page carries no stamp of it for this entry), so no page draws this field of this entry and it has no limit"
+    },
+    {
+      "slot": "features_intro.about-stats.items[*].btn_type",
+      "nonVisual": true,
+      "from": "`items.btn_type` of a row is a choice that picks a style (a CSS modifier class or a column count) in Accordion.astro, Cta.astro, Hero.astro, Pricing.astro, features/Style1.astro, features/Style7.astro and prints no words: no box holds it, so it has no limit"
+    },
+    {
+      "slot": "features_intro.career-positions.items[*].highlight",
+      "nonVisual": true,
+      "from": "`items.highlight` of a row is a choice that picks a style (a CSS modifier class or a column count) in features/Style2.astro and prints no words: no box holds it, so it has no limit"
+    },
+    {
+      "slot": "features_intro.career-positions.items[*].description",
+      "nonVisual": true,
+      "from": "`items.description` of a row is read by features/Style2.astro, features/Style3.astro, features/Style4.astro, features/Style6.astro; `career-positions` is drawn by features/Style7.astro (`style-7`, `src/lib/page-layout.json`), which does not print it (the captured page carries no stamp of it for this entry), so no page draws this field of this entry and it has no limit"
+    },
+    {
+      "slot": "features_intro.career-positions.items[*].stt_color",
+      "nonVisual": true,
+      "from": "`items.stt_color` of a row is a choice that picks a style (a CSS modifier class or a column count) in features/Style3.astro and prints no words: no box holds it, so it has no limit"
+    },
+    {
+      "slot": "features_intro.career-positions.items[*].number",
+      "nonVisual": true,
+      "from": "`items.number` of a row is read by features/Style3.astro; `career-positions` is drawn by features/Style7.astro (`style-7`, `src/lib/page-layout.json`), which does not print it (the captured page carries no stamp of it for this entry), so no page draws this field of this entry and it has no limit"
+    },
+    {
+      "slot": "features_intro.career-positions.items[*].background_type",
+      "nonVisual": true,
+      "from": "`items.background_type` of a row is a choice that picks a style (a CSS modifier class or a column count) in features/Style4.astro and prints no words: no box holds it, so it has no limit"
+    },
+    {
+      "slot": "features_intro.career-positions.items[*].columns",
+      "nonVisual": true,
+      "from": "`items.columns` of a row is a choice that picks a style (a CSS modifier class or a column count) in Teams.astro, features/Style1.astro, features/Style2.astro, features/Style3.astro, features/Style4.astro, features/Style6.astro and prints no words: no box holds it, so it has no limit"
+    },
+    {
+      "slot": "features_intro.career-positions.items[*].dot_color",
+      "nonVisual": true,
+      "from": "`items.dot_color` of a row is a choice that picks a style (a CSS modifier class or a column count) in features/Style6.astro and prints no words: no box holds it, so it has no limit"
+    },
+    {
+      "slot": "features_intro.career-positions.items[*].sub_title",
+      "nonVisual": true,
+      "from": "`items.sub_title` of a row is read by features/Style6.astro; `career-positions` is drawn by features/Style7.astro (`style-7`, `src/lib/page-layout.json`), which does not print it (the captured page carries no stamp of it for this entry), so no page draws this field of this entry and it has no limit"
+    },
+    {
+      "slot": "features_intro.career-positions.items[*].list_features",
+      "nonVisual": true,
+      "from": "`items.list_features` of a row is read by features/Style6.astro; `career-positions` is drawn by features/Style7.astro (`style-7`, `src/lib/page-layout.json`), which does not print it (the captured page carries no stamp of it for this entry), so no page draws this field of this entry and it has no limit"
+    },
+    {
+      "slot": "features_intro.career-positions.items[*].btn_type",
+      "nonVisual": true,
+      "from": "`items.btn_type` of a row is a choice that picks a style (a CSS modifier class or a column count) in Accordion.astro, Cta.astro, Hero.astro, Pricing.astro, features/Style1.astro, features/Style7.astro and prints no words: no box holds it, so it has no limit"
+    },
+    {
+      "slot": "features_intro.services-cards.items[*].desc",
+      "nonVisual": true,
+      "from": "`items.desc` of a row is read by Hero.astro, Pricing.astro, features/Style1.astro, features/Style7.astro; `services-cards` is drawn by features/Style2.astro (`style-2`, `src/lib/page-layout.json`), which does not print it (the captured page carries no stamp of it for this entry), so no page draws this field of this entry and it has no limit"
+    },
+    {
+      "slot": "features_intro.services-cards.items[*].highlight",
+      "nonVisual": true,
+      "from": "`items.highlight` of a row is a choice that picks a style (a CSS modifier class or a column count) in features/Style2.astro and prints no words: no box holds it, so it has no limit"
+    },
+    {
+      "slot": "features_intro.services-cards.items[*].stt_color",
+      "nonVisual": true,
+      "from": "`items.stt_color` of a row is a choice that picks a style (a CSS modifier class or a column count) in features/Style3.astro and prints no words: no box holds it, so it has no limit"
+    },
+    {
+      "slot": "features_intro.services-cards.items[*].number",
+      "nonVisual": true,
+      "from": "`items.number` of a row is read by features/Style3.astro; `services-cards` is drawn by features/Style2.astro (`style-2`, `src/lib/page-layout.json`), which does not print it (the captured page carries no stamp of it for this entry), so no page draws this field of this entry and it has no limit"
+    },
+    {
+      "slot": "features_intro.services-cards.items[*].background_type",
+      "nonVisual": true,
+      "from": "`items.background_type` of a row is a choice that picks a style (a CSS modifier class or a column count) in features/Style4.astro and prints no words: no box holds it, so it has no limit"
+    },
+    {
+      "slot": "features_intro.services-cards.items[*].columns",
+      "nonVisual": true,
+      "from": "`items.columns` of a row is a choice that picks a style (a CSS modifier class or a column count) in Teams.astro, features/Style1.astro, features/Style2.astro, features/Style3.astro, features/Style4.astro, features/Style6.astro and prints no words: no box holds it, so it has no limit"
+    },
+    {
+      "slot": "features_intro.services-cards.items[*].dot_color",
+      "nonVisual": true,
+      "from": "`items.dot_color` of a row is a choice that picks a style (a CSS modifier class or a column count) in features/Style6.astro and prints no words: no box holds it, so it has no limit"
+    },
+    {
+      "slot": "features_intro.services-cards.items[*].sub_title",
+      "nonVisual": true,
+      "from": "`items.sub_title` of a row is read by features/Style6.astro; `services-cards` is drawn by features/Style2.astro (`style-2`, `src/lib/page-layout.json`), which does not print it (the captured page carries no stamp of it for this entry), so no page draws this field of this entry and it has no limit"
+    },
+    {
+      "slot": "features_intro.services-cards.items[*].list_features",
+      "nonVisual": true,
+      "from": "`items.list_features` of a row is read by features/Style6.astro; `services-cards` is drawn by features/Style2.astro (`style-2`, `src/lib/page-layout.json`), which does not print it (the captured page carries no stamp of it for this entry), so no page draws this field of this entry and it has no limit"
+    },
+    {
+      "slot": "features_intro.services-cards.items[*].full_desc",
+      "nonVisual": true,
+      "from": "`items.full_desc` of a row is read by features/Style7.astro; `services-cards` is drawn by features/Style2.astro (`style-2`, `src/lib/page-layout.json`), which does not print it (the captured page carries no stamp of it for this entry), so no page draws this field of this entry and it has no limit"
+    },
+    {
+      "slot": "features_intro.services-cards.items[*].apply_position",
+      "nonVisual": true,
+      "from": "`items.apply_position` of a row is read by features/Style7.astro; `services-cards` is drawn by features/Style2.astro (`style-2`, `src/lib/page-layout.json`), which does not print it (the captured page carries no stamp of it for this entry), so no page draws this field of this entry and it has no limit"
+    },
+    {
+      "slot": "features_intro.services-cards.items[*].apply_time",
+      "nonVisual": true,
+      "from": "`items.apply_time` of a row is read by features/Style7.astro; `services-cards` is drawn by features/Style2.astro (`style-2`, `src/lib/page-layout.json`), which does not print it (the captured page carries no stamp of it for this entry), so no page draws this field of this entry and it has no limit"
+    },
+    {
+      "slot": "features_intro.services-cards.items[*].btn_title",
+      "nonVisual": true,
+      "from": "`items.btn_title` of a row is read by Pricing.astro, features/Style7.astro; `services-cards` is drawn by features/Style2.astro (`style-2`, `src/lib/page-layout.json`), which does not print it (the captured page carries no stamp of it for this entry), so no page draws this field of this entry and it has no limit"
+    },
+    {
+      "slot": "features_intro.services-cards.items[*].btn_type",
+      "nonVisual": true,
+      "from": "`items.btn_type` of a row is a choice that picks a style (a CSS modifier class or a column count) in Accordion.astro, Cta.astro, Hero.astro, Pricing.astro, features/Style1.astro, features/Style7.astro and prints no words: no box holds it, so it has no limit"
+    },
+    {
+      "slot": "features_intro.services-intro.items[*].highlight",
+      "nonVisual": true,
+      "from": "`items.highlight` of a row is a choice that picks a style (a CSS modifier class or a column count) in features/Style2.astro and prints no words: no box holds it, so it has no limit"
+    },
+    {
+      "slot": "features_intro.services-intro.items[*].description",
+      "nonVisual": true,
+      "from": "`items.description` of a row is read by features/Style2.astro, features/Style3.astro, features/Style4.astro, features/Style6.astro; `services-intro` is drawn by features/Style1.astro (`style-1`, `src/lib/page-layout.json`), which does not print it (the captured page carries no stamp of it for this entry), so no page draws this field of this entry and it has no limit"
+    },
+    {
+      "slot": "features_intro.services-intro.items[*].stt_color",
+      "nonVisual": true,
+      "from": "`items.stt_color` of a row is a choice that picks a style (a CSS modifier class or a column count) in features/Style3.astro and prints no words: no box holds it, so it has no limit"
+    },
+    {
+      "slot": "features_intro.services-intro.items[*].number",
+      "nonVisual": true,
+      "from": "`items.number` of a row is read by features/Style3.astro; `services-intro` is drawn by features/Style1.astro (`style-1`, `src/lib/page-layout.json`), which does not print it (the captured page carries no stamp of it for this entry), so no page draws this field of this entry and it has no limit"
+    },
+    {
+      "slot": "features_intro.services-intro.items[*].background_type",
+      "nonVisual": true,
+      "from": "`items.background_type` of a row is a choice that picks a style (a CSS modifier class or a column count) in features/Style4.astro and prints no words: no box holds it, so it has no limit"
+    },
+    {
+      "slot": "features_intro.services-intro.items[*].columns",
+      "nonVisual": true,
+      "from": "`items.columns` of a row is a choice that picks a style (a CSS modifier class or a column count) in Teams.astro, features/Style1.astro, features/Style2.astro, features/Style3.astro, features/Style4.astro, features/Style6.astro and prints no words: no box holds it, so it has no limit"
+    },
+    {
+      "slot": "features_intro.services-intro.items[*].dot_color",
+      "nonVisual": true,
+      "from": "`items.dot_color` of a row is a choice that picks a style (a CSS modifier class or a column count) in features/Style6.astro and prints no words: no box holds it, so it has no limit"
+    },
+    {
+      "slot": "features_intro.services-intro.items[*].sub_title",
+      "nonVisual": true,
+      "from": "`items.sub_title` of a row is read by features/Style6.astro; `services-intro` is drawn by features/Style1.astro (`style-1`, `src/lib/page-layout.json`), which does not print it (the captured page carries no stamp of it for this entry), so no page draws this field of this entry and it has no limit"
+    },
+    {
+      "slot": "features_intro.services-intro.items[*].list_features",
+      "nonVisual": true,
+      "from": "`items.list_features` of a row is read by features/Style6.astro; `services-intro` is drawn by features/Style1.astro (`style-1`, `src/lib/page-layout.json`), which does not print it (the captured page carries no stamp of it for this entry), so no page draws this field of this entry and it has no limit"
+    },
+    {
+      "slot": "features_intro.services-intro.items[*].full_desc",
+      "nonVisual": true,
+      "from": "`items.full_desc` of a row is read by features/Style7.astro; `services-intro` is drawn by features/Style1.astro (`style-1`, `src/lib/page-layout.json`), which does not print it (the captured page carries no stamp of it for this entry), so no page draws this field of this entry and it has no limit"
+    },
+    {
+      "slot": "features_intro.services-intro.items[*].apply_position",
+      "nonVisual": true,
+      "from": "`items.apply_position` of a row is read by features/Style7.astro; `services-intro` is drawn by features/Style1.astro (`style-1`, `src/lib/page-layout.json`), which does not print it (the captured page carries no stamp of it for this entry), so no page draws this field of this entry and it has no limit"
+    },
+    {
+      "slot": "features_intro.services-intro.items[*].apply_time",
+      "nonVisual": true,
+      "from": "`items.apply_time` of a row is read by features/Style7.astro; `services-intro` is drawn by features/Style1.astro (`style-1`, `src/lib/page-layout.json`), which does not print it (the captured page carries no stamp of it for this entry), so no page draws this field of this entry and it has no limit"
+    },
+    {
+      "slot": "features_intro.services-intro.items[*].btn_title",
+      "nonVisual": true,
+      "from": "`items.btn_title` of a row is read by Pricing.astro, features/Style7.astro; `services-intro` is drawn by features/Style1.astro (`style-1`, `src/lib/page-layout.json`), which does not print it (the captured page carries no stamp of it for this entry), so no page draws this field of this entry and it has no limit"
+    },
+    {
+      "slot": "features_intro.services-intro.items[*].btn_type",
+      "nonVisual": true,
+      "from": "`items.btn_type` of a row is a choice that picks a style (a CSS modifier class or a column count) in Accordion.astro, Cta.astro, Hero.astro, Pricing.astro, features/Style1.astro, features/Style7.astro and prints no words: no box holds it, so it has no limit"
+    },
+    {
+      "slot": "features_intro.home-intro-1.items[*].title",
+      "from": "the row title is an h4 of the style-1 text rows (Style1.astro, `items.title`); the box of the same field in the sibling style-1 sections: 59 characters at 390 px in home-intro-2 and services-intro, 27 in home-intro-3 (the box depends on the section's columns); this entry shows no row title in the demo, so the smallest sibling number applies; measured on a clean install of this theme (Playwright, Chromium, the running site) with every pane or panel shown",
+      "maxCharacters": 27
+    },
+    {
+      "slot": "features_intro.about-intro-2.items[*].title",
+      "from": "the row title is an h4 of the style-1 text rows (Style1.astro, `items.title`); the box of the same field in the sibling style-1 sections: 59 characters at 390 px in home-intro-2 and services-intro, 27 in home-intro-3 (the box depends on the section's columns); this entry shows no row title in the demo, so the smallest sibling number applies; measured on a clean install of this theme (Playwright, Chromium, the running site) with every pane or panel shown",
+      "maxCharacters": 27
+    },
+    {
+      "slot": "clients.clients.items[*].title",
+      "from": "the title of a client logo is the image's `alt` and the link's `title` tooltip (Clients.astro) and prints no words in a box (a sr-only link, an icon or glyph control, a landmark): no page draws it, so it has no limit",
+      "nonVisual": true
+    },
+    {
+      "slot": "features_intro.career-positions.items[*].full_desc",
+      "from": "the open text of a position grows the accordion panel downwards (Style7.astro, `items.full_desc`), so no box caps it; the limit counts the field's HTML (tags included) and is the longest demo text (1020 characters, all five positions) plus a margin of three; measured on a clean install of this theme (Playwright, Chromium, the running site) with every pane or panel shown",
+      "maxCharacters": 1023
+    },
+    {
+      "slot": "features_intro.career-positions.items[*].btn_title",
+      "from": "the apply button of a position grows with its words (Style7.astro, `items.btn_title`): a second row appears at 36 characters at 390 px (112 at 1440 px), filled with running Latin text until the button gains a row beyond today's; measured on a clean install of this theme (Playwright, Chromium, the running site) with every pane or panel shown",
+      "maxCharacters": 36
+    },
+    {
+      "slot": "chrome.chrome.prev_label",
+      "from": "the step word of the previous-article button (PostNav.astro, `.nv-pn-btn`): the two buttons share one box and one class; measured on the next button, whose second row appears at 33 characters at 390 px (108 at 1440 px), filled with running Latin text until the button gains a row beyond today's; measured on a clean install of this theme (Playwright, Chromium, the running site) with every pane or panel shown",
+      "maxCharacters": 33
+    },
+    {
+      "slot": "chrome.chrome.next_label",
+      "from": "the step word of the next-article button (PostNav.astro, `.nv-pn-btn`): a second row appears at 33 characters at 390 px (108 at 1440 px), filled with running Latin text until the button gains a row beyond today's; measured on a clean install of this theme (Playwright, Chromium, the running site) with every pane or panel shown",
+      "maxCharacters": 33
+    },
+    {
+      "slot": "chrome.chrome.show_less_label",
+      "from": "the closing word of an opened position (Style7.astro, `.nv-show-less`): one row of text; filled with running Latin text until the row breaks: 36 characters at 390 px and 29 at 1440 px (the smaller applies); measured on a clean install of this theme (Playwright, Chromium, the running site) with every pane or panel shown",
+      "maxCharacters": 29
+    },
+    {
+      "slot": "chrome.chrome.page_counter_label",
+      "from": "the counter under the blog pager is one row in a fixed-height pill (Pager.astro, `.nv-counter`): 39 characters of printed text at 390 px and 169 at 1440 px, filled with running Latin text until the pill's text overflows its box; the label also holds the `{current}` and `{total}` words (16 characters that print one or two digits each), so with up to two digits each the field takes 39 - 4 + 16 = 51; measured on a clean install of this theme (Playwright, Chromium, the running site) with every pane or panel shown",
+      "maxCharacters": 51
+    },
+    {
+      "slot": "contact.contact-layout.title",
+      "from": "the title of the contact page is its h1 (`.nv-contact-h1`): 25 characters at 390 px (68 at 1440 px), filled with running Latin text until the heading gains a row beyond today's; measured on a clean install of this theme (Playwright, Chromium, the running site) with every pane or panel shown",
+      "maxCharacters": 25
+    },
+    {
+      "slot": "posts.brochure-flyer-design.project_client",
+      "from": "the client line of the project facts list (one row); this project shows none, its sibling projects hold 58 characters at 1440 px and 41 at 390 px in the same box (measured by the audit), so that number applies",
+      "maxCharacters": 41
+    },
+    {
+      "slot": "posts.brochure-flyer-design.project_services",
+      "from": "the services line of the project facts list (one row); this project shows none, its sibling projects hold 48 characters at 1440 px and 38 at 390 px in the same box (measured by the audit), so that number applies",
+      "maxCharacters": 38
+    },
+    {
+      "slot": "posts.brochure-flyer-design.project_date",
+      "from": "the date line of the project facts list (one row); this project shows none, its sibling projects hold 58 characters at 1440 px and 38 at 390 px in the same box (measured by the audit), so that number applies",
+      "maxCharacters": 38
+    },
+    {
+      "slot": "posts.brochure-flyer-design.project_client_name",
+      "from": "the client name of the project facts list (one row); this project shows none, its sibling projects hold 30 characters at 1440 px and 17 at 390 px in the same box (measured by the audit), so that number applies (the smallest of the sibling projects: 17 to 28 at 390 px)",
+      "maxCharacters": 17
+    },
+    {
+      "slot": "pages.services.title",
+      "nonVisual": true,
+      "from": "the title of the Services page is its visually hidden h1 (`sr-only`, `src/views/Page.astro`) and the document `<title>`: the page draws its words as the section titles of its blocks instead, so no box holds it and it has no limit"
+    }
+  ]
+}
