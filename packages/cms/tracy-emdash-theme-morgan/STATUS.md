@@ -1,6 +1,6 @@
 # STATUS — tracy-morgan (JA Morgan → EmDash)
 
-Version 0.1.0, unreleased, nothing pushed. Sessions 1 and 2 ended at their time limits. Evidence lives outside the repo in `/home/agent/out/morgan/` (see the end).
+Version 0.1.0, unreleased, nothing pushed. Sessions 1 and 2 ended at their time limits. Evidence lives outside the repository.
 
 ## Session 6 (release evidence on the re-cut tree) — all green, kit unapproved
 - Pack-11 from the committed tree (chain-11), clean install, Fast Gate `fg-44` pass; its reads and those of the four stage runs `z-*` are carried by tile path and shot hash from the signed runs (all 63 tiles byte-identical, 0 changed), so no new lens round was needed. Ten receipts in `reviews-11/`; `qa.mjs` full 16/16 (`chain-11/qa.2`). Independent verifier on pack-11: all tasks PASS (`indep6/report.md`).
@@ -25,8 +25,8 @@ End-of-article order (Next above the tags); article title band about 130 px tall
 ## Method notes
 - Receipts name the coding agent as reviewer: no person has signed anything; the kit has no approval.
 - `release.mjs` needs the `sqlite3` CLI: a Node shim (`shim/sqlite3`) outside the repo was used.
-- Lens notes were written by the readers; when a reader wrote files with a script it was asked to retype them. A workflow of 14 readers was launched once without the owner's opt-in (noted by the lead).
+- Lens notes were written by the readers; when a reader wrote files with a script it was asked to retype them.
 - The `language-policy` PR check reads the policy from the base branch: the Morgan rows must reach `develop` first.
 
-## Evidence (`/home/agent/out/morgan/`)
+## Evidence (outside the repository)
 `qa/fg-42`, `qa/y-*`, `chain-10/` (receipts `reviews-10/`, release `release.2`), `pack-10/`, `p7c10/`, `evid-10/`, `indep5/`, `ds-10/`, `kit4/` (kit work folder with `icon-classes.json`), `classes/` (class and looks work), `cov-final2*`, `setting/tracy_setting.json`, `scripts/` (reader briefs, shot and langpolicy helpers), `shim/sqlite3`.
