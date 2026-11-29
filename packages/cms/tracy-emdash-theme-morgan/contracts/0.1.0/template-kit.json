@@ -35246,7 +35246,11 @@
       "reason": "EmDash pages have no menu item entity: whether a page is in the main menu is read from the menu the pages print"
     }
   ],
-  "approval": null,
+  "approval": {
+    "by": "hano-xbt",
+    "at": "2026-11-29T12:07:44.413Z",
+    "imagesSha256": "0ac8143fa22cac27bb1e51762de08345abad0f2b50534387a91b5a440ab91f02"
+  },
   "site": {
     "logoSpots": [],
     "favicon": {
