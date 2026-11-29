@@ -33541,7 +33541,7 @@
     },
     {
       "path": "packages/cms/tracy-emdash-theme-morgan/src/lib/font-subsets.mjs",
-      "sha256": "a51ddf73bcc847577bdd2a2203e3a287c95fde509e962a6510db967f28094c84",
+      "sha256": "1d15c0fae784c72824af2c20b710098421fe18523db8fa3455c2c2259d378597",
       "count": 1,
       "reason": "Demo or localized text of the JA Morgan template carried verbatim from its source design or kit (accented letters, other languages): localized product data, not contributor prose."
     },
@@ -39289,12 +39289,6 @@
     },
     {
       "path": "packages/cms/tracy-emdash-theme-morgan/tests/personalize-labels-echoed.test.mjs",
-      "sha256": "3f667532be1a782e0b537fd102d2aa269e27db519c73915398fc86ac99c06f48",
-      "count": 1,
-      "reason": "Fixture or doc line of the template kit (tools, tests, contract, ingest) in another language or with accented letters, copied verbatim from the shared kit: test data, not contributor prose."
-    },
-    {
-      "path": "packages/cms/tracy-emdash-theme-morgan/tests/personalize-labels-echoed.test.mjs",
       "sha256": "71c8b02f346bafb686858f6b36fa706f19eca265a3f00a15a2bdf9d9a054574c",
       "count": 1,
       "reason": "Fixture or doc line of the template kit (tools, tests, contract, ingest) in another language or with accented letters, copied verbatim from the shared kit: test data, not contributor prose."
@@ -39715,13 +39709,13 @@
     },
     {
       "path": "packages/cms/tracy-emdash-theme-morgan/tools/personalize.mjs",
-      "sha256": "ce07d15675270eb56877ebdfca032703ae6debaaad44e28e275ed32a39d999c5",
+      "sha256": "96487184504cecd995561ee8a7a3c91232c36e5c2d3b9c42e8ee010971cf8728",
       "count": 1,
       "reason": "Fixture or doc line of the template kit (tools, tests, contract, ingest) in another language or with accented letters, copied verbatim from the shared kit: test data, not contributor prose."
     },
     {
       "path": "packages/cms/tracy-emdash-theme-morgan/tools/personalize.mjs",
-      "sha256": "e0fdf615f18b88e63f899bf434c03fc4116ce41b2a0f20ea2cea6a3cb33e8aa7",
+      "sha256": "f8815a15a1d5dca378eba9f603085c586a2b656e08c75b9140da15977d124239",
       "count": 1,
       "reason": "Fixture or doc line of the template kit (tools, tests, contract, ingest) in another language or with accented letters, copied verbatim from the shared kit: test data, not contributor prose."
     },
@@ -39733,13 +39727,13 @@
     },
     {
       "path": "packages/cms/tracy-emdash-theme-morgan/tools/personalize.mjs",
-      "sha256": "702b92b56abd56069657e4187d16852515b76cf47fd449179e4c4fb867c6697f",
+      "sha256": "a23c7396e277c6dc91b4672a9c5e22e8e6518a6cfa06805d6d46c116e7463969",
       "count": 1,
       "reason": "Fixture or doc line of the template kit (tools, tests, contract, ingest) in another language or with accented letters, copied verbatim from the shared kit: test data, not contributor prose."
     },
     {
       "path": "packages/cms/tracy-emdash-theme-morgan/tools/personalize.mjs",
-      "sha256": "aca7fd448a1e1ec0e1fa03587edd83646d24850a6808d4ed9364a5f239f418b2",
+      "sha256": "32f3cbe5e3830184c2760d2b2abd24e09be1ebbace5b8ec24666b3e7ed1d7b31",
       "count": 1,
       "reason": "Fixture or doc line of the template kit (tools, tests, contract, ingest) in another language or with accented letters, copied verbatim from the shared kit: test data, not contributor prose."
     },
@@ -39751,7 +39745,7 @@
     },
     {
       "path": "packages/cms/tracy-emdash-theme-morgan/tools/personalize.mjs",
-      "sha256": "6aebb19361abaed54d3e28d9ef415d9f7636caa39ded2bd8ec771c371bb87045",
+      "sha256": "6e07bd2e26379349ac81da4d7da84d53c6c0979e5168a08a30f06657b03de456",
       "count": 1,
       "reason": "Fixture or doc line of the template kit (tools, tests, contract, ingest) in another language or with accented letters, copied verbatim from the shared kit: test data, not contributor prose."
     },
