@@ -2,7 +2,10 @@
 
 Version 0.1.0, unreleased, nothing pushed. Sessions 1 and 2 ended at their time limits. Evidence lives outside the repository.
 
-## Session 6 (release evidence on the re-cut tree) — all green, kit unapproved
+## Session 7 (kit approved; release evidence redone after comment-only edits)
+- The kit is approved (approval in `contracts/0.1.0/template-kit.json`). Comments quoting non-English words were put in backticks for the language gate, which changed the shipped pack, so the evidence was redone on that pack: Fast Gate pass, receipts, `qa.mjs` 16/16, release re-cut with settings and roles files, coverage, design-system measurement, readiness 0 FAIL, pre-check CLEAR. What follows is the session before, kept for the record.
+
+## Session 6 (release evidence on the re-cut tree)
 - Pack-11 from the committed tree (chain-11), clean install, Fast Gate `fg-44` pass; its reads and those of the four stage runs `z-*` are carried by tile path and shot hash from the signed runs (all 63 tiles byte-identical, 0 changed), so no new lens round was needed. Ten receipts in `reviews-11/`; `qa.mjs` full 16/16 (`chain-11/qa.2`). Independent verifier on pack-11: all tasks PASS (`indep6/report.md`).
 - Release `chain-11/release.2` (tag `tracy-morgan/emdash-0.x`, cut from a fresh clean install `chain20-site`) with `tracy_setting.json` and `design-system-roles.json` (unresolved 0). Content coverage measured last on a clean install of the released zip: 0 unaccepted holes. Design system re-measured there (flow 64/64, preview light and dark); readiness 46 PASS, 0 FAIL; `road-precheck --stage release`: CLEAR.
 - Left: the owner approves the kit; then the PR and the publish step.
