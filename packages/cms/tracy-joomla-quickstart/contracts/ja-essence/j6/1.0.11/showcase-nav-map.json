@@ -2,10 +2,10 @@
   "schemaVersion": "tracy-quickstart-showcase-nav/joomla/v1",
   "profileVersion": "1.0.0",
   "contract": "ja-essence/j6/1.0.11",
-  "baseHash": "b9eec316ca00820c9a202cbe3445082cbcc689add5fe9a73bb3492171bbe7a06",
+  "baseHash": "85ea038a9d20c61ae54a3fcc6148578d9c58e1845b5c92b391a2d1e4fd73cb76",
   "baseFiles": {
     "manifest.json": "0d3356c9a40644a0e860bd25c670fb4c4f007cb4c8af2be8950ee65e42a857f9",
-    "content-map.json": "0fac1dd8485acba5d565848f83de91b368b960511e8e2ba2e83f80be5d5ae491",
+    "content-map.json": "2b82df9c1f5a2866c41b3a363a720dd2bbf51e210856b1d59335e6dc4f56d5eb",
     "presentation-lock.json": "91b2f2cc7b73eb3b0b71c83f325072edfacc36e37adf5f4fe3d9d04ee80192b9"
   },
   "inputs": {},
