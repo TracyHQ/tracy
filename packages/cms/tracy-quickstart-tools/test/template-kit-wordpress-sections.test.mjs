@@ -153,3 +153,37 @@ test('a page the map does not list (a single post) is read as the three areas, n
   )
   assert.equal(assignedAt(idx, '/')[1].entity, 'block-home-hero')
 })
+
+test('the front page keeps the home route: a page that only has the slug home never takes its place', () => {
+  // JA Diner 1.0.4 (27/11/2026): a front page `front-page` and an empty parent page `home` of the home variants both took
+  // the route `home`, and the kit tied `/` to the empty one, so the front page's pictures were frames no slot holds.
+  const map = {
+    entities: [
+      { key: 'page-front-page', kind: 'page', identity: { postType: 'page', slug: 'front-page' } },
+      { key: 'page-home', kind: 'page', identity: { postType: 'page', slug: 'home' } },
+      { key: 'page-home-red', kind: 'page', identity: { postType: 'page', slug: 'home-red' } }
+    ],
+    slots: []
+  }
+  const inventory = {
+    options: { page_on_front: 63 },
+    posts: [
+      { id: 63, type: 'page', status: 'publish', slug: 'front-page', parent: 0 },
+      { id: 74, type: 'page', status: 'publish', slug: 'home', parent: 0 },
+      { id: 85, type: 'page', status: 'publish', slug: 'home-red', parent: 74 }
+    ]
+  }
+  const out = withWordPressPages(map, inventory)
+  assert.deepEqual(
+    out.pages.map((p) => [p.route, p.entity]),
+    [
+      ['home', 'page-front-page'],
+      ['home/home-red', 'page-home-red']
+    ]
+  )
+  assert.equal(indexMap(out).pageByPath.get('/').entity, 'page-front-page')
+  assert.ok(
+    out.sectionGaps.some((g) => /page home \(post 74\) is at \/home/.test(g.reason)),
+    JSON.stringify(out.sectionGaps)
+  )
+})
