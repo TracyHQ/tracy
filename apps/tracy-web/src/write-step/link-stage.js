@@ -9,7 +9,7 @@ import { iconsOf } from './kit-slot-routes.js'
 import { foreignItemLinks } from './item-page-links.js'
 import { audioDecisionProblem, isAudioSlot } from 'website-opportunities/domain/audio-source.mjs'
 import { keptBlocks } from './owner-table.js'
-import { audioBindingMatches, linkDoors, slashless } from './link-doors.js'
+import { audioBindingMatches, linkDoors, slashless, withSoleAnchorAt } from './link-doors.js'
 import { failed, lineOrder, lineResult } from './link-lines.js'
 import { NO_LAST } from './no-last-report.js'
 import { articleOfPage, linkTarget } from './link-targets.js'
@@ -402,6 +402,36 @@ export async function prepareLinks({
           }
         )
       else values.set(key, order.url)
+    }
+  // A link that is its label's one anchor: the words the label is sent (a file's, else what the site holds) with the plan's
+  // address in their anchor.
+  for (const order of orders.values())
+    if (order.via === 'anchor') {
+      const { key } = order
+      const words = withSoleAnchorAt(
+        typeof taken[key] === 'string' ? taken[key] : onSite.get(key)?.current,
+        order.url
+      )
+      if (words === null)
+        Object.assign(
+          order,
+          failed(`${key} is no longer one link around its words, so its address cannot move`, { key }),
+          {
+            via: null
+          }
+        )
+      else if (values.has(key) && values.get(key) !== words)
+        Object.assign(
+          order,
+          failed(`${key} is already sent elsewhere by another link of the plan`, { key }),
+          {
+            via: null
+          }
+        )
+      else {
+        order.value = words
+        values.set(key, words)
+      }
     }
   settleShared(orders, values)
   for (const order of audioOrders) {

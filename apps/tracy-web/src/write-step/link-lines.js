@@ -43,6 +43,7 @@ export function lineOrder(
     }
   if (target.kind === 'failed') return failed(target.reason)
   if (door.via === 'from-words') return fromWords(link)
+  if (door.via === 'anchor') return { via: 'anchor', key: door.key, url: target.url }
   if (door.via === 'slot' || door.via === 'shared') {
     const keys = door.keys.filter((key) => !hiddenKeys.has(key) && !goneKeys.has(key))
     if (!keys.length) {
@@ -79,13 +80,21 @@ function alreadyOpens(link, target) {
   return alive(target)
 }
 
-const alive = (target) => ({
-  status: 'written',
-  key: null,
-  reason: `it already opens ${target.page.id}, so there is nothing to write; read: the page is still published`,
-  ordered: target.aliveOrdered ?? '1',
-  readFrom: target.alive
-})
+const alive = (target) =>
+  target.alive
+    ? {
+        status: 'written',
+        key: null,
+        reason: `it already opens ${target.page.id}, so there is nothing to write; read: the page is still published`,
+        ordered: target.aliveOrdered ?? '1',
+        readFrom: target.alive
+      }
+    : // A site's front page has no row to read: it is there while the site is.
+      {
+        status: 'skipped',
+        key: null,
+        reason: `it already opens ${target.page.id}, the site's front page, so there is nothing to write`
+      }
 
 /**
  * A kept link no door holds is refused, never skipped (ADR 0044, decision 21): the template prints it with the demo's address, and
@@ -148,6 +157,13 @@ export function lineResult(order, done) {
       ordered: order.url,
       ...(alsoKeys.length ? { alsoKeys } : {})
     }
+  }
+  if (order.via === 'anchor') {
+    const { key } = order
+    if (refused.has(key))
+      return failed(refusalWords(refused.get(key)), { key, refusal: refused.get(key), ordered: order.value })
+    if (!written.has(key)) return { status: 'skipped', reason: ENDED, key }
+    return { status: 'written', reason: null, key, ordered: order.value }
   }
   if (order.via === 'label') return labelResult(order, hides)
   if (order.via === 'control') return controlResult(order, hides)
