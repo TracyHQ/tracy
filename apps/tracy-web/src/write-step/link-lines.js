@@ -83,7 +83,7 @@ const alive = (target) => ({
   status: 'written',
   key: null,
   reason: `it already opens ${target.page.id}, so there is nothing to write; read: the page is still published`,
-  ordered: '1',
+  ordered: target.aliveOrdered ?? '1',
   readFrom: target.alive
 })
 

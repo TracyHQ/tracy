@@ -21,7 +21,9 @@ function sitePath(url) {
 }
 
 /** The address of a kit page on this site and how to read that it is still there, or the reason there is none. */
-function pageAddress(page, { kit, rows, articles }) {
+function pageAddress(page, { kit, rows, articles, pageAt }) {
+  // A site that serves each page at its own path (EmDash, WordPress): the site door names it (`pageAt`), no menu row.
+  if (pageAt) return pageAt(page) ?? failed(`no published page of the site is at ${page.path} (${page.id})`)
   const [row] = rowsOpening(page, rows, null, kit)
   if (row) {
     const id = Number(row.id)
@@ -82,7 +84,8 @@ function factAddress(channel, fact) {
 /**
  * @param {string} leadsTo
  * @param {{ plan: object, kit: object, facts: Map<string, object>, rows: object[], articles: Map<number, object>,
- *   createdPages?: Map<string, { url?: string, reason?: string }> }} site
+ *   createdPages?: Map<string, { url?: string, reason?: string }>, pageAt?: ((page: object) => object | null) | null }} site
+ *   `pageAt`: on a site that serves each page at its own path, the site door's address of a kit page (site-doors/)
  * @returns {{ kind: string, url?: string, page?: object, row?: number, alive?: object, reason?: string }} `kind` is "failed"
  *   with `reason` when there is no address; `alive` is how to read that a page is still there
  */

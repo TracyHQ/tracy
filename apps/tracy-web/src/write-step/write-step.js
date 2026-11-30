@@ -765,7 +765,8 @@ export async function runWriteStep(input) {
         extras,
         taken: mapping.changes,
         last,
-        createdPages: created.pages
+        createdPages: created.pages,
+        pageAt: siteDoor.pageAt ? siteDoor.pageAt(inspected.reading) : null
       })
     )
     if (links.audioFailures?.length) {
