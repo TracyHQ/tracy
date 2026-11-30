@@ -6,10 +6,10 @@
   },
   "contract": {
     "id": "ja-essence/j6/1.0.11",
-    "contentMapSha256": "0fac1dd8485acba5d565848f83de91b368b960511e8e2ba2e83f80be5d5ae491",
+    "contentMapSha256": "2b82df9c1f5a2866c41b3a363a720dd2bbf51e210856b1d59335e6dc4f56d5eb",
     "presentationLockSha256": "91b2f2cc7b73eb3b0b71c83f325072edfacc36e37adf5f4fe3d9d04ee80192b9"
   },
-  "measuredAt": "2026-11-30T05:21:35.286Z",
+  "measuredAt": "2026-11-30T07:18:34.594Z",
   "viewports": [
     "desktop",
     "phone"
@@ -6294,7 +6294,7 @@
     ]
   },
   "inlineMarkup": {
-    "measuredAt": "2026-11-30T05:21:35.286Z",
+    "measuredAt": "2026-11-30T07:18:34.594Z",
     "dump": {
       "file": "ja-essence-j6-database-1.0.11.sql.gz",
       "sha256": "0cc1f042a81aa846c2f347425acfccbab8b4881ae882b29d3c1a7c7102ba8192"

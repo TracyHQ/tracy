@@ -64530,7 +64530,7 @@
     "tag-4.items": {
       "block": null,
       "page": null,
-      "pagePath": "/index.php/category/category-style-4/health",
+      "pagePath": "/index.php/component/tags/tag/health",
       "rowKind": "items",
       "source": {
         "kind": "tag",
@@ -64541,35 +64541,42 @@
       },
       "min": null,
       "minFrom": "unknown",
-      "max": 3,
+      "max": 1,
       "maxFrom": "demo-count",
-      "shown": ["article-45", "article-46", "article-47"],
+      "shown": ["article-17"],
       "rowSlots": [
         {
-          "field": "image:image_intro",
-          "kind": "image",
-          "type": "image",
-          "role": "editorial.illustration",
+          "field": "title",
+          "kind": "title",
+          "type": "text",
+          "role": "article.title",
           "demoOwned": false,
           "items": [
             {
-              "item": "article-45",
-              "slot": "article-45.16"
-            },
+              "item": "article-17",
+              "slot": "article-17.17",
+              "maxCharacters": 40,
+              "limitFrom": "slot-fit"
+            }
+          ]
+        },
+        {
+          "field": "link",
+          "kind": "link",
+          "target": "item-page",
+          "labels": [],
+          "demoOwned": false,
+          "items": [
             {
-              "item": "article-46",
-              "slot": "article-46.16"
-            },
-            {
-              "item": "article-47",
-              "slot": "article-47.16"
+              "item": "article-17",
+              "path": "/index.php/category/category-style-3/beauty-in-simplicity-exploring-line-art"
             }
           ]
         }
       ],
       "demoOwned": [],
       "observedBy": "body",
-      "observedOn": "/index.php/category/category-style-4/health"
+      "observedOn": "/index.php/component/tags/tag/health"
     },
     "tag-5.items": {
       "block": null,
