@@ -116,3 +116,18 @@ test('a button the plan drops whole is no concern of the guard: its label goes w
   assert.equal(lineOf(report, 'block-4.1').status, 'hidden')
   assert.equal(lineOf(report, 'block-4.link-1'), undefined)
 })
+
+test('a block the plan hides that the site cannot take off whole keeps its button words: the control stays', async () => {
+  // Dev arabian-tea-em10 (30/11/2026): an EmDash part the plan hid leaves only as its emptied words, so its newsletter
+  // button and email field stayed with no words on every page.
+  const kit = buttonKit()
+  const fourth = kit.doc.blocks.find((b) => b.id === 'block-4')
+  fourth.source = { entity: 'part-4' }
+  fourth.links = [{ id: 'block-4.link-1', label: 'OUR PRICES', target: '/about-us', labelId: 'block-4.1' }]
+  const { report, site: door } = await runHide({ kit, site: site(false) })
+  assert.equal(report.status, 'done', JSON.stringify(report.cause))
+  assert.ok(!emptied(door).includes('module-4.1'), 'the button keeps its words')
+  const line = lineOf(report, 'block-4.1')
+  assert.equal(line.status, 'failed', JSON.stringify(line))
+  assert.match(line.reason, /only label of block-4\.link-1/)
+})

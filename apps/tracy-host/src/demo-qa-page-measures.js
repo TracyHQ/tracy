@@ -67,6 +67,15 @@ export function measurePageInPage({ tolerance, stretch, caps }) {
     )
   }
 
+  // A control no visitor can reach: hidden from assistive technology (`aria-hidden`, `inert`), or placed wholly off the page,
+  // as a spam trap is (`left: -9999px`). Dev arabian-tea-em9b (30/11/2026): the Diner newsletter's trap field read as a field
+  // nothing names on every page.
+  const unreachable = (el) => {
+    if (el.closest('[aria-hidden="true"],[inert]')) return true
+    const r = el.getBoundingClientRect()
+    return r.right + scrollX <= 0 || r.bottom + scrollY <= 0
+  }
+
   // A visually hidden element is there for a screen reader: clipped to nothing, so no visitor sees its text run past its box.
   const clippedAway = (el, cs) => {
     const r = el.getBoundingClientRect()
@@ -243,7 +252,7 @@ export function measurePageInPage({ tolerance, stretch, caps }) {
     'a.btn,a.button,button,input[type=submit],input[type=button],[role=button]'
   )) {
     if (controls.length >= caps.controls) break
-    if (!shown(el) || clippedAway(el, getComputedStyle(el))) continue
+    if (!shown(el) || unreachable(el) || clippedAway(el, getComputedStyle(el))) continue
     const text = saidBy(el)
     const drawn = el.querySelector('img,svg,i,[class*="icon"],[class*="toggler"]')
     const href = el.getAttribute('href')
@@ -259,7 +268,7 @@ export function measurePageInPage({ tolerance, stretch, caps }) {
     'input:not([type=hidden],[type=submit],[type=button],[type=checkbox],[type=radio]),textarea,select'
   )) {
     if (fields.length >= caps.fields) break
-    if (!shown(el)) continue
+    if (!shown(el) || unreachable(el)) continue
     const label = Array.from(el.labels ?? []).some((l) => l.innerText?.trim())
     if (label || el.placeholder?.trim() || el.getAttribute('aria-label')?.trim() || el.title?.trim()) continue
     fields.push({ selector: selectorOf(el), name: el.name ?? '' })
