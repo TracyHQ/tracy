@@ -59,7 +59,8 @@ const PAGES = {
   '/clean': `${head}<nav><a href="/fine">Fine</a></nav><p>Short and sound.</p><section style="height:300px">Block</section>
     <img src="/wide.png" style="width:200px;height:50px" alt="">`,
   '/list': `${head}<style>.hero-title span{color:rgb(191,91,61)}</style><nav class="navbar"><ul class="nav"><li class="nav-item"><a class="nav-link" href="/classes"><span itemprop="name"><span class="menu-item-title">Ways to train</span></span></a></li></ul></nav><h1 class="hero-title"><span>NO1</span> Boxing studio</h1><section id="steps"><p>Warm up first.</p><ul id="points"><li>Jog</li><li>Pads and bags</li><li style="display:none">Hidden</li></ul></section>`,
-  '/fine': `${head}<p>Fine</p>`
+  '/fine': `${head}<p>Fine</p>`,
+  '/form': `${head}<form><input type="email" name="email" placeholder="Email"><input type="text" name="_hp" tabindex="-1" aria-hidden="true" style="position:absolute;left:-9999px"><input type="text" name="trap" style="position:absolute;left:-9999px"><input type="text" name="blank"><button type="submit">Join</button><button type="button" aria-hidden="true"></button></form>`
 }
 
 function site() {
@@ -394,6 +395,32 @@ test(
           const list = m.lists.find((list) => list.items.every((it) => it.text.startsWith(prefix)))
           assert.equal(list.items.length, 2, `${prefix} classes do not establish an Owl clone identity`)
         }
+      }
+    } finally {
+      await browser.close()
+      server.close()
+    }
+  }
+)
+
+test(
+  'a spam trap off the page or hidden from assistive technology is no visitor control; a field nothing names is',
+  opts,
+  async () => {
+    const { server, base } = await site()
+    const browser = await playwright.chromium.launch({
+      headless: true,
+      args: ['--disable-features=MacAppCodeSignClone']
+    })
+    try {
+      const page = await (await browser.newContext()).newPage()
+      const r = await readDemoPage(page, `${base}/form`, '/form', { measurePages: true })
+      for (const m of r.measures) {
+        assert.deepEqual(
+          m.fields.map((f) => f.name),
+          ['blank']
+        )
+        assert.deepEqual(m.controls, [])
       }
     } finally {
       await browser.close()
