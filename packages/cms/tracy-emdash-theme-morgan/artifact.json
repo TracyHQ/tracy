@@ -1,0 +1,90 @@
+{
+	"templateId": "tracy-morgan",
+	"label": "JA Morgan",
+	"version": "0.1.0",
+	"package": {
+		"name": "@tracy/emdash-theme-morgan",
+		"version": "0.1.0"
+	},
+	"demoContent": "JA Morgan",
+	"generatedAt": "2026-11-30T01:02:23.872Z",
+	"cms": {
+		"name": "emdash",
+		"version": "1.1.0"
+	},
+	"runtime": {
+		"node": ">=22.23.4",
+		"astro": "7.4.12",
+		"adapter": "@astrojs/node standalone",
+		"database": "sqlite (data/data.db)",
+		"storage": "local (uploads/)"
+	},
+	"locales": {
+		"default": "en",
+		"all": [
+			"en"
+		],
+		"prefixed": []
+	},
+	"capabilities": [
+		"forms",
+		"smtp",
+		"audit-log",
+		"search",
+		"i18n",
+		"seo",
+		"media"
+	],
+	"plugins": {
+		"@emdash-cms/plugin-audit-log": "0.2.3",
+		"@emdash-cms/plugin-forms": "0.2.9",
+		"emdash-smtp": "0.3.3"
+	},
+	"env": [
+		"EMDASH_ENCRYPTION_KEY",
+		"EMDASH_SITE_URL",
+		"SITE_DATA_DIR",
+		"HOST",
+		"PORT",
+		"TRACY_OWNER_EMAIL",
+		"TRACY_OWNER_NAME"
+	],
+	"entrypoints": {
+		"install": "pnpm install --frozen-lockfile",
+		"build": "pnpm build",
+		"start": "node dist/server/entry.mjs",
+		"dev": "pnpm dev",
+		"bootstrap": "tools/bootstrap-site.sh <origin> <data-dir>",
+		"seed": "node tools/seed-apply.mjs <status|schema|content|media|forms|all>",
+		"backup": "tools/backup.sh",
+		"restore": "tools/restore.sh <archive>",
+		"cleanInstall": "tools/clean-install.sh <dir> <port>",
+		"smtp": "node tools/configure-smtp.mjs"
+	},
+	"seed": {
+		"file": "seed/seed.json",
+		"mediaMap": "seed/media-map.json",
+		"forms": "tools/forms.json",
+		"config": "template.config.json"
+	},
+	"checksums": {
+		"AGENTS.md": "sha256:ecbb2c381904b291ec10ea7aea79ec2361e96d948ebd15a982c0cc64a927b1c7",
+		"docs/architecture.md": "sha256:bf5b35d3f3e34b893e6aab99e7748dc2a53be4f5ae9170efd24b9ce9893447db",
+		"docs/checks-and-recovery.md": "sha256:e31e2f510d758ca1955d57106f2218d33c9187ac13e4ccc24f5887beb72dfc8b",
+		"docs/content-api.md": "sha256:8cbf5a19adfc0e5ebb4b5264ee17395702785446d3e1339bceb0ac137b57b9cd",
+		"docs/content-model.md": "sha256:66d6432cb585decaac52da09a4d55a4f813502c164b17c40cb01b57f19bda169",
+		"docs/content-rules.md": "sha256:abcc6bab20fb84f34f8c1186a95622c6491005a92845cfd6f7c522d2fbf8cf9d",
+		"docs/design-system.md": "sha256:9857b016d93757429556fba09a6428315c689350896af960e7a2bdf9de562a78",
+		"docs/generated/inventory.json": "sha256:ef78ed496f3670439a237cf49d56a1d8623022a7014f8b8a0c7dca56f2033692",
+		"docs/generated/inventory.md": "sha256:50a7def9c1a4f2c4fc9be6c04526bf0257e88b9db166519b3103bcb2f3c30bc5",
+		"docs/install.md": "sha256:702d66fa1c0ca82fc23f7d7c940d029ee3af2fc0713a925bd54f3e30aa6243d2",
+		"docs/languages.md": "sha256:46108a25ebd4d4826848ba520bfb599e1f3f99553b0bbe2d0cd73064da175cb5",
+		"template.config.json": "sha256:cb2502b5a4b456914b753176d59cffd6e93ff73f692ac47234e70d8f75f1886c",
+		"seed/seed.json": "sha256:7a0f5b54cf0fb3cd71e25d4c43a8fea57d282bfb7173193e0248e8ecee6b2d8c",
+		"seed/media-map.json": "sha256:c2d4d4ccd423b5daf1c2a878b5cf382c26cdba577133cfde7926da703826f349",
+		"seed/field-map.json": "sha256:210eb30343ba6fc2179f4b3dd3f622df9d99d00b8cb36a42af8c60295df2bd54",
+		"pnpm-lock.yaml": "sha256:ce62479079dd519b387ed208f80c2182a76ce5a666762649c7cf2e4d85b05e7b",
+		"tools/forms.json": "sha256:60b56fbd7d35b91f90dd38cc469dc3ec9979250ec265b2e20f7435702e360d9c",
+		"seed/media/*": "sha256:68eb7ac4fb2ef7caf56676fb008436d4558bb42e4a35993595067305ede1a651 (93 files)"
+	}
+}

@@ -30,7 +30,8 @@ const PACKAGE = Object.freeze({
   'tracy-diner': 'tracy-emdash-theme-diner',
   'tracy-fresco': 'tracy-emdash-theme-fresco',
   'tracy-nova': 'tracy-emdash-theme-nova',
-  'tracy-essence': 'tracy-emdash-theme-essence'
+  'tracy-essence': 'tracy-emdash-theme-essence',
+  'tracy-morgan': 'tracy-emdash-theme-morgan'
 })
 
 /**

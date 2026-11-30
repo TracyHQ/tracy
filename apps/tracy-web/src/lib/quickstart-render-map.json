@@ -1269,5 +1269,55 @@
       ],
       "en:contact": ["/contact"]
     }
+  },
+  "tracy-morgan": {
+    "revision": 52,
+    "sourceSha256": "b719debc7ca2a85f094c1ded026346c64b247ccb77d017bda3c547761cac803c",
+    "collections": {
+      "en:chrome": [
+        "/",
+        "/about-us",
+        "/services",
+        "/blog",
+        "/contact-us",
+        "/search?q=growth",
+        "/404",
+        "/blog/strong-job-growth-is-back-payrolls-jump-in-june-well-above-expectations",
+        "/blog/student-loan-borrowers-who-say-they-were-defrauded-sue-betsy-devos-for-failing-to-cancel-their-debt"
+      ],
+      "en:footer_links": [
+        "/",
+        "/about-us",
+        "/services",
+        "/blog",
+        "/contact-us",
+        "/search?q=growth",
+        "/blog/strong-job-growth-is-back-payrolls-jump-in-june-well-above-expectations",
+        "/blog/student-loan-borrowers-who-say-they-were-defrauded-sue-betsy-devos-for-failing-to-cancel-their-debt"
+      ],
+      "en:pages": ["/", "/about-us", "/services", "/blog", "/contact-us"],
+      "en:slideshow": ["/"],
+      "en:features_intro": ["/", "/about-us", "/services"],
+      "en:accordion": ["/"],
+      "en:testimonials": ["/", "/services"],
+      "en:teams": ["/", "/about-us"],
+      "en:clients": ["/", "/about-us", "/services"],
+      "en:contact": ["/", "/contact-us"],
+      "en:masthead": [
+        "/about-us",
+        "/services",
+        "/blog",
+        "/search?q=growth",
+        "/404",
+        "/blog/strong-job-growth-is-back-payrolls-jump-in-june-well-above-expectations",
+        "/blog/student-loan-borrowers-who-say-they-were-defrauded-sue-betsy-devos-for-failing-to-cancel-their-debt"
+      ],
+      "en:posts": [
+        "/blog",
+        "/search?q=growth",
+        "/blog/strong-job-growth-is-back-payrolls-jump-in-june-well-above-expectations",
+        "/blog/student-loan-borrowers-who-say-they-were-defrauded-sue-betsy-devos-for-failing-to-cancel-their-debt"
+      ]
+    }
   }
 }

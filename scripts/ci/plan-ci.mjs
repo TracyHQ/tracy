@@ -123,6 +123,11 @@ const EMDASH = [
     group: 'tests emdash-nova',
     args: '--only tests --tests-part standalone:nova',
     own: String.raw`packages/cms/tracy-emdash-theme-nova/`
+  },
+  {
+    group: 'tests emdash-morgan',
+    args: '--only tests --tests-part standalone:morgan',
+    own: String.raw`packages/cms/tracy-emdash-theme-morgan/`
   }
 ]
 
