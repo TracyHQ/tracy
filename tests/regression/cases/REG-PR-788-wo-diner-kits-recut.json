@@ -1,0 +1,37 @@
+{
+  "id": "REG-PR-788-wo-diner-kits-recut",
+  "kind": "fix",
+  "title": "The Diner kits list their front page and masthead pictures as writable frames; menus are read by their labels",
+  "pr": 788,
+  "area": "website-opportunities/template-kit",
+  "cms": ["wp", "em"],
+  "needs": [],
+  "flaky_model": false,
+  "steps": [
+    "S1: In the TCH checkout with dependencies installed, run run.cmd.",
+    "S2: Confirm every test named in run.tests reports ok."
+  ],
+  "expect": [
+    "The kit tool keeps the home route for the WordPress front page, places an unstamped EmDash picture with its entry's part, gives a same-words twin its box, measures a heading closed by a mark, and the write step tags menu label lines with their page."
+  ],
+  "selectors": {},
+  "run": {
+    "cmd": [
+      "node",
+      "--test",
+      "--test-reporter=tap",
+      "--test-concurrency=1",
+      "packages/cms/tracy-quickstart-tools/test/template-kit-wordpress-sections.test.mjs",
+      "packages/cms/tracy-quickstart-tools/test/template-kit-emdash-block-fields.test.mjs",
+      "packages/cms/tracy-quickstart-tools/test/template-kit-slot-limits.test.mjs",
+      "apps/tracy-web/test/write-step-emdash.test.mjs"
+    ],
+    "needs": [],
+    "tests": [
+      "the front page keeps the home route: a page that only has the slug home never takes its place",
+      "a picture the theme paints unstamped goes with the one part that stamps its entry, when the site serves its file",
+      "a slot with no box of its own takes the box of the slot beside it that prints the same words",
+      "an EmDash Diner run writes its words into the entries and empties the hidden slot, through the contract alone"
+    ]
+  }
+}
