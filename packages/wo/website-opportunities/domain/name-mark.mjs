@@ -3,8 +3,9 @@
 // rules (`own-marks.mjs`) and the site label (`builds.js`) both read it.
 
 // A dash or a dot between spaces, a bar, or a colon followed by a space; a hyphen inside a word ("Ca-men") or a time
-// ("10:30") is no separator.
-const SEPARATOR = /\s+[-–—·•]\s+|\s*\|\s*|\s*[:：]\s+/u
+// ("10:30") is no separator. Matched on the name with its whitespace folded to single spaces, so each space is
+// a literal one: no run of spaces for the pattern to try in more than one way.
+const SEPARATOR = / [-–—·•] | ?\| ?| ?[:：] /u
 
 /**
  * `name` split at its first separator into its mark and its tail; null for a name with no tail, or whose either part
