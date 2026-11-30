@@ -102,13 +102,39 @@ function claimsOf(id, mapSlot, textFit) {
 }
 
 /**
+ * A text slot the frame reading found no box for takes the box of a slot of the same block with the same demo words:
+ * the reading finds an element by its words, so two slots one element prints (an EmDash masthead's own title and the
+ * page title it repeats, both stamped on one heading) were measured once. Dev arabian-tea-em11 (30/11/2026): JA Diner
+ * EmDash's four mastheads and two menu buttons had no limit once their stamps listed them. A slot no other slot
+ * stands beside keeps no number, and the self-check names it.
+ */
+function withTwinFits(kit, measured) {
+  const words = (s) =>
+    String(s ?? '')
+      .replace(/\s+/g, ' ')
+      .trim()
+      .toLowerCase()
+  const out = { ...measured }
+  for (const block of kit?.blocks ?? []) {
+    const texts = (block?.slots ?? []).filter((s) => typeof s?.id === 'string' && words(s.sample))
+    for (const s of texts) {
+      if (out[s.id]) continue
+      const twin = texts.find((x) => x.id !== s.id && measured[x.id] && words(x.sample) === words(s.sample))
+      if (twin) out[s.id] = measured[twin.id]
+    }
+  }
+  return out
+}
+
+/**
  * Give every place of every text slot its one limit and source. `mapSlots`: the content map's slots; `textFit`:
  * slot id -> the kit's frame reading. A slot with no number at all keeps none (the self-check names it).
  * @param {object} kit changed in place
  * @param {{mapSlots: object[], textFit?: Record<string, {limit: number, byWidth?: object}>}} o
  */
-export function unifyLimits(kit, { mapSlots, textFit = {} }) {
+export function unifyLimits(kit, { mapSlots, textFit: measured = {} }) {
   const mapOf = new Map(mapSlots.map((s) => [neutralKey(s.key), s]))
+  const textFit = withTwinFits(kit, measured)
   const all = slotPlaces(kit)
   const find = groupsOf(kit)
   const groups = new Map()
