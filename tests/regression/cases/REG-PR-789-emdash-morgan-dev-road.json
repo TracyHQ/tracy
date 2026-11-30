@@ -12,7 +12,7 @@
     "S2: Confirm every test named in run.tests reports ok."
   ],
   "expect": [
-    "The Dockerfile copies patches/ before the install, no .mjs file of the package names a real Google Fonts family, the committed kit reads as approved with its logo spot and accepted sparse-row gaps, and the label rules R5 and R8 are 0 on the committed content map and coverage."
+    "The Dockerfile copies patches/ before the install, no .mjs file of the package names a real Google Fonts family, the committed kit reads as approved with its logo spot and accepted sparse-row gaps, and the label rules R5 and R8 are 0 on the committed content map and coverage, and every hole the committed coverage file keeps carries a reason (the pager words Start and End included), so the Road content-coverage step does not hold."
   ],
   "selectors": {},
   "run": {
@@ -30,7 +30,8 @@
       "the label rules R5 and R8 are 0 on the committed content map and its measured coverage",
       "a team member, a quote author and a case picture play person or quote roles, never a keep on an illustration",
       "no .mjs file of the package names a real Google Fonts family (the customization font reader scans every .mjs)",
-      "the Dockerfile copies patches/ before pnpm install, and every patch the workspace names is there"
+      "the Dockerfile copies patches/ before pnpm install, and every patch the workspace names is there",
+      "the JA Morgan coverage file holds no hole the Road would stop on (every hole kept carries a reason)"
     ]
   }
 }

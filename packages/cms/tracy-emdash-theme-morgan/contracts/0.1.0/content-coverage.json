@@ -85,7 +85,8 @@
       "cause": "words in the template's own source",
       "evidence": "nav > ul > li > a",
       "pages": 4,
-      "firstPage": "/blog"
+      "firstPage": "/blog",
+      "accepted": "Interface wording of the blog pager (its first and last page links, beside Previous and Next), printed from the template's translated interface words; navigation of the list, not demo content a customer rewrites."
     },
     {
       "kind": "text",
@@ -104,7 +105,8 @@
       "cause": "words in the template's own source",
       "evidence": "nav > ul > li > a",
       "pages": 4,
-      "firstPage": "/blog?start=6"
+      "firstPage": "/blog?start=6",
+      "accepted": "Interface wording of the blog pager (its first and last page links, beside Previous and Next), printed from the template's translated interface words; navigation of the list, not demo content a customer rewrites."
     },
     {
       "kind": "link",
