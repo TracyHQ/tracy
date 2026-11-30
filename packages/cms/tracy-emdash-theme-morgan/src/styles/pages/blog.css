@@ -1,0 +1,58 @@
+/* Blog family shared parts: the main body band, the two-column list with its sidebar, the post cards, the meta line, pagination.
+   Measured on the source (Joomla category blog and article) at 1440. Imported by global.css. */
+@layer components {
+	.mg-main-body { padding: 100px 0 100px; }
+	@media (max-width: 991.98px) { .mg-main-body { padding: 48px 0 64px; } }
+	.mg-blog { display: grid; grid-template-columns: minmax(0, 3fr) minmax(0, 1fr); gap: 0; }
+	.mg-blog-main { padding-right: 45px; border-right: 1px solid var(--color-line-soft); }
+	.mg-sidebar { padding-left: 45px; }
+	@media (max-width: 767.98px) { .mg-blog { grid-template-columns: minmax(0, 1fr); } .mg-blog-main { padding-right: 0; border-right: 0; } .mg-sidebar { padding-left: 0; margin-top: 48px; } }
+	@media (max-width: 991.98px) and (min-width: 768px) { .mg-blog { grid-template-columns: minmax(0, 5fr) minmax(0, 3fr); } .mg-blog-main { padding-right: 24px; } .mg-sidebar { padding-left: 24px; } .mg-blog-grid { grid-template-columns: 1fr; } }
+
+	/* the meta line: person glyph and name, calendar glyph and date */
+	.mg-meta { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 14px; font-size: 11px; line-height: 20px; color: var(--color-meta); }
+	.mg-meta > span { display: inline-flex; align-items: center; gap: 4px; }
+	.mg-meta svg { width: 10px; height: 10px; fill: currentColor; }
+
+	/* a post card */
+	.mg-blog-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 30px; }
+	@media (max-width: 767.98px) { .mg-blog-grid { grid-template-columns: 1fr; } }
+	.mg-post { display: flex; flex-direction: column; height: 100%; background: var(--color-card); border: 1px solid var(--color-line-soft); }
+	.mg-post-pic { display: block; overflow: hidden; aspect-ratio: 3 / 2; }
+	.mg-post-pic img { display: block; width: 100%; height: 100%; object-fit: cover; }
+	.mg-post-body { flex: 1; padding: 0 30px 30px; position: relative; }
+	.mg-post-cat { margin: -12px 0 14px; }
+	.mg-post-title { margin: 0 0 25px; font-size: 20px; line-height: 30px; font-weight: 500; letter-spacing: -0.6px; }
+	.mg-post-title a { color: var(--color-heading); }
+	.mg-post-title a:hover, .mg-post-title a:focus-visible { color: var(--color-accent-text-hover); }
+	.mg-post-intro { display: -webkit-box; -webkit-line-clamp: 4; -webkit-box-orient: vertical; overflow: hidden; margin: 0 0 20px; font-size: 14px; line-height: 25px; }
+	.mg-post-body .mg-round { margin-top: 20px; }
+	.mg-post-related .mg-post-body { padding-top: 24px; }
+
+	/* pagination: squares, the current one in the accent, "Page N of M" on the right */
+	@media (max-width: 991.98px) and (min-width: 768px) { .mg-blog-grid { grid-template-columns: 1fr; } }
+	.mg-pagination { display: flex; justify-content: space-between; align-items: center; margin-top: 40px; gap: 16px; flex-wrap: wrap; }
+	.mg-pagination ul { list-style: none; margin: 0; padding: 0; display: flex; gap: 5px; }
+	.mg-pagination li a, .mg-pagination li span { display: inline-block; min-width: 40px; padding: 8px 14px; text-align: center; background: var(--color-card); border: 1px solid var(--color-control-line); color: var(--color-heading); font-size: 14px; line-height: 22px; }
+	.mg-pagination li.is-active span { background: var(--color-accent); border-color: var(--color-accent); color: var(--color-accent-on); }
+	.mg-pagination li a:hover { border-color: var(--color-accent); color: var(--color-accent-text); }
+	.mg-pagination-count { margin: 0; padding: 8px 14px; border: 1px solid var(--color-control-line); font-size: 12px; line-height: 22px; }
+	@media (max-width: 575.98px) { .mg-pagination-count { order: -1; } }
+
+	/* the sidebar blocks */
+	.mg-side-block { margin-bottom: 45px; }
+	.mg-side-title { font-size: 18px; line-height: 26px; font-weight: 500; color: var(--color-accent-text); margin-bottom: 22px; }
+	.mg-side-recent { list-style: none; margin: 0; padding: 0; }
+	@media (max-width: 767.98px) and (min-width: 576px) { .mg-side-recent { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px; } .mg-side-recent li { margin: 0; } }
+	.mg-side-recent li { margin-bottom: 25px; }
+	.mg-side-recent a { display: block; color: var(--color-heading); font-size: 15px; line-height: 23.4px; }
+	.mg-side-recent img { display: block; width: 100%; aspect-ratio: 3 / 2; object-fit: cover; margin-bottom: 10px; }
+	.mg-side-recent a:hover span { color: var(--color-accent-text); }
+	.mg-side-cats { list-style: none; margin: 0; padding: 0; font-size: 15px; line-height: 23.4px; }
+	.mg-side-cats li { display: block; padding: 6px 0; }
+	.mg-side-cats svg { display: inline-block; width: 12px; height: 12px; fill: var(--color-meta); margin-right: 8px; vertical-align: -1px; }
+	.mg-side-cats li > div { display: inline; } /* the name and the count are two blocks (two measured units), drawn on one line */
+	.mg-side-cats .mg-cat-count { color: var(--color-meta); }
+	.mg-side-tags { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 6px; }
+	.mg-side-tags li { padding: 3px 10px; background: var(--color-surface); border: 1px solid var(--color-control-line); font-size: 11px; line-height: 20px; }
+}

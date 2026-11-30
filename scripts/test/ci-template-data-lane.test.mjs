@@ -56,6 +56,7 @@ const FULL_ROWS = [
   'tests emdash-diner',
   'tests emdash-fresco',
   'tests emdash-nova',
+  'tests emdash-morgan',
   'tests e2e',
   'tests 1/2',
   'tests 2/2',

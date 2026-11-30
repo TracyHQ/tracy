@@ -1,0 +1,45 @@
+/* A post (Joomla article page): the title band with the post's own picture (chip, title, meta), the body column beside the sidebar,
+   previous / next and tags. Imported by global.css. */
+@layer components {
+	.mg-masthead:has(.mg-post-band-chip) .mg-masthead-detail { max-width: 1260px; margin: 0; text-align: left; padding: 150px 0; }
+	.mg-masthead:has(.mg-post-band-chip) .mg-masthead-title { font-size: 60px; line-height: 75px; max-width: 760px; margin: 30px 0 40px; }
+	@media (max-width: 1199.98px) { .mg-masthead:has(.mg-post-band-chip) .mg-masthead-title { font-size: 45px; line-height: 56.25px; } }
+	.mg-masthead:has(.mg-post-band-chip) .mg-meta { color: rgba(255, 255, 255, .8); } /* ds-keep: text on a picture under its dark veil: it keeps the veil's own white */
+	.mg-masthead:has(.mg-post-band-chip) .mg-masthead-detail { display: flex; flex-direction: column; align-items: flex-start; }
+	.mg-masthead:has(.mg-post-band-chip) .mg-post-band-chip { order: -1; }
+	.mg-masthead:has(.mg-post-band-chip) .mg-masthead-title { margin: 22px 0 28px; }
+
+	.mg-article, .mg-blog-main { min-width: 0; }
+	.mg-prose { overflow-wrap: anywhere; }
+	.mg-prose img, .mg-prose video, .mg-prose iframe, .mg-prose table { max-width: 100%; height: auto; }
+	.mg-prose { margin: 0 0 30px; font-size: 14px; line-height: 25px; }
+	.mg-prose p { margin: 0 0 25px; }
+	.mg-prose h2, .mg-prose h3 { margin: 35px 0 20px; font-size: 20px; line-height: 28px; font-weight: 500; }
+	.mg-prose a { color: var(--color-accent-text); }
+	.mg-prose a:hover { color: var(--color-accent-text-hover); }
+	.mg-prose blockquote { margin: 30px 0; padding: 0 0 0 24px; border-left: 3px solid var(--color-accent); font-size: 18px; line-height: 28px; }
+	.mg-prose blockquote p { margin: 0; }
+	.mg-prose ul, .mg-prose ol { margin: 0 0 25px; padding-left: 22px; }
+	.mg-prose li + li { margin-top: 8px; }
+	.mg-prose-full { margin: 25px 0; }
+	.mg-prose-full img { display: block; width: 100%; height: auto; }
+	.mg-prose-row { display: grid; grid-template-columns: 1fr; gap: 12px; margin: 25px 0; }
+	@media (min-width: 992px) { .mg-prose-row { grid-template-columns: repeat(auto-fit, minmax(0, 1fr)); gap: 30px; } }
+	.mg-prose-row img { display: block; width: 100%; height: auto; aspect-ratio: 3 / 2; object-fit: cover; }
+
+	.mg-post-nav { display: flex; margin-top: 24px; gap: 0; }
+	.mg-post-nav a { display: inline-flex; align-items: center; gap: 4px; padding: 6px 16px; border: 1px solid var(--color-control-line); background: var(--color-card); color: var(--color-accent-text); font-size: 12px; line-height: 20px; }
+	.mg-post-nav a:hover, .mg-post-nav a:focus-visible { background: var(--color-accent); border-color: var(--color-accent); color: var(--color-accent-on); }
+	.mg-post-nav .is-next { margin-left: 8px; }
+	.mg-post-nav svg { width: 12px; height: 12px; fill: currentColor; }
+
+	.mg-article-foot { margin-top: 24px; }
+	.mg-article-foot h6 { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
+	.mg-tags ul { display: flex; flex-wrap: wrap; gap: 6px; margin: 0; padding: 0; list-style: none; }
+	.mg-tags li { padding: 3px 10px; background: var(--color-surface); border: 1px solid var(--color-control-line); font-size: 11px; line-height: 20px; }
+}
+
+@layer components {
+	.mg-masthead-title { overflow-wrap: anywhere; }
+	@media (max-width: 767.98px) { .mg-masthead:has(.mg-post-band-chip) .mg-masthead-title { font-size: 30px; line-height: 38px; } .mg-masthead:has(.mg-post-band-chip) .mg-masthead-detail { padding: 100px 0; } }
+}

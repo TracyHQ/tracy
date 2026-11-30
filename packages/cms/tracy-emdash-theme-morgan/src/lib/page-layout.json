@@ -1,0 +1,173 @@
+{
+  "home-slideshow": {
+    "type": "slideshow",
+    "style": "style-owl",
+    "module": "98",
+    "spacing": {
+      "top": null,
+      "bottom": null
+    }
+  },
+  "home-intro": {
+    "type": "features_intro",
+    "style": "style-1",
+    "module": "101",
+    "spacing": {
+      "top": null,
+      "bottom": null
+    }
+  },
+  "home-services": {
+    "type": "features_intro",
+    "style": "style-2",
+    "module": "102",
+    "spacing": {
+      "top": null,
+      "bottom": null
+    }
+  },
+  "home-missions": {
+    "type": "features_intro",
+    "style": "style-3",
+    "module": "104",
+    "spacing": {
+      "top": null,
+      "bottom": null
+    }
+  },
+  "home-philosophy": {
+    "type": "features_intro",
+    "style": "style-3",
+    "module": "108",
+    "spacing": {
+      "top": null,
+      "bottom": null
+    }
+  },
+  "home-consult": {
+    "type": "features_intro",
+    "style": "style-3",
+    "module": "113",
+    "spacing": {
+      "top": null,
+      "bottom": null
+    }
+  },
+  "about-careers": {
+    "type": "features_intro",
+    "style": "style-3",
+    "module": "138",
+    "spacing": {
+      "top": null,
+      "bottom": null
+    }
+  },
+  "about-people": {
+    "type": "features_intro",
+    "style": "style-3",
+    "module": "139",
+    "spacing": {
+      "top": null,
+      "bottom": null
+    }
+  },
+  "about-intro": {
+    "type": "features_intro",
+    "style": "style-1",
+    "module": "144",
+    "spacing": {
+      "top": null,
+      "bottom": null
+    }
+  },
+  "services-tiles": {
+    "type": "features_intro",
+    "style": "style-4",
+    "module": "151",
+    "spacing": {
+      "top": null,
+      "bottom": null
+    }
+  },
+  "services-cta": {
+    "type": "features_intro",
+    "style": "style-5",
+    "module": "156",
+    "spacing": {
+      "top": null,
+      "bottom": null
+    }
+  },
+  "home-missions-list": {
+    "type": "accordion",
+    "style": "style-1",
+    "module": "105",
+    "spacing": {
+      "top": null,
+      "bottom": null
+    }
+  },
+  "home-cases": {
+    "type": "testimonials",
+    "style": "style-1",
+    "module": "106",
+    "spacing": {
+      "top": null,
+      "bottom": null
+    }
+  },
+  "footer-quote": {
+    "type": "testimonials",
+    "style": "style-2",
+    "module": "120",
+    "spacing": {
+      "top": null,
+      "bottom": null
+    }
+  },
+  "services-cases": {
+    "type": "testimonials",
+    "style": "style-1",
+    "module": "153",
+    "spacing": {
+      "top": null,
+      "bottom": null
+    }
+  },
+  "services-praise": {
+    "type": "testimonials",
+    "style": "style-3",
+    "module": "155",
+    "spacing": {
+      "top": null,
+      "bottom": null
+    }
+  },
+  "home-team": {
+    "type": "teams",
+    "style": "style-1",
+    "module": "109",
+    "spacing": {
+      "top": null,
+      "bottom": null
+    }
+  },
+  "about-team": {
+    "type": "teams",
+    "style": "style-1",
+    "module": "140",
+    "spacing": {
+      "top": null,
+      "bottom": null
+    }
+  },
+  "clients": {
+    "type": "clients",
+    "style": "style-1",
+    "module": "118",
+    "spacing": {
+      "top": null,
+      "bottom": null
+    }
+  }
+}
