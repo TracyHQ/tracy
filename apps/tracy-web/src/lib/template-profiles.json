@@ -602,6 +602,20 @@
         },
         "logoHeight": 40,
         "note": "Same logos and content as 1.0.9; only the template's stylesheets changed: text painted with a status or page colour now reads its text role (var(--ds-c-<role>-text, <its own colour>)), so with no system worn every page computes as on 1.0.9."
+      },
+      "1.0.11": {
+        "logos": "pair",
+        "brandReady": true,
+        "faviconReady": true,
+        "framework": "t4",
+        "profiles": ["default", "home-4"],
+        "footerSlot": "module-121.1",
+        "frame": {
+          "width": 132,
+          "height": 40
+        },
+        "logoHeight": 40,
+        "note": "Same logos as 1.0.10: of the 4948 files of the two contracts' presentation locks, only 9 template files differ and 1 is new (author, tag, related items, latest articles and video play layouts, index.php, the template language file, AGENTS.md, docs), none holding a logo spot; the footer slot module-121.1 still holds images/joomlart/logo/item-1.png. This release prints one h1 on every page, removes the PHP warnings of three module layouts and fixes the tag page links."
       }
     },
     "quickstart/ja-essence/wp7": {

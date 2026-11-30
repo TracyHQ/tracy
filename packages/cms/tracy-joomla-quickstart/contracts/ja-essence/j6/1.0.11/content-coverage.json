@@ -1,0 +1,6309 @@
+{
+  "schemaVersion": "tracy-content-coverage/v1",
+  "tool": {
+    "name": "@tracy/quickstart-tools content-coverage",
+    "version": "1.8.0"
+  },
+  "contract": {
+    "id": "ja-essence/j6/1.0.11",
+    "contentMapSha256": "0fac1dd8485acba5d565848f83de91b368b960511e8e2ba2e83f80be5d5ae491",
+    "presentationLockSha256": "91b2f2cc7b73eb3b0b71c83f325072edfacc36e37adf5f4fe3d9d04ee80192b9"
+  },
+  "measuredAt": "2026-11-30T05:21:35.286Z",
+  "viewports": [
+    "desktop",
+    "phone"
+  ],
+  "pages": {
+    "audited": 146,
+    "inMap": 28,
+    "notInMap": 118,
+    "failed": 0,
+    "failures": [],
+    "capReached": false
+  },
+  "counts": {
+    "text": {
+      "total": 676,
+      "matched": 363,
+      "locked": 0,
+      "capture": 1,
+      "captureLocked": 0,
+      "template": 6,
+      "core": 305,
+      "unknown": 1,
+      "catalogue": 0,
+      "ignored": 15
+    },
+    "images": {
+      "total": 108,
+      "matched": 107,
+      "locked": 1,
+      "capture": 0,
+      "captureLocked": 0,
+      "template": 0,
+      "core": 0,
+      "unknown": 0,
+      "catalogue": 0,
+      "ignored": 1
+    },
+    "links": {
+      "total": 7,
+      "matched": 5,
+      "locked": 0,
+      "capture": 1,
+      "captureLocked": 0,
+      "template": 0,
+      "core": 1,
+      "unknown": 0,
+      "catalogue": 0,
+      "ignored": 147
+    }
+  },
+  "coverage": {
+    "text": 97.8,
+    "images": 100,
+    "links": 83.3
+  },
+  "holes": [
+    {
+      "kind": "text",
+      "value": "© 2026 ja essence. all rights reserved.",
+      "class": "capture",
+      "lock": "undeclared",
+      "cause": "language pattern filled from configuration/DB value (e.g. %sitename%)",
+      "evidence": "\"ja essence\" <- template_overrides#1.template",
+      "pages": 146,
+      "firstPage": "/index.php?Itemid=106",
+      "accepted": "The site name (Global Configuration sitename), printed by Joomla in the footer line MOD_FOOTER_LINE1 (language/en-GB/mod_footer.ini, core mod_footer module 124); Tracy sets it to the customer's business name when it provisions the site, so it is not demo content. The template_overrides row matches only because an override is named after the template."
+    },
+    {
+      "kind": "link",
+      "value": "https://www.joomla.org",
+      "class": "capture",
+      "lock": "undeclared",
+      "cause": "module param outside jatools-config: news_url (mod_loginsupport)",
+      "evidence": "modules#90.params -> news_url (mod_loginsupport \"Login Support\") (contains)",
+      "pages": 146,
+      "firstPage": "/index.php?Itemid=106",
+      "accepted": "The \"Joomla!\" link of the core footer line MOD_FOOTER_LINE2 (language/en-GB/mod_footer.ini); the admin-only Login Support module holds the same address by coincidence."
+    },
+    {
+      "kind": "text",
+      "value": "JA Essence",
+      "class": "template",
+      "cause": "template: template language file (language/en-GB/en-GB.tpl_ja_essence.ini)",
+      "evidence": "language/en-GB/en-GB.tpl_ja_essence.ini T4_TPL_DESC_1=\"JA Essence\"",
+      "pages": 144,
+      "firstPage": "/index.php?Itemid=106",
+      "accepted": "The site name (Global Configuration sitename) the T4 logo prints as its title and alt when the template's site_name setting is empty (templates/ja_essence/html/layouts/t4/element/logo.php); Tracy sets it to the customer's business name when it provisions the site, so it is not demo content. The language key T4_TPL_DESC_1 matches only by coincidence."
+    },
+    {
+      "kind": "attr:title",
+      "value": "JA Essence",
+      "class": "template",
+      "cause": "template: template language file (language/en-GB/en-GB.tpl_ja_essence.ini)",
+      "evidence": "language/en-GB/en-GB.tpl_ja_essence.ini T4_TPL_DESC_1=\"JA Essence\"",
+      "pages": 146,
+      "firstPage": "/index.php?Itemid=106",
+      "accepted": "The site name (Global Configuration sitename) the T4 logo prints as its title and alt when the template's site_name setting is empty (templates/ja_essence/html/layouts/t4/element/logo.php); Tracy sets it to the customer's business name when it provisions the site, so it is not demo content. The language key T4_TPL_DESC_1 matches only by coincidence."
+    },
+    {
+      "kind": "attr:alt",
+      "value": "JA Essence",
+      "class": "template",
+      "cause": "template: template language file (language/en-GB/en-GB.tpl_ja_essence.ini)",
+      "evidence": "language/en-GB/en-GB.tpl_ja_essence.ini T4_TPL_DESC_1=\"JA Essence\"",
+      "pages": 2,
+      "firstPage": "/index.php?Itemid=143",
+      "accepted": "The site name (Global Configuration sitename) the T4 logo prints as its title and alt when the template's site_name setting is empty (templates/ja_essence/html/layouts/t4/element/logo.php); Tracy sets it to the customer's business name when it provisions the site, so it is not demo content. The language key T4_TPL_DESC_1 matches only by coincidence."
+    },
+    {
+      "kind": "attr:aria-label",
+      "value": "search",
+      "class": "template",
+      "cause": "template: template language file (language/en-GB/en-GB.tpl_ja_essence.sys.ini)",
+      "evidence": "language/en-GB/en-GB.tpl_ja_essence.sys.ini TPL_T4_BS5_BLANK_POSITION_SEARCH=\"Search\"",
+      "pages": 146,
+      "firstPage": "/index.php?Itemid=106",
+      "accepted": "Joomla core accessible name of the Smart Search form, written into modules/mod_finder/tmpl/default.php (aria-label=\"search\"); the template has no mod_finder override, and the key TPL_T4_BS5_BLANK_POSITION_SEARCH the audit names matches only by coincidence."
+    },
+    {
+      "kind": "text",
+      "value": "Search",
+      "class": "template",
+      "cause": "template: template language file (language/en-GB/en-GB.tpl_ja_essence.sys.ini)",
+      "evidence": "language/en-GB/en-GB.tpl_ja_essence.sys.ini TPL_T4_BS5_BLANK_POSITION_SEARCH=\"Search\"",
+      "pages": 146,
+      "firstPage": "/index.php?Itemid=106",
+      "accepted": "Joomla core label JSEARCH_FILTER_SUBMIT (language/en-GB/joomla.ini) of the Smart Search form (modules/mod_finder/tmpl/default.php alt_label) and of the tag filter button (T4 com_tags override); the template key TPL_T4_BS5_BLANK_POSITION_SEARCH the audit names matches only by coincidence."
+    },
+    {
+      "kind": "attr:title",
+      "value": "Search",
+      "class": "template",
+      "cause": "template: template language file (language/en-GB/en-GB.tpl_ja_essence.sys.ini)",
+      "evidence": "language/en-GB/en-GB.tpl_ja_essence.sys.ini TPL_T4_BS5_BLANK_POSITION_SEARCH=\"Search\"",
+      "pages": 16,
+      "firstPage": "/index.php?Itemid=146",
+      "accepted": "Joomla core label JSEARCH_FILTER_SUBMIT (language/en-GB/joomla.ini) of the tag filter button (T4 com_tags override plugins/system/t4/themes/base/html/com_tags); the template key TPL_T4_BS5_BLANK_POSITION_SEARCH the audit names matches only by coincidence."
+    },
+    {
+      "kind": "text",
+      "value": "(12)",
+      "class": "unknown",
+      "cause": "unknown source",
+      "evidence": "",
+      "pages": 3,
+      "firstPage": "/index.php?Itemid=133",
+      "accepted": "Article count of the category, counted by Joomla when the page is built and printed by html/mod_articles_categories/slide_items.php ($item->numitems); it follows the customer's own articles, nothing is stored."
+    }
+  ],
+  "hygiene": [],
+  "articleLayouts": {
+    "checked": 4,
+    "mismatched": 0,
+    "cannotCheck": []
+  },
+  "sitePages": [
+    {
+      "entity": "menuItem-101",
+      "title": "Home",
+      "route": "home",
+      "menu": "mainmenu",
+      "level": 1,
+      "parent": null,
+      "type": "alias",
+      "inMainMenu": true,
+      "aliasOf": "menuItem-134",
+      "opens": "live",
+      "status": 200,
+      "url": "/index.php?Itemid=134",
+      "inHeader": null
+    },
+    {
+      "entity": "menuItem-102",
+      "title": "Pages",
+      "route": "pages",
+      "menu": "mainmenu",
+      "level": 1,
+      "parent": null,
+      "type": "heading",
+      "inMainMenu": true,
+      "opens": "no-page",
+      "reason": "menu type heading is a menu group with no page of its own",
+      "inHeader": null
+    },
+    {
+      "entity": "menuItem-103",
+      "title": "User",
+      "route": "pages/user",
+      "menu": "mainmenu",
+      "level": 2,
+      "parent": "menuItem-102",
+      "type": "heading",
+      "inMainMenu": true,
+      "opens": "no-page",
+      "reason": "menu type heading is a menu group with no page of its own",
+      "inHeader": null
+    },
+    {
+      "entity": "menuItem-104",
+      "title": "J!Pages",
+      "route": "pages/j-pages",
+      "menu": "mainmenu",
+      "level": 2,
+      "parent": "menuItem-102",
+      "type": "heading",
+      "inMainMenu": true,
+      "opens": "no-page",
+      "reason": "menu type heading is a menu group with no page of its own",
+      "inHeader": null
+    },
+    {
+      "entity": "menuItem-105",
+      "title": "J! Content",
+      "route": "pages/j-content",
+      "menu": "mainmenu",
+      "level": 2,
+      "parent": "menuItem-102",
+      "type": "heading",
+      "inMainMenu": true,
+      "opens": "no-page",
+      "reason": "menu type heading is a menu group with no page of its own",
+      "inHeader": null
+    },
+    {
+      "entity": "menuItem-106",
+      "title": "Login Form",
+      "route": "pages/user/login-form",
+      "menu": "mainmenu",
+      "level": 3,
+      "parent": "menuItem-103",
+      "type": "component",
+      "inMainMenu": true,
+      "opens": "live",
+      "status": 200,
+      "url": "/index.php?Itemid=106",
+      "inHeader": null
+    },
+    {
+      "entity": "menuItem-107",
+      "title": "Registration Form",
+      "route": "pages/user/registration-form",
+      "menu": "mainmenu",
+      "level": 3,
+      "parent": "menuItem-103",
+      "type": "component",
+      "inMainMenu": true,
+      "opens": "live",
+      "status": 200,
+      "url": "/index.php?Itemid=107",
+      "inHeader": null
+    },
+    {
+      "entity": "menuItem-108",
+      "title": "User Profile",
+      "route": "pages/user/user-profile",
+      "menu": "mainmenu",
+      "level": 3,
+      "parent": "menuItem-103",
+      "type": "component",
+      "inMainMenu": true,
+      "opens": "live",
+      "status": 200,
+      "url": "/index.php/pages/user/login-form",
+      "inHeader": null
+    },
+    {
+      "entity": "menuItem-109",
+      "title": "Error Page",
+      "route": "pages/j-pages/error-page",
+      "menu": "mainmenu",
+      "level": 3,
+      "parent": "menuItem-104",
+      "type": "component",
+      "inMainMenu": true,
+      "opens": "live",
+      "status": 200,
+      "url": "/index.php?Itemid=109",
+      "inHeader": null
+    },
+    {
+      "entity": "menuItem-110",
+      "title": "Offline Pages",
+      "route": "pages/j-pages/offline-pages",
+      "menu": "mainmenu",
+      "level": 3,
+      "parent": "menuItem-104",
+      "type": "component",
+      "inMainMenu": true,
+      "opens": "live",
+      "status": 200,
+      "url": "/index.php?Itemid=110",
+      "inHeader": null
+    },
+    {
+      "entity": "menuItem-111",
+      "title": "Typography",
+      "route": "pages/j-pages/typography",
+      "menu": "mainmenu",
+      "level": 3,
+      "parent": "menuItem-104",
+      "type": "component",
+      "inMainMenu": true,
+      "opens": "live",
+      "status": 200,
+      "url": "/index.php?Itemid=111",
+      "inHeader": null
+    },
+    {
+      "entity": "menuItem-112",
+      "title": "Smart Search",
+      "route": "pages/j-pages/smart-search",
+      "menu": "mainmenu",
+      "level": 3,
+      "parent": "menuItem-104",
+      "type": "component",
+      "inMainMenu": true,
+      "opens": "live",
+      "status": 200,
+      "url": "/index.php?Itemid=112",
+      "inHeader": null
+    },
+    {
+      "entity": "menuItem-113",
+      "title": "Category Blog",
+      "route": "pages/j-content/category-blog",
+      "menu": "mainmenu",
+      "level": 3,
+      "parent": "menuItem-105",
+      "type": "component",
+      "inMainMenu": true,
+      "opens": "live",
+      "status": 200,
+      "url": "/index.php?Itemid=113",
+      "inHeader": null
+    },
+    {
+      "entity": "menuItem-114",
+      "title": "Featured Articles",
+      "route": "pages/j-content/featured-articles",
+      "menu": "mainmenu",
+      "level": 3,
+      "parent": "menuItem-105",
+      "type": "component",
+      "inMainMenu": true,
+      "opens": "live",
+      "status": 200,
+      "url": "/index.php?Itemid=114",
+      "inHeader": null
+    },
+    {
+      "entity": "menuItem-115",
+      "title": "Author listting",
+      "route": "pages/j-content/author-listting",
+      "menu": "mainmenu",
+      "level": 3,
+      "parent": "menuItem-105",
+      "type": "component",
+      "inMainMenu": true,
+      "opens": "live",
+      "status": 200,
+      "url": "/index.php?Itemid=115",
+      "inHeader": null
+    },
+    {
+      "entity": "menuItem-117",
+      "title": "Contact",
+      "route": "contact",
+      "menu": "mainmenu",
+      "level": 1,
+      "parent": null,
+      "type": "component",
+      "inMainMenu": true,
+      "opens": "live",
+      "status": 200,
+      "url": "/index.php?Itemid=117",
+      "inHeader": null
+    },
+    {
+      "entity": "menuItem-133",
+      "title": "Home 2",
+      "route": "home/home-2",
+      "menu": "mainmenu",
+      "level": 2,
+      "parent": "menuItem-101",
+      "type": "component",
+      "inMainMenu": true,
+      "opens": "live",
+      "status": 200,
+      "url": "/index.php?Itemid=133",
+      "inHeader": null
+    },
+    {
+      "entity": "menuItem-134",
+      "title": "Home 3",
+      "route": "home/home-3",
+      "menu": "mainmenu",
+      "level": 2,
+      "parent": "menuItem-101",
+      "type": "component",
+      "inMainMenu": true,
+      "opens": "live",
+      "status": 200,
+      "url": "/index.php?Itemid=134",
+      "inHeader": null
+    },
+    {
+      "entity": "menuItem-135",
+      "title": "Detail",
+      "route": "detail",
+      "menu": "mainmenu",
+      "level": 1,
+      "parent": null,
+      "type": "heading",
+      "inMainMenu": true,
+      "opens": "no-page",
+      "reason": "menu type heading is a menu group with no page of its own",
+      "inHeader": null
+    },
+    {
+      "entity": "menuItem-136",
+      "title": "Layout 1",
+      "route": "detail/layout-1",
+      "menu": "mainmenu",
+      "level": 2,
+      "parent": "menuItem-135",
+      "type": "component",
+      "inMainMenu": true,
+      "opens": "live",
+      "status": 200,
+      "url": "/index.php?Itemid=136",
+      "inHeader": null
+    },
+    {
+      "entity": "menuItem-137",
+      "title": "Layout 2",
+      "route": "detail/layout-2",
+      "menu": "mainmenu",
+      "level": 2,
+      "parent": "menuItem-135",
+      "type": "component",
+      "inMainMenu": true,
+      "opens": "live",
+      "status": 200,
+      "url": "/index.php?Itemid=137",
+      "inHeader": null
+    },
+    {
+      "entity": "menuItem-138",
+      "title": "Layout 3",
+      "route": "detail/layout-3",
+      "menu": "mainmenu",
+      "level": 2,
+      "parent": "menuItem-135",
+      "type": "component",
+      "inMainMenu": true,
+      "opens": "live",
+      "status": 200,
+      "url": "/index.php?Itemid=138",
+      "inHeader": null
+    },
+    {
+      "entity": "menuItem-139",
+      "title": "Video",
+      "route": "detail/video",
+      "menu": "mainmenu",
+      "level": 2,
+      "parent": "menuItem-135",
+      "type": "component",
+      "inMainMenu": true,
+      "opens": "live",
+      "status": 200,
+      "url": "/index.php?Itemid=139",
+      "inHeader": null
+    },
+    {
+      "entity": "menuItem-140",
+      "title": "Gallery",
+      "route": "detail/gallery",
+      "menu": "mainmenu",
+      "level": 2,
+      "parent": "menuItem-135",
+      "type": "component",
+      "inMainMenu": true,
+      "opens": "live",
+      "status": 200,
+      "url": "/index.php?Itemid=140",
+      "inHeader": null
+    },
+    {
+      "entity": "menuItem-141",
+      "title": "#Category",
+      "route": "category",
+      "menu": "mainmenu",
+      "level": 1,
+      "parent": null,
+      "type": "heading",
+      "inMainMenu": true,
+      "opens": "no-page",
+      "reason": "menu type heading is a menu group with no page of its own",
+      "inHeader": null
+    },
+    {
+      "entity": "menuItem-142",
+      "title": "Category Style 1",
+      "route": "category/category-style-1",
+      "menu": "mainmenu",
+      "level": 2,
+      "parent": "menuItem-141",
+      "type": "component",
+      "inMainMenu": true,
+      "opens": "live",
+      "status": 200,
+      "url": "/index.php?Itemid=142",
+      "inHeader": null
+    },
+    {
+      "entity": "menuItem-143",
+      "title": "Home 4",
+      "route": "home/home-4",
+      "menu": "mainmenu",
+      "level": 2,
+      "parent": "menuItem-101",
+      "type": "component",
+      "inMainMenu": true,
+      "opens": "live",
+      "status": 200,
+      "url": "/index.php?Itemid=143",
+      "inHeader": null
+    },
+    {
+      "entity": "menuItem-144",
+      "title": "Category Style 2",
+      "route": "category/category-style-2",
+      "menu": "mainmenu",
+      "level": 2,
+      "parent": "menuItem-141",
+      "type": "component",
+      "inMainMenu": true,
+      "opens": "live",
+      "status": 200,
+      "url": "/index.php?Itemid=144",
+      "inHeader": null
+    },
+    {
+      "entity": "menuItem-145",
+      "title": "Category Style 3",
+      "route": "category/category-style-3",
+      "menu": "mainmenu",
+      "level": 2,
+      "parent": "menuItem-141",
+      "type": "component",
+      "inMainMenu": true,
+      "opens": "live",
+      "status": 200,
+      "url": "/index.php?Itemid=145",
+      "inHeader": null
+    },
+    {
+      "entity": "menuItem-146",
+      "title": "Tagged Items",
+      "route": "pages/j-content/tagged-items",
+      "menu": "mainmenu",
+      "level": 3,
+      "parent": "menuItem-105",
+      "type": "component",
+      "inMainMenu": true,
+      "opens": "live",
+      "status": 200,
+      "url": "/index.php?Itemid=146",
+      "inHeader": null
+    },
+    {
+      "entity": "menuItem-147",
+      "title": "Category Style 4",
+      "route": "category/category-style-4",
+      "menu": "mainmenu",
+      "level": 2,
+      "parent": "menuItem-141",
+      "type": "component",
+      "inMainMenu": true,
+      "opens": "live",
+      "status": 200,
+      "url": "/index.php?Itemid=147",
+      "inHeader": null
+    },
+    {
+      "entity": "menuItem-148",
+      "title": "Home 5",
+      "route": "home/home-5",
+      "menu": "mainmenu",
+      "level": 2,
+      "parent": "menuItem-101",
+      "type": "component",
+      "inMainMenu": true,
+      "opens": "live",
+      "status": 200,
+      "url": "/index.php?Itemid=148",
+      "inHeader": null
+    },
+    {
+      "entity": "menuItem-150",
+      "title": "Home 1",
+      "route": "home/home-1",
+      "menu": "mainmenu",
+      "level": 2,
+      "parent": "menuItem-101",
+      "type": "component",
+      "inMainMenu": true,
+      "opens": "live",
+      "status": 200,
+      "url": "/index.php?Itemid=150",
+      "inHeader": null
+    },
+    {
+      "entity": "menuItem-151",
+      "title": "Edit User Profile",
+      "route": "pages/user/edit-user-profile",
+      "menu": "mainmenu",
+      "level": 3,
+      "parent": "menuItem-103",
+      "type": "component",
+      "inMainMenu": true,
+      "opens": "not-checked",
+      "reason": "not reached by the run",
+      "inHeader": null
+    },
+    {
+      "entity": "menuItem-152",
+      "title": "Health",
+      "route": "health",
+      "menu": "category",
+      "level": 1,
+      "parent": null,
+      "type": "alias",
+      "inMainMenu": false,
+      "aliasOf": "menuItem-142",
+      "opens": "live",
+      "status": 200,
+      "url": "/index.php?Itemid=142",
+      "inHeader": null
+    },
+    {
+      "entity": "menuItem-153",
+      "title": "Design",
+      "route": "design",
+      "menu": "category",
+      "level": 1,
+      "parent": null,
+      "type": "alias",
+      "inMainMenu": false,
+      "aliasOf": "menuItem-144",
+      "opens": "live",
+      "status": 200,
+      "url": "/index.php?Itemid=144",
+      "inHeader": null
+    },
+    {
+      "entity": "menuItem-154",
+      "title": "Fashion",
+      "route": "fashion",
+      "menu": "category",
+      "level": 1,
+      "parent": null,
+      "type": "alias",
+      "inMainMenu": false,
+      "aliasOf": "menuItem-145",
+      "opens": "live",
+      "status": 200,
+      "url": "/index.php?Itemid=145",
+      "inHeader": null
+    },
+    {
+      "entity": "menuItem-156",
+      "title": "Resources",
+      "route": "resources",
+      "menu": "category",
+      "level": 1,
+      "parent": null,
+      "type": "component",
+      "inMainMenu": false,
+      "opens": "live",
+      "status": 200,
+      "url": "/index.php?Itemid=156",
+      "inHeader": null
+    },
+    {
+      "entity": "menuItem-157",
+      "title": "Lifestyle",
+      "route": "lifestyle",
+      "menu": "category",
+      "level": 1,
+      "parent": null,
+      "type": "component",
+      "inMainMenu": false,
+      "opens": "live",
+      "status": 200,
+      "url": "/index.php?Itemid=157",
+      "inHeader": null
+    }
+  ],
+  "header": null,
+  "labelRules": {
+    "version": "label-rules/1",
+    "roleVocabularyVersion": "place-content-roles/3",
+    "applies": true,
+    "r1": {
+      "facts": 74,
+      "slots": 1282,
+      "percent": 5.8
+    },
+    "rules": {
+      "R2": {
+        "title": "fact-like sample without a contact or price role",
+        "count": 0,
+        "keys": []
+      },
+      "R3": {
+        "title": "URL slot without a role",
+        "count": 0,
+        "keys": []
+      },
+      "R4": {
+        "title": "repeat or CTA not grouped",
+        "count": 0,
+        "keys": []
+      },
+      "R5": {
+        "title": "keep on a fact role, or a face, signature or cut-out without a person, quote or business role",
+        "count": 0,
+        "keys": []
+      },
+      "R6": {
+        "title": "link or list item inside a fact slot",
+        "count": 0,
+        "keys": []
+      },
+      "R7": {
+        "title": "siblings with different roles",
+        "count": 0,
+        "keys": []
+      },
+      "R8": {
+        "title": "adjacent short slots on one line (a cut heading)",
+        "count": 0,
+        "keys": []
+      },
+      "R9": {
+        "title": "fact-like hole",
+        "count": 0,
+        "keys": []
+      }
+    }
+  },
+  "labelJudge": {
+    "version": "label-judge/1",
+    "roleVocabularyVersion": "place-content-roles/3",
+    "applies": true,
+    "judgedBy": "agent",
+    "state": "judged",
+    "reason": null,
+    "counts": {
+      "slots": 1447,
+      "located": 1102,
+      "notLocated": 345,
+      "judged": 1102,
+      "notJudged": 0,
+      "right": 1102,
+      "wrongGroup": 0,
+      "mismatch": 0
+    },
+    "slots": [
+      {
+        "key": "article-10.17",
+        "hash": "c78f4dc5ce0d5554",
+        "verdict": "right"
+      },
+      {
+        "key": "article-10.18",
+        "hash": "58db9feaaee581f8",
+        "verdict": "right"
+      },
+      {
+        "key": "article-11.0",
+        "hash": "c6553c245e824cb5",
+        "verdict": "right"
+      },
+      {
+        "key": "article-11.1",
+        "hash": "5a24a937d43cdcd2",
+        "verdict": "right"
+      },
+      {
+        "key": "article-11.10",
+        "hash": "61aa9cbc694917d2",
+        "verdict": "right"
+      },
+      {
+        "key": "article-11.11",
+        "hash": "68a9b1ad4de6311e",
+        "verdict": "right"
+      },
+      {
+        "key": "article-11.12",
+        "hash": "ef0d80dabe09c22e",
+        "verdict": "right"
+      },
+      {
+        "key": "article-11.13",
+        "hash": "cb0109d3c29bb594",
+        "verdict": "right"
+      },
+      {
+        "key": "article-11.14",
+        "hash": "b63617aa3856187f",
+        "verdict": "right"
+      },
+      {
+        "key": "article-11.15",
+        "hash": "894ac9adce0d1926",
+        "verdict": "right"
+      },
+      {
+        "key": "article-11.16",
+        "hash": "c7520f66cd7cceb8",
+        "verdict": "right"
+      },
+      {
+        "key": "article-11.17",
+        "hash": "ee70b8c5271104cd",
+        "verdict": "right"
+      },
+      {
+        "key": "article-11.19",
+        "hash": "8986a46cf430cc4c",
+        "verdict": "right"
+      },
+      {
+        "key": "article-11.2",
+        "hash": "3327335e43f335de",
+        "verdict": "right"
+      },
+      {
+        "key": "article-11.21",
+        "hash": "26da2b3df574f541",
+        "verdict": "right"
+      },
+      {
+        "key": "article-11.3",
+        "hash": "b88770800b405568",
+        "verdict": "right"
+      },
+      {
+        "key": "article-11.4",
+        "hash": "26158c335b9b1147",
+        "verdict": "right"
+      },
+      {
+        "key": "article-11.5",
+        "hash": "6e6e0891e12c70d5",
+        "verdict": "right"
+      },
+      {
+        "key": "article-11.6",
+        "hash": "8bd38dc5b8cd083d",
+        "verdict": "right"
+      },
+      {
+        "key": "article-11.7",
+        "hash": "ba9c45f92b16e4e3",
+        "verdict": "right"
+      },
+      {
+        "key": "article-11.8",
+        "hash": "743cd661ee8b6eb9",
+        "verdict": "right"
+      },
+      {
+        "key": "article-11.9",
+        "hash": "d5323d3636701ba3",
+        "verdict": "right"
+      },
+      {
+        "key": "article-12.17",
+        "hash": "ef637d298cf7c95f",
+        "verdict": "right"
+      },
+      {
+        "key": "article-12.18",
+        "hash": "2ab0e86039cc69a1",
+        "verdict": "right"
+      },
+      {
+        "key": "article-12.21",
+        "hash": "71affea5d52fbd8e",
+        "verdict": "right"
+      },
+      {
+        "key": "article-13.0",
+        "hash": "76b0ad97a03825b6",
+        "verdict": "right"
+      },
+      {
+        "key": "article-13.1",
+        "hash": "c3772dfa0ffe50e3",
+        "verdict": "right"
+      },
+      {
+        "key": "article-13.10",
+        "hash": "1573d348b5cf2ae0",
+        "verdict": "right"
+      },
+      {
+        "key": "article-13.11",
+        "hash": "6c65932e1beb210f",
+        "verdict": "right"
+      },
+      {
+        "key": "article-13.12",
+        "hash": "f1e7922e64698f23",
+        "verdict": "right"
+      },
+      {
+        "key": "article-13.13",
+        "hash": "782ae0a491ef01e2",
+        "verdict": "right"
+      },
+      {
+        "key": "article-13.14",
+        "hash": "5209e926237b173c",
+        "verdict": "right"
+      },
+      {
+        "key": "article-13.15",
+        "hash": "f4f06234e4addfc7",
+        "verdict": "right"
+      },
+      {
+        "key": "article-13.16",
+        "hash": "3a55cde21ad68bb4",
+        "verdict": "right"
+      },
+      {
+        "key": "article-13.17",
+        "hash": "bbcc25906b207fb9",
+        "verdict": "right"
+      },
+      {
+        "key": "article-13.19",
+        "hash": "c5a0d945263f80f7",
+        "verdict": "right"
+      },
+      {
+        "key": "article-13.2",
+        "hash": "258bc1ed6c32dd1c",
+        "verdict": "right"
+      },
+      {
+        "key": "article-13.3",
+        "hash": "e368bfc3497fcf5f",
+        "verdict": "right"
+      },
+      {
+        "key": "article-13.4",
+        "hash": "ccf23175b638e173",
+        "verdict": "right"
+      },
+      {
+        "key": "article-13.5",
+        "hash": "6a145618c75bfe20",
+        "verdict": "right"
+      },
+      {
+        "key": "article-13.6",
+        "hash": "c4452c07370f94e7",
+        "verdict": "right"
+      },
+      {
+        "key": "article-13.7",
+        "hash": "b07aadc3d248379f",
+        "verdict": "right"
+      },
+      {
+        "key": "article-13.8",
+        "hash": "84e0211622bd2b8e",
+        "verdict": "right"
+      },
+      {
+        "key": "article-13.9",
+        "hash": "b13d5437efb35a67",
+        "verdict": "right"
+      },
+      {
+        "key": "article-14.0",
+        "hash": "decd5356a479783d",
+        "verdict": "right"
+      },
+      {
+        "key": "article-14.1",
+        "hash": "2e375404ab0dccb0",
+        "verdict": "right"
+      },
+      {
+        "key": "article-14.10",
+        "hash": "388008c120575bf7",
+        "verdict": "right"
+      },
+      {
+        "key": "article-14.11",
+        "hash": "e8f0062cb0f54c2c",
+        "verdict": "right"
+      },
+      {
+        "key": "article-14.12",
+        "hash": "dbcc4bf09a2e0557",
+        "verdict": "right"
+      },
+      {
+        "key": "article-14.13",
+        "hash": "20b42beec9af9ca2",
+        "verdict": "right"
+      },
+      {
+        "key": "article-14.14",
+        "hash": "85ed0887e30be945",
+        "verdict": "right"
+      },
+      {
+        "key": "article-14.15",
+        "hash": "644d8060209b6f27",
+        "verdict": "right"
+      },
+      {
+        "key": "article-14.16",
+        "hash": "e5b28e652ecb491c",
+        "verdict": "right"
+      },
+      {
+        "key": "article-14.17",
+        "hash": "22291db0a564cac8",
+        "verdict": "right"
+      },
+      {
+        "key": "article-14.18",
+        "hash": "0af38ad157b7af7e",
+        "verdict": "right"
+      },
+      {
+        "key": "article-14.19",
+        "hash": "fbc5c4b86c50675c",
+        "verdict": "right"
+      },
+      {
+        "key": "article-14.2",
+        "hash": "ec5ab77b987d5c09",
+        "verdict": "right"
+      },
+      {
+        "key": "article-14.3",
+        "hash": "939eead5301d8708",
+        "verdict": "right"
+      },
+      {
+        "key": "article-14.4",
+        "hash": "14c464af9d7553e8",
+        "verdict": "right"
+      },
+      {
+        "key": "article-14.5",
+        "hash": "e19d73e0b4585f56",
+        "verdict": "right"
+      },
+      {
+        "key": "article-14.6",
+        "hash": "d2a0bd1a3816a90d",
+        "verdict": "right"
+      },
+      {
+        "key": "article-14.7",
+        "hash": "845ff66b08abfe5e",
+        "verdict": "right"
+      },
+      {
+        "key": "article-14.8",
+        "hash": "03530b96edcc5cdc",
+        "verdict": "right"
+      },
+      {
+        "key": "article-14.9",
+        "hash": "cef8cd7e78a439e2",
+        "verdict": "right"
+      },
+      {
+        "key": "article-15.0",
+        "hash": "bb8bb2e8b37209e0",
+        "verdict": "right"
+      },
+      {
+        "key": "article-15.1",
+        "hash": "543a9d8519f47ba4",
+        "verdict": "right"
+      },
+      {
+        "key": "article-15.10",
+        "hash": "285b5d06aacdd206",
+        "verdict": "right"
+      },
+      {
+        "key": "article-15.11",
+        "hash": "1ce628ccdb0ecc2f",
+        "verdict": "right"
+      },
+      {
+        "key": "article-15.12",
+        "hash": "01e88dbed9a8c6aa",
+        "verdict": "right"
+      },
+      {
+        "key": "article-15.13",
+        "hash": "5592e06925c60949",
+        "verdict": "right"
+      },
+      {
+        "key": "article-15.14",
+        "hash": "9c2d7fe8f508a1d6",
+        "verdict": "right"
+      },
+      {
+        "key": "article-15.15",
+        "hash": "a35e7836d068ea72",
+        "verdict": "right"
+      },
+      {
+        "key": "article-15.16",
+        "hash": "d0e957ccc0005962",
+        "verdict": "right"
+      },
+      {
+        "key": "article-15.17",
+        "hash": "51969da57e82c9a6",
+        "verdict": "right"
+      },
+      {
+        "key": "article-15.19",
+        "hash": "e8f8632386f030cb",
+        "verdict": "right"
+      },
+      {
+        "key": "article-15.2",
+        "hash": "d1b0ed91dd48e2c7",
+        "verdict": "right"
+      },
+      {
+        "key": "article-15.3",
+        "hash": "140e333c5666cea5",
+        "verdict": "right"
+      },
+      {
+        "key": "article-15.4",
+        "hash": "700955914000a28d",
+        "verdict": "right"
+      },
+      {
+        "key": "article-15.5",
+        "hash": "32cae4410a40e1c8",
+        "verdict": "right"
+      },
+      {
+        "key": "article-15.6",
+        "hash": "375c433d4139a500",
+        "verdict": "right"
+      },
+      {
+        "key": "article-15.7",
+        "hash": "72291333ec4a3660",
+        "verdict": "right"
+      },
+      {
+        "key": "article-15.8",
+        "hash": "ca50697f95e897a2",
+        "verdict": "right"
+      },
+      {
+        "key": "article-15.9",
+        "hash": "f80e1de0182d0ad2",
+        "verdict": "right"
+      },
+      {
+        "key": "article-16.0",
+        "hash": "0a77dc4c869e7ba8",
+        "verdict": "right"
+      },
+      {
+        "key": "article-16.1",
+        "hash": "d7d7a3928b935e54",
+        "verdict": "right"
+      },
+      {
+        "key": "article-16.10",
+        "hash": "20e5103d3b3f852e",
+        "verdict": "right"
+      },
+      {
+        "key": "article-16.11",
+        "hash": "b8f7478637075a6e",
+        "verdict": "right"
+      },
+      {
+        "key": "article-16.12",
+        "hash": "992ff546bda1b5b4",
+        "verdict": "right"
+      },
+      {
+        "key": "article-16.13",
+        "hash": "e71113647322be80",
+        "verdict": "right"
+      },
+      {
+        "key": "article-16.14",
+        "hash": "947c5c4bef70efc3",
+        "verdict": "right"
+      },
+      {
+        "key": "article-16.15",
+        "hash": "97a74636b91357f3",
+        "verdict": "right"
+      },
+      {
+        "key": "article-16.16",
+        "hash": "2480eb2703e3e839",
+        "verdict": "right"
+      },
+      {
+        "key": "article-16.17",
+        "hash": "817bc1e79e8a93bb",
+        "verdict": "right"
+      },
+      {
+        "key": "article-16.18",
+        "hash": "b6bc3b436f7f4174",
+        "verdict": "right"
+      },
+      {
+        "key": "article-16.19",
+        "hash": "16a06fd248a212dc",
+        "verdict": "right"
+      },
+      {
+        "key": "article-16.2",
+        "hash": "e719f7ba758bbedf",
+        "verdict": "right"
+      },
+      {
+        "key": "article-16.3",
+        "hash": "3c02a8a31b707ae1",
+        "verdict": "right"
+      },
+      {
+        "key": "article-16.4",
+        "hash": "0a5e716603fdb251",
+        "verdict": "right"
+      },
+      {
+        "key": "article-16.5",
+        "hash": "4cb5278d1710d787",
+        "verdict": "right"
+      },
+      {
+        "key": "article-16.6",
+        "hash": "f8e2a0b923fc042f",
+        "verdict": "right"
+      },
+      {
+        "key": "article-16.7",
+        "hash": "23b8f5478349bafc",
+        "verdict": "right"
+      },
+      {
+        "key": "article-16.8",
+        "hash": "c091c489312c2f75",
+        "verdict": "right"
+      },
+      {
+        "key": "article-16.9",
+        "hash": "8793da3d25a0d938",
+        "verdict": "right"
+      },
+      {
+        "key": "article-17.17",
+        "hash": "a24448861365b438",
+        "verdict": "right"
+      },
+      {
+        "key": "article-17.18",
+        "hash": "1d3fc905208c7507",
+        "verdict": "right"
+      },
+      {
+        "key": "article-17.19",
+        "hash": "913c0fa04748cd68",
+        "verdict": "right"
+      },
+      {
+        "key": "article-18.17",
+        "hash": "e2c3ecee9d0499d7",
+        "verdict": "right"
+      },
+      {
+        "key": "article-18.18",
+        "hash": "0f325a8a087f2c43",
+        "verdict": "right"
+      },
+      {
+        "key": "article-18.19",
+        "hash": "c8a3cb25854da26e",
+        "verdict": "right"
+      },
+      {
+        "key": "article-19.0",
+        "hash": "277cf13f99a4da2c",
+        "verdict": "right"
+      },
+      {
+        "key": "article-19.1",
+        "hash": "b33a0af532aa596d",
+        "verdict": "right"
+      },
+      {
+        "key": "article-19.10",
+        "hash": "517eab0e14bce48d",
+        "verdict": "right"
+      },
+      {
+        "key": "article-19.11",
+        "hash": "8594e4ddfac6de3b",
+        "verdict": "right"
+      },
+      {
+        "key": "article-19.12",
+        "hash": "840e3295d55bd6e3",
+        "verdict": "right"
+      },
+      {
+        "key": "article-19.13",
+        "hash": "50cdbf3b174a1bc9",
+        "verdict": "right"
+      },
+      {
+        "key": "article-19.14",
+        "hash": "08c078ba976b9218",
+        "verdict": "right"
+      },
+      {
+        "key": "article-19.15",
+        "hash": "23a26ff14a9c7a5c",
+        "verdict": "right"
+      },
+      {
+        "key": "article-19.16",
+        "hash": "4363a07f367ad2b6",
+        "verdict": "right"
+      },
+      {
+        "key": "article-19.17",
+        "hash": "530424f25046e518",
+        "verdict": "right"
+      },
+      {
+        "key": "article-19.18",
+        "hash": "d3498800f63da972",
+        "verdict": "right"
+      },
+      {
+        "key": "article-19.19",
+        "hash": "f82a3c8d0982babb",
+        "verdict": "right"
+      },
+      {
+        "key": "article-19.2",
+        "hash": "30d3aeab5e3c529b",
+        "verdict": "right"
+      },
+      {
+        "key": "article-19.21",
+        "hash": "80dd62d1b823736b",
+        "verdict": "right"
+      },
+      {
+        "key": "article-19.3",
+        "hash": "ff3dd9961a9a2116",
+        "verdict": "right"
+      },
+      {
+        "key": "article-19.4",
+        "hash": "2278528ce7a4a3e9",
+        "verdict": "right"
+      },
+      {
+        "key": "article-19.5",
+        "hash": "9519ec96ddf77aa9",
+        "verdict": "right"
+      },
+      {
+        "key": "article-19.6",
+        "hash": "9b440ee51e764bc7",
+        "verdict": "right"
+      },
+      {
+        "key": "article-19.7",
+        "hash": "1e8cac157ba66e0d",
+        "verdict": "right"
+      },
+      {
+        "key": "article-19.8",
+        "hash": "1aba9cfd1de6332f",
+        "verdict": "right"
+      },
+      {
+        "key": "article-19.9",
+        "hash": "e78a34f91b276fb1",
+        "verdict": "right"
+      },
+      {
+        "key": "article-20.0",
+        "hash": "5a012ba5018c724e",
+        "verdict": "right"
+      },
+      {
+        "key": "article-20.1",
+        "hash": "0f81623a665ac0e4",
+        "verdict": "right"
+      },
+      {
+        "key": "article-20.10",
+        "hash": "6fac935afd6075e6",
+        "verdict": "right"
+      },
+      {
+        "key": "article-20.11",
+        "hash": "e13be271532a64e7",
+        "verdict": "right"
+      },
+      {
+        "key": "article-20.12",
+        "hash": "f244b2b766368923",
+        "verdict": "right"
+      },
+      {
+        "key": "article-20.13",
+        "hash": "6b7692f59610e23b",
+        "verdict": "right"
+      },
+      {
+        "key": "article-20.14",
+        "hash": "898f9b3732342284",
+        "verdict": "right"
+      },
+      {
+        "key": "article-20.15",
+        "hash": "de756ceaf1b30dc7",
+        "verdict": "right"
+      },
+      {
+        "key": "article-20.16",
+        "hash": "b3ff325bf5076ecb",
+        "verdict": "right"
+      },
+      {
+        "key": "article-20.17",
+        "hash": "a2fbce36466fe0d7",
+        "verdict": "right"
+      },
+      {
+        "key": "article-20.18",
+        "hash": "b3b3ba7dd9aa9080",
+        "verdict": "right"
+      },
+      {
+        "key": "article-20.19",
+        "hash": "2206c17fce7ee806",
+        "verdict": "right"
+      },
+      {
+        "key": "article-20.2",
+        "hash": "e8f533432acebfb1",
+        "verdict": "right"
+      },
+      {
+        "key": "article-20.20",
+        "hash": "e5f35209f45f78d4",
+        "verdict": "right"
+      },
+      {
+        "key": "article-20.3",
+        "hash": "6f83ffbbf543e33d",
+        "verdict": "right"
+      },
+      {
+        "key": "article-20.4",
+        "hash": "ad630f7cd21a4717",
+        "verdict": "right"
+      },
+      {
+        "key": "article-20.5",
+        "hash": "d3f94c6a7bf66c30",
+        "verdict": "right"
+      },
+      {
+        "key": "article-20.6",
+        "hash": "f9e129caa02b3f51",
+        "verdict": "right"
+      },
+      {
+        "key": "article-20.7",
+        "hash": "18c75495de3eee51",
+        "verdict": "right"
+      },
+      {
+        "key": "article-20.8",
+        "hash": "f9ee4a96275d0980",
+        "verdict": "right"
+      },
+      {
+        "key": "article-20.9",
+        "hash": "1d1c1a9e1121e90e",
+        "verdict": "right"
+      },
+      {
+        "key": "article-21.17",
+        "hash": "837f82f2c2e7fa0f",
+        "verdict": "right"
+      },
+      {
+        "key": "article-21.18",
+        "hash": "2d6665c7f72b6bc0",
+        "verdict": "right"
+      },
+      {
+        "key": "article-22.17",
+        "hash": "75afca1c5a7e6061",
+        "verdict": "right"
+      },
+      {
+        "key": "article-22.18",
+        "hash": "19f3e8eb900a3094",
+        "verdict": "right"
+      },
+      {
+        "key": "article-22.19",
+        "hash": "6c492561137af972",
+        "verdict": "right"
+      },
+      {
+        "key": "article-23.0",
+        "hash": "543db162706abe21",
+        "verdict": "right"
+      },
+      {
+        "key": "article-23.1",
+        "hash": "4e6083d677a1bd97",
+        "verdict": "right"
+      },
+      {
+        "key": "article-23.10",
+        "hash": "a755b38f446d8a56",
+        "verdict": "right"
+      },
+      {
+        "key": "article-23.11",
+        "hash": "1f4ca4ec6050bd2a",
+        "verdict": "right"
+      },
+      {
+        "key": "article-23.12",
+        "hash": "e75c2e804a7667c1",
+        "verdict": "right"
+      },
+      {
+        "key": "article-23.13",
+        "hash": "182dfe5c327a49ce",
+        "verdict": "right"
+      },
+      {
+        "key": "article-23.14",
+        "hash": "bca850fe84379d75",
+        "verdict": "right"
+      },
+      {
+        "key": "article-23.15",
+        "hash": "97060538e1dc66fd",
+        "verdict": "right"
+      },
+      {
+        "key": "article-23.16",
+        "hash": "dd30753442b0a382",
+        "verdict": "right"
+      },
+      {
+        "key": "article-23.17",
+        "hash": "5799162efc92ecc5",
+        "verdict": "right"
+      },
+      {
+        "key": "article-23.19",
+        "hash": "7341bc605660a59e",
+        "verdict": "right"
+      },
+      {
+        "key": "article-23.2",
+        "hash": "c784e44fa023e2ed",
+        "verdict": "right"
+      },
+      {
+        "key": "article-23.3",
+        "hash": "b33498c9a0632b67",
+        "verdict": "right"
+      },
+      {
+        "key": "article-23.4",
+        "hash": "9f7fde53f8a7acbb",
+        "verdict": "right"
+      },
+      {
+        "key": "article-23.5",
+        "hash": "a8202736177475b6",
+        "verdict": "right"
+      },
+      {
+        "key": "article-23.6",
+        "hash": "736f28c422c71f83",
+        "verdict": "right"
+      },
+      {
+        "key": "article-23.7",
+        "hash": "87c360388ce3009b",
+        "verdict": "right"
+      },
+      {
+        "key": "article-23.8",
+        "hash": "e204f7cb466850fe",
+        "verdict": "right"
+      },
+      {
+        "key": "article-23.9",
+        "hash": "d0983b820f5517d6",
+        "verdict": "right"
+      },
+      {
+        "key": "article-24.0",
+        "hash": "0ccfdef09aadb4e2",
+        "verdict": "right"
+      },
+      {
+        "key": "article-24.1",
+        "hash": "5060e274396a2bcd",
+        "verdict": "right"
+      },
+      {
+        "key": "article-24.10",
+        "hash": "72c4bfee2883fa71",
+        "verdict": "right"
+      },
+      {
+        "key": "article-24.11",
+        "hash": "e9580245f5a11790",
+        "verdict": "right"
+      },
+      {
+        "key": "article-24.12",
+        "hash": "5dfade9af4c36041",
+        "verdict": "right"
+      },
+      {
+        "key": "article-24.13",
+        "hash": "f18f1610dfa47d8d",
+        "verdict": "right"
+      },
+      {
+        "key": "article-24.14",
+        "hash": "47b4519dfacb8a0e",
+        "verdict": "right"
+      },
+      {
+        "key": "article-24.15",
+        "hash": "95e1897ebdb27fb9",
+        "verdict": "right"
+      },
+      {
+        "key": "article-24.16",
+        "hash": "3fb48d380a0225f5",
+        "verdict": "right"
+      },
+      {
+        "key": "article-24.17",
+        "hash": "0c8343ccc6338280",
+        "verdict": "right"
+      },
+      {
+        "key": "article-24.19",
+        "hash": "be75ff3770954c34",
+        "verdict": "right"
+      },
+      {
+        "key": "article-24.2",
+        "hash": "a51979bfdccec90f",
+        "verdict": "right"
+      },
+      {
+        "key": "article-24.3",
+        "hash": "16b86b382dce06b0",
+        "verdict": "right"
+      },
+      {
+        "key": "article-24.4",
+        "hash": "d10f30aa6eb733f7",
+        "verdict": "right"
+      },
+      {
+        "key": "article-24.5",
+        "hash": "df5978b46d8d6f98",
+        "verdict": "right"
+      },
+      {
+        "key": "article-24.6",
+        "hash": "b858e0f2ab56293d",
+        "verdict": "right"
+      },
+      {
+        "key": "article-24.7",
+        "hash": "2541e5bf552f1e19",
+        "verdict": "right"
+      },
+      {
+        "key": "article-24.8",
+        "hash": "aecc32469d7a471c",
+        "verdict": "right"
+      },
+      {
+        "key": "article-24.9",
+        "hash": "4d0568905931c183",
+        "verdict": "right"
+      },
+      {
+        "key": "article-25.0",
+        "hash": "9c12bb284567a587",
+        "verdict": "right"
+      },
+      {
+        "key": "article-25.1",
+        "hash": "13cbb7f7b7cdd4d1",
+        "verdict": "right"
+      },
+      {
+        "key": "article-25.10",
+        "hash": "db4650f82fae25a2",
+        "verdict": "right"
+      },
+      {
+        "key": "article-25.11",
+        "hash": "cbd564c7df768eaf",
+        "verdict": "right"
+      },
+      {
+        "key": "article-25.12",
+        "hash": "39ec95c4c36169ca",
+        "verdict": "right"
+      },
+      {
+        "key": "article-25.13",
+        "hash": "a59a84f3c3dd90cc",
+        "verdict": "right"
+      },
+      {
+        "key": "article-25.14",
+        "hash": "12e72c1191c31a5b",
+        "verdict": "right"
+      },
+      {
+        "key": "article-25.15",
+        "hash": "5fa884140bf86bee",
+        "verdict": "right"
+      },
+      {
+        "key": "article-25.16",
+        "hash": "dda5d8c686c705bd",
+        "verdict": "right"
+      },
+      {
+        "key": "article-25.17",
+        "hash": "73da23bd7ed20542",
+        "verdict": "right"
+      },
+      {
+        "key": "article-25.18",
+        "hash": "941a0b58ad30cff6",
+        "verdict": "right"
+      },
+      {
+        "key": "article-25.19",
+        "hash": "11b6c701f7f98b1e",
+        "verdict": "right"
+      },
+      {
+        "key": "article-25.2",
+        "hash": "fc639f82169c1291",
+        "verdict": "right"
+      },
+      {
+        "key": "article-25.3",
+        "hash": "437be29326ca6373",
+        "verdict": "right"
+      },
+      {
+        "key": "article-25.4",
+        "hash": "8b97371cd2c4dde0",
+        "verdict": "right"
+      },
+      {
+        "key": "article-25.5",
+        "hash": "4bbf30d92ecfca6a",
+        "verdict": "right"
+      },
+      {
+        "key": "article-25.6",
+        "hash": "5ffe8bf24311916b",
+        "verdict": "right"
+      },
+      {
+        "key": "article-25.7",
+        "hash": "6bc9bcc756acdaef",
+        "verdict": "right"
+      },
+      {
+        "key": "article-25.8",
+        "hash": "630b72e5a65267e5",
+        "verdict": "right"
+      },
+      {
+        "key": "article-25.9",
+        "hash": "5835e0e3773cc874",
+        "verdict": "right"
+      },
+      {
+        "key": "article-26.0",
+        "hash": "e950642217ec2647",
+        "verdict": "right"
+      },
+      {
+        "key": "article-26.1",
+        "hash": "36070a6a6fd34aa7",
+        "verdict": "right"
+      },
+      {
+        "key": "article-26.10",
+        "hash": "f9529c46d7547720",
+        "verdict": "right"
+      },
+      {
+        "key": "article-26.11",
+        "hash": "63c6b54da45a46f6",
+        "verdict": "right"
+      },
+      {
+        "key": "article-26.12",
+        "hash": "c57814d61330612a",
+        "verdict": "right"
+      },
+      {
+        "key": "article-26.13",
+        "hash": "b54a724f0a2322cf",
+        "verdict": "right"
+      },
+      {
+        "key": "article-26.14",
+        "hash": "a292b7e454430cbe",
+        "verdict": "right"
+      },
+      {
+        "key": "article-26.15",
+        "hash": "a5597e25093b06d9",
+        "verdict": "right"
+      },
+      {
+        "key": "article-26.16",
+        "hash": "d06041aafe8c89b8",
+        "verdict": "right"
+      },
+      {
+        "key": "article-26.17",
+        "hash": "ebe9313e6666d8b8",
+        "verdict": "right"
+      },
+      {
+        "key": "article-26.19",
+        "hash": "e36e5bc0ab63b503",
+        "verdict": "right"
+      },
+      {
+        "key": "article-26.2",
+        "hash": "db73684293bf33a5",
+        "verdict": "right"
+      },
+      {
+        "key": "article-26.3",
+        "hash": "969cf9977c5c7ac4",
+        "verdict": "right"
+      },
+      {
+        "key": "article-26.4",
+        "hash": "7168c7268b0ee05a",
+        "verdict": "right"
+      },
+      {
+        "key": "article-26.5",
+        "hash": "7ab00191869aaa52",
+        "verdict": "right"
+      },
+      {
+        "key": "article-26.6",
+        "hash": "26aacb4dae2a142a",
+        "verdict": "right"
+      },
+      {
+        "key": "article-26.7",
+        "hash": "c5c22d2789609372",
+        "verdict": "right"
+      },
+      {
+        "key": "article-26.8",
+        "hash": "398b26c851c38d74",
+        "verdict": "right"
+      },
+      {
+        "key": "article-26.9",
+        "hash": "63b81bf6758c96c1",
+        "verdict": "right"
+      },
+      {
+        "key": "article-27.17",
+        "hash": "22c3b4d36a667a8f",
+        "verdict": "right"
+      },
+      {
+        "key": "article-27.18",
+        "hash": "1aceffe5dfa4f78a",
+        "verdict": "right"
+      },
+      {
+        "key": "article-27.19",
+        "hash": "33c4f3b084356d97",
+        "verdict": "right"
+      },
+      {
+        "key": "article-28.0",
+        "hash": "b33563fa46e1a8e3",
+        "verdict": "right"
+      },
+      {
+        "key": "article-28.1",
+        "hash": "6c82dbe28b46afa1",
+        "verdict": "right"
+      },
+      {
+        "key": "article-28.10",
+        "hash": "1ed83827988d90e7",
+        "verdict": "right"
+      },
+      {
+        "key": "article-28.11",
+        "hash": "4ed6aeed0051343a",
+        "verdict": "right"
+      },
+      {
+        "key": "article-28.12",
+        "hash": "e663725fa91b424e",
+        "verdict": "right"
+      },
+      {
+        "key": "article-28.13",
+        "hash": "b8f6026d85fe7cdc",
+        "verdict": "right"
+      },
+      {
+        "key": "article-28.14",
+        "hash": "fb57e9816ccb88a5",
+        "verdict": "right"
+      },
+      {
+        "key": "article-28.15",
+        "hash": "fe6f389a230220ee",
+        "verdict": "right"
+      },
+      {
+        "key": "article-28.16",
+        "hash": "bd4aa70490e8ddcf",
+        "verdict": "right"
+      },
+      {
+        "key": "article-28.17",
+        "hash": "e39b1ccaf002a773",
+        "verdict": "right"
+      },
+      {
+        "key": "article-28.18",
+        "hash": "25930e8e77429445",
+        "verdict": "right"
+      },
+      {
+        "key": "article-28.19",
+        "hash": "cd047e4ca3aa853b",
+        "verdict": "right"
+      },
+      {
+        "key": "article-28.2",
+        "hash": "d804daacba2cfa23",
+        "verdict": "right"
+      },
+      {
+        "key": "article-28.20",
+        "hash": "ff63384862d1b24a",
+        "verdict": "right"
+      },
+      {
+        "key": "article-28.3",
+        "hash": "23542b659af68e1b",
+        "verdict": "right"
+      },
+      {
+        "key": "article-28.4",
+        "hash": "c50b3fb400920de1",
+        "verdict": "right"
+      },
+      {
+        "key": "article-28.5",
+        "hash": "8d8c192eda740acd",
+        "verdict": "right"
+      },
+      {
+        "key": "article-28.6",
+        "hash": "98b371663ce5b500",
+        "verdict": "right"
+      },
+      {
+        "key": "article-28.7",
+        "hash": "92beb2a01bbfff68",
+        "verdict": "right"
+      },
+      {
+        "key": "article-28.8",
+        "hash": "7e751d8626770fac",
+        "verdict": "right"
+      },
+      {
+        "key": "article-28.9",
+        "hash": "d7977bc9619208c1",
+        "verdict": "right"
+      },
+      {
+        "key": "article-29.0",
+        "hash": "c5ea17d62507f28b",
+        "verdict": "right"
+      },
+      {
+        "key": "article-29.1",
+        "hash": "9dc9877090befe6c",
+        "verdict": "right"
+      },
+      {
+        "key": "article-29.10",
+        "hash": "daf073f2ded12d81",
+        "verdict": "right"
+      },
+      {
+        "key": "article-29.11",
+        "hash": "2ee0335ab18b1a73",
+        "verdict": "right"
+      },
+      {
+        "key": "article-29.12",
+        "hash": "59e9d13f3cfbb274",
+        "verdict": "right"
+      },
+      {
+        "key": "article-29.13",
+        "hash": "bbb94d75e58dc432",
+        "verdict": "right"
+      },
+      {
+        "key": "article-29.14",
+        "hash": "e71848722480b1a5",
+        "verdict": "right"
+      },
+      {
+        "key": "article-29.15",
+        "hash": "d0559a22e02b1c5b",
+        "verdict": "right"
+      },
+      {
+        "key": "article-29.16",
+        "hash": "6948b13684d43156",
+        "verdict": "right"
+      },
+      {
+        "key": "article-29.17",
+        "hash": "f88f6a78376e49ad",
+        "verdict": "right"
+      },
+      {
+        "key": "article-29.19",
+        "hash": "fb1cd2a21bd81ff6",
+        "verdict": "right"
+      },
+      {
+        "key": "article-29.2",
+        "hash": "145a005770c6b41f",
+        "verdict": "right"
+      },
+      {
+        "key": "article-29.21",
+        "hash": "859eef62b3731726",
+        "verdict": "right"
+      },
+      {
+        "key": "article-29.3",
+        "hash": "72a3169204327da6",
+        "verdict": "right"
+      },
+      {
+        "key": "article-29.4",
+        "hash": "50201feca0234365",
+        "verdict": "right"
+      },
+      {
+        "key": "article-29.5",
+        "hash": "c6501b79b6bdc37b",
+        "verdict": "right"
+      },
+      {
+        "key": "article-29.6",
+        "hash": "004676f5d53a251f",
+        "verdict": "right"
+      },
+      {
+        "key": "article-29.7",
+        "hash": "127aff163b45c3c6",
+        "verdict": "right"
+      },
+      {
+        "key": "article-29.8",
+        "hash": "2d1494db62ffe0bb",
+        "verdict": "right"
+      },
+      {
+        "key": "article-29.9",
+        "hash": "a36880441b59d34c",
+        "verdict": "right"
+      },
+      {
+        "key": "article-3.17",
+        "hash": "cc1cc9cbf085007a",
+        "verdict": "right"
+      },
+      {
+        "key": "article-3.18",
+        "hash": "28f8144b88265e70",
+        "verdict": "right"
+      },
+      {
+        "key": "article-30.0",
+        "hash": "4dac547848d38849",
+        "verdict": "right"
+      },
+      {
+        "key": "article-30.1",
+        "hash": "a3d96288b6cca73e",
+        "verdict": "right"
+      },
+      {
+        "key": "article-30.10",
+        "hash": "d0c5984d3d373b9b",
+        "verdict": "right"
+      },
+      {
+        "key": "article-30.11",
+        "hash": "3d7989f2465d7187",
+        "verdict": "right"
+      },
+      {
+        "key": "article-30.12",
+        "hash": "3836ebad895afcfc",
+        "verdict": "right"
+      },
+      {
+        "key": "article-30.13",
+        "hash": "d43e836db0f1ed0e",
+        "verdict": "right"
+      },
+      {
+        "key": "article-30.14",
+        "hash": "826e0e17c1eb3477",
+        "verdict": "right"
+      },
+      {
+        "key": "article-30.15",
+        "hash": "52dd12a2bb882ef6",
+        "verdict": "right"
+      },
+      {
+        "key": "article-30.16",
+        "hash": "ba3ae2f4e92369d3",
+        "verdict": "right"
+      },
+      {
+        "key": "article-30.17",
+        "hash": "0b04f9a2b16dcdb8",
+        "verdict": "right"
+      },
+      {
+        "key": "article-30.18",
+        "hash": "0997f67782eedf9e",
+        "verdict": "right"
+      },
+      {
+        "key": "article-30.19",
+        "hash": "b3e30f3b15a63cf4",
+        "verdict": "right"
+      },
+      {
+        "key": "article-30.2",
+        "hash": "a363a4737530ab1d",
+        "verdict": "right"
+      },
+      {
+        "key": "article-30.3",
+        "hash": "e30a23ff8517c333",
+        "verdict": "right"
+      },
+      {
+        "key": "article-30.4",
+        "hash": "54961f8ad3df51b7",
+        "verdict": "right"
+      },
+      {
+        "key": "article-30.5",
+        "hash": "e88d766fda942b90",
+        "verdict": "right"
+      },
+      {
+        "key": "article-30.6",
+        "hash": "ddb86b372dcdd0fe",
+        "verdict": "right"
+      },
+      {
+        "key": "article-30.7",
+        "hash": "ac15e83b51cabb03",
+        "verdict": "right"
+      },
+      {
+        "key": "article-30.8",
+        "hash": "9e6a7548db646b17",
+        "verdict": "right"
+      },
+      {
+        "key": "article-30.9",
+        "hash": "29ebfd01b82b300f",
+        "verdict": "right"
+      },
+      {
+        "key": "article-31.0",
+        "hash": "fdb0a50f84f4d9a0",
+        "verdict": "right"
+      },
+      {
+        "key": "article-31.1",
+        "hash": "620251f72224af3c",
+        "verdict": "right"
+      },
+      {
+        "key": "article-31.10",
+        "hash": "1bd91ff533e55573",
+        "verdict": "right"
+      },
+      {
+        "key": "article-31.11",
+        "hash": "785e5c8709f1cbdc",
+        "verdict": "right"
+      },
+      {
+        "key": "article-31.12",
+        "hash": "ff18436ea7d9c37c",
+        "verdict": "right"
+      },
+      {
+        "key": "article-31.13",
+        "hash": "d8bb1739dab37779",
+        "verdict": "right"
+      },
+      {
+        "key": "article-31.14",
+        "hash": "90c59661aba39282",
+        "verdict": "right"
+      },
+      {
+        "key": "article-31.15",
+        "hash": "50f39e8e6aed7eba",
+        "verdict": "right"
+      },
+      {
+        "key": "article-31.16",
+        "hash": "5e4e34750515fc1f",
+        "verdict": "right"
+      },
+      {
+        "key": "article-31.17",
+        "hash": "936ab73ea5622a72",
+        "verdict": "right"
+      },
+      {
+        "key": "article-31.18",
+        "hash": "f0f6f4bc11a9f290",
+        "verdict": "right"
+      },
+      {
+        "key": "article-31.19",
+        "hash": "eebae74b0c3931e8",
+        "verdict": "right"
+      },
+      {
+        "key": "article-31.2",
+        "hash": "7502a4d5ec05d176",
+        "verdict": "right"
+      },
+      {
+        "key": "article-31.3",
+        "hash": "da71a00338149de0",
+        "verdict": "right"
+      },
+      {
+        "key": "article-31.4",
+        "hash": "104e644c56b2210c",
+        "verdict": "right"
+      },
+      {
+        "key": "article-31.5",
+        "hash": "5c653f7b564e812c",
+        "verdict": "right"
+      },
+      {
+        "key": "article-31.6",
+        "hash": "0632b6d7558cfd47",
+        "verdict": "right"
+      },
+      {
+        "key": "article-31.7",
+        "hash": "9c4137c848501872",
+        "verdict": "right"
+      },
+      {
+        "key": "article-31.8",
+        "hash": "ee85cc94a25145ab",
+        "verdict": "right"
+      },
+      {
+        "key": "article-31.9",
+        "hash": "25c1b4a630b4b9b3",
+        "verdict": "right"
+      },
+      {
+        "key": "article-32.0",
+        "hash": "c5f92cbe58ffc224",
+        "verdict": "right"
+      },
+      {
+        "key": "article-32.1",
+        "hash": "d4fe1a76d7525d81",
+        "verdict": "right"
+      },
+      {
+        "key": "article-32.10",
+        "hash": "df99dad947f28bdf",
+        "verdict": "right"
+      },
+      {
+        "key": "article-32.11",
+        "hash": "23a16369d359d40d",
+        "verdict": "right"
+      },
+      {
+        "key": "article-32.12",
+        "hash": "77dc8d153e6e41d5",
+        "verdict": "right"
+      },
+      {
+        "key": "article-32.13",
+        "hash": "7bb02cb980cfbff3",
+        "verdict": "right"
+      },
+      {
+        "key": "article-32.14",
+        "hash": "9be70533450072db",
+        "verdict": "right"
+      },
+      {
+        "key": "article-32.15",
+        "hash": "f3bcd0ddb0fdf1a4",
+        "verdict": "right"
+      },
+      {
+        "key": "article-32.16",
+        "hash": "1a95834b5237bd02",
+        "verdict": "right"
+      },
+      {
+        "key": "article-32.17",
+        "hash": "49e9bd2ad9fe005d",
+        "verdict": "right"
+      },
+      {
+        "key": "article-32.18",
+        "hash": "c3a255df2fbd9ba7",
+        "verdict": "right"
+      },
+      {
+        "key": "article-32.19",
+        "hash": "9b1b11d3548eb90f",
+        "verdict": "right"
+      },
+      {
+        "key": "article-32.2",
+        "hash": "6a318da97050d059",
+        "verdict": "right"
+      },
+      {
+        "key": "article-32.3",
+        "hash": "303607bede9de5b0",
+        "verdict": "right"
+      },
+      {
+        "key": "article-32.4",
+        "hash": "3446c965e1cd42a5",
+        "verdict": "right"
+      },
+      {
+        "key": "article-32.5",
+        "hash": "2e21394aa9040901",
+        "verdict": "right"
+      },
+      {
+        "key": "article-32.6",
+        "hash": "1c1b07b3c0ef0849",
+        "verdict": "right"
+      },
+      {
+        "key": "article-32.7",
+        "hash": "2451965f4478d1f4",
+        "verdict": "right"
+      },
+      {
+        "key": "article-32.8",
+        "hash": "0a9cf50aa58bb3b1",
+        "verdict": "right"
+      },
+      {
+        "key": "article-32.9",
+        "hash": "e7e11a954f998f2f",
+        "verdict": "right"
+      },
+      {
+        "key": "article-33.0",
+        "hash": "ccbdffa812c0abf8",
+        "verdict": "right"
+      },
+      {
+        "key": "article-33.1",
+        "hash": "d49d2e9165e34cf2",
+        "verdict": "right"
+      },
+      {
+        "key": "article-33.10",
+        "hash": "6f7844bd197e80d4",
+        "verdict": "right"
+      },
+      {
+        "key": "article-33.11",
+        "hash": "3e9f1aed50f8c62c",
+        "verdict": "right"
+      },
+      {
+        "key": "article-33.12",
+        "hash": "01a240343d6fd21e",
+        "verdict": "right"
+      },
+      {
+        "key": "article-33.13",
+        "hash": "3662c15677e0234a",
+        "verdict": "right"
+      },
+      {
+        "key": "article-33.14",
+        "hash": "a56cc03a6104e591",
+        "verdict": "right"
+      },
+      {
+        "key": "article-33.15",
+        "hash": "dbfdbdd1e1f06b00",
+        "verdict": "right"
+      },
+      {
+        "key": "article-33.16",
+        "hash": "bb8722538509d085",
+        "verdict": "right"
+      },
+      {
+        "key": "article-33.17",
+        "hash": "68687c95b86f768a",
+        "verdict": "right"
+      },
+      {
+        "key": "article-33.18",
+        "hash": "3369f078d1fd4be4",
+        "verdict": "right"
+      },
+      {
+        "key": "article-33.19",
+        "hash": "56cd9e0d9532a071",
+        "verdict": "right"
+      },
+      {
+        "key": "article-33.2",
+        "hash": "8c00bccea2c98c7d",
+        "verdict": "right"
+      },
+      {
+        "key": "article-33.3",
+        "hash": "1a150032872952ec",
+        "verdict": "right"
+      },
+      {
+        "key": "article-33.4",
+        "hash": "5a3b0fb84902d1cb",
+        "verdict": "right"
+      },
+      {
+        "key": "article-33.5",
+        "hash": "274497fa980615dd",
+        "verdict": "right"
+      },
+      {
+        "key": "article-33.6",
+        "hash": "b8569c59280bfe9f",
+        "verdict": "right"
+      },
+      {
+        "key": "article-33.7",
+        "hash": "ce9a946f823be238",
+        "verdict": "right"
+      },
+      {
+        "key": "article-33.8",
+        "hash": "18969d7cf30b63b5",
+        "verdict": "right"
+      },
+      {
+        "key": "article-33.9",
+        "hash": "d009fdb76aa6d271",
+        "verdict": "right"
+      },
+      {
+        "key": "article-34.1",
+        "hash": "e7410b3c40a3066a",
+        "verdict": "right"
+      },
+      {
+        "key": "article-34.17",
+        "hash": "879744065c0268a9",
+        "verdict": "right"
+      },
+      {
+        "key": "article-34.18",
+        "hash": "df6beec9f13fd2f8",
+        "verdict": "right"
+      },
+      {
+        "key": "article-34.2",
+        "hash": "7d8dbec0725b9acb",
+        "verdict": "right"
+      },
+      {
+        "key": "article-34.3",
+        "hash": "a0fd3f1b62d699c9",
+        "verdict": "right"
+      },
+      {
+        "key": "article-34.4",
+        "hash": "326693aff5df8632",
+        "verdict": "right"
+      },
+      {
+        "key": "article-34.5",
+        "hash": "c882d57329dd118a",
+        "verdict": "right"
+      },
+      {
+        "key": "article-35.0",
+        "hash": "51f0efbb6ffbacb2",
+        "verdict": "right"
+      },
+      {
+        "key": "article-35.1",
+        "hash": "ddbcbe472e727147",
+        "verdict": "right"
+      },
+      {
+        "key": "article-35.10",
+        "hash": "fb5b9b17e158bd2e",
+        "verdict": "right"
+      },
+      {
+        "key": "article-35.11",
+        "hash": "14255af3cbe7b39a",
+        "verdict": "right"
+      },
+      {
+        "key": "article-35.12",
+        "hash": "302f2d3b43c6d2c8",
+        "verdict": "right"
+      },
+      {
+        "key": "article-35.13",
+        "hash": "3318eda1fe457690",
+        "verdict": "right"
+      },
+      {
+        "key": "article-35.14",
+        "hash": "c8cd7b7bbeb36814",
+        "verdict": "right"
+      },
+      {
+        "key": "article-35.15",
+        "hash": "591aa531540c696c",
+        "verdict": "right"
+      },
+      {
+        "key": "article-35.16",
+        "hash": "5f5696ff3d693b69",
+        "verdict": "right"
+      },
+      {
+        "key": "article-35.17",
+        "hash": "62c5fe30f764813a",
+        "verdict": "right"
+      },
+      {
+        "key": "article-35.19",
+        "hash": "762727272b711360",
+        "verdict": "right"
+      },
+      {
+        "key": "article-35.2",
+        "hash": "e456565276874ce6",
+        "verdict": "right"
+      },
+      {
+        "key": "article-35.3",
+        "hash": "c650bfdf2a6434da",
+        "verdict": "right"
+      },
+      {
+        "key": "article-35.4",
+        "hash": "84d445d2ca2e453b",
+        "verdict": "right"
+      },
+      {
+        "key": "article-35.5",
+        "hash": "71b10432d4b435ec",
+        "verdict": "right"
+      },
+      {
+        "key": "article-35.6",
+        "hash": "9a3991e50060d185",
+        "verdict": "right"
+      },
+      {
+        "key": "article-35.7",
+        "hash": "1c0e87b47b4a3590",
+        "verdict": "right"
+      },
+      {
+        "key": "article-35.8",
+        "hash": "235dd45c0a768969",
+        "verdict": "right"
+      },
+      {
+        "key": "article-35.9",
+        "hash": "697b67546db84a08",
+        "verdict": "right"
+      },
+      {
+        "key": "article-36.0",
+        "hash": "ee40ddd5ed5c75d9",
+        "verdict": "right"
+      },
+      {
+        "key": "article-36.1",
+        "hash": "e98dc04fcf480d79",
+        "verdict": "right"
+      },
+      {
+        "key": "article-36.10",
+        "hash": "49d18149b2bfbd08",
+        "verdict": "right"
+      },
+      {
+        "key": "article-36.11",
+        "hash": "2dec18611a97816d",
+        "verdict": "right"
+      },
+      {
+        "key": "article-36.12",
+        "hash": "afa29b3bd988f93f",
+        "verdict": "right"
+      },
+      {
+        "key": "article-36.13",
+        "hash": "4b9fa82808fcbe65",
+        "verdict": "right"
+      },
+      {
+        "key": "article-36.14",
+        "hash": "32ae5b11fc7447f2",
+        "verdict": "right"
+      },
+      {
+        "key": "article-36.15",
+        "hash": "740e2e4c0b7aa35c",
+        "verdict": "right"
+      },
+      {
+        "key": "article-36.16",
+        "hash": "a812c3bbed7a6ebc",
+        "verdict": "right"
+      },
+      {
+        "key": "article-36.17",
+        "hash": "4e7f86dc27561a9e",
+        "verdict": "right"
+      },
+      {
+        "key": "article-36.19",
+        "hash": "e26bb73a07cf3324",
+        "verdict": "right"
+      },
+      {
+        "key": "article-36.2",
+        "hash": "ec419cdb94243e12",
+        "verdict": "right"
+      },
+      {
+        "key": "article-36.3",
+        "hash": "cc3b4bb095926291",
+        "verdict": "right"
+      },
+      {
+        "key": "article-36.4",
+        "hash": "4d015321f5dc6589",
+        "verdict": "right"
+      },
+      {
+        "key": "article-36.5",
+        "hash": "3bdcd920d005ba2c",
+        "verdict": "right"
+      },
+      {
+        "key": "article-36.6",
+        "hash": "bce6f6eddcc27661",
+        "verdict": "right"
+      },
+      {
+        "key": "article-36.7",
+        "hash": "4f0802a86c60497a",
+        "verdict": "right"
+      },
+      {
+        "key": "article-36.8",
+        "hash": "dde0c722472358a8",
+        "verdict": "right"
+      },
+      {
+        "key": "article-36.9",
+        "hash": "651750af0ab69734",
+        "verdict": "right"
+      },
+      {
+        "key": "article-37.0",
+        "hash": "cbe46d3572b3e737",
+        "verdict": "right"
+      },
+      {
+        "key": "article-37.1",
+        "hash": "fc46db6465e5ae4d",
+        "verdict": "right"
+      },
+      {
+        "key": "article-37.10",
+        "hash": "83189369d11e5b54",
+        "verdict": "right"
+      },
+      {
+        "key": "article-37.11",
+        "hash": "ea0ebd56f683178d",
+        "verdict": "right"
+      },
+      {
+        "key": "article-37.12",
+        "hash": "c91fe9366dfc7390",
+        "verdict": "right"
+      },
+      {
+        "key": "article-37.13",
+        "hash": "9fb31bf77201c28d",
+        "verdict": "right"
+      },
+      {
+        "key": "article-37.14",
+        "hash": "06e7503fb6aceda4",
+        "verdict": "right"
+      },
+      {
+        "key": "article-37.15",
+        "hash": "53693a2bde646c5f",
+        "verdict": "right"
+      },
+      {
+        "key": "article-37.16",
+        "hash": "d671f09290f407e2",
+        "verdict": "right"
+      },
+      {
+        "key": "article-37.17",
+        "hash": "0f9644788d485673",
+        "verdict": "right"
+      },
+      {
+        "key": "article-37.18",
+        "hash": "3761a972e4e872e0",
+        "verdict": "right"
+      },
+      {
+        "key": "article-37.19",
+        "hash": "158f1e7e7fec4b1c",
+        "verdict": "right"
+      },
+      {
+        "key": "article-37.2",
+        "hash": "76084f2f9c710525",
+        "verdict": "right"
+      },
+      {
+        "key": "article-37.3",
+        "hash": "d2cab793aed5d8d5",
+        "verdict": "right"
+      },
+      {
+        "key": "article-37.4",
+        "hash": "acec4c35de739b09",
+        "verdict": "right"
+      },
+      {
+        "key": "article-37.5",
+        "hash": "f9072c8561260b8b",
+        "verdict": "right"
+      },
+      {
+        "key": "article-37.6",
+        "hash": "4cf3c7262e7680ae",
+        "verdict": "right"
+      },
+      {
+        "key": "article-37.7",
+        "hash": "11f3c31f1c77d044",
+        "verdict": "right"
+      },
+      {
+        "key": "article-37.8",
+        "hash": "e0526a985cf6c4a4",
+        "verdict": "right"
+      },
+      {
+        "key": "article-37.9",
+        "hash": "4ad3caf354c91cb6",
+        "verdict": "right"
+      },
+      {
+        "key": "article-38.0",
+        "hash": "d1c35a3b6b10a5ae",
+        "verdict": "right"
+      },
+      {
+        "key": "article-38.1",
+        "hash": "29cca67126236496",
+        "verdict": "right"
+      },
+      {
+        "key": "article-38.10",
+        "hash": "60eae7934f40a5fc",
+        "verdict": "right"
+      },
+      {
+        "key": "article-38.11",
+        "hash": "45098e4caa2e275d",
+        "verdict": "right"
+      },
+      {
+        "key": "article-38.12",
+        "hash": "4b55c0ff02cabcf9",
+        "verdict": "right"
+      },
+      {
+        "key": "article-38.13",
+        "hash": "e09e72b833ef3de9",
+        "verdict": "right"
+      },
+      {
+        "key": "article-38.14",
+        "hash": "77942d2a878a24ed",
+        "verdict": "right"
+      },
+      {
+        "key": "article-38.15",
+        "hash": "b063bf0b1b63a9d3",
+        "verdict": "right"
+      },
+      {
+        "key": "article-38.16",
+        "hash": "c10fe68f375d02fd",
+        "verdict": "right"
+      },
+      {
+        "key": "article-38.17",
+        "hash": "d5f2a83dc1c5d78b",
+        "verdict": "right"
+      },
+      {
+        "key": "article-38.19",
+        "hash": "f6cf2300d89fa334",
+        "verdict": "right"
+      },
+      {
+        "key": "article-38.2",
+        "hash": "ab8f4ae0eeee6b78",
+        "verdict": "right"
+      },
+      {
+        "key": "article-38.3",
+        "hash": "b44b1eadcb167c9e",
+        "verdict": "right"
+      },
+      {
+        "key": "article-38.4",
+        "hash": "331480e835a30289",
+        "verdict": "right"
+      },
+      {
+        "key": "article-38.5",
+        "hash": "3c046ee7f87072f1",
+        "verdict": "right"
+      },
+      {
+        "key": "article-38.6",
+        "hash": "d07e2741c5d2d45c",
+        "verdict": "right"
+      },
+      {
+        "key": "article-38.7",
+        "hash": "f7e9dd430ed31862",
+        "verdict": "right"
+      },
+      {
+        "key": "article-38.8",
+        "hash": "9af7ba8610e89ac5",
+        "verdict": "right"
+      },
+      {
+        "key": "article-38.9",
+        "hash": "498a19450e387700",
+        "verdict": "right"
+      },
+      {
+        "key": "article-4.0",
+        "hash": "0efc0244de5bfd86",
+        "verdict": "right"
+      },
+      {
+        "key": "article-4.1",
+        "hash": "44bd45387be1c901",
+        "verdict": "right"
+      },
+      {
+        "key": "article-4.10",
+        "hash": "82af187206ee6137",
+        "verdict": "right"
+      },
+      {
+        "key": "article-4.100",
+        "hash": "0e1e4d60e9a787fa",
+        "verdict": "right"
+      },
+      {
+        "key": "article-4.101",
+        "hash": "44601b8cd9aea9ad",
+        "verdict": "right"
+      },
+      {
+        "key": "article-4.102",
+        "hash": "d60554e3e5ad3817",
+        "verdict": "right"
+      },
+      {
+        "key": "article-4.103",
+        "hash": "824b61e2d810d6a9",
+        "verdict": "right"
+      },
+      {
+        "key": "article-4.104",
+        "hash": "267999ec8e4b6ea2",
+        "verdict": "right"
+      },
+      {
+        "key": "article-4.105",
+        "hash": "53cee04e248a4f6b",
+        "verdict": "right"
+      },
+      {
+        "key": "article-4.106",
+        "hash": "edcc9e7bfc17f5ff",
+        "verdict": "right"
+      },
+      {
+        "key": "article-4.107",
+        "hash": "79b65d7b37bda425",
+        "verdict": "right"
+      },
+      {
+        "key": "article-4.108",
+        "hash": "2b2c21bcfd6dea2b",
+        "verdict": "right"
+      },
+      {
+        "key": "article-4.109",
+        "hash": "77ba79af63b81e6b",
+        "verdict": "right"
+      },
+      {
+        "key": "article-4.11",
+        "hash": "fef29456a1c00edb",
+        "verdict": "right"
+      },
+      {
+        "key": "article-4.110",
+        "hash": "edf9add9f9ca7f85",
+        "verdict": "right"
+      },
+      {
+        "key": "article-4.112",
+        "hash": "19ff59b601f3410d",
+        "verdict": "right"
+      },
+      {
+        "key": "article-4.113",
+        "hash": "59272d81603d6df7",
+        "verdict": "right"
+      },
+      {
+        "key": "article-4.114",
+        "hash": "7b6135eba659ac97",
+        "verdict": "right"
+      },
+      {
+        "key": "article-4.115",
+        "hash": "cf473c4ad1849bc4",
+        "verdict": "right"
+      },
+      {
+        "key": "article-4.116",
+        "hash": "d3d142d2f389d719",
+        "verdict": "right"
+      },
+      {
+        "key": "article-4.117",
+        "hash": "0a9a199225feb1fa",
+        "verdict": "right"
+      },
+      {
+        "key": "article-4.118",
+        "hash": "223eec5315add0ab",
+        "verdict": "right"
+      },
+      {
+        "key": "article-4.119",
+        "hash": "a0d7447a83fde53c",
+        "verdict": "right"
+      },
+      {
+        "key": "article-4.12",
+        "hash": "b0396204d8e6e4d6",
+        "verdict": "right"
+      },
+      {
+        "key": "article-4.120",
+        "hash": "9a076ab735190570",
+        "verdict": "right"
+      },
+      {
+        "key": "article-4.121",
+        "hash": "fe3159a5007e8e1c",
+        "verdict": "right"
+      },
+      {
+        "key": "article-4.122",
+        "hash": "c908528c52dcf201",
+        "verdict": "right"
+      },
+      {
+        "key": "article-4.123",
+        "hash": "bbc935d726ef435e",
+        "verdict": "right"
+      },
+      {
+        "key": "article-4.124",
+        "hash": "e0a7c8a7ce3e718d",
+        "verdict": "right"
+      },
+      {
+        "key": "article-4.125",
+        "hash": "4b593f479ad94384",
+        "verdict": "right"
+      },
+      {
+        "key": "article-4.126",
+        "hash": "41123a48a4aceaea",
+        "verdict": "right"
+      },
+      {
+        "key": "article-4.127",
+        "hash": "44599ead05b007a3",
+        "verdict": "right"
+      },
+      {
+        "key": "article-4.128",
+        "hash": "c0e2a16cbe5ef656",
+        "verdict": "right"
+      },
+      {
+        "key": "article-4.129",
+        "hash": "df1d4d7b0f7b9e23",
+        "verdict": "right"
+      },
+      {
+        "key": "article-4.13",
+        "hash": "ca56775b0482e8ea",
+        "verdict": "right"
+      },
+      {
+        "key": "article-4.130",
+        "hash": "4e46cfcda3239dd3",
+        "verdict": "right"
+      },
+      {
+        "key": "article-4.131",
+        "hash": "e9bdca411f0f7452",
+        "verdict": "right"
+      },
+      {
+        "key": "article-4.132",
+        "hash": "0b87a0ffe2004fd5",
+        "verdict": "right"
+      },
+      {
+        "key": "article-4.133",
+        "hash": "67bf1299d9c3c61d",
+        "verdict": "right"
+      },
+      {
+        "key": "article-4.134",
+        "hash": "54eb55eefde48f45",
+        "verdict": "right"
+      },
+      {
+        "key": "article-4.135",
+        "hash": "57b982e7712d7d18",
+        "verdict": "right"
+      },
+      {
+        "key": "article-4.136",
+        "hash": "10bb6289502bf775",
+        "verdict": "right"
+      },
+      {
+        "key": "article-4.137",
+        "hash": "30b47aafdd68c804",
+        "verdict": "right"
+      },
+      {
+        "key": "article-4.138",
+        "hash": "e13b839dc8a740b5",
+        "verdict": "right"
+      },
+      {
+        "key": "article-4.139",
+        "hash": "3e78b76bf9b50074",
+        "verdict": "right"
+      },
+      {
+        "key": "article-4.14",
+        "hash": "8eca02b7c833f92b",
+        "verdict": "right"
+      },
+      {
+        "key": "article-4.140",
+        "hash": "4010f49aa4145a91",
+        "verdict": "right"
+      },
+      {
+        "key": "article-4.141",
+        "hash": "62166151d3a1aa04",
+        "verdict": "right"
+      },
+      {
+        "key": "article-4.142",
+        "hash": "b347e956eb4addd7",
+        "verdict": "right"
+      },
+      {
+        "key": "article-4.143",
+        "hash": "5c06dffb690b85e0",
+        "verdict": "right"
+      },
+      {
+        "key": "article-4.144",
+        "hash": "81fcdaf6b4b7c6d8",
+        "verdict": "right"
+      },
+      {
+        "key": "article-4.146",
+        "hash": "d519c5c37f4a5a24",
+        "verdict": "right"
+      },
+      {
+        "key": "article-4.147",
+        "hash": "723bb812e3ce8d2e",
+        "verdict": "right"
+      },
+      {
+        "key": "article-4.148",
+        "hash": "14898193b5c12ff8",
+        "verdict": "right"
+      },
+      {
+        "key": "article-4.149",
+        "hash": "72f69b4cd1fb43b5",
+        "verdict": "right"
+      },
+      {
+        "key": "article-4.150",
+        "hash": "934ed0e433bfa6a7",
+        "verdict": "right"
+      },
+      {
+        "key": "article-4.151",
+        "hash": "48c9e287da14c0c1",
+        "verdict": "right"
+      },
+      {
+        "key": "article-4.168",
+        "hash": "4a56818a809af7be",
+        "verdict": "right"
+      },
+      {
+        "key": "article-4.169",
+        "hash": "c963c2c07c0b0d83",
+        "verdict": "right"
+      },
+      {
+        "key": "article-4.18",
+        "hash": "2399619692be6a96",
+        "verdict": "right"
+      },
+      {
+        "key": "article-4.187",
+        "hash": "c729c5eca84dba55",
+        "verdict": "right"
+      },
+      {
+        "key": "article-4.19",
+        "hash": "d5e942f5e60b0920",
+        "verdict": "right"
+      },
+      {
+        "key": "article-4.195",
+        "hash": "eb086519b9229733",
+        "verdict": "right"
+      },
+      {
+        "key": "article-4.196",
+        "hash": "32c8dbb0c92428f6",
+        "verdict": "right"
+      },
+      {
+        "key": "article-4.197",
+        "hash": "c8425eb0930cae01",
+        "verdict": "right"
+      },
+      {
+        "key": "article-4.198",
+        "hash": "f5c592886199bb9a",
+        "verdict": "right"
+      },
+      {
+        "key": "article-4.199",
+        "hash": "f52a7cb13bdbc64e",
+        "verdict": "right"
+      },
+      {
+        "key": "article-4.2",
+        "hash": "4d2a9681700715e4",
+        "verdict": "right"
+      },
+      {
+        "key": "article-4.20",
+        "hash": "674c8393b293726f",
+        "verdict": "right"
+      },
+      {
+        "key": "article-4.200",
+        "hash": "54c19a99be8b7420",
+        "verdict": "right"
+      },
+      {
+        "key": "article-4.201",
+        "hash": "71c9580b0d687141",
+        "verdict": "right"
+      },
+      {
+        "key": "article-4.202",
+        "hash": "e63b3208d33caac5",
+        "verdict": "right"
+      },
+      {
+        "key": "article-4.203",
+        "hash": "f7b5976c40b88679",
+        "verdict": "right"
+      },
+      {
+        "key": "article-4.204",
+        "hash": "720cad9900a41244",
+        "verdict": "right"
+      },
+      {
+        "key": "article-4.205",
+        "hash": "b66fbe54b6ade5a9",
+        "verdict": "right"
+      },
+      {
+        "key": "article-4.21",
+        "hash": "79087fc3206a8133",
+        "verdict": "right"
+      },
+      {
+        "key": "article-4.22",
+        "hash": "a6ac575f86df45ac",
+        "verdict": "right"
+      },
+      {
+        "key": "article-4.23",
+        "hash": "e8a88b9e0fc6030f",
+        "verdict": "right"
+      },
+      {
+        "key": "article-4.24",
+        "hash": "1f205f46d399a7e3",
+        "verdict": "right"
+      },
+      {
+        "key": "article-4.25",
+        "hash": "859c8b7ba5e5bce9",
+        "verdict": "right"
+      },
+      {
+        "key": "article-4.26",
+        "hash": "8ee0bd2ef65a550b",
+        "verdict": "right"
+      },
+      {
+        "key": "article-4.27",
+        "hash": "b42dce1cc9379bfc",
+        "verdict": "right"
+      },
+      {
+        "key": "article-4.29",
+        "hash": "806544c77dc5e6d7",
+        "verdict": "right"
+      },
+      {
+        "key": "article-4.3",
+        "hash": "99d8637f45656211",
+        "verdict": "right"
+      },
+      {
+        "key": "article-4.30",
+        "hash": "ac5364e6d3dd5db1",
+        "verdict": "right"
+      },
+      {
+        "key": "article-4.31",
+        "hash": "a3f1a9febd37be39",
+        "verdict": "right"
+      },
+      {
+        "key": "article-4.33",
+        "hash": "640c9fe678f57b44",
+        "verdict": "right"
+      },
+      {
+        "key": "article-4.34",
+        "hash": "eadf15ca79d53d4c",
+        "verdict": "right"
+      },
+      {
+        "key": "article-4.35",
+        "hash": "47febfac060e57f5",
+        "verdict": "right"
+      },
+      {
+        "key": "article-4.37",
+        "hash": "73b5e4103c8cb539",
+        "verdict": "right"
+      },
+      {
+        "key": "article-4.38",
+        "hash": "996c52a990356a54",
+        "verdict": "right"
+      },
+      {
+        "key": "article-4.39",
+        "hash": "b0677b0d5053aee6",
+        "verdict": "right"
+      },
+      {
+        "key": "article-4.4",
+        "hash": "a3a70fe3bb8eab61",
+        "verdict": "right"
+      },
+      {
+        "key": "article-4.41",
+        "hash": "4b369d82bf13b0a5",
+        "verdict": "right"
+      },
+      {
+        "key": "article-4.42",
+        "hash": "fa22933dc72c36e1",
+        "verdict": "right"
+      },
+      {
+        "key": "article-4.43",
+        "hash": "e691f8885950f429",
+        "verdict": "right"
+      },
+      {
+        "key": "article-4.45",
+        "hash": "72b5c111516857a8",
+        "verdict": "right"
+      },
+      {
+        "key": "article-4.46",
+        "hash": "0a2e9b3a61d7e5f5",
+        "verdict": "right"
+      },
+      {
+        "key": "article-4.47",
+        "hash": "20012d92075313af",
+        "verdict": "right"
+      },
+      {
+        "key": "article-4.49",
+        "hash": "23ad4abed15f8329",
+        "verdict": "right"
+      },
+      {
+        "key": "article-4.5",
+        "hash": "092d86e661e6c41c",
+        "verdict": "right"
+      },
+      {
+        "key": "article-4.50",
+        "hash": "7458ed4b5b6d359d",
+        "verdict": "right"
+      },
+      {
+        "key": "article-4.51",
+        "hash": "594f13bb12561711",
+        "verdict": "right"
+      },
+      {
+        "key": "article-4.53",
+        "hash": "d3d0af5f7f8f248e",
+        "verdict": "right"
+      },
+      {
+        "key": "article-4.54",
+        "hash": "269af74e626f44a9",
+        "verdict": "right"
+      },
+      {
+        "key": "article-4.55",
+        "hash": "1becac02b1e01eab",
+        "verdict": "right"
+      },
+      {
+        "key": "article-4.57",
+        "hash": "1d1c69eebfff0cc1",
+        "verdict": "right"
+      },
+      {
+        "key": "article-4.58",
+        "hash": "c90c60fd12faf247",
+        "verdict": "right"
+      },
+      {
+        "key": "article-4.59",
+        "hash": "2cc644086005aca9",
+        "verdict": "right"
+      },
+      {
+        "key": "article-4.6",
+        "hash": "427c46d6d9771fb4",
+        "verdict": "right"
+      },
+      {
+        "key": "article-4.60",
+        "hash": "bbc92388a71cbff5",
+        "verdict": "right"
+      },
+      {
+        "key": "article-4.7",
+        "hash": "c0915ca03f7ebb09",
+        "verdict": "right"
+      },
+      {
+        "key": "article-4.77",
+        "hash": "d989bcf7362c6850",
+        "verdict": "right"
+      },
+      {
+        "key": "article-4.78",
+        "hash": "f8cc8fb45df72d5a",
+        "verdict": "right"
+      },
+      {
+        "key": "article-4.79",
+        "hash": "1ebd0287ea3c863d",
+        "verdict": "right"
+      },
+      {
+        "key": "article-4.8",
+        "hash": "96d82dd9049c784f",
+        "verdict": "right"
+      },
+      {
+        "key": "article-4.80",
+        "hash": "aa73540bbcf04608",
+        "verdict": "right"
+      },
+      {
+        "key": "article-4.81",
+        "hash": "cc28133906cc557f",
+        "verdict": "right"
+      },
+      {
+        "key": "article-4.82",
+        "hash": "40a207c1b389d48a",
+        "verdict": "right"
+      },
+      {
+        "key": "article-4.83",
+        "hash": "4bc57f46417c186e",
+        "verdict": "right"
+      },
+      {
+        "key": "article-4.84",
+        "hash": "dde1ef93a27bb83b",
+        "verdict": "right"
+      },
+      {
+        "key": "article-4.85",
+        "hash": "c3b7694ff4cc4d82",
+        "verdict": "right"
+      },
+      {
+        "key": "article-4.86",
+        "hash": "08321668af347fc7",
+        "verdict": "right"
+      },
+      {
+        "key": "article-4.87",
+        "hash": "e0f04995cb2ae46a",
+        "verdict": "right"
+      },
+      {
+        "key": "article-4.88",
+        "hash": "b37102afaa3d0e01",
+        "verdict": "right"
+      },
+      {
+        "key": "article-4.89",
+        "hash": "8455f79b2e6a1638",
+        "verdict": "right"
+      },
+      {
+        "key": "article-4.9",
+        "hash": "b28d2d0a30800d9d",
+        "verdict": "right"
+      },
+      {
+        "key": "article-4.90",
+        "hash": "a7813510473dbfc8",
+        "verdict": "right"
+      },
+      {
+        "key": "article-4.91",
+        "hash": "70ce964ac021c815",
+        "verdict": "right"
+      },
+      {
+        "key": "article-4.92",
+        "hash": "302041b8a8114815",
+        "verdict": "right"
+      },
+      {
+        "key": "article-4.93",
+        "hash": "c93988c02d947205",
+        "verdict": "right"
+      },
+      {
+        "key": "article-4.94",
+        "hash": "01163f4b5111403b",
+        "verdict": "right"
+      },
+      {
+        "key": "article-4.95",
+        "hash": "0283861b8ec48eb1",
+        "verdict": "right"
+      },
+      {
+        "key": "article-4.96",
+        "hash": "593f4fea911fb58c",
+        "verdict": "right"
+      },
+      {
+        "key": "article-4.97",
+        "hash": "5f63eb721413468d",
+        "verdict": "right"
+      },
+      {
+        "key": "article-4.98",
+        "hash": "801f6790087c8be8",
+        "verdict": "right"
+      },
+      {
+        "key": "article-4.99",
+        "hash": "53623d35be63e477",
+        "verdict": "right"
+      },
+      {
+        "key": "article-42.0",
+        "hash": "23583df6584791a7",
+        "verdict": "right"
+      },
+      {
+        "key": "article-42.1",
+        "hash": "80fc136302148e1d",
+        "verdict": "right"
+      },
+      {
+        "key": "article-42.10",
+        "hash": "3d7e300797b99d54",
+        "verdict": "right"
+      },
+      {
+        "key": "article-42.11",
+        "hash": "971cf1a09e074cb6",
+        "verdict": "right"
+      },
+      {
+        "key": "article-42.12",
+        "hash": "e1ede66a038eac09",
+        "verdict": "right"
+      },
+      {
+        "key": "article-42.13",
+        "hash": "5fd75b1324d7f844",
+        "verdict": "right"
+      },
+      {
+        "key": "article-42.14",
+        "hash": "17a189ab2cb10321",
+        "verdict": "right"
+      },
+      {
+        "key": "article-42.15",
+        "hash": "b451807f2dae1b8e",
+        "verdict": "right"
+      },
+      {
+        "key": "article-42.16",
+        "hash": "6b5f92a962e81112",
+        "verdict": "right"
+      },
+      {
+        "key": "article-42.17",
+        "hash": "f509b9e138d70d40",
+        "verdict": "right"
+      },
+      {
+        "key": "article-42.2",
+        "hash": "dd260872df6e880c",
+        "verdict": "right"
+      },
+      {
+        "key": "article-42.3",
+        "hash": "7947ea86793d8753",
+        "verdict": "right"
+      },
+      {
+        "key": "article-42.4",
+        "hash": "b692268d99f84467",
+        "verdict": "right"
+      },
+      {
+        "key": "article-42.5",
+        "hash": "74df11a68fcb72e9",
+        "verdict": "right"
+      },
+      {
+        "key": "article-42.6",
+        "hash": "e91494f097f86efc",
+        "verdict": "right"
+      },
+      {
+        "key": "article-42.7",
+        "hash": "e859561c0fc2c3cb",
+        "verdict": "right"
+      },
+      {
+        "key": "article-42.8",
+        "hash": "d2960a63d1736159",
+        "verdict": "right"
+      },
+      {
+        "key": "article-42.9",
+        "hash": "0538882882d32131",
+        "verdict": "right"
+      },
+      {
+        "key": "article-45.0",
+        "hash": "8b40fe11f1d520b3",
+        "verdict": "right"
+      },
+      {
+        "key": "article-45.1",
+        "hash": "f435483ebfa84839",
+        "verdict": "right"
+      },
+      {
+        "key": "article-45.10",
+        "hash": "00e67a46a9db75ef",
+        "verdict": "right"
+      },
+      {
+        "key": "article-45.11",
+        "hash": "1a9f54e51a94639a",
+        "verdict": "right"
+      },
+      {
+        "key": "article-45.12",
+        "hash": "cb934778820ab5b5",
+        "verdict": "right"
+      },
+      {
+        "key": "article-45.13",
+        "hash": "b6f76f2517b29ca8",
+        "verdict": "right"
+      },
+      {
+        "key": "article-45.14",
+        "hash": "b252c4c2a1935dd6",
+        "verdict": "right"
+      },
+      {
+        "key": "article-45.15",
+        "hash": "e3095683cc444eca",
+        "verdict": "right"
+      },
+      {
+        "key": "article-45.16",
+        "hash": "3f0a24e2529c8f8a",
+        "verdict": "right"
+      },
+      {
+        "key": "article-45.17",
+        "hash": "38f6c751570ee280",
+        "verdict": "right"
+      },
+      {
+        "key": "article-45.18",
+        "hash": "1eb60e46dc97b8f6",
+        "verdict": "right"
+      },
+      {
+        "key": "article-45.2",
+        "hash": "a0c1c28a37061ee8",
+        "verdict": "right"
+      },
+      {
+        "key": "article-45.3",
+        "hash": "a049dc75c58a1502",
+        "verdict": "right"
+      },
+      {
+        "key": "article-45.4",
+        "hash": "b21e7081659f1330",
+        "verdict": "right"
+      },
+      {
+        "key": "article-45.5",
+        "hash": "43a2c027cbd529eb",
+        "verdict": "right"
+      },
+      {
+        "key": "article-45.6",
+        "hash": "8088ef65fa500b92",
+        "verdict": "right"
+      },
+      {
+        "key": "article-45.7",
+        "hash": "59b49c8f40b1a43f",
+        "verdict": "right"
+      },
+      {
+        "key": "article-45.8",
+        "hash": "fe04ffc757dc0490",
+        "verdict": "right"
+      },
+      {
+        "key": "article-45.9",
+        "hash": "a71a4ef0b4e2e80e",
+        "verdict": "right"
+      },
+      {
+        "key": "article-46.0",
+        "hash": "4c29e5a9600b9939",
+        "verdict": "right"
+      },
+      {
+        "key": "article-46.1",
+        "hash": "2c1816f2151f90b7",
+        "verdict": "right"
+      },
+      {
+        "key": "article-46.10",
+        "hash": "d7114b3806532c62",
+        "verdict": "right"
+      },
+      {
+        "key": "article-46.11",
+        "hash": "3144ad1e3ae4a340",
+        "verdict": "right"
+      },
+      {
+        "key": "article-46.12",
+        "hash": "0faa1ef0250eb698",
+        "verdict": "right"
+      },
+      {
+        "key": "article-46.13",
+        "hash": "8ac072d53ceb9beb",
+        "verdict": "right"
+      },
+      {
+        "key": "article-46.14",
+        "hash": "5ad030123e230deb",
+        "verdict": "right"
+      },
+      {
+        "key": "article-46.15",
+        "hash": "5d44f798c6ea23c5",
+        "verdict": "right"
+      },
+      {
+        "key": "article-46.16",
+        "hash": "88ef959c787c925e",
+        "verdict": "right"
+      },
+      {
+        "key": "article-46.17",
+        "hash": "948f3a13957883ae",
+        "verdict": "right"
+      },
+      {
+        "key": "article-46.19",
+        "hash": "e5e82d0297354447",
+        "verdict": "right"
+      },
+      {
+        "key": "article-46.2",
+        "hash": "ec9f0f9a8e7dc142",
+        "verdict": "right"
+      },
+      {
+        "key": "article-46.3",
+        "hash": "ac085916fcf95c61",
+        "verdict": "right"
+      },
+      {
+        "key": "article-46.4",
+        "hash": "4b2959ca0971977a",
+        "verdict": "right"
+      },
+      {
+        "key": "article-46.5",
+        "hash": "9df269a5b91ad750",
+        "verdict": "right"
+      },
+      {
+        "key": "article-46.6",
+        "hash": "07182aeb53dd7b0e",
+        "verdict": "right"
+      },
+      {
+        "key": "article-46.7",
+        "hash": "0293b6c7696a9620",
+        "verdict": "right"
+      },
+      {
+        "key": "article-46.8",
+        "hash": "548d30b87b8266d7",
+        "verdict": "right"
+      },
+      {
+        "key": "article-46.9",
+        "hash": "866cb5d5ed7f4809",
+        "verdict": "right"
+      },
+      {
+        "key": "article-47.15",
+        "hash": "b27da56143412f35",
+        "verdict": "right"
+      },
+      {
+        "key": "article-47.16",
+        "hash": "d8af20b8b97af4ff",
+        "verdict": "right"
+      },
+      {
+        "key": "article-47.17",
+        "hash": "a168b76ae9516010",
+        "verdict": "right"
+      },
+      {
+        "key": "article-48.0",
+        "hash": "41469b970cba6a03",
+        "verdict": "right"
+      },
+      {
+        "key": "article-48.1",
+        "hash": "029803beec9f7f91",
+        "verdict": "right"
+      },
+      {
+        "key": "article-48.10",
+        "hash": "3684b5bceb9fe3d2",
+        "verdict": "right"
+      },
+      {
+        "key": "article-48.11",
+        "hash": "d9848e498cf6d9f4",
+        "verdict": "right"
+      },
+      {
+        "key": "article-48.12",
+        "hash": "af4c2348586c6f5b",
+        "verdict": "right"
+      },
+      {
+        "key": "article-48.13",
+        "hash": "780a40a7c9a26dc6",
+        "verdict": "right"
+      },
+      {
+        "key": "article-48.14",
+        "hash": "97f6bd134be57d3e",
+        "verdict": "right"
+      },
+      {
+        "key": "article-48.15",
+        "hash": "77578f6aa9aced3b",
+        "verdict": "right"
+      },
+      {
+        "key": "article-48.16",
+        "hash": "4c5a183dd3fc3449",
+        "verdict": "right"
+      },
+      {
+        "key": "article-48.17",
+        "hash": "32cdd64022d6594e",
+        "verdict": "right"
+      },
+      {
+        "key": "article-48.2",
+        "hash": "75eaa7c16155dd9e",
+        "verdict": "right"
+      },
+      {
+        "key": "article-48.3",
+        "hash": "dc715dbddcb40302",
+        "verdict": "right"
+      },
+      {
+        "key": "article-48.4",
+        "hash": "ac3866b8a0401480",
+        "verdict": "right"
+      },
+      {
+        "key": "article-48.5",
+        "hash": "64e5ef50b98293d7",
+        "verdict": "right"
+      },
+      {
+        "key": "article-48.6",
+        "hash": "cb1bd6f6b78863fc",
+        "verdict": "right"
+      },
+      {
+        "key": "article-48.7",
+        "hash": "5d708b333f68663b",
+        "verdict": "right"
+      },
+      {
+        "key": "article-48.8",
+        "hash": "3850523f64893dd3",
+        "verdict": "right"
+      },
+      {
+        "key": "article-48.9",
+        "hash": "1101bcb3b2ea520d",
+        "verdict": "right"
+      },
+      {
+        "key": "article-5.0",
+        "hash": "bc9c8bce3128b2ab",
+        "verdict": "right"
+      },
+      {
+        "key": "article-5.1",
+        "hash": "a5c916037a0fe849",
+        "verdict": "right"
+      },
+      {
+        "key": "article-5.2",
+        "hash": "bb1da4e4353168a1",
+        "verdict": "right"
+      },
+      {
+        "key": "article-5.3",
+        "hash": "42f89d77d15641af",
+        "verdict": "right"
+      },
+      {
+        "key": "article-5.5",
+        "hash": "991daa3634afa864",
+        "verdict": "right"
+      },
+      {
+        "key": "article-51.0",
+        "hash": "d654beabd7f81f94",
+        "verdict": "right"
+      },
+      {
+        "key": "article-51.1",
+        "hash": "9fe9e769a3220c8f",
+        "verdict": "right"
+      },
+      {
+        "key": "article-51.10",
+        "hash": "fdca38bde2d2fa35",
+        "verdict": "right"
+      },
+      {
+        "key": "article-51.11",
+        "hash": "343a02c1277b52e6",
+        "verdict": "right"
+      },
+      {
+        "key": "article-51.12",
+        "hash": "989c5884fb9394b1",
+        "verdict": "right"
+      },
+      {
+        "key": "article-51.13",
+        "hash": "edffaee48e5b004d",
+        "verdict": "right"
+      },
+      {
+        "key": "article-51.14",
+        "hash": "f59cb4fe2048f52a",
+        "verdict": "right"
+      },
+      {
+        "key": "article-51.15",
+        "hash": "d7d93454a960580b",
+        "verdict": "right"
+      },
+      {
+        "key": "article-51.16",
+        "hash": "c449b430d517bfee",
+        "verdict": "right"
+      },
+      {
+        "key": "article-51.17",
+        "hash": "7098ce32f6acb829",
+        "verdict": "right"
+      },
+      {
+        "key": "article-51.2",
+        "hash": "660d5824f39f0a4d",
+        "verdict": "right"
+      },
+      {
+        "key": "article-51.3",
+        "hash": "2cfd5a340291ac39",
+        "verdict": "right"
+      },
+      {
+        "key": "article-51.4",
+        "hash": "5ee22a2e50f62f46",
+        "verdict": "right"
+      },
+      {
+        "key": "article-51.5",
+        "hash": "9dfc6d651671f875",
+        "verdict": "right"
+      },
+      {
+        "key": "article-51.6",
+        "hash": "d342314138392c15",
+        "verdict": "right"
+      },
+      {
+        "key": "article-51.7",
+        "hash": "1984945f7124eb1c",
+        "verdict": "right"
+      },
+      {
+        "key": "article-51.8",
+        "hash": "2716ab66528ce40a",
+        "verdict": "right"
+      },
+      {
+        "key": "article-51.9",
+        "hash": "a5c0924964b93d90",
+        "verdict": "right"
+      },
+      {
+        "key": "article-52.0",
+        "hash": "e02ba4f89f19c948",
+        "verdict": "right"
+      },
+      {
+        "key": "article-52.1",
+        "hash": "98b3f75e8328a74d",
+        "verdict": "right"
+      },
+      {
+        "key": "article-52.10",
+        "hash": "3719e1048e56ed64",
+        "verdict": "right"
+      },
+      {
+        "key": "article-52.11",
+        "hash": "ce2ae9fb35108ed5",
+        "verdict": "right"
+      },
+      {
+        "key": "article-52.12",
+        "hash": "d8adf89839c5401b",
+        "verdict": "right"
+      },
+      {
+        "key": "article-52.13",
+        "hash": "47965f6e3a339ec5",
+        "verdict": "right"
+      },
+      {
+        "key": "article-52.14",
+        "hash": "3efd6f81218d58c8",
+        "verdict": "right"
+      },
+      {
+        "key": "article-52.15",
+        "hash": "60025de32f889130",
+        "verdict": "right"
+      },
+      {
+        "key": "article-52.16",
+        "hash": "1de35e47856fbfb1",
+        "verdict": "right"
+      },
+      {
+        "key": "article-52.17",
+        "hash": "54c1468e89cd61dd",
+        "verdict": "right"
+      },
+      {
+        "key": "article-52.18",
+        "hash": "f19fa6d6624ca0f4",
+        "verdict": "right"
+      },
+      {
+        "key": "article-52.19",
+        "hash": "66a7c23b8bacde97",
+        "verdict": "right"
+      },
+      {
+        "key": "article-52.2",
+        "hash": "3c36dca258c229a6",
+        "verdict": "right"
+      },
+      {
+        "key": "article-52.20",
+        "hash": "f847f196c98742ea",
+        "verdict": "right"
+      },
+      {
+        "key": "article-52.3",
+        "hash": "6805f21ef6fb5b76",
+        "verdict": "right"
+      },
+      {
+        "key": "article-52.4",
+        "hash": "5ab4989ad833ed6b",
+        "verdict": "right"
+      },
+      {
+        "key": "article-52.5",
+        "hash": "ec8629df1b2cac74",
+        "verdict": "right"
+      },
+      {
+        "key": "article-52.6",
+        "hash": "aa654149bc14781a",
+        "verdict": "right"
+      },
+      {
+        "key": "article-52.7",
+        "hash": "e7034f813c8b887c",
+        "verdict": "right"
+      },
+      {
+        "key": "article-52.8",
+        "hash": "fb4b82021c0a1006",
+        "verdict": "right"
+      },
+      {
+        "key": "article-52.9",
+        "hash": "912e259d2b18af5b",
+        "verdict": "right"
+      },
+      {
+        "key": "article-53.0",
+        "hash": "bf09b434a4db3ec5",
+        "verdict": "right"
+      },
+      {
+        "key": "article-53.1",
+        "hash": "455eb68011516f75",
+        "verdict": "right"
+      },
+      {
+        "key": "article-53.10",
+        "hash": "db4fa6094457e468",
+        "verdict": "right"
+      },
+      {
+        "key": "article-53.11",
+        "hash": "1a68f0c7780b8368",
+        "verdict": "right"
+      },
+      {
+        "key": "article-53.12",
+        "hash": "c24d6e5726e2286f",
+        "verdict": "right"
+      },
+      {
+        "key": "article-53.13",
+        "hash": "2eeb6f8d948a66c4",
+        "verdict": "right"
+      },
+      {
+        "key": "article-53.14",
+        "hash": "f68296b6a54e7cef",
+        "verdict": "right"
+      },
+      {
+        "key": "article-53.15",
+        "hash": "6a95858fbce71c94",
+        "verdict": "right"
+      },
+      {
+        "key": "article-53.16",
+        "hash": "b6ff7734d8dbd1eb",
+        "verdict": "right"
+      },
+      {
+        "key": "article-53.17",
+        "hash": "511e93ec0b739b9b",
+        "verdict": "right"
+      },
+      {
+        "key": "article-53.2",
+        "hash": "ee8bcc5a477d0afb",
+        "verdict": "right"
+      },
+      {
+        "key": "article-53.3",
+        "hash": "c152b04d621aae31",
+        "verdict": "right"
+      },
+      {
+        "key": "article-53.4",
+        "hash": "9107185f1d2890cb",
+        "verdict": "right"
+      },
+      {
+        "key": "article-53.5",
+        "hash": "dc4acb35f3651227",
+        "verdict": "right"
+      },
+      {
+        "key": "article-53.6",
+        "hash": "3fc3280250701962",
+        "verdict": "right"
+      },
+      {
+        "key": "article-53.7",
+        "hash": "0b8f95cb54520aee",
+        "verdict": "right"
+      },
+      {
+        "key": "article-53.8",
+        "hash": "587c0ac7f05428a6",
+        "verdict": "right"
+      },
+      {
+        "key": "article-53.9",
+        "hash": "8da982351c778494",
+        "verdict": "right"
+      },
+      {
+        "key": "article-54.0",
+        "hash": "d5e6521b3fdf2a89",
+        "verdict": "right"
+      },
+      {
+        "key": "article-54.1",
+        "hash": "5460151d1ef9c327",
+        "verdict": "right"
+      },
+      {
+        "key": "article-54.10",
+        "hash": "274200724f3ae809",
+        "verdict": "right"
+      },
+      {
+        "key": "article-54.11",
+        "hash": "85f323a51cf7cdf4",
+        "verdict": "right"
+      },
+      {
+        "key": "article-54.12",
+        "hash": "28451532eb8db5a5",
+        "verdict": "right"
+      },
+      {
+        "key": "article-54.13",
+        "hash": "9f5621d6f615c320",
+        "verdict": "right"
+      },
+      {
+        "key": "article-54.14",
+        "hash": "fe8fa59f4ae142c9",
+        "verdict": "right"
+      },
+      {
+        "key": "article-54.15",
+        "hash": "994a4f4877db15e9",
+        "verdict": "right"
+      },
+      {
+        "key": "article-54.16",
+        "hash": "80bc0221cb787302",
+        "verdict": "right"
+      },
+      {
+        "key": "article-54.17",
+        "hash": "30c91decf6be5cac",
+        "verdict": "right"
+      },
+      {
+        "key": "article-54.2",
+        "hash": "a26fbf08ac66d45c",
+        "verdict": "right"
+      },
+      {
+        "key": "article-54.3",
+        "hash": "6044b655caef672a",
+        "verdict": "right"
+      },
+      {
+        "key": "article-54.4",
+        "hash": "e7a6410856239bca",
+        "verdict": "right"
+      },
+      {
+        "key": "article-54.5",
+        "hash": "0d5fbc2d56e4af74",
+        "verdict": "right"
+      },
+      {
+        "key": "article-54.6",
+        "hash": "26a731fd1f4205a5",
+        "verdict": "right"
+      },
+      {
+        "key": "article-54.7",
+        "hash": "f48162b74154b1f7",
+        "verdict": "right"
+      },
+      {
+        "key": "article-54.8",
+        "hash": "bfb2a1e7acf697a2",
+        "verdict": "right"
+      },
+      {
+        "key": "article-54.9",
+        "hash": "d0a18f2a8f7e72ed",
+        "verdict": "right"
+      },
+      {
+        "key": "article-55.0",
+        "hash": "6f4c496e0aee01ae",
+        "verdict": "right"
+      },
+      {
+        "key": "article-55.1",
+        "hash": "0a59fdc4a7881df2",
+        "verdict": "right"
+      },
+      {
+        "key": "article-55.10",
+        "hash": "d94624187847a410",
+        "verdict": "right"
+      },
+      {
+        "key": "article-55.11",
+        "hash": "eec6aaa6c3fcfc8f",
+        "verdict": "right"
+      },
+      {
+        "key": "article-55.12",
+        "hash": "d8cb5d80252e2250",
+        "verdict": "right"
+      },
+      {
+        "key": "article-55.13",
+        "hash": "7c06f0dd7760599c",
+        "verdict": "right"
+      },
+      {
+        "key": "article-55.14",
+        "hash": "6aef1327cb341151",
+        "verdict": "right"
+      },
+      {
+        "key": "article-55.15",
+        "hash": "b223a5190a471157",
+        "verdict": "right"
+      },
+      {
+        "key": "article-55.16",
+        "hash": "fb46c105b09b7350",
+        "verdict": "right"
+      },
+      {
+        "key": "article-55.17",
+        "hash": "676d90b66e05ac38",
+        "verdict": "right"
+      },
+      {
+        "key": "article-55.2",
+        "hash": "959ca7c4cd0f449c",
+        "verdict": "right"
+      },
+      {
+        "key": "article-55.3",
+        "hash": "214b8bee9d09eff2",
+        "verdict": "right"
+      },
+      {
+        "key": "article-55.4",
+        "hash": "5d6874d9c264e4ce",
+        "verdict": "right"
+      },
+      {
+        "key": "article-55.5",
+        "hash": "c6c252865d5e2ec1",
+        "verdict": "right"
+      },
+      {
+        "key": "article-55.6",
+        "hash": "1d7e3c085d554ef4",
+        "verdict": "right"
+      },
+      {
+        "key": "article-55.7",
+        "hash": "6cfba0d3f40be351",
+        "verdict": "right"
+      },
+      {
+        "key": "article-55.8",
+        "hash": "6ebee0d10ddf44a6",
+        "verdict": "right"
+      },
+      {
+        "key": "article-55.9",
+        "hash": "e990926330163867",
+        "verdict": "right"
+      },
+      {
+        "key": "article-57.0",
+        "hash": "dbd9be4244f7f03a",
+        "verdict": "right"
+      },
+      {
+        "key": "article-57.1",
+        "hash": "8d9d72aa0ee62eb5",
+        "verdict": "right"
+      },
+      {
+        "key": "article-57.10",
+        "hash": "f911982d0c853daf",
+        "verdict": "right"
+      },
+      {
+        "key": "article-57.11",
+        "hash": "b8747f359b692243",
+        "verdict": "right"
+      },
+      {
+        "key": "article-57.12",
+        "hash": "a6d4ab96972c49db",
+        "verdict": "right"
+      },
+      {
+        "key": "article-57.13",
+        "hash": "ab8d3eaa8fcb990d",
+        "verdict": "right"
+      },
+      {
+        "key": "article-57.14",
+        "hash": "569003f5cfc751b6",
+        "verdict": "right"
+      },
+      {
+        "key": "article-57.15",
+        "hash": "7c482d2322307aad",
+        "verdict": "right"
+      },
+      {
+        "key": "article-57.16",
+        "hash": "5ead0f5cfd6299d5",
+        "verdict": "right"
+      },
+      {
+        "key": "article-57.17",
+        "hash": "f4174ce19da8e313",
+        "verdict": "right"
+      },
+      {
+        "key": "article-57.19",
+        "hash": "95f19db0f380a7ca",
+        "verdict": "right"
+      },
+      {
+        "key": "article-57.2",
+        "hash": "f05529d336b0b957",
+        "verdict": "right"
+      },
+      {
+        "key": "article-57.3",
+        "hash": "48d7cb30d1554a7b",
+        "verdict": "right"
+      },
+      {
+        "key": "article-57.4",
+        "hash": "be6931d5671cb13b",
+        "verdict": "right"
+      },
+      {
+        "key": "article-57.5",
+        "hash": "49400ba6aab11c12",
+        "verdict": "right"
+      },
+      {
+        "key": "article-57.6",
+        "hash": "bd256459d46ae591",
+        "verdict": "right"
+      },
+      {
+        "key": "article-57.7",
+        "hash": "e0153d0ab025a17f",
+        "verdict": "right"
+      },
+      {
+        "key": "article-57.8",
+        "hash": "dac345cc0c0cd7e7",
+        "verdict": "right"
+      },
+      {
+        "key": "article-57.9",
+        "hash": "c8315a19fa4719ea",
+        "verdict": "right"
+      },
+      {
+        "key": "article-58.0",
+        "hash": "fe696de69a4c12ad",
+        "verdict": "right"
+      },
+      {
+        "key": "article-58.1",
+        "hash": "e3e54b5b05188900",
+        "verdict": "right"
+      },
+      {
+        "key": "article-58.10",
+        "hash": "c1611cb12761e1ab",
+        "verdict": "right"
+      },
+      {
+        "key": "article-58.11",
+        "hash": "d540f40ab16219cd",
+        "verdict": "right"
+      },
+      {
+        "key": "article-58.12",
+        "hash": "ce5370b9dde91569",
+        "verdict": "right"
+      },
+      {
+        "key": "article-58.13",
+        "hash": "86ee220ee6bad864",
+        "verdict": "right"
+      },
+      {
+        "key": "article-58.14",
+        "hash": "68d4bcc21f2bd918",
+        "verdict": "right"
+      },
+      {
+        "key": "article-58.15",
+        "hash": "6c2eac45565a9940",
+        "verdict": "right"
+      },
+      {
+        "key": "article-58.16",
+        "hash": "ce4c0d32edff7fef",
+        "verdict": "right"
+      },
+      {
+        "key": "article-58.17",
+        "hash": "9a784cf7271ca4e2",
+        "verdict": "right"
+      },
+      {
+        "key": "article-58.18",
+        "hash": "a07edea07f791e59",
+        "verdict": "right"
+      },
+      {
+        "key": "article-58.19",
+        "hash": "245c2e6348e2499c",
+        "verdict": "right"
+      },
+      {
+        "key": "article-58.2",
+        "hash": "3178838c5c49ad5a",
+        "verdict": "right"
+      },
+      {
+        "key": "article-58.3",
+        "hash": "e1b8863ccae72686",
+        "verdict": "right"
+      },
+      {
+        "key": "article-58.4",
+        "hash": "f713d8deee4d601d",
+        "verdict": "right"
+      },
+      {
+        "key": "article-58.5",
+        "hash": "2c43d7d8209a66da",
+        "verdict": "right"
+      },
+      {
+        "key": "article-58.6",
+        "hash": "75a5cb3f6d7bfffe",
+        "verdict": "right"
+      },
+      {
+        "key": "article-58.7",
+        "hash": "7cf5b6d4afb7b01d",
+        "verdict": "right"
+      },
+      {
+        "key": "article-58.8",
+        "hash": "5b35af84bc82884f",
+        "verdict": "right"
+      },
+      {
+        "key": "article-58.9",
+        "hash": "e5660ef6ecb899a1",
+        "verdict": "right"
+      },
+      {
+        "key": "article-59.0",
+        "hash": "691f26b904ba0093",
+        "verdict": "right"
+      },
+      {
+        "key": "article-59.1",
+        "hash": "41825e6e709b39cc",
+        "verdict": "right"
+      },
+      {
+        "key": "article-59.10",
+        "hash": "1478a96b2c3188bb",
+        "verdict": "right"
+      },
+      {
+        "key": "article-59.11",
+        "hash": "e11871d61afa07c2",
+        "verdict": "right"
+      },
+      {
+        "key": "article-59.12",
+        "hash": "db54f01532c8aba1",
+        "verdict": "right"
+      },
+      {
+        "key": "article-59.13",
+        "hash": "57e5a5b15f00deff",
+        "verdict": "right"
+      },
+      {
+        "key": "article-59.14",
+        "hash": "80226600b2cf339d",
+        "verdict": "right"
+      },
+      {
+        "key": "article-59.15",
+        "hash": "38106d748f0f348b",
+        "verdict": "right"
+      },
+      {
+        "key": "article-59.16",
+        "hash": "bec71b76994b2f5b",
+        "verdict": "right"
+      },
+      {
+        "key": "article-59.17",
+        "hash": "b65305ec5e39199f",
+        "verdict": "right"
+      },
+      {
+        "key": "article-59.18",
+        "hash": "64e46cc2edace9b8",
+        "verdict": "right"
+      },
+      {
+        "key": "article-59.19",
+        "hash": "533f66efb6d0c8e8",
+        "verdict": "right"
+      },
+      {
+        "key": "article-59.2",
+        "hash": "1f90f3e20dba175c",
+        "verdict": "right"
+      },
+      {
+        "key": "article-59.3",
+        "hash": "d2c4bdec70ee2e46",
+        "verdict": "right"
+      },
+      {
+        "key": "article-59.4",
+        "hash": "c0ff0cee7b5ae4d6",
+        "verdict": "right"
+      },
+      {
+        "key": "article-59.5",
+        "hash": "fc2bc0bbfd20d18d",
+        "verdict": "right"
+      },
+      {
+        "key": "article-59.6",
+        "hash": "e40ac9713c6a32a9",
+        "verdict": "right"
+      },
+      {
+        "key": "article-59.7",
+        "hash": "ebc6deabd86d7edd",
+        "verdict": "right"
+      },
+      {
+        "key": "article-59.8",
+        "hash": "e5b004d678e6a2fc",
+        "verdict": "right"
+      },
+      {
+        "key": "article-59.9",
+        "hash": "77bd1a5d7490fcd4",
+        "verdict": "right"
+      },
+      {
+        "key": "article-6.0",
+        "hash": "2dff515faf55ca34",
+        "verdict": "right"
+      },
+      {
+        "key": "article-6.1",
+        "hash": "d62e5ce03e4e05a7",
+        "verdict": "right"
+      },
+      {
+        "key": "article-6.2",
+        "hash": "4d5622f3d9f96d27",
+        "verdict": "right"
+      },
+      {
+        "key": "article-6.3",
+        "hash": "738f39963e381960",
+        "verdict": "right"
+      },
+      {
+        "key": "article-6.5",
+        "hash": "b58daad6ca4a685b",
+        "verdict": "right"
+      },
+      {
+        "key": "article-60.0",
+        "hash": "3f3fe131291b2437",
+        "verdict": "right"
+      },
+      {
+        "key": "article-60.1",
+        "hash": "2cb8a02963374b7c",
+        "verdict": "right"
+      },
+      {
+        "key": "article-60.10",
+        "hash": "46f78cae6f8fdfc8",
+        "verdict": "right"
+      },
+      {
+        "key": "article-60.11",
+        "hash": "2bcb9eb18f3ba255",
+        "verdict": "right"
+      },
+      {
+        "key": "article-60.12",
+        "hash": "bd774d33eda476ad",
+        "verdict": "right"
+      },
+      {
+        "key": "article-60.13",
+        "hash": "a9b8c4dc3393610b",
+        "verdict": "right"
+      },
+      {
+        "key": "article-60.14",
+        "hash": "66c5b07771477ff3",
+        "verdict": "right"
+      },
+      {
+        "key": "article-60.15",
+        "hash": "35aa75acfce46d80",
+        "verdict": "right"
+      },
+      {
+        "key": "article-60.16",
+        "hash": "9f76ab8fae965a58",
+        "verdict": "right"
+      },
+      {
+        "key": "article-60.17",
+        "hash": "4976ed2f587907bf",
+        "verdict": "right"
+      },
+      {
+        "key": "article-60.19",
+        "hash": "e198952497df64a2",
+        "verdict": "right"
+      },
+      {
+        "key": "article-60.2",
+        "hash": "5e2cba0d29efe74a",
+        "verdict": "right"
+      },
+      {
+        "key": "article-60.21",
+        "hash": "82cd25a4a1aee17f",
+        "verdict": "right"
+      },
+      {
+        "key": "article-60.3",
+        "hash": "a66abd14f85df94f",
+        "verdict": "right"
+      },
+      {
+        "key": "article-60.4",
+        "hash": "a673ffb05403b6d8",
+        "verdict": "right"
+      },
+      {
+        "key": "article-60.5",
+        "hash": "b2dca08c8ae46b30",
+        "verdict": "right"
+      },
+      {
+        "key": "article-60.6",
+        "hash": "8568f3737344de4f",
+        "verdict": "right"
+      },
+      {
+        "key": "article-60.7",
+        "hash": "d765902d4d201913",
+        "verdict": "right"
+      },
+      {
+        "key": "article-60.8",
+        "hash": "18d9b5648f4f7b93",
+        "verdict": "right"
+      },
+      {
+        "key": "article-60.9",
+        "hash": "09640696187b019c",
+        "verdict": "right"
+      },
+      {
+        "key": "article-61.0",
+        "hash": "682c641d89ddc182",
+        "verdict": "right"
+      },
+      {
+        "key": "article-61.1",
+        "hash": "7497a9b28b8d1079",
+        "verdict": "right"
+      },
+      {
+        "key": "article-61.10",
+        "hash": "e41d0d5e4432a9d8",
+        "verdict": "right"
+      },
+      {
+        "key": "article-61.11",
+        "hash": "26cf941ab2805354",
+        "verdict": "right"
+      },
+      {
+        "key": "article-61.12",
+        "hash": "48c1b834735c7e0f",
+        "verdict": "right"
+      },
+      {
+        "key": "article-61.13",
+        "hash": "838c09e1d211cdf0",
+        "verdict": "right"
+      },
+      {
+        "key": "article-61.14",
+        "hash": "75f007760b6a38a4",
+        "verdict": "right"
+      },
+      {
+        "key": "article-61.15",
+        "hash": "ddefcd1c4aabc32d",
+        "verdict": "right"
+      },
+      {
+        "key": "article-61.16",
+        "hash": "e85bb4f790ca13d3",
+        "verdict": "right"
+      },
+      {
+        "key": "article-61.17",
+        "hash": "9d9e57c591fe3aae",
+        "verdict": "right"
+      },
+      {
+        "key": "article-61.19",
+        "hash": "0d7823eb03f35fd3",
+        "verdict": "right"
+      },
+      {
+        "key": "article-61.2",
+        "hash": "a441df1c625d80b0",
+        "verdict": "right"
+      },
+      {
+        "key": "article-61.3",
+        "hash": "9770401bc3836248",
+        "verdict": "right"
+      },
+      {
+        "key": "article-61.4",
+        "hash": "ffce346c2d7dfe7b",
+        "verdict": "right"
+      },
+      {
+        "key": "article-61.5",
+        "hash": "0079a29484d5bed8",
+        "verdict": "right"
+      },
+      {
+        "key": "article-61.6",
+        "hash": "ec4ee28bb1930fd2",
+        "verdict": "right"
+      },
+      {
+        "key": "article-61.7",
+        "hash": "8de7b5e0481a6a43",
+        "verdict": "right"
+      },
+      {
+        "key": "article-61.8",
+        "hash": "abf8f7419482fd83",
+        "verdict": "right"
+      },
+      {
+        "key": "article-61.9",
+        "hash": "97e04126ada8bab0",
+        "verdict": "right"
+      },
+      {
+        "key": "article-62.0",
+        "hash": "1b174cdc37be1328",
+        "verdict": "right"
+      },
+      {
+        "key": "article-62.1",
+        "hash": "72648b66491d3ca0",
+        "verdict": "right"
+      },
+      {
+        "key": "article-62.10",
+        "hash": "e80e6a3c980c6704",
+        "verdict": "right"
+      },
+      {
+        "key": "article-62.11",
+        "hash": "dd68b3c4d4b5126a",
+        "verdict": "right"
+      },
+      {
+        "key": "article-62.12",
+        "hash": "bbf2e3de7343aada",
+        "verdict": "right"
+      },
+      {
+        "key": "article-62.13",
+        "hash": "1f6a02b5d56950fc",
+        "verdict": "right"
+      },
+      {
+        "key": "article-62.14",
+        "hash": "93311f9eb34ed4e2",
+        "verdict": "right"
+      },
+      {
+        "key": "article-62.15",
+        "hash": "f4069391a4541870",
+        "verdict": "right"
+      },
+      {
+        "key": "article-62.16",
+        "hash": "73b541186c92b88a",
+        "verdict": "right"
+      },
+      {
+        "key": "article-62.17",
+        "hash": "d37aa8d9a9c7c7d0",
+        "verdict": "right"
+      },
+      {
+        "key": "article-62.18",
+        "hash": "79fe758b66e22de8",
+        "verdict": "right"
+      },
+      {
+        "key": "article-62.19",
+        "hash": "4cd8b84eab981e2b",
+        "verdict": "right"
+      },
+      {
+        "key": "article-62.2",
+        "hash": "995ae74813e82d4d",
+        "verdict": "right"
+      },
+      {
+        "key": "article-62.20",
+        "hash": "9c2e7600c01f8889",
+        "verdict": "right"
+      },
+      {
+        "key": "article-62.3",
+        "hash": "1ae85d8ec4e86229",
+        "verdict": "right"
+      },
+      {
+        "key": "article-62.4",
+        "hash": "fe00c070c7c5a6c5",
+        "verdict": "right"
+      },
+      {
+        "key": "article-62.5",
+        "hash": "8d350a48be9fa0b0",
+        "verdict": "right"
+      },
+      {
+        "key": "article-62.6",
+        "hash": "ed53cada9e0cd6e3",
+        "verdict": "right"
+      },
+      {
+        "key": "article-62.7",
+        "hash": "fbf79fdb99a976a9",
+        "verdict": "right"
+      },
+      {
+        "key": "article-62.8",
+        "hash": "ed3c374f00c8ff46",
+        "verdict": "right"
+      },
+      {
+        "key": "article-62.9",
+        "hash": "a8585f506ff2053d",
+        "verdict": "right"
+      },
+      {
+        "key": "article-63.0",
+        "hash": "9fcb28a23b5569a1",
+        "verdict": "right"
+      },
+      {
+        "key": "article-63.1",
+        "hash": "9738053470cac3ed",
+        "verdict": "right"
+      },
+      {
+        "key": "article-63.10",
+        "hash": "f0b4c189cf4bb2ef",
+        "verdict": "right"
+      },
+      {
+        "key": "article-63.11",
+        "hash": "88a889d3ff4a6108",
+        "verdict": "right"
+      },
+      {
+        "key": "article-63.12",
+        "hash": "b89bb194e86159dc",
+        "verdict": "right"
+      },
+      {
+        "key": "article-63.13",
+        "hash": "cb4ebac15f91cc44",
+        "verdict": "right"
+      },
+      {
+        "key": "article-63.14",
+        "hash": "82c1fcb44e17db07",
+        "verdict": "right"
+      },
+      {
+        "key": "article-63.15",
+        "hash": "d64007b167607dbc",
+        "verdict": "right"
+      },
+      {
+        "key": "article-63.16",
+        "hash": "ac3772640a19678a",
+        "verdict": "right"
+      },
+      {
+        "key": "article-63.17",
+        "hash": "cd04ad6e65b8cbda",
+        "verdict": "right"
+      },
+      {
+        "key": "article-63.19",
+        "hash": "e628e956d0e482e5",
+        "verdict": "right"
+      },
+      {
+        "key": "article-63.2",
+        "hash": "8d69ec71a12c95bc",
+        "verdict": "right"
+      },
+      {
+        "key": "article-63.3",
+        "hash": "b21a74227f7b5987",
+        "verdict": "right"
+      },
+      {
+        "key": "article-63.4",
+        "hash": "f482882da29e481d",
+        "verdict": "right"
+      },
+      {
+        "key": "article-63.5",
+        "hash": "cca7562df622e09c",
+        "verdict": "right"
+      },
+      {
+        "key": "article-63.6",
+        "hash": "0d05e41d0686d536",
+        "verdict": "right"
+      },
+      {
+        "key": "article-63.7",
+        "hash": "07a106794e9f942e",
+        "verdict": "right"
+      },
+      {
+        "key": "article-63.8",
+        "hash": "7507269aaf6b5378",
+        "verdict": "right"
+      },
+      {
+        "key": "article-63.9",
+        "hash": "58845ed185ac6962",
+        "verdict": "right"
+      },
+      {
+        "key": "article-64.0",
+        "hash": "3ca5066bf6d455a4",
+        "verdict": "right"
+      },
+      {
+        "key": "article-64.1",
+        "hash": "35e7db82b2d74028",
+        "verdict": "right"
+      },
+      {
+        "key": "article-64.10",
+        "hash": "075a42eebcca31f8",
+        "verdict": "right"
+      },
+      {
+        "key": "article-64.11",
+        "hash": "b5010707e913149f",
+        "verdict": "right"
+      },
+      {
+        "key": "article-64.12",
+        "hash": "b6e704ff30718d1c",
+        "verdict": "right"
+      },
+      {
+        "key": "article-64.13",
+        "hash": "17d6c63f16c5ca6a",
+        "verdict": "right"
+      },
+      {
+        "key": "article-64.14",
+        "hash": "821c9507dd939416",
+        "verdict": "right"
+      },
+      {
+        "key": "article-64.15",
+        "hash": "624a7435637abae3",
+        "verdict": "right"
+      },
+      {
+        "key": "article-64.16",
+        "hash": "d61f0f9d9eed6c86",
+        "verdict": "right"
+      },
+      {
+        "key": "article-64.17",
+        "hash": "53f3ce114ea9a630",
+        "verdict": "right"
+      },
+      {
+        "key": "article-64.18",
+        "hash": "199f0ecc54b059ce",
+        "verdict": "right"
+      },
+      {
+        "key": "article-64.19",
+        "hash": "46d16853fe367d77",
+        "verdict": "right"
+      },
+      {
+        "key": "article-64.2",
+        "hash": "736d3ce64bcda781",
+        "verdict": "right"
+      },
+      {
+        "key": "article-64.3",
+        "hash": "3a4b68bdf0fd3d1f",
+        "verdict": "right"
+      },
+      {
+        "key": "article-64.4",
+        "hash": "f1b9cef8239b5a2e",
+        "verdict": "right"
+      },
+      {
+        "key": "article-64.5",
+        "hash": "38c83660a022318f",
+        "verdict": "right"
+      },
+      {
+        "key": "article-64.6",
+        "hash": "cb56143bd1d6b6df",
+        "verdict": "right"
+      },
+      {
+        "key": "article-64.7",
+        "hash": "864e24f42a3166c2",
+        "verdict": "right"
+      },
+      {
+        "key": "article-64.8",
+        "hash": "a460a31637b7b69b",
+        "verdict": "right"
+      },
+      {
+        "key": "article-64.9",
+        "hash": "83ec72b5b86e221a",
+        "verdict": "right"
+      },
+      {
+        "key": "article-65.0",
+        "hash": "e011ef0f42a63f8f",
+        "verdict": "right"
+      },
+      {
+        "key": "article-65.1",
+        "hash": "09e0f3f44bed2caa",
+        "verdict": "right"
+      },
+      {
+        "key": "article-65.10",
+        "hash": "446f5bd5e951a31d",
+        "verdict": "right"
+      },
+      {
+        "key": "article-65.11",
+        "hash": "33de7bebda5a9824",
+        "verdict": "right"
+      },
+      {
+        "key": "article-65.12",
+        "hash": "df40205cf78137dc",
+        "verdict": "right"
+      },
+      {
+        "key": "article-65.13",
+        "hash": "bbbf8fad0d103a23",
+        "verdict": "right"
+      },
+      {
+        "key": "article-65.14",
+        "hash": "74c662225d03312d",
+        "verdict": "right"
+      },
+      {
+        "key": "article-65.15",
+        "hash": "642d842335dc9ead",
+        "verdict": "right"
+      },
+      {
+        "key": "article-65.16",
+        "hash": "69d1162b67047b0d",
+        "verdict": "right"
+      },
+      {
+        "key": "article-65.17",
+        "hash": "2e296b1f6e93e797",
+        "verdict": "right"
+      },
+      {
+        "key": "article-65.19",
+        "hash": "f340b646aab6cbc7",
+        "verdict": "right"
+      },
+      {
+        "key": "article-65.2",
+        "hash": "e71d360ec05ea6b9",
+        "verdict": "right"
+      },
+      {
+        "key": "article-65.3",
+        "hash": "9c1cbf8f4f62d0bd",
+        "verdict": "right"
+      },
+      {
+        "key": "article-65.4",
+        "hash": "40fbfe8311cf30a4",
+        "verdict": "right"
+      },
+      {
+        "key": "article-65.5",
+        "hash": "fdba6f0684e921c6",
+        "verdict": "right"
+      },
+      {
+        "key": "article-65.6",
+        "hash": "ab97999cdaae9974",
+        "verdict": "right"
+      },
+      {
+        "key": "article-65.7",
+        "hash": "2663ca60e6fd051f",
+        "verdict": "right"
+      },
+      {
+        "key": "article-65.8",
+        "hash": "170102f9f25e193d",
+        "verdict": "right"
+      },
+      {
+        "key": "article-65.9",
+        "hash": "17462cea4f67655f",
+        "verdict": "right"
+      },
+      {
+        "key": "article-66.17",
+        "hash": "7843b4df24e6e546",
+        "verdict": "right"
+      },
+      {
+        "key": "article-66.18",
+        "hash": "8bd9ed472823502a",
+        "verdict": "right"
+      },
+      {
+        "key": "article-66.21",
+        "hash": "382c71d9afc9afc6",
+        "verdict": "right"
+      },
+      {
+        "key": "article-67.0",
+        "hash": "383edc0265bd4414",
+        "verdict": "right"
+      },
+      {
+        "key": "article-67.1",
+        "hash": "d47cff8cc5e29d30",
+        "verdict": "right"
+      },
+      {
+        "key": "article-67.10",
+        "hash": "4875e6eb85866844",
+        "verdict": "right"
+      },
+      {
+        "key": "article-67.11",
+        "hash": "f6fb685b272eed82",
+        "verdict": "right"
+      },
+      {
+        "key": "article-67.12",
+        "hash": "45d8a3aec75a48c1",
+        "verdict": "right"
+      },
+      {
+        "key": "article-67.13",
+        "hash": "f3b4bc3306d9b5b6",
+        "verdict": "right"
+      },
+      {
+        "key": "article-67.14",
+        "hash": "5d159e45e9c32d91",
+        "verdict": "right"
+      },
+      {
+        "key": "article-67.15",
+        "hash": "8eae387deb36c3b0",
+        "verdict": "right"
+      },
+      {
+        "key": "article-67.16",
+        "hash": "d341902e22f1523f",
+        "verdict": "right"
+      },
+      {
+        "key": "article-67.17",
+        "hash": "911ff97268d9f9eb",
+        "verdict": "right"
+      },
+      {
+        "key": "article-67.19",
+        "hash": "965575f71b130868",
+        "verdict": "right"
+      },
+      {
+        "key": "article-67.2",
+        "hash": "8fc560e7f0dc05b8",
+        "verdict": "right"
+      },
+      {
+        "key": "article-67.21",
+        "hash": "24ab71657ef4b0a5",
+        "verdict": "right"
+      },
+      {
+        "key": "article-67.3",
+        "hash": "fa6cce7e469c9ffb",
+        "verdict": "right"
+      },
+      {
+        "key": "article-67.4",
+        "hash": "b6d1bad394e6b216",
+        "verdict": "right"
+      },
+      {
+        "key": "article-67.5",
+        "hash": "cebad1eaf555a9d5",
+        "verdict": "right"
+      },
+      {
+        "key": "article-67.6",
+        "hash": "d4cbb54b8db1e7b9",
+        "verdict": "right"
+      },
+      {
+        "key": "article-67.7",
+        "hash": "b8423bcdd450413b",
+        "verdict": "right"
+      },
+      {
+        "key": "article-67.8",
+        "hash": "78213e6df9d26ce1",
+        "verdict": "right"
+      },
+      {
+        "key": "article-67.9",
+        "hash": "28dc8358141be7e1",
+        "verdict": "right"
+      },
+      {
+        "key": "category-10.0",
+        "hash": "e1ef12aa7204aa85",
+        "verdict": "right"
+      },
+      {
+        "key": "category-10.1",
+        "hash": "a902cec47d8c6ceb",
+        "verdict": "right"
+      },
+      {
+        "key": "category-10.2",
+        "hash": "ad26af089a98880c",
+        "verdict": "right"
+      },
+      {
+        "key": "category-11.0",
+        "hash": "e51568c082aad2d7",
+        "verdict": "right"
+      },
+      {
+        "key": "category-11.1",
+        "hash": "f92dbd40a9c79af3",
+        "verdict": "right"
+      },
+      {
+        "key": "category-11.2",
+        "hash": "c4cea128df18de9b",
+        "verdict": "right"
+      },
+      {
+        "key": "category-12.1",
+        "hash": "b4e21e1a1a9be0ee",
+        "verdict": "right"
+      },
+      {
+        "key": "category-13.0",
+        "hash": "d77fbab99bad813e",
+        "verdict": "right"
+      },
+      {
+        "key": "category-14.0",
+        "hash": "308849cb263fc43d",
+        "verdict": "right"
+      },
+      {
+        "key": "category-15.0",
+        "hash": "b8e664d9cbd71bce",
+        "verdict": "right"
+      },
+      {
+        "key": "category-16.0",
+        "hash": "fdb7bc49ff3dadc9",
+        "verdict": "right"
+      },
+      {
+        "key": "category-16.1",
+        "hash": "83c3b325df529988",
+        "verdict": "right"
+      },
+      {
+        "key": "category-16.2",
+        "hash": "4875f06999fc02ff",
+        "verdict": "right"
+      },
+      {
+        "key": "category-17.0",
+        "hash": "fa9ff082797b08db",
+        "verdict": "right"
+      },
+      {
+        "key": "category-17.1",
+        "hash": "9771980b2eee3b9b",
+        "verdict": "right"
+      },
+      {
+        "key": "category-17.2",
+        "hash": "0493b4967353a7e9",
+        "verdict": "right"
+      },
+      {
+        "key": "category-9.1",
+        "hash": "aa8850aa0ca7b20d",
+        "verdict": "right"
+      },
+      {
+        "key": "category-9.2",
+        "hash": "6ee818ff6eebb0c8",
+        "verdict": "right"
+      },
+      {
+        "key": "languageString-115454343.0",
+        "hash": "eb115cc7e1cd100f",
+        "verdict": "right"
+      },
+      {
+        "key": "languageString-116459752.0",
+        "hash": "9b15041640cf7f43",
+        "verdict": "right"
+      },
+      {
+        "key": "languageString-123838461.0",
+        "hash": "7fa70e15115adea2",
+        "verdict": "right"
+      },
+      {
+        "key": "languageString-132707585.0",
+        "hash": "c5e7e2a74069bbba",
+        "verdict": "right"
+      },
+      {
+        "key": "languageString-159872153.0",
+        "hash": "9ee44ec2e68c6484",
+        "verdict": "right"
+      },
+      {
+        "key": "languageString-161711735.0",
+        "hash": "a91f592886f39420",
+        "verdict": "right"
+      },
+      {
+        "key": "languageString-180798487.0",
+        "hash": "726442ccbe3e96a6",
+        "verdict": "right"
+      },
+      {
+        "key": "languageString-195268743.0",
+        "hash": "95cea641918a98a7",
+        "verdict": "right"
+      },
+      {
+        "key": "languageString-204395393.0",
+        "hash": "d1e9f851bad22c7b",
+        "verdict": "right"
+      },
+      {
+        "key": "languageString-254546037.0",
+        "hash": "521f01a62a4457eb",
+        "verdict": "right"
+      },
+      {
+        "key": "languageString-37414236.0",
+        "hash": "0674e703f720d120",
+        "verdict": "right"
+      },
+      {
+        "key": "languageString-52984361.0",
+        "hash": "d51f81161c3a5bec",
+        "verdict": "right"
+      },
+      {
+        "key": "languageString-59111560.0",
+        "hash": "b7d8961eb8dcff61",
+        "verdict": "right"
+      },
+      {
+        "key": "languageString-66286300.0",
+        "hash": "fdf30137b0f10663",
+        "verdict": "right"
+      },
+      {
+        "key": "menuItem-101.0",
+        "hash": "471a3f25931cdfee",
+        "verdict": "right"
+      },
+      {
+        "key": "menuItem-102.0",
+        "hash": "d07fa2ae4783ccce",
+        "verdict": "right"
+      },
+      {
+        "key": "menuItem-108.0",
+        "hash": "0f3316632eb56ba9",
+        "verdict": "right"
+      },
+      {
+        "key": "menuItem-111.0",
+        "hash": "4f1d39403fe48234",
+        "verdict": "right"
+      },
+      {
+        "key": "menuItem-117.0",
+        "hash": "d3fa8d1fc9f60eb6",
+        "verdict": "right"
+      },
+      {
+        "key": "menuItem-135.0",
+        "hash": "79ea8864a99cfd34",
+        "verdict": "right"
+      },
+      {
+        "key": "menuItem-139.0",
+        "hash": "c20cb772e2a2765e",
+        "verdict": "right"
+      },
+      {
+        "key": "menuItem-141.0",
+        "hash": "6fecb4e596e185a3",
+        "verdict": "right"
+      },
+      {
+        "key": "menuItem-152.0",
+        "hash": "64adde33fea143be",
+        "verdict": "right"
+      },
+      {
+        "key": "menuItem-153.0",
+        "hash": "b25444854cf9018b",
+        "verdict": "right"
+      },
+      {
+        "key": "menuItem-154.0",
+        "hash": "7bef7a1cb4a94508",
+        "verdict": "right"
+      },
+      {
+        "key": "menuItem-156.0",
+        "hash": "4da736036715db26",
+        "verdict": "right"
+      },
+      {
+        "key": "menuItem-157.0",
+        "hash": "ba1b213104169526",
+        "verdict": "right"
+      },
+      {
+        "key": "module-110.1",
+        "hash": "6085771f3708572f",
+        "verdict": "right"
+      },
+      {
+        "key": "module-111.0",
+        "hash": "2b4c94cdb3e4b088",
+        "verdict": "right"
+      },
+      {
+        "key": "module-113.0",
+        "hash": "2f3d51423b388064",
+        "verdict": "right"
+      },
+      {
+        "key": "module-114.0",
+        "hash": "7b1bb5caa913e1bd",
+        "verdict": "right"
+      },
+      {
+        "key": "module-115.0",
+        "hash": "48629df8489eb587",
+        "verdict": "right"
+      },
+      {
+        "key": "module-115.1",
+        "hash": "ee14f0df6ca253ce",
+        "verdict": "right"
+      },
+      {
+        "key": "module-115.2",
+        "hash": "ad1fcaa2b3bf7bb6",
+        "verdict": "right"
+      },
+      {
+        "key": "module-119.0",
+        "hash": "72af37dba45da55d",
+        "verdict": "right"
+      },
+      {
+        "key": "module-120.0",
+        "hash": "6cbfa77cb32b9fac",
+        "verdict": "right"
+      },
+      {
+        "key": "module-120.2",
+        "hash": "78f08a4f7af1c899",
+        "verdict": "right"
+      },
+      {
+        "key": "module-120.3",
+        "hash": "8fd4f5503548f014",
+        "verdict": "right"
+      },
+      {
+        "key": "module-120.4",
+        "hash": "fc7fa2cc24eedeb0",
+        "verdict": "right"
+      },
+      {
+        "key": "module-120.5",
+        "hash": "c0537ca8f7a52f56",
+        "verdict": "right"
+      },
+      {
+        "key": "module-120.6",
+        "hash": "6e4aef39a4d4e0c4",
+        "verdict": "right"
+      },
+      {
+        "key": "module-121.1",
+        "hash": "fd3a485e41fd14da",
+        "verdict": "right"
+      },
+      {
+        "key": "module-121.2",
+        "hash": "eddc9b7741cd7782",
+        "verdict": "right"
+      },
+      {
+        "key": "module-122.1",
+        "hash": "9b1808f3207cb894",
+        "verdict": "right"
+      },
+      {
+        "key": "module-122.2",
+        "hash": "3e1086465ce34e73",
+        "verdict": "right"
+      },
+      {
+        "key": "module-125.0",
+        "hash": "8ceb6d48bae69a35",
+        "verdict": "right"
+      },
+      {
+        "key": "module-125.1",
+        "hash": "b647de0b79629d3e",
+        "verdict": "right"
+      },
+      {
+        "key": "module-125.2",
+        "hash": "efcbaeb7ea097394",
+        "verdict": "right"
+      },
+      {
+        "key": "module-125.3",
+        "hash": "ae0df3736f44735f",
+        "verdict": "right"
+      },
+      {
+        "key": "module-127.0",
+        "hash": "3f02890e311dc167",
+        "verdict": "right"
+      },
+      {
+        "key": "module-128.0",
+        "hash": "4b9067afc672b4a1",
+        "verdict": "right"
+      },
+      {
+        "key": "module-128.1",
+        "hash": "bff0398d5cbbb3b0",
+        "verdict": "right"
+      },
+      {
+        "key": "module-128.2",
+        "hash": "3dc1d696282995d2",
+        "verdict": "right"
+      },
+      {
+        "key": "module-128.3",
+        "hash": "ec3c54a75829de7a",
+        "verdict": "right"
+      },
+      {
+        "key": "module-128.8",
+        "hash": "4aff3742947f972c",
+        "verdict": "right"
+      },
+      {
+        "key": "module-129.0",
+        "hash": "303a2af2e9807036",
+        "verdict": "right"
+      },
+      {
+        "key": "module-129.1",
+        "hash": "242ff8a6bb9f39f1",
+        "verdict": "right"
+      },
+      {
+        "key": "module-130.0",
+        "hash": "163085564fd3c0d0",
+        "verdict": "right"
+      },
+      {
+        "key": "module-131.0",
+        "hash": "e06b10b16cbc206c",
+        "verdict": "right"
+      },
+      {
+        "key": "module-132.0",
+        "hash": "8b5200bb2b15e460",
+        "verdict": "right"
+      },
+      {
+        "key": "module-135.0",
+        "hash": "cbe00f5dc3923fea",
+        "verdict": "right"
+      },
+      {
+        "key": "module-135.1",
+        "hash": "22fcecbf7cb1827c",
+        "verdict": "right"
+      },
+      {
+        "key": "module-135.2",
+        "hash": "eefcfac98240b58e",
+        "verdict": "right"
+      },
+      {
+        "key": "module-136.0",
+        "hash": "70b04cdb08505dcb",
+        "verdict": "right"
+      },
+      {
+        "key": "module-140.0",
+        "hash": "8eabd585d6a5447e",
+        "verdict": "right"
+      },
+      {
+        "key": "module-140.2",
+        "hash": "55b6ba33bbc6eea6",
+        "verdict": "right"
+      },
+      {
+        "key": "module-140.3",
+        "hash": "ce2a43daae93cbfa",
+        "verdict": "right"
+      },
+      {
+        "key": "module-140.4",
+        "hash": "d4bf504755c8508d",
+        "verdict": "right"
+      },
+      {
+        "key": "module-140.5",
+        "hash": "3bbc34017dc81cea",
+        "verdict": "right"
+      },
+      {
+        "key": "module-140.6",
+        "hash": "9f7c487dae6263ab",
+        "verdict": "right"
+      },
+      {
+        "key": "module-141.0",
+        "hash": "a1c0c9d1ef5b1684",
+        "verdict": "right"
+      },
+      {
+        "key": "module-142.0",
+        "hash": "de53367dc18a8d6f",
+        "verdict": "right"
+      },
+      {
+        "key": "module-143.0",
+        "hash": "6420bb0b4f1ed924",
+        "verdict": "right"
+      },
+      {
+        "key": "module-143.1",
+        "hash": "ba3220bb71dff27c",
+        "verdict": "right"
+      },
+      {
+        "key": "module-143.2",
+        "hash": "5c863f7436ebdb17",
+        "verdict": "right"
+      },
+      {
+        "key": "module-143.3",
+        "hash": "1c1fc0b731d6a94b",
+        "verdict": "right"
+      },
+      {
+        "key": "module-143.8",
+        "hash": "2d4b5324eebbfce6",
+        "verdict": "right"
+      },
+      {
+        "key": "module-144.0",
+        "hash": "865e73deaaf6500b",
+        "verdict": "right"
+      },
+      {
+        "key": "module-145.0",
+        "hash": "0503bec93e253f84",
+        "verdict": "right"
+      },
+      {
+        "key": "siteSetting-147216807.0",
+        "hash": "a138e3e35ee2e205",
+        "verdict": "right"
+      },
+      {
+        "key": "tag-2.0",
+        "hash": "c43b5659fbc21d75",
+        "verdict": "right"
+      },
+      {
+        "key": "tag-3.0",
+        "hash": "02821679138e1977",
+        "verdict": "right"
+      },
+      {
+        "key": "tag-4.0",
+        "hash": "4ee3a6e0f31b61d2",
+        "verdict": "right"
+      },
+      {
+        "key": "tag-5.0",
+        "hash": "f7d5650977c232bc",
+        "verdict": "right"
+      },
+      {
+        "key": "tag-6.0",
+        "hash": "0f36bc92bb377dcb",
+        "verdict": "right"
+      },
+      {
+        "key": "tag-7.0",
+        "hash": "0b94f74d373b54ff",
+        "verdict": "right"
+      },
+      {
+        "key": "user-43.0",
+        "hash": "e380928bbe906cd3",
+        "verdict": "right"
+      },
+      {
+        "key": "user-44.0",
+        "hash": "8da91f7f8b0a4c16",
+        "verdict": "right"
+      },
+      {
+        "key": "user-45.0",
+        "hash": "d52e9a63829116b3",
+        "verdict": "right"
+      },
+      {
+        "key": "user-46.0",
+        "hash": "3b1dc00e53da6c8f",
+        "verdict": "right"
+      },
+      {
+        "key": "user-47.0",
+        "hash": "170a451c5e7e4d87",
+        "verdict": "right"
+      },
+      {
+        "key": "user-48.0",
+        "hash": "33143925bc13c5bb",
+        "verdict": "right"
+      },
+      {
+        "key": "user-49.0",
+        "hash": "54c95c8f74f42d42",
+        "verdict": "right"
+      },
+      {
+        "key": "user-50.0",
+        "hash": "918c1f04e4719b8d",
+        "verdict": "right"
+      },
+      {
+        "key": "user-51.0",
+        "hash": "a29abc52a69dec8a",
+        "verdict": "right"
+      },
+      {
+        "key": "userProfile-4200.0",
+        "hash": "7986b015ac9e253e",
+        "verdict": "right"
+      },
+      {
+        "key": "userProfile-4201.0",
+        "hash": "7761905e75ef7c7e",
+        "verdict": "right"
+      },
+      {
+        "key": "userProfile-4300.0",
+        "hash": "0142fab46373cda1",
+        "verdict": "right"
+      },
+      {
+        "key": "userProfile-4301.0",
+        "hash": "1f988b4cda20019b",
+        "verdict": "right"
+      },
+      {
+        "key": "userProfile-4303.0",
+        "hash": "6fba1dfac8394f14",
+        "verdict": "right"
+      },
+      {
+        "key": "userProfile-4400.0",
+        "hash": "d7624f9b40441c44",
+        "verdict": "right"
+      },
+      {
+        "key": "userProfile-4401.0",
+        "hash": "fe51f9c9d4004ad5",
+        "verdict": "right"
+      },
+      {
+        "key": "userProfile-4403.0",
+        "hash": "3794bcdf697817d7",
+        "verdict": "right"
+      },
+      {
+        "key": "userProfile-4500.0",
+        "hash": "4eb842d8969175ee",
+        "verdict": "right"
+      },
+      {
+        "key": "userProfile-4501.0",
+        "hash": "abc321dae57d40b5",
+        "verdict": "right"
+      },
+      {
+        "key": "userProfile-4503.0",
+        "hash": "571c9b97d5103550",
+        "verdict": "right"
+      },
+      {
+        "key": "userProfile-4600.0",
+        "hash": "3460043574a0e992",
+        "verdict": "right"
+      },
+      {
+        "key": "userProfile-4601.0",
+        "hash": "3d0fbb503086508d",
+        "verdict": "right"
+      },
+      {
+        "key": "userProfile-4603.0",
+        "hash": "19a4dc8d85b81566",
+        "verdict": "right"
+      },
+      {
+        "key": "userProfile-4700.0",
+        "hash": "7eedc488d7c10fad",
+        "verdict": "right"
+      },
+      {
+        "key": "userProfile-4701.0",
+        "hash": "6e3c1deb97255a4d",
+        "verdict": "right"
+      },
+      {
+        "key": "userProfile-4703.0",
+        "hash": "8101c462c84d0693",
+        "verdict": "right"
+      },
+      {
+        "key": "userProfile-4800.0",
+        "hash": "e03d527a9cd9b7c3",
+        "verdict": "right"
+      },
+      {
+        "key": "userProfile-4801.0",
+        "hash": "4c983e3d4d85f8c5",
+        "verdict": "right"
+      },
+      {
+        "key": "userProfile-4803.0",
+        "hash": "eb4a7ba1fc531586",
+        "verdict": "right"
+      },
+      {
+        "key": "userProfile-4900.0",
+        "hash": "b3a149312d5e81e1",
+        "verdict": "right"
+      },
+      {
+        "key": "userProfile-4901.0",
+        "hash": "70fd917d26820387",
+        "verdict": "right"
+      },
+      {
+        "key": "userProfile-4903.0",
+        "hash": "fd1fa5dcfdec5737",
+        "verdict": "right"
+      },
+      {
+        "key": "userProfile-5000.0",
+        "hash": "c16035b91a769246",
+        "verdict": "right"
+      },
+      {
+        "key": "userProfile-5001.0",
+        "hash": "a481ec6ec1dfe803",
+        "verdict": "right"
+      },
+      {
+        "key": "userProfile-5003.0",
+        "hash": "64a934c583b51005",
+        "verdict": "right"
+      },
+      {
+        "key": "userProfile-5100.0",
+        "hash": "1747a072e5aed01b",
+        "verdict": "right"
+      },
+      {
+        "key": "userProfile-5101.0",
+        "hash": "54e71513c4614482",
+        "verdict": "right"
+      },
+      {
+        "key": "userProfile-5103.0",
+        "hash": "9e35cfcd336ef09b",
+        "verdict": "right"
+      }
+    ]
+  },
+  "inlineMarkup": {
+    "measuredAt": "2026-11-30T05:21:35.286Z",
+    "dump": {
+      "file": "ja-essence-j6-database-1.0.11.sql.gz",
+      "sha256": "0cc1f042a81aa846c2f347425acfccbab8b4881ae882b29d3c1a7c7102ba8192"
+    },
+    "checked": 179,
+    "unread": 71,
+    "lost": 0,
+    "lostSlots": [],
+    "mismatched": 0,
+    "mismatchedSlots": []
+  }
+}
