@@ -1,0 +1,47 @@
+{
+  "schema": "tracy-ds-template/v1",
+  "template": "emdash/tracy-nova",
+  "minVersion": {
+    "tracy-nova/emdash-0.x": "0.1.0"
+  },
+  "maxVersion": {
+    "tracy-nova/emdash-0.x": "0.1.0"
+  },
+  "maxVersionNote": "0.1.0 reads the type and shape tokens (--ds-weight-*, --ds-btn-radius, --ds-card-radius, --ds-input-radius, --ds-media-radius) and every colour role systems define in src/styles/tokens.css and global.css, with the template value as the fallback; src/lib/ds-slot.ts and the layout load data/ds-slot.css as in Tracy Base.; 25/11/2026: words on a status fill, the active pricing tab and service category, accent words on hover, and coloured icons under a system were fixed by property (page ground colour on status fills, a lighter tint, accent-text, grey pictures)",
+  "release": "tracy-nova/emdash-0.x@0.1.0",
+  "applies": "data/ds-slot.css read per request by src/lib/ds-slot.ts; the template reads every value as var(--ds-*, <its own value>)",
+  "readsComponents": true,
+  "readsRoles": true,
+  "readsRolesNote": "src/styles/tokens.css and global.css read every standard role variable, or declare it unused with a reason; the type and shape tokens are read with the template's own value as the fallback",
+  "modes": true,
+  "modesNote": "the light/dark switch (data-theme on html, [data-theme-toggle] in Header.astro)",
+  "selectors": {
+    "themeToggle": "[data-theme-toggle]",
+    "logo": [".nv-header .nv-brand .nv-logo-ink", ".nv-header .nv-brand img"]
+  },
+  "roles": {
+    "page": "body",
+    "display": ".nv-hero-title",
+    "heading": "main .nv-card-title",
+    "body": "main .nv-article-body p",
+    "button-primary": "main a.nv-btn",
+    "card": "main .nv-card--project",
+    "container": "main .nv-container",
+    "input": ".nv-search-box input[type=\"search\"]"
+  },
+  "contrast": {
+    "accent-text": "main .nv-sec-title",
+    "muted": "main .nv-card-meta",
+    "body": "main p",
+    "heading": "body :is(h1, h2, h3, h4, h5, h6)",
+    "text": "body :is(p, li, a, span, small, label, td, th, dd, dt, blockquote, figcaption, button)",
+    "block-text": "body div:not(:has(> :is(div, p, ul, ol, section, article, header, footer, nav, main, aside, figure, table, form, h1, h2, h3, h4, h5, h6)))"
+  },
+  "ready": true,
+  "readyNote": "measured 25/11/2026 with flow.mjs --cms emdash on a clean install of the 0.1.0 source (15 featured systems, 1440 and 390, native and derived sides): 64 of 64 pass (ROLE-1, SCREEN-1, CON-1, UNDO-1, FONT-1, IDENT-1, MODE-1, MODE-2). Preview rows measured with preview-check.mjs against the local clean site as the demo (Moxie and Figma, light and dark, the 25 pages of qa.contract.json): 37 of 38 rules pass, no finding; PREVIEW-PARITY stays unmeasurable (the parity probe runs on a Joomla stand only, as for JA Essence). Measurement: contracts/0.1.0/design-system-measurement.json",
+  "measureStill": true,
+  "discovered": {},
+  "measureNote": "Carousels (the home hero and the text slider) are stopped on their first slide before each measure",
+  "paletteKeep": [".nv-news-item", ".nv-latest-pic::before"],
+  "paletteKeepNote": "The scrims over the news and latest-post pictures are neutral black layers over a photograph: a system does not repaint them."
+}
