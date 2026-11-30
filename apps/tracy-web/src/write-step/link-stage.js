@@ -9,7 +9,7 @@ import { iconsOf } from './kit-slot-routes.js'
 import { foreignItemLinks } from './item-page-links.js'
 import { audioDecisionProblem, isAudioSlot } from 'website-opportunities/domain/audio-source.mjs'
 import { keptBlocks } from './owner-table.js'
-import { audioBindingMatches, linkDoors, slashless } from './link-doors.js'
+import { audioBindingMatches, linkDoors, slashless, withSoleAnchorAt } from './link-doors.js'
 import { failed, lineOrder, lineResult } from './link-lines.js'
 import { NO_LAST } from './no-last-report.js'
 import { articleOfPage, linkTarget } from './link-targets.js'
@@ -47,8 +47,14 @@ async function articleRows(call) {
   return rows
 }
 
-/** The menu rows and, when a kept page has no row, the articles: what it takes to name a page's address. */
-async function readAddresses({ call, kit, leads }) {
+/**
+ * The menu rows and, when a kept page has no row, the articles: what it takes to name a page's address. A site door that
+ * serves each page at its own path names the address itself (`pageAt`): no Joomla menu is read. Before (dev arabian-tea-em9b,
+ * 30/11/2026), EmDash and WordPress refused `content.list menuItem`, so every plan link of the run was skipped as "the menu or
+ * the articles could not be read" and the pages kept the demo's addresses (22 plan-links blocks on EmDash).
+ */
+async function readAddresses({ call, kit, leads, pageAt }) {
+  if (pageAt) return { rows: [], articles: new Map(), pageAt }
   const rows = await menuRows(call)
   const pages = new Map(each(kit?.pages).map((p) => [p?.id, p]))
   const rowless = leads
@@ -158,7 +164,8 @@ async function unpublishAfterRefusal(call, item, refusal) {
  * @param {{ door: { apply: Function }, siteKey: string, kit: object, plan: object, brief?: object, owners: Map<string, object>,
  *   reading: object, extras: object, taken: Record<string, string>, last?: object, createdPages?: Map<string, object> }} input
  *   `taken`: what other files send to the contract call; `last`: the last report, whose menu targets are not written again;
- *   `createdPages`: what became of each page the plan creates (page-create-stage.js)
+ *   `createdPages`: what became of each page the plan creates (page-create-stage.js); `pageAt`: on a site that serves each
+ *   page at its own path, the site door's address of a kit page (`siteDoor.pageAt(reading)`), instead of a menu row
  * @returns {Promise<{ changes: Record<string, string>, evidence: Record<string, string>, writeMenu: () => Promise<void>,
  *   results: (done: object) => Map<string, object> }>} `results` gives each link line once the writes are done, by slot
  */
@@ -174,7 +181,8 @@ export async function prepareLinks({
   taken,
   last = NO_LAST,
   contentMap,
-  createdPages
+  createdPages,
+  pageAt = null
 }) {
   const active = new Set(keptBlocks(plan).map((d) => d.block))
   const media = each(kit?.blocks)
@@ -192,7 +200,7 @@ export async function prepareLinks({
   const call = doorCall(door, siteKey)
   let site
   try {
-    site = await readAddresses({ call, kit, leads: claims.map((c) => ({ leadsTo: c.content })) })
+    site = await readAddresses({ call, kit, leads: claims.map((c) => ({ leadsTo: c.content })), pageAt })
   } catch (error) {
     const reason = `the menu or the articles could not be read: ${error.message}`
     return {
@@ -394,6 +402,36 @@ export async function prepareLinks({
           }
         )
       else values.set(key, order.url)
+    }
+  // A link that is its label's one anchor: the words the label is sent (a file's, else what the site holds) with the plan's
+  // address in their anchor.
+  for (const order of orders.values())
+    if (order.via === 'anchor') {
+      const { key } = order
+      const words = withSoleAnchorAt(
+        typeof taken[key] === 'string' ? taken[key] : onSite.get(key)?.current,
+        order.url
+      )
+      if (words === null)
+        Object.assign(
+          order,
+          failed(`${key} is no longer one link around its words, so its address cannot move`, { key }),
+          {
+            via: null
+          }
+        )
+      else if (values.has(key) && values.get(key) !== words)
+        Object.assign(
+          order,
+          failed(`${key} is already sent elsewhere by another link of the plan`, { key }),
+          {
+            via: null
+          }
+        )
+      else {
+        order.value = words
+        values.set(key, words)
+      }
     }
   settleShared(orders, values)
   for (const order of audioOrders) {

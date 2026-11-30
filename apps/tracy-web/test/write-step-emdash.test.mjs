@@ -18,8 +18,8 @@ const SITE = 'emd-diner.sites.example'
 const KIT_ID = `tracy-template-kit/2 ${DINER_CONTRACT}`
 const sha = (c) => c.repeat(64)
 
-/** Every kit page kept with every block it shows, and a few words on the home page's first slide. */
-function planOf(kit) {
+/** Every kit page kept with every block it shows, and a few words on the home page's first slide; `links` by block. */
+function planOf(kit, links = {}) {
   const blocksOf = (page) => [...new Set(Object.values(page.blocks ?? {}).flat())]
   const shared = new Set(kit.blocks.filter((b) => b.shared).map((b) => b.id))
   const keep = (block, extra = {}) => ({ block, seen: 'seen', decision: 'keep', why: 'fits', ...extra })
@@ -67,7 +67,7 @@ function planOf(kit) {
                         { slot: 'slideshow.slideshow.items[0].button2', why: 'no full menu online' }
                       ]
                     })
-                  : keep(block)
+                  : keep(block, links[block] ? { links: links[block] } : {})
               )
           }
     )
@@ -131,11 +131,16 @@ function emdashApplyDoor(site) {
   }
 }
 
-async function run() {
+async function run({ links = {}, words = [], facts = [] } = {}) {
   const kit = openKit(DINER_CONTRACT)
   const dir = mkdtempSync(path.join(tmpdir(), 'write-step-emdash-'))
   const files = {}
-  for (const [name, value] of Object.entries({ plan: planOf(kit.doc), copy, brief })) {
+  const inputs = {
+    plan: planOf(kit.doc, links),
+    copy: { ...copy, slots: [...copy.slots, ...words] },
+    brief: { ...brief, facts: [...brief.facts, ...facts] }
+  }
+  for (const [name, value] of Object.entries(inputs)) {
     files[name] = path.join(dir, `${name}.json`)
     writeFileSync(files[name], JSON.stringify(value))
   }
@@ -195,4 +200,39 @@ test('an EmDash Diner run writes its words into the entries and empties the hidd
     calls.filter((c) => !EMDASH_TAKES.has(c.action)),
     []
   )
+})
+
+test("the plan's links land on EmDash: a page by its route, a phone, and each social link in its own row", async () => {
+  // Before (dev arabian-tea-em9b, 30/11/2026): the link stage read the Joomla menu, EmDash has none, and every plan link was
+  // skipped "the menu or the articles could not be read", so the pages kept the demo's addresses.
+  const social = [0, 1, 2, 3].map((n) => ({
+    link: `block-contact-contact.link-${n + 1}`,
+    leadsTo: `https://social${n}.example/harbour`,
+    labelSlot: `contact.contact.social_links[${n}].label`
+  }))
+  const { report, site } = await run({
+    links: {
+      'block-contact-contact': social,
+      'block-features_intro-features-style-5': [
+        { link: 'block-features_intro-features-style-5.link-1', leadsTo: 'page-reservation' }
+      ],
+      'block-reservation-rsv': [{ link: 'block-reservation-rsv.link-1', leadsTo: 'phone:f-phone' }]
+    },
+    words: ['Facebook', 'Instagram', 'Email', 'WhatsApp'].map((label, n) =>
+      w(`contact.contact.social_links[${n}].label`, label)
+    ),
+    facts: [{ id: 'f-phone', field: 'phone', value: '+44 20 7946 0000', source: 'stated' }]
+  })
+  assert.notEqual(report.status, 'stopped', JSON.stringify(report.stop ?? null))
+  const line = (slot) => report.slots.find((s) => s.slot === slot)
+  assert.deepEqual(
+    site.entry('contact', 'contact').data.social_links.map((l) => l.url),
+    [0, 1, 2, 3].map((n) => `https://social${n}.example/harbour`)
+  )
+  for (const n of [1, 2, 3, 4]) assert.equal(line(`block-contact-contact.link-${n}`)?.status, 'written')
+  assert.equal(line('block-features_intro-features-style-5.link-1')?.status, 'written')
+  assert.equal(line('block-features_intro-features-style-5.link-1')?.ordered, '/reservation')
+  assert.equal(line('block-reservation-rsv.link-1')?.status, 'written')
+  assert.equal(line('block-reservation-rsv.link-1')?.ordered, 'tel:+442079460000')
+  assert.ok(report.slots.every((l) => !/the menu or the articles could not be read/.test(l.reason ?? '')))
 })

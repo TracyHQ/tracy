@@ -176,6 +176,35 @@ export const wordpressSiteDoor = Object.freeze({
   /** A WordPress menu item only links to its page: an item off the menu leaves the page published (hide-plan.js). */
   menuOwnsPage: false,
   /**
+   * The address of a kit page: WordPress serves a page at its own path, so it is the kit's path, while the inspected entity
+   * of that page (the kit page's id, else `page-<last part of its path>`) is published, read back from the same inspect's
+   * `entities`. The site's front page is `/`. A WordPress site has no Joomla menu rows to name a page by (link-stage.js).
+   */
+  pageAt: (reading) => {
+    const entities = Array.isArray(reading?.entities) ? reading.entities : []
+    return (page) => {
+      const path = typeof page?.path === 'string' ? page.path : null
+      if (!path) return null
+      if (path === '/') return { kind: 'page', page, url: '/' }
+      const last = path.replace(/\/+$/, '').split('/').at(-1)
+      const at = [page.id, `page-${last}`]
+        .map((key) => entities.findIndex((e) => e?.key === key && e?.kind !== 'option'))
+        .find((i) => i >= 0)
+      if (at === undefined || entities[at].status !== 'publish') return null
+      return {
+        kind: 'page',
+        page,
+        url: path,
+        alive: {
+          action: 'content.contract',
+          params: { operation: 'inspect' },
+          path: ['entities', at, 'status']
+        },
+        aliveOrdered: 'publish'
+      }
+    }
+  },
+  /**
    * Each answer as every CMS answers it: the plugin's inspect read as a list of slots (`wordpressReading`), and its `info`
    * with the hide orders this door carries (`hide_ops`): a slot is emptied through the contract (`''`), so the write
    * step's hide stage orders it; a row taken out (`rows_remove`) is not on WordPress yet.

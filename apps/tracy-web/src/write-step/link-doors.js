@@ -45,6 +45,26 @@ export function audioBindingMatches(slot, link, block) {
   )
 }
 
+/**
+ * The one link a slot's words are, when the whole value is a single anchor around its words: the contract's own markup
+ * (`((a class="btn" href="/about-us"))Book a table((/a))`, a WordPress button block) or HTML. Its parts, or null.
+ * @param {unknown} value
+ * @returns {{ open: string, href: string, rest: string } | null}
+ */
+export function soleAnchor(value) {
+  const text = String(value ?? '').trim()
+  const found =
+    /^(\(\(a\b[^()]*?\bhref=")([^"]*)("[^()]*\)\))((?:(?!\(\(\/?a\b)[\s\S])*\(\(\/a\)\))$/.exec(text) ??
+    /^(<a\b[^<>]*?\bhref=")([^"]*)("[^<>]*>)((?:(?!<\/?a\b)[\s\S])*<\/a>)$/.exec(text)
+  return found ? { open: found[1], href: found[2], rest: found[3] + found[4] } : null
+}
+
+/** The value with its sole anchor sent to `url`, or null when the value is no sole anchor. */
+export function withSoleAnchorAt(value, url) {
+  const anchor = soleAnchor(value)
+  return anchor ? `${anchor.open}${String(url).replace(/"/g, '%22')}${anchor.rest}` : null
+}
+
 /** A slot that holds an address, as opposed to words: the map's url type, or a `*_url` role kept in a text column. */
 export const holdsAddress = (slot) =>
   !NOT_ADDRESSES.has(slot?.role) && (slot?.type === 'url' || String(slot?.role ?? '').endsWith('_url'))
@@ -112,7 +132,8 @@ function anchorsOfBlock(block, slots) {
  * @param {{ kit: object, reading: object, rows: object[], contentMap?: object }} input
  * @returns {(id: string) => { via: string, link?: object, block?: object, keys?: string[], key?: string, item?: number, row?: object }}
  *   `via`: "slot" (`keys` holds the address), "shared" (`keys` hold one address several links show), "menu", "words" (`key`
- *   holds it among its words), "words-only" (the plan names a slot of words), "none" (no door) or "no-kit-link"
+ *   holds it among its words), "anchor" (`key`, its label, is one anchor around its words), "words-only" (the plan names a
+ *   slot of words), "none" (no door) or "no-kit-link"
  */
 export function linkDoors({ kit, reading, rows, contentMap }) {
   const slotList = each(reading?.slots)
@@ -263,6 +284,13 @@ export function linkDoors({ kit, reading, rows, contentMap }) {
     }
     const inWords = anchorsOf(block).get(link.id)
     if (inWords) return { via: 'words', key: inWords, ...found }
+    // The link is its label's words: the label slot holds one anchor around them, at the address the kit read (a WordPress
+    // button block). The address is rewritten inside those words (`via: 'anchor'`). Before (dev arabian-tea-wp8, 27/11/2026)
+    // no door held a WordPress button, and every one kept the demo's page.
+    const label = slots.get(twinOf(link, block)?.key ?? contentMapKey(link.labelId))
+    const anchor = label ? (soleAnchor(label.current) ?? soleAnchor(label.sample)) : null
+    if (anchor && link.target && slashless(anchor.href) === slashless(link.target))
+      return { via: 'anchor', key: label.key, ...found }
     return { via: 'none', ...found }
   }
 }

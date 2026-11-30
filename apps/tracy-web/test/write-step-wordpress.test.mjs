@@ -17,7 +17,7 @@ const CONTRACT = 'ja-diner/wp7/1.0.4'
 const SITE = 'wp-diner.sites.example'
 const sha = (c) => c.repeat(64)
 
-function planOf(kit) {
+function planOf(kit, homeLinks = []) {
   const keep = (block, extra = {}) => ({ block, seen: 'seen', decision: 'keep', why: 'fits', ...extra })
   const shared = new Set(kit.blocks.filter((b) => b.shared).map((b) => b.id))
   const blocksOf = (page) => [...new Set(Object.values(page.blocks ?? {}).flat())]
@@ -54,7 +54,8 @@ function planOf(kit) {
                 ],
                 hiddenSlots: [
                   { slot: 'front-page.features-intro.basic-description', why: 'nothing true to say' }
-                ]
+                ],
+                ...(homeLinks.length ? { links: homeLinks } : {})
               })
             : keep(block)
         )
@@ -151,7 +152,14 @@ function wordpressDoor(contentMap) {
             imageSlots: Object.fromEntries(
               pictures.map((s) => [s.key, `wp-content/uploads/2026/10/${s.sample}`])
             ),
-            markupSlots: {}
+            markupSlots: {},
+            // Each entity of the contract with its post and status, as the plugin's inspect lists them.
+            entities: contentMap.entities.map((e, i) => ({
+              key: e.key,
+              kind: e.kind,
+              id: e.kind === 'option' ? null : i + 1,
+              status: e.kind === 'option' ? null : 'publish'
+            }))
           }
         }
         if (params.operation === 'apply') {
@@ -246,6 +254,47 @@ test('a WordPress Diner run writes its words as plain text in one apply, and ski
       site.calls.filter((c) => !wp.takes(c)),
       []
     )
+  } finally {
+    rmSync(dir, { recursive: true, force: true })
+  }
+})
+
+test("the plan's links land on WordPress: a page button is written at the page's own path", async () => {
+  // Before (dev arabian-tea-wp8, 27/11/2026): the link stage read the Joomla menu, the WordPress door has no menuItem, and
+  // every plan link of the run was skipped "the menu or the articles could not be read".
+  const kit = openKit(CONTRACT)
+  const contentMap = openContentMap(CONTRACT).doc
+  const dir = mkdtempSync(path.join(tmpdir(), 'write-step-wordpress-'))
+  const files = {}
+  const plan = planOf(kit.doc, [
+    { link: 'body-home.link-1', leadsTo: 'page-reservation', labelSlot: 'front-page.slideshow.button1.1' }
+  ])
+  for (const [name, value] of Object.entries({ plan, copy: copyOf(kit.doc), brief })) {
+    files[name] = path.join(dir, `${name}.json`)
+    writeFileSync(files[name], JSON.stringify(value))
+  }
+  const site = wordpressDoor(contentMap)
+  try {
+    const report = await runWriteStep({
+      door: site.door,
+      siteKey: SITE,
+      kit: { ref: kit.ref, platform: kit.platform, doc: kit.doc },
+      contentMap,
+      files,
+      sleep: async () => {}
+    })
+    assert.notEqual(report.status, 'stopped', JSON.stringify(report.cause ?? null))
+    const sent = Object.assign(
+      {},
+      ...site.calls.filter((c) => c.params?.operation === 'apply').map((a) => a.params.changes)
+    )
+    assert.equal(
+      sent['front-page.slideshow.button1.1'],
+      '((a class="btn btn-primary" href="/reservation"))Book a table((/a))'
+    )
+    const line = report.slots.find((s) => s.slot === 'body-home.link-1')
+    assert.equal(line?.status, 'written', JSON.stringify(line))
+    assert.ok(report.slots.every((l) => !/the menu or the articles could not be read/.test(l.reason ?? '')))
   } finally {
     rmSync(dir, { recursive: true, force: true })
   }

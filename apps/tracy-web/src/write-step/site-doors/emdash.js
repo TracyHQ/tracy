@@ -110,6 +110,30 @@ export const emdashSiteDoor = Object.freeze({
   menuInContract: true,
   /** The hide stage's pages: entries made drafts (`dropEmdashPages`). */
   dropPages: dropEmdashPages,
+  /**
+   * The address of a kit page: the route of the inspected page at its path, while its entry is published, read back from the
+   * same inspect (`pageStates`). An EmDash site has no Joomla menu rows to name it by (link-stage.js `readAddresses`).
+   */
+  pageAt: (reading) => {
+    const routes = new Map(
+      (Array.isArray(reading?.pages) ? reading.pages : []).map((p) => [slashless(p?.route), p])
+    )
+    return (page) => {
+      const found = routes.get(slashless(page?.path))
+      if (!found || found.published !== true || typeof found.route !== 'string') return null
+      return {
+        kind: 'page',
+        page,
+        url: found.route,
+        alive: {
+          action: 'content.contract',
+          params: { operation: 'inspect' },
+          path: ['pageStates', found.entity]
+        },
+        aliveOrdered: 'published'
+      }
+    }
+  },
   /** The door's refusal in its own words (`doorRefusal`). */
   refusal: async (answer, options) => (await tools()).doorRefusal(answer, options),
   /** One contract write, all or nothing (`applyJoomlaContract`: inspect, then apply). */
