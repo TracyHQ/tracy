@@ -1,0 +1,1 @@
+{"id":"REG-PR-787-emdash-nova-dev-road","verdict":"PASS","commit":"95db9ab2103d74de92656e947b8521b9e2a833dd","ran_at":"2026-11-30T10:46:04.649Z","evidence":"tests/regression/.runs/2026-11-30-95db9ab21/REG-PR-787-emdash-nova-dev-road.log"}

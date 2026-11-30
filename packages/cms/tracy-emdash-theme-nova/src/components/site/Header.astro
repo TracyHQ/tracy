@@ -60,7 +60,7 @@ const email = String(site.header_email ?? '').trim()
 							<li class:list={[active(item) && 'is-active', item.children.length > 0 && 'has-sub']}>
 								{item.url ? (
 									<a href={own(item.url)} aria-current={currentPath === item.url ? 'page' : undefined}>
-										<span>{item.label}</span>
+										{item.label}
 										{item.children.length > 0 && <i class="nv-caret" aria-hidden="true" />}
 									</a>
 								) : (

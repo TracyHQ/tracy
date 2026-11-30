@@ -7,7 +7,7 @@
 		"version": "0.1.0"
 	},
 	"demoContent": "JA Nova",
-	"generatedAt": "2026-11-29T22:59:05.051Z",
+	"generatedAt": "2026-11-30T09:59:47.071Z",
 	"cms": {
 		"name": "emdash",
 		"version": "1.1.0"
@@ -75,7 +75,7 @@
 		"docs/content-model.md": "sha256:03a8e3f4bdf9c5805f01333415b319274aca0e8fc9ee94304d93bf2b404f0aed",
 		"docs/content-rules.md": "sha256:bbae534c54c2247bd651dfee716e743190671886a48e64c47d89c9a1d78a2089",
 		"docs/design-system.md": "sha256:73709e2fe41fd78964d3601fe928663d6cc616056b649fa92dc6ee8b1245de8c",
-		"docs/generated/inventory.json": "sha256:70815b086b38510ebb3a2681f89b38328888fcba194c5b754d4c0f014f789548",
+		"docs/generated/inventory.json": "sha256:794a6caf0ae25f0748949aa6737b3151dd872fc0a72606723375fb9f4cbcf908",
 		"docs/generated/inventory.md": "sha256:fea1374efa2ce348f6f7134d7c2d95d00c074ebbe55aacf7cd9257480c814167",
 		"docs/install.md": "sha256:3172c177652624792699d87fe08c0710f9e566dab9b648f4e599504e487e51a8",
 		"docs/languages.md": "sha256:e9efa59f8f05521e153c9711bd507d712f30c742afa546b3f1c618acab24a900",
