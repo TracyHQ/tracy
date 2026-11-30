@@ -179,3 +179,36 @@ test('the same slot twice in the copy with different words: the first is written
   assert.ok(report.disputes[0].settled)
   assert.ok(site.held['module-1.1'])
 })
+
+test("an address the plan's own link decides is the link's: the writer's address there is left out and the link is written", async () => {
+  // Dev arabian-tea-lat41 (27/11/2026): the writer filled JA Diner's slide button addresses as row fields, and the plan's
+  // links to them were refused "written by another file, which keeps it" (ADR 0044, decision 3: the plan owns link targets).
+  const kit = KIT()
+  const block = kit.doc.blocks.find((b) => b.id === 'block-2')
+  block.slots.push({ id: 'block-2.41', type: 'url', role: 'editorial.navigation_url', maxCharacters: 255 })
+  block.links = [
+    ...(block.links ?? []),
+    { id: 'block-2.41', label: 'JOIN', target: '/join', action: 'navigation' }
+  ]
+  const c = copy()
+  c.slots.push({ slot: 'block-2.41', owner: 'writer', text: '/contact', factIds: [] })
+  const p = plan()
+  p.pages.flatMap((page) => page.blocks ?? []).find((d) => d.block === 'block-2').links = [
+    { link: 'block-2.41', leadsTo: 'https://booking.example/quay', labelSlot: null }
+  ]
+  const { report, site, line } = await run(
+    { copy: c, plan: p },
+    { extraKeys: ['module-2.41'], overSlot: (slot) => (slot.key === 'module-2.41' ? { type: 'url' } : {}) },
+    { kit }
+  )
+  assert.equal(report.status, 'done', JSON.stringify(report.cause))
+  const sent = Object.assign({}, ...site.applies().map((a) => a.params.changes ?? {}))
+  assert.equal(sent['module-2.41'], 'https://booking.example/quay')
+  assert.ok(
+    report.copyNotWritten?.some(
+      (u) => u.slot === 'block-2.41' && /the plan's link block-2\.41 decides/.test(u.why)
+    ),
+    JSON.stringify(report.copyNotWritten)
+  )
+  assert.notEqual(line('block-2.41')?.status, 'failed', JSON.stringify(line('block-2.41')))
+})
