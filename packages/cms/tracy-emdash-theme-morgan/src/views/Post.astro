@@ -82,7 +82,12 @@ const components = {
   type: { mgImages: PostImages, ...($post.owner ? { blockquoteGroup: ProseQuote } : {}) },
   ...($post.owner ? { block: ProseBlock, listItem: ProseListItem } : {})
 }
-const band = { ...(masthead ?? { id: undefined, slug: 'post' }), background: a.cover ?? masthead?.background }
+// the source's title band shows the article's full picture, not its list thumbnail (`img-8-thumb.jpg` is the card's file)
+const fullCover = typeof a.cover === 'string' ? a.cover.replace(/-thumb(\.[a-z]+)$/i, '$1') : null
+const band = {
+  ...(masthead ?? { id: undefined, slug: 'post' }),
+  background: (fullCover && mediaUrl(fullCover) ? fullCover : a.cover) ?? masthead?.background
+}
 ---
 
 <Base chrome={chrome} title={a.title} image={cover} currentPath="/blog" type="article" content={{ collection: 'posts', id: a.id, slug, toPath: () => `/blog/${slug}` }}>

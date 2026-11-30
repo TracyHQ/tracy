@@ -1,17 +1,19 @@
 /* Blog family shared parts: the main body band, the two-column list with its sidebar, the post cards, the meta line, pagination.
    Measured on the source (Joomla category blog and article) at 1440. Imported by global.css. */
 @layer components {
-	.mg-main-body { padding: 100px 0 100px; }
-	@media (max-width: 991.98px) { .mg-main-body { padding: 48px 0 64px; } }
-	.mg-blog { display: grid; grid-template-columns: minmax(0, 3fr) minmax(0, 1fr); gap: 0; }
-	.mg-blog-main { padding-right: 45px; border-right: 1px solid var(--color-line-soft); }
-	.mg-sidebar { padding-left: 45px; }
+	.mg-main-body { padding: 75px 0 102px; } /* the source: 75 px under the title band and 102 px above the footer (measured at 1440 and 768) */
+	@media (max-width: 575.98px) { .mg-main-body { padding: 45px 0 64px; } }
+	.mg-blog { display: grid; grid-template-columns: minmax(0, calc(75% + 16px)) minmax(0, 1fr); gap: 0; } /* the source's divider sits 16 px right of the 3/4 line (x 1043 at 1440), the cards end 33 px short of it */
+	.mg-blog-main { padding-right: 33px; border-right: 1px solid var(--color-line-soft); }
+	.mg-sidebar { padding-left: 30px; } /* the source's sidebar starts 31 px from the column rule (x 1074 against the rule at 1043) */
 	@media (max-width: 767.98px) { .mg-blog { grid-template-columns: minmax(0, 1fr); } .mg-blog-main { padding-right: 0; border-right: 0; } .mg-sidebar { padding-left: 0; margin-top: 48px; } }
-	@media (max-width: 991.98px) and (min-width: 768px) { .mg-blog { grid-template-columns: minmax(0, 5fr) minmax(0, 3fr); } .mg-blog-main { padding-right: 24px; } .mg-sidebar { padding-left: 24px; } .mg-blog-grid { grid-template-columns: 1fr; } }
+	@media (max-width: 991.98px) and (min-width: 768px) { .mg-blog { grid-template-columns: minmax(0, 2fr) minmax(0, 1fr); } .mg-blog-main { padding-right: 24px; } .mg-sidebar { padding-left: 24px; } .mg-blog-grid { grid-template-columns: 1fr; } }
 
 	/* the meta line: person glyph and name, calendar glyph and date */
 	.mg-meta { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 14px; font-size: 11px; line-height: 20px; color: var(--color-meta); }
-	.mg-meta > span { display: inline-flex; align-items: center; gap: 4px; }
+	:where(ul.mg-meta) { margin: 0; padding: 0; list-style: none; }
+	.mg-meta > li { display: inline-flex; align-items: center; gap: 4px; }
+	.mg-meta-date > time { display: contents; } /* the date belongs to its list item (R8): as a flex item of its own it is a box that sits next to the author's box on one line */
 	.mg-meta svg { width: 10px; height: 10px; fill: currentColor; }
 
 	/* a post card */
@@ -27,17 +29,21 @@
 	.mg-post-title a:hover, .mg-post-title a:focus-visible { color: var(--color-accent-text-hover); }
 	.mg-post-intro { display: -webkit-box; -webkit-line-clamp: 4; -webkit-box-orient: vertical; overflow: hidden; margin: 0 0 20px; font-size: 14px; line-height: 25px; }
 	.mg-post-body .mg-round { margin-top: 20px; }
+	.mg-blog-cell .mg-post-body { padding-bottom: 55px; } /* the source's card ends 61 px under its arrow button (measured at 1440) */
+	@media (max-width: 991.98px) { .mg-blog-cell .mg-post-body { padding-bottom: 60px; } } /* same 61 px under the button at 768 and 390 */
+	.mg-blog-cell .mg-post-intro { -webkit-line-clamp: 6; } /* the source prints the whole intro text (5 lines at 1440, 6 at 390) */
 	.mg-post-related .mg-post-body { padding-top: 24px; }
 
 	/* pagination: squares, the current one in the accent, "Page N of M" on the right */
 	@media (max-width: 991.98px) and (min-width: 768px) { .mg-blog-grid { grid-template-columns: 1fr; } }
 	.mg-pagination { display: flex; justify-content: space-between; align-items: center; margin-top: 40px; gap: 16px; flex-wrap: wrap; }
-	.mg-pagination ul { list-style: none; margin: 0; padding: 0; display: flex; gap: 5px; }
-	.mg-pagination li a, .mg-pagination li span { display: inline-block; min-width: 40px; padding: 8px 14px; text-align: center; background: var(--color-card); border: 1px solid var(--color-control-line); color: var(--color-heading); font-size: 14px; line-height: 22px; }
+	.mg-pagination ul { list-style: none; margin: 0; padding: 0; display: flex; gap: 6px; }
+	.mg-pagination li a, .mg-pagination li span { display: inline-block; padding: 12.5px 23px; text-align: center; background: var(--color-card); border: 1px solid var(--color-control-line); color: var(--color-heading); font-size: 16px; line-height: 25px; } /* the source's pager is 16 px text in 52 px boxes (measured at 1440) */
 	.mg-pagination li.is-active span { background: var(--color-accent); border-color: var(--color-accent); color: var(--color-accent-on); }
 	.mg-pagination li a:hover { border-color: var(--color-accent); color: var(--color-accent-text); }
-	.mg-pagination-count { margin: 0; padding: 8px 14px; border: 1px solid var(--color-control-line); font-size: 12px; line-height: 22px; }
-	@media (max-width: 575.98px) { .mg-pagination-count { order: -1; } }
+	.mg-pagination-count { margin: 0; padding: 12.5px 23px; border: 1px solid var(--color-control-line); font-size: 16px; line-height: 25px; }
+	@media (max-width: 991.98px) { .mg-pagination ul { flex-wrap: wrap; } .mg-pagination li a, .mg-pagination li span { padding-inline: 10px; min-width: 40px; } .mg-pagination-count { padding-inline: 10px; } .mg-pagination { column-gap: 8px; } } /* the numbers, Next and End fit the narrow column, with the count beside them as in the source */
+	@media (max-width: 575.98px) { .mg-pagination-count { order: -1; } .mg-pagination li a, .mg-pagination li span { padding-inline: 23px; } } /* on a phone the numbers keep the source's 57 px boxes and the row wraps */
 
 	/* the sidebar blocks */
 	.mg-side-block { margin-bottom: 45px; }
@@ -48,11 +54,12 @@
 	.mg-side-recent a { display: block; color: var(--color-heading); font-size: 15px; line-height: 23.4px; }
 	.mg-side-recent img { display: block; width: 100%; aspect-ratio: 3 / 2; object-fit: cover; margin-bottom: 10px; }
 	.mg-side-recent a:hover span { color: var(--color-accent-text); }
-	.mg-side-cats { list-style: none; margin: 0; padding: 0; font-size: 15px; line-height: 23.4px; }
-	.mg-side-cats li { display: block; padding: 6px 0; }
+	.mg-side-cats { list-style: none; margin: 0; padding: 0; font-size: 15px; line-height: 24px; }
+	.mg-side-cats li { display: block; padding: 10px 0 10px 20px; text-indent: -20px; } /* a wrapped label hangs under its text */
 	.mg-side-cats svg { display: inline-block; width: 12px; height: 12px; fill: var(--color-meta); margin-right: 8px; vertical-align: -1px; }
-	.mg-side-cats li > div { display: inline; } /* the name and the count are two blocks (two measured units), drawn on one line */
+	.mg-side-cats li > div { display: inline; }
+	.mg-cat-count { white-space: nowrap; } /* the count stays with its name's last word */ /* the name and the count are two blocks (two measured units), drawn on one line */
 	.mg-side-cats .mg-cat-count { color: var(--color-meta); }
 	.mg-side-tags { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 6px; }
-	.mg-side-tags li { padding: 3px 10px; background: var(--color-surface); border: 1px solid var(--color-control-line); font-size: 11px; line-height: 20px; }
+	.mg-side-tags li { padding: 0 10px; background: var(--color-surface); border: 1px solid var(--color-control-line); font-size: 14px; line-height: 22px; } /* the source draws a tag chip 24 px tall with 14 px text (measured at 1440 and 768) */
 }

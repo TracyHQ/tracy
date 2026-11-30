@@ -70,8 +70,11 @@ const numbers = Array.from({ length: pages }, (_, k) => k + 1)
 							<div class="mg-pagination">
 								<nav aria-label={w.pagination}>
 									<ul>
+										{page > 1 && <li><a href={url(1)}>{w.start}</a></li>}
+										{page > 1 && <li><a href={url(page - 1)} rel="prev">{w.previous}</a></li>}
 										{numbers.map((n) => <li class:list={[{ 'is-active': n === page }]}>{n === page ? <span aria-current="page">{n}</span> : <a href={url(n)}>{n}</a>}</li>)}
 										{page < pages && <li><a href={url(page + 1)} rel="next">{w.next}</a></li>}
+										{page < pages && <li><a href={url(pages)}>{w.end}</a></li>}
 									</ul>
 								</nav>
 								<p class="mg-pagination-count">{fillWords(w.pageOf, { page, pages })}</p>

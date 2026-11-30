@@ -27,7 +27,7 @@ const cols = Math.max(1, Math.min(4, Number(entry.columns) || 4))
 			{items.map((it, i) => (
 				<div class="mg-box">
 					{it.img_icon && <img class="mg-box-icon" src={mediaUrl(it.img_icon) ?? ''} alt="" width="75" height="75" loading="lazy" {...$s(`items.${i}.img_icon`)} />}
-					<h4 {...$s(`items.${i}.title`)}>{it.title}</h4>
+					<h4><span class="mg-ft" {...$s(`items.${i}.title`)}>{it.title}</span></h4>
 					<p {...$s(`items.${i}.description`)}>{it.description}</p>
 				</div>
 			))}

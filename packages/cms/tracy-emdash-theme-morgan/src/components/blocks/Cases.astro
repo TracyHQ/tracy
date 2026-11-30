@@ -5,6 +5,7 @@ import { stampFor } from '@/lib/stamps'
 import { href, type Locale } from '@/lib/i18n'
 import { dataHref } from '@/lib/data-links'
 import PostGlyph from '@/components/site/PostGlyph.astro'
+import Pager from './Pager.astro'
 import Section from './Section.astro'
 import SectionHead from './SectionHead.astro'
 import Lines from './Lines.astro'
@@ -40,4 +41,5 @@ const cols = Math.max(1, Math.min(4, Number(entry.columns) || 3))
 			<div class="mg-actions is-center"><a class="mg-btn" href={dataHref(entry.btn_link, (p) => href(locale, p))} {...$s('btn_title')}>{entry.btn_title}<PostGlyph name="arrow" /></a></div>
 		)}
 	</div>
+<Pager />
 </Section>

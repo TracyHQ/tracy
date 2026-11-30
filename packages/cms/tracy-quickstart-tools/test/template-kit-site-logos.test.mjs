@@ -386,6 +386,47 @@ test('a "logo" class in the page body (client strip, feature icon) is no site lo
   }
 })
 
+test('a text lockup in the header is the header logo only when the caller asks for it, and never beside a picture logo', async (t) => {
+  let browser
+  try {
+    browser = await chromium.launch()
+  } catch {
+    return t.skip('no Chromium available')
+  }
+  try {
+    const page = await browser.newPage()
+    const png =
+      'data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mP8z8BQDwAEhQGAhKmMIQAAAABJRU5ErkJggg=='
+    const words =
+      '<header><a class="brand" href="/"><span class="site-logo-text">Harbour</span></a><nav><a class="logo-link" href="/">Home</a></nav></header><main><p class="logo">Body words</p></main>'
+    const withPicture = `<header><div class="logo"><img src="${png}#head" width="40" height="20"></div><span class="logo-text">Words</span></header>`
+    let html = words
+    await page.route('http://site.example/**', (r) =>
+      r.request().url().endsWith('.png')
+        ? r.fulfill({ status: 404 })
+        : r.fulfill({ contentType: 'text/html', body: html })
+    )
+    await page.goto('http://site.example/')
+    const read = (textLogo) =>
+      page.evaluate(readLogos, { logoFiles: [], siteName: null, brand: [], textLogo })
+    assert.deepEqual((await read(false)).logos, [])
+    const on = (await read(true)).logos
+    assert.deepEqual(
+      on.map((l) => [l.region, l.found, l.file, l.natural]),
+      [['header', 'logo-text', null, null]]
+    )
+    assert.ok(on[0].width > 0 && on[0].height > 0 && on[0].shown)
+    html = withPicture
+    await page.goto('http://site.example/')
+    assert.deepEqual(
+      (await read(true)).logos.map((l) => [l.region, l.found]),
+      [['header', 'logo-container']]
+    )
+  } finally {
+    await browser.close()
+  }
+})
+
 test('a logo inside a block that holds no slot with its file is the site setting; a block holding the file keeps its own', () => {
   const extra = {
     ...map,
