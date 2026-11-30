@@ -1,0 +1,32 @@
+{
+  "id": "REG-PR-786-ja-diner-cowork-0-24-98",
+  "kind": "fix",
+  "title": "JA Diner j6 is pinned on a Claude Cowork package that ships its reviewed phone slots",
+  "pr": 786,
+  "area": "website-opportunities/write-step",
+  "cms": ["jo"],
+  "needs": [],
+  "flaky_model": false,
+  "steps": [
+    "S1: In the TCH checkout with dependencies installed, run run.cmd.",
+    "S2: Confirm every test named in run.tests reports ok."
+  ],
+  "expect": [
+    "Both catalogues pin JA Diner j6 on one stable release whose doors and hide review cover the 1.0.8 contract."
+  ],
+  "selectors": {},
+  "run": {
+    "cmd": [
+      "node",
+      "--test",
+      "--test-reporter=tap",
+      "--test-concurrency=1",
+      "apps/tracy-web/test/ja-diner-cowork-pin.test.mjs"
+    ],
+    "needs": [],
+    "tests": [
+      "JA Diner j6 is pinned on a stable Claude Cowork release, the same pin in both catalogues",
+      "the pinned package's hide review covers the JA Diner 1.0.8 contract, read from the same bytes"
+    ]
+  }
+}

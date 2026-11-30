@@ -1630,12 +1630,12 @@
       "url": "https://github.com/JoomlArt-Products/joomlart-products/releases/download/quickstart%2Fja-diner%2Fj6/ja-diner-j6-quickstart-1.0.8.zip"
     },
     "cowork": {
-      "file": "pkg_claudecowork-0.24.97.zip",
+      "file": "pkg_claudecowork-0.24.98.zip",
       "overridesRelease": true,
-      "version": "0.24.97",
-      "bytes": 602899,
-      "sha256": "e18597b07ebe00774662bfcfc9d21cf678b56637184b433b47e35c2e3d4087a7",
-      "url": "https://github.com/TracyHQ/claude-cowork/releases/download/joomla-v0.24.97/pkg_claudecowork-0.24.97.zip",
+      "version": "0.24.98",
+      "bytes": 603322,
+      "sha256": "58425b172b180fb38e9e1517e8b3d9ef6faa9e925693a202d0543d1f17047423",
+      "url": "https://github.com/TracyHQ/claude-cowork/releases/download/joomla-v0.24.98/pkg_claudecowork-0.24.98.zip",
       "contractFiles": {
         "content-map.json": "6df56fb093a69d27c69e841e1fa3275e0a088e9b5fd925198ca5690907c28635",
         "manifest.json": "73cf29095c6d226ee5e63706fb71dbd80cd377a19ae28e9ae8468f993c9fe0b4",
