@@ -5,6 +5,7 @@ import assert from 'node:assert/strict'
 import { readFileSync, readdirSync } from 'node:fs'
 import { test } from 'node:test'
 
+import { judgeCoverage } from '../src/lib/content-coverage/judge.js'
 import { labelRulesOf } from '../../../packages/cms/tracy-quickstart-tools/content-coverage/lib/label-rules.mjs'
 import { kitMapOf } from '../src/lib/template-kit/flow-reads.js'
 import { templateKitStep } from '../src/lib/template-kit/road-step.js'
@@ -79,4 +80,13 @@ test('no .mjs file of the package names a real Google Fonts family (the customiz
   }
   walk(root)
   assert.deepEqual([...new Set(found)].sort(), ['Samplefont', 'Samplesans'])
+})
+
+test('the JA Morgan coverage file holds no hole the Road would stop on (every hole kept carries a reason)', () => {
+  const doc = read('content-coverage.json')
+  assert.deepEqual(
+    doc.holes.filter((h) => !h.accepted).map((h) => `${h.kind} ${h.value}`),
+    []
+  )
+  assert.equal(judgeCoverage(doc).holds, false)
 })
