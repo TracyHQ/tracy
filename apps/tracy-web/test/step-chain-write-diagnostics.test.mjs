@@ -175,6 +175,13 @@ test('page and slot shapes are read in linear time and keep their meaning', () =
   assert.deepEqual(kept('/', 'block-106.2'), ['/', 'block-106.2'])
   assert.deepEqual(kept('/', 'body-classes_group-boxing.link-4'), ['/', 'body-classes_group-boxing.link-4'])
   assert.deepEqual(kept('/', 'menuItem-189.0'), ['/', 'menuItem-189.0'])
+  // An EmDash or WordPress content map key (dev em9b, 30/11/2026: most EmDash faults named no slot).
+  assert.deepEqual(kept('/', 'contact.contact.social_links[0].url'), [
+    '/',
+    'contact.contact.social_links[0].url'
+  ])
+  assert.deepEqual(kept('/', 'page-front-page.slideshow.image.1'), ['/', 'page-front-page.slideshow.image.1'])
+  assert.deepEqual(kept('/', 'contact.contact.social_links[x].url'), ['/', null])
   assert.deepEqual(kept('/', 'block-'), ['/', null])
   assert.deepEqual(kept('/', 'body-a b'), ['/', null])
   assert.deepEqual(kept('//double', 'menu-0-'), [null, null])
@@ -388,4 +395,32 @@ test("a refused read keeps what the plugin's words say as a code and the contrac
   )
   assert.equal(other.said, undefined)
   assert.equal(JSON.stringify(other).includes('private'), false)
+})
+
+test('the write lines that did not land are kept with their masked reasons, the others are not', () => {
+  const report = {
+    status: 'done',
+    slots: [
+      {
+        slot: 'block-contact-contact.link-1',
+        status: 'failed',
+        reason: 'the menu or the articles could not be read: x'
+      },
+      { slot: 'contact.contact.social_links[0].label', status: 'written', reason: null },
+      {
+        slot: 'block-1.link-2',
+        status: 'refused',
+        reason: 'no door holds this link: it keeps opening http://example.com/a'
+      }
+    ]
+  }
+  const { write } = stepNineDiagnostics({ report, siteCheck: null })
+  assert.deepEqual(
+    write.notLanded.map((l) => [l.slot, l.status]),
+    [
+      ['block-contact-contact.link-1', 'failed'],
+      ['block-1.link-2', 'refused']
+    ]
+  )
+  assert.ok(write.notLanded.every((l) => typeof l.reason === 'string' && !/example\.com/.test(l.reason)))
 })

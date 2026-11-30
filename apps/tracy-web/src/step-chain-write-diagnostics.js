@@ -46,9 +46,12 @@ const SKIPS = new Set([
 ])
 const STAGES = new Set(['write', 'setup-checkpoint', 'first-check', 'session', 'turn', 'check'])
 const NOT_SENT = new Set(['time-limit', 'too-long', 'undo-unverified', 'open-turn', 'item-cap'])
-export const MAX_WRITE_DIAGNOSTICS_BYTES = 20480
+export const MAX_WRITE_DIAGNOSTICS_BYTES = 40960
 /** How many faults of the final check the diagnostics keep, each with its masked reason (taken in turn by group). */
 export const FINAL_FAULTS = 60
+/** How many of the write report's lines that did not land the diagnostics keep, each with its masked reason. */
+export const NOT_LANDED_LINES = 40
+const NOT_LANDED = new Set(['failed', 'refused'])
 const list = (v) => (Array.isArray(v) ? v : [])
 const known = (v, allowed) => (allowed.has(v) ? v : 'unknown')
 const number = (v) => (Number.isFinite(v) && v >= 0 ? Math.min(v, Number.MAX_SAFE_INTEGER) : null)
@@ -77,8 +80,11 @@ const slot = (v) =>
   (/^(?:module|article|contact|menu|menuItem|category|component|custom|site|image|tag|user|languageString|siteSetting|templateConfig|templateStyle|field|fieldValue)-\d+(?:-[a-zA-Z0-9_-]+)?(?:[.:][a-zA-Z0-9_-]+)*$/.test(
     v
   ) ||
-    /^(?:block|body)-[a-zA-Z0-9_]+(?:-[a-zA-Z0-9_]+)*(?:[.:][a-zA-Z0-9_-]+)*$/.test(v)) &&
-  v.length <= 100
+    /^(?:block|body)-[a-zA-Z0-9_]+(?:-[a-zA-Z0-9_]+)*(?:[.:][a-zA-Z0-9_-]+)*$/.test(v) ||
+    // An EmDash or WordPress content map key: `<collection>.<entry>.<field>[n].<sub>`, `page-<slug>.<block>.<attr>.<n>`.
+    // Before (dev arabian-tea-em9b, 30/11/2026) these were dropped, so most EmDash faults named no slot.
+    /^[a-z][a-zA-Z0-9_]*(?:-[a-zA-Z0-9_]+)*(?:\.[a-zA-Z0-9_-]+(?:\[\d+\])?){1,5}$/.test(v)) &&
+  v.length <= 120
     ? v
     : null
 const fault = (v, { withReason = false } = {}) => ({
@@ -258,7 +264,17 @@ export function stepNineDiagnostics(step) {
       status: known(step?.report?.status, STATUSES),
       writeStatus: step?.report?.writeStatus == null ? null : known(step.report.writeStatus, STATUSES),
       causeCode: step?.report?.cause == null ? null : known(step.report.cause.code, CODES),
-      counts: counts(step?.report?.counts)
+      counts: counts(step?.report?.counts),
+      // The lines that did not land, each with its masked reason: the report itself is removed with the step's files, and
+      // without them a build said which check failed, not which write did not happen (dev em9b, 30/11/2026: 22 plan links).
+      notLanded: take(
+        list(step?.report?.slots).filter((l) => NOT_LANDED.has(l?.status)),
+        NOT_LANDED_LINES
+      ).map((l) => ({
+        slot: slot(l.slot),
+        status: l.status,
+        ...(typeof l.reason === 'string' && l.reason ? { reason: maskedReason(l.reason) } : {})
+      }))
     },
     writersSettled: typeof step?.writersSettled === 'boolean' ? step.writersSettled : null,
     firstCheck: check(step?.firstCheck),
@@ -291,6 +307,7 @@ export function stepNineDiagnostics(step) {
     truncated
   }
   const arrays = [
+    result.write.notLanded,
     result.firstCheck?.faults,
     result.finalCheck?.faults,
     result.repair?.skipped,
