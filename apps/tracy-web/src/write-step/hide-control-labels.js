@@ -23,15 +23,42 @@ const LEAVES = new Set([
 ])
 const leaves = (order) => Boolean(order) && LEAVES.has(order.via) && !order.refused
 
-/** The kit links of kept, undropped blocks, by the label slot they print. */
+/** The blocks the plan hides, on kept pages or shared. */
+function hiddenBlocks(plan) {
+  const decisions = [
+    ...each(plan?.sharedBlocks),
+    ...each(plan?.pages)
+      .filter((p) => p?.decision === 'keep')
+      .flatMap((p) => each(p?.blocks))
+  ]
+  return new Set(decisions.filter((d) => d?.decision === 'hide').map((d) => d.block))
+}
+
+/**
+ * The controls of blocks that stay on the page, by the label slot they print: the kit links of kept blocks, and of blocks the
+ * plan hides that this site cannot take off whole (not in `dropped`: an EmDash part, which leaves only as its emptied words),
+ * and in a block the kit lists as a form (`site.forms`) its button and field labels (a `*button_label` role). Before (dev
+ * arabian-tea-em10, 30/11/2026) the plan hid Tracy Diner's newsletter part, its words were emptied, and its button and email
+ * field stayed with no words on every page.
+ */
 function controlsByLabel(plan, kit, dropped) {
   const kept = new Set(keptBlocks(plan).map((d) => d.block))
+  const hidden = hiddenBlocks(plan)
+  const forms = new Set(each(kit?.site?.forms).map((f) => f?.block))
   const out = new Map()
+  const add = (label, control) => out.set(label, [...(out.get(label) ?? []), control])
   for (const block of each(kit?.blocks)) {
-    if (!kept.has(block?.id) || dropped.has(block.id)) continue
+    if (dropped.has(block?.id) || !(kept.has(block?.id) || hidden.has(block?.id))) continue
     for (const link of each(block.links))
-      if (typeof link?.labelId === 'string' && typeof link.id === 'string')
-        out.set(link.labelId, [...(out.get(link.labelId) ?? []), link])
+      if (typeof link?.labelId === 'string' && typeof link.id === 'string') add(link.labelId, link)
+    if (forms.has(block.id))
+      for (const slot of each(block.slots))
+        if (
+          typeof slot?.id === 'string' &&
+          String(slot.role ?? '').endsWith('button_label') &&
+          !each(block.links).some((l) => l?.labelId === slot.id)
+        )
+          add(slot.id, { id: `${block.id} form field` })
   }
   return out
 }
