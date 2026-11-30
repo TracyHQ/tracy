@@ -65,6 +65,20 @@ export function judgePlanLinks(report, measures) {
   const unread = []
   let checked = 0
   const target = (t) => (t.kind === 'page' ? (keptPaths.get(t.page) ?? t.page) : (t.url ?? `tel:${t.digits}`))
+  // A navigation menu prints its own label for a page (WordPress, wordpress-menu.js `menuPath`), not the page title the kit ties
+  // the link to: those words count too. Before (dev arabian-tea-wp8, 27/11/2026) four header links were "printed by no page".
+  const menuWords = new Map()
+  for (const line of each(report?.slots))
+    if (line?.status === 'written' && typeof line.menuPath === 'string' && typeof line.ordered === 'string') {
+      const key = pathOfMeasure(line.menuPath)
+      menuWords.set(key, [...(menuWords.get(key) ?? []), words(line.ordered)])
+    }
+  const pathOfTarget = (t) =>
+    t.kind === 'page'
+      ? keptPaths.get(t.page)
+      : t.kind === 'address' && String(t.url ?? '').startsWith('/')
+        ? t.url
+        : null
   for (const link of each(report?.planLinks)) {
     // A link the write step reports gone with its row or its words is not a kept link any more.
     if (lines.get(link.link)?.status === 'hidden') continue
@@ -79,11 +93,19 @@ export function judgePlanLinks(report, measures) {
       continue
     }
     checked++
+    const at = pathOfTarget(link.target)
+    const wanted =
+      want === null
+        ? null
+        : [want, ...(typeof at === 'string' ? (menuWords.get(pathOfMeasure(at)) ?? []) : [])]
     const missing = read.filter(
       (p) =>
         !printed
           .get(pathOfMeasure(keptPaths.get(p)))
-          .some((a) => leadsTo(a.href, link.target, keptPaths) && (want === null || words(a.text) === want))
+          .some(
+            (a) =>
+              leadsTo(a.href, link.target, keptPaths) && (wanted === null || wanted.includes(words(a.text)))
+          )
     )
     if (!missing.length) continue
     const dead = link.deadControl === true

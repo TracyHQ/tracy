@@ -115,6 +115,8 @@ test('the post is found by its slug, read, and written once under the revision i
   assert.equal(site.calls[2].params.apply_id, 'menu-1')
   const label = results.get('nav.mainmenu.2.label')
   assert.deepEqual([label.status, label.ordered, label.readFrom.type], ['written', 'Our story', 'contains'])
+  // The page the item opens goes with its words, for the site check's plan links.
+  assert.equal(typeof label.menuPath, 'string')
   assert.ok(site.body().includes(label.ordered))
   assert.deepEqual(
     [results.get('nav.mainmenu.3').status, results.get('nav.mainmenu.3').ordered],

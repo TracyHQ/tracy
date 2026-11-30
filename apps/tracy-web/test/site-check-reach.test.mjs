@@ -555,3 +555,38 @@ test('a list of pictures and addresses has no words to be found by, so it is not
   const { checked, failures, unread } = judgeListRows(r, measures)
   assert.deepEqual([checked, failures, unread], [0, [], ['block-2.gallery']])
 })
+
+test('a navigation link printed with the words its menu gives the page passes, as with the page title it is tied to', () => {
+  // Dev arabian-tea-wp8 (27/11/2026): WordPress prints a navigation link with the menu's own label, not the page title the
+  // kit ties the link to; four header links were "printed by no page" though each led to its page.
+  const r = {
+    keptPages: [
+      { id: 'page-home', path: '/' },
+      { id: 'page-about', path: '/about-us' }
+    ],
+    slots: [
+      {
+        slot: 'page-about.title',
+        key: 'page-about.title',
+        status: 'written',
+        ordered: 'The story of the studio'
+      },
+      { slot: 'nav.2.label', key: null, status: 'written', ordered: 'Our story', menuPath: '/about-us' }
+    ],
+    planLinks: [
+      {
+        link: 'header.link-2',
+        block: 'header',
+        pages: ['page-home'],
+        leadsTo: 'page-about',
+        target: { kind: 'page', page: 'page-about' },
+        labelSlot: 'page-about.title'
+      }
+    ],
+    endActions: []
+  }
+  const printed = (text) => [page('/', { shownLinks: [{ href: `${ORIGIN}/about-us/`, text }] })]
+  assert.deepEqual(judgePlanLinks(r, printed('Our story')).failures, [])
+  assert.deepEqual(judgePlanLinks(r, printed('The story of the studio')).failures, [])
+  assert.equal(judgePlanLinks(r, printed('Prices')).failures.length, 1)
+})
