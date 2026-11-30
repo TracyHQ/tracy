@@ -10,7 +10,7 @@
     "contentMapSha256": "5efb7609653b9613e22648f8b265d98d2cec78b5930fbb27f6854b24e8989b16",
     "presentationLockSha256": null
   },
-  "measuredAt": "2026-11-29T23:35:49.438Z",
+  "measuredAt": "2026-11-30T05:54:56.938Z",
   "viewports": [
     "desktop",
     "phone"
@@ -3239,21 +3239,8 @@
       },
       "R8": {
         "title": "adjacent short slots on one line (a cut heading)",
-        "count": 20,
-        "keys": [
-          "chrome.chrome.project_title + chrome.chrome.services_label",
-          "chrome.chrome.client_name_label + chrome.chrome.budget_label",
-          "posts.landing-page-design.project_client_name + posts.landing-page-design.project_budget",
-          "posts.realistic-scenarios.project_client_name + posts.realistic-scenarios.project_budget",
-          "posts.design-system-ul-kit.project_client_name + posts.design-system-ul-kit.project_budget",
-          "posts.mobile-app-design.project_client_name + posts.mobile-app-design.project_budget",
-          "posts.blog-design-layout.project_client_name + posts.blog-design-layout.project_budget",
-          "posts.social-media-graphics.project_client_name + posts.social-media-graphics.project_budget",
-          "posts.presentation-design.project_client_name + posts.presentation-design.project_budget",
-          "posts.brand-identity-design.project_client_name + posts.brand-identity-design.project_budget",
-          "posts.packaging-design.project_client_name + posts.packaging-design.project_budget",
-          "posts.muckup-design.project_client_name + posts.muckup-design.project_budget"
-        ]
+        "count": 0,
+        "keys": []
       },
       "R9": {
         "title": "fact-like hole",

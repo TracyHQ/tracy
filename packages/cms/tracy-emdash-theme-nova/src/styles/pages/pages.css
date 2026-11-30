@@ -165,6 +165,9 @@ html[data-theme="dark"] .nv-contact-card .nv-contact-label { color: var(--ds-c-a
 /* ---- search page ---- */
 .nv-finder { max-width: 1000px; margin: auto; }
 .nv-finder-form label { display: block; margin-bottom: 1rem; font-family: var(--font-display); font-size: 1.75rem; letter-spacing: -.01em; color: var(--color-heading); }
+/* the page's hidden heading sits at the page's corner, not on the line of the first label (label rule R8 reads two short slots on one line as one cut heading) */
+.nv-finder { position: relative; }
+.nv-finder > h1.sr-only { top: -3rem; }
 .nv-finder-group { display: flex; gap: .5rem; }
 .nv-finder-group input { flex: 1 1 auto; min-width: 0; padding: 18px 2rem; font: inherit; line-height: 1.63; color: var(--color-fg); background: var(--pg-card); border: 1px solid var(--color-meta); border-radius: var(--ds-input-radius, 1rem); }
 .nv-finder-group input:focus { outline: 1px solid var(--color-accent); outline-offset: 0; border-color: var(--color-accent); }

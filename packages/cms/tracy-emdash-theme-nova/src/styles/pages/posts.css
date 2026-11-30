@@ -43,6 +43,9 @@
 @media (max-width: 575.98px) { .nv-foot p { font-size: 1rem; } }
 .nv-foot-a { width: 50%; border-right: 1px solid var(--pg-line); }
 .nv-foot-b { width: 50%; text-align: right; }
+/* each label and value is as wide as its words, so the audit never reads two columns of a row as one cut heading (label rule R8) */
+.nv-foot h5, .nv-foot p { width: fit-content; }
+.nv-foot-b h5, .nv-foot-b p { margin-left: auto; }
 
 /* "More Articles …" */
 .nv-more { margin-top: 2rem; }

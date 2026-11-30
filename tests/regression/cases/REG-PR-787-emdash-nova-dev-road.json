@@ -1,0 +1,30 @@
+{
+  "id": "REG-PR-787-emdash-nova-dev-road",
+  "kind": "fix",
+  "title": "JA Nova EmDash 0.1.0 passes what the dev Road judges: the demo image builds, label rule R8 is 0, the kit has no link without a label, LANG-2 names no font the template does not ship",
+  "pr": 787,
+  "area": "templates/emdash/nova",
+  "cms": ["em"],
+  "needs": [],
+  "flaky_model": false,
+  "steps": [
+    "S1: From packages/cms/tracy-emdash-theme-nova run `node --test tests/road-guards.test.mjs`: every patch pnpm-workspace.yaml names exists and the Dockerfile copies patches/ before `pnpm install`; no .css/.json/.astro/.ts/.js/.mjs file asks fonts.googleapis.com for a family the package does not ship.",
+    "S2: From apps/tracy-web run `node --test test/emdash-nova-road.test.mjs`: the Template kit road step of /ops, run on the committed kit and content map, answers kit-approved; every self-check failure the kit keeps has a reason; the label rules of the committed coverage file fail nothing.",
+    "S3: Read Header.astro, posts.css and pages.css of the package for the three changes that keep R8 at 0 (words inside the link, fit-content label and value, the search heading lifted).",
+    "S4: Read contracts/0.1.0/template-kit.json and content-coverage.json: linksWithoutLabel, link-label errors, the approval, and the R8 count."
+  ],
+  "expect": [
+    "Every test of S1 reports ok; on the package before the fix the file does not exist (the Dockerfile copied no patches/, which stopped `pnpm install --frozen-lockfile` with ENOENT on patches/picomatch@2.3.2.patch, and tests/source-offline.test.mjs spelled two real font families).",
+    "Every test of S2 reports ok; before the fix the kit step answered kit-incomplete (linksWithoutLabel 6) and the label rules failed R8 with 20 pairs.",
+    "The three S3 pins hold.",
+    "The kit has linksWithoutLabel 0, no link-label error and the approval by hano-xbt on the image set it lists, and the coverage file has R8 count 0."
+  ],
+  "selectors": {
+    "grader": "tests/regression/scripts/REG-PR-787-emdash-nova-dev-road.mjs (one ok line per expect; REPO_ROOT points it at another checkout)"
+  },
+  "run": {
+    "cmd": ["node", "tests/regression/scripts/REG-PR-787-emdash-nova-dev-road.mjs"],
+    "needs": [],
+    "timeout_s": 300
+  }
+}
