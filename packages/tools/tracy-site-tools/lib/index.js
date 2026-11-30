@@ -27389,7 +27389,9 @@ function planScan(params) {
   return { ok: true, limit, id: p.id.trim() };
 }
 var LOOK_NEXT = "media.scan {id} copies one picture where you can look at it, so an alt is written from the picture, not guessed; an alt goes on the entry field and on the library row (media_update {id, alt}).";
-async function emdashMediaScan({ params, label, call, copy, seen, now = Date.now }) {
+var COPY_FAILED_NEXT = "Say that the picture could not be opened and ask the customer what it shows; do not write an alt you have not seen.";
+var BUILD_COPY_FAILED_NEXT = `The picture could not be opened, and nobody answers during a build: do not ask what it shows. Decide from the brief's labelled photos (tracy_demo {operation:"media.look"} shows them with their labels), or leave this picture as it is; write no alt you have not seen, and say in your final reply which picture you left.`;
+async function emdashMediaScan({ params, label, call, copy, seen, now = Date.now, build = false }) {
   const plan = planScan(params);
   if (!plan.ok) return { ok: false, code: "BAD_CALL", error: plan.error };
   if (plan.id === null) {
@@ -27432,7 +27434,7 @@ async function emdashMediaScan({ params, label, call, copy, seen, now = Date.now
       code: "MEDIA_COPY_FAILED",
       id: plan.id,
       detail: copied.error,
-      next: "Say that the picture could not be opened and ask the customer what it shows; do not write an alt you have not seen."
+      next: build ? BUILD_COPY_FAILED_NEXT : COPY_FAILED_NEXT
     };
   return {
     ok: true,
@@ -29435,6 +29437,8 @@ var PICTURE_READ_NEXT = "Open it with read_image to see the picture, then write 
 var PICTURE_SEEN_NEXT = "The picture is attached to this answer: look at it here, no read_image needed, and write its alt from what it shows.";
 var PICTURE_DESCRIBED_NEXT = "The model this session runs does not accept images, so read_image would fail \u2014 `description` is what an image-capable model saw in the picture. Write its alt from that.";
 var PICTURE_BLIND_NEXT = "Nothing could look at this picture: say so and ask the customer what it shows. Do not write an alt you have not seen.";
+var BUILD_PICTURE_BLIND_NEXT = `Nothing could look at this picture, and nobody answers during a build: do not ask what it shows. Decide from the brief's labelled photos (tracy_demo {operation:"media.look"} shows them with their labels), or leave this picture as it is; write no alt you have not seen, and say in your final reply which picture you left.`;
+var pictureBlindNext = (build = false) => build ? BUILD_PICTURE_BLIND_NEXT : PICTURE_BLIND_NEXT;
 var SEEN_NEXT = "The screenshot is attached to this answer: look at it here, no read_image needed. Cite the file path when you tell the customer which page you looked at.";
 var DESCRIBED_NEXT = "The model this session runs does not accept images, so read_image on this file would fail \u2014 `description` is what an image-capable model saw on the page. Cite the file path when you tell the customer which page you looked at.";
 function blindNext(url, why) {
@@ -29620,7 +29624,8 @@ async function handOver(ctx, shot) {
   }
   return picture === null ? { next: readNext } : { [PICTURE_KEY]: picture, next: shot.mediaType === void 0 ? SEEN_NEXT : PICTURE_SEEN_NEXT };
 }
-async function pageSeen(ctx, exec, config, shot) {
+async function pageSeen(ctx, exec, config, shot, { build = false } = {}) {
+  const PICTURE_BLIND_NEXT2 = pictureBlindNext(build);
   const llm = (
     /** @type {LlmService | undefined} */
     ctx.get?.("llm")
@@ -29649,7 +29654,7 @@ async function pageSeen(ctx, exec, config, shot) {
   const eyes = imageModel(catalog, route, config.lookModel);
   if (eyes === null)
     return {
-      next: isPicture ? PICTURE_BLIND_NEXT : blindNext(shot.url, "no image-capable model is available here")
+      next: isPicture ? PICTURE_BLIND_NEXT2 : blindNext(shot.url, "no image-capable model is available here")
     };
   const attachments = (
     /** @type {AttachmentStore | undefined} */
@@ -29657,7 +29662,7 @@ async function pageSeen(ctx, exec, config, shot) {
   );
   if (typeof attachments?.saveImage !== "function")
     return {
-      next: isPicture ? PICTURE_BLIND_NEXT : blindNext(shot.url, "this Tracy host has no image store to hand it the picture")
+      next: isPicture ? PICTURE_BLIND_NEXT2 : blindNext(shot.url, "this Tracy host has no image store to hand it the picture")
     };
   const describedBy = `${eyes.provider}/${eyes.model}`;
   let attachment;
@@ -29670,7 +29675,7 @@ async function pageSeen(ctx, exec, config, shot) {
   } catch (error) {
     const detail = error instanceof Error ? error.message : String(error);
     return {
-      next: isPicture ? PICTURE_BLIND_NEXT : blindNext(shot.url, `the screenshot could not be handed to ${describedBy} (${detail})`)
+      next: isPicture ? PICTURE_BLIND_NEXT2 : blindNext(shot.url, `the screenshot could not be handed to ${describedBy} (${detail})`)
     };
   }
   const said = await describe2(llm, eyes, attachment, shot.url, isPicture);
@@ -29681,7 +29686,7 @@ async function pageSeen(ctx, exec, config, shot) {
       next: isPicture ? PICTURE_DESCRIBED_NEXT : DESCRIBED_NEXT
     };
   return {
-    next: isPicture ? PICTURE_BLIND_NEXT : blindNext(shot.url, `${describedBy} did not describe it (${said.detail})`)
+    next: isPicture ? PICTURE_BLIND_NEXT2 : blindNext(shot.url, `${describedBy} did not describe it (${said.detail})`)
   };
 }
 
@@ -50715,9 +50720,11 @@ ${text6}`);
         const emdashSite = emdashSiteHere();
         if (!emdashSite.ok) return noted(withNext(emdashSite, { platform: "emdash" }));
         const emdashFacts = { platform: "emdash", sealed: false };
+        const building = typeof sessionId === "string" && isBuild(sessionId, exec?.agent);
         return noted(
           await emdashMediaScan({
             params: plan.params,
+            build: building,
             label: emdashSite.label,
             call: async (tool, toolArgs) => runEmdashTool({
               args: { tool, arguments: toolArgs },
@@ -50756,7 +50763,7 @@ ${text6}`);
               if (!existsSync4(file)) return { ok: false, error: "no file was written" };
               return { ok: true, file, bytes: parsed.bytes, mediaType: parsed.mediaType };
             },
-            seen: (shot) => pageSeen(ctx, exec, config, shot)
+            seen: (shot) => pageSeen(ctx, exec, config, shot, { build: building })
           })
         );
       }

@@ -211,6 +211,7 @@ test('a failed demo names why it stopped next to Retry; a code with no words of 
     ['AGENT_DEMO_TURN_STOPPED', 'reason.agent_demo_turn_stopped'],
     ['AGENT_DEMO_TURN_LOST', 'reason.agent_demo_turn_lost'],
     ['AGENT_DEMO_ENDED_UNCHECKED', 'reason.agent_demo_ended_unchecked'],
+    ['AGENT_DEMO_ENDED_ASKING', 'reason.agent_demo_ended_asking'],
     ['QA_NEEDS_REVIEW', 'reason.qa_needs_review']
   ]) {
     assert.equal(demoFailureKey(row('failed', code)), key, code)
@@ -262,6 +263,7 @@ test('a Retry still running over an older passed check stays in Demo with its pr
 // answers with that already have a reason of their own.
 const DEMO_ACTION_CODES = [
   'ACCOUNT_NOT_FOUND',
+  'AGENT_DEMO_ENDED_ASKING',
   'AGENT_DEMO_ENDED_UNCHECKED',
   'AGENT_DEMO_NOT_GRANTED',
   'AGENT_DEMO_OTHER_WRITER',

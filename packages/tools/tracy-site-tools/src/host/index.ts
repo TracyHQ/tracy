@@ -5699,9 +5699,12 @@ export function apply(ctx: HostContext, config: Config = {}): void {
         const emdashSite = emdashSiteHere()
         if (!emdashSite.ok) return noted(withNext(emdashSite, { platform: 'emdash' }))
         const emdashFacts = { platform: 'emdash', sealed: false }
+        // A build is unattended: what nothing could see is decided from the brief, never asked about.
+        const building = typeof sessionId === 'string' && isBuild(sessionId, exec?.agent)
         return noted(
           await emdashMediaScan({
             params: plan.params,
+            build: building,
             label: emdashSite.label,
             call: async (tool: string, toolArgs: Record<string, unknown>) =>
               runEmdashTool({
@@ -5745,7 +5748,7 @@ export function apply(ctx: HostContext, config: Config = {}): void {
               return { ok: true as const, file, bytes: parsed.bytes, mediaType: parsed.mediaType }
             },
             seen: (shot: { file: string; url: string; mediaType: string }) =>
-              pageSeen(ctx, exec, config, shot)
+              pageSeen(ctx, exec, config, shot, { build: building })
           })
         )
       }

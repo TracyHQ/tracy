@@ -77,6 +77,8 @@ const REASONS: Record<string, string> = {
   DEMO_CHECK_LOST: 'demo.reason.check',
   QA_RETRY_FAILED: 'demo.reason.check',
   AGENT_DEMO_ENDED_UNCHECKED: 'demo.reason.check',
+  // The last turn's reply, as its record keeps it, asked the person something (client-demo `endedOnQuestion`).
+  AGENT_DEMO_ENDED_ASKING: 'demo.reason.asked',
   QUICKSTART_QA_INCOMPLETE: 'demo.reason.check',
   DEMO_LOGO_RESEARCH_PENDING: 'demo.reason.researchPending',
   DEMO_PICTURE_LABELS_PENDING: 'demo.reason.researchPending',

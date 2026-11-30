@@ -710,6 +710,123 @@ test('a bare city returned by Google is an area; empty named results remain empt
   assert.equal(empty.center, null)
 })
 
+test('a city Google answers with no primaryType is an area by its types, and never listed as a business', async () => {
+  // Find on dev (29/11/2026): "Nha Trang, Khanh Hoa, Vietnam" came back primaryType null and was listed as a place.
+  const seen = []
+  const places = [
+    {
+      id: 'nhatrang',
+      displayName: { text: 'Nha Trang' },
+      primaryType: null,
+      types: ['locality', 'political'],
+      location: { latitude: 12.24, longitude: 109.19 },
+      formattedAddress: 'Nha Trang, Khanh Hoa, Vietnam'
+    }
+  ]
+  for (const anyKind of [true, false]) {
+    const result = await domain.searchNamedPlaces(
+      { query: 'Nha Trang, Khanh Hoa, Vietnam', anyKind },
+      {
+        googleKey: KEY,
+        resolve,
+        fetch: async (url, init) => {
+          seen.push(init)
+          return okJson({ places })
+        }
+      }
+    )
+    assert.deepEqual(
+      result.area,
+      { lat: 12.24, lon: 109.19, label: 'Nha Trang, Khanh Hoa, Vietnam' },
+      String(anyKind)
+    )
+    assert.deepEqual(result.candidates, [], String(anyKind))
+    assert.match(new Headers(seen.at(-1).headers).get('x-goog-fieldmask'), /places\.types/)
+  }
+})
+
+test('a named search keeps a business with no primaryType, drops a street or a region, and finds the business by name', async () => {
+  const places = [
+    {
+      id: 'camen',
+      displayName: { text: 'C\u00e0-m\u00e8n - C\u01a1m c\u00e1 bi\u1ec3n' },
+      primaryType: null,
+      types: ['restaurant', 'food', 'point_of_interest', 'establishment'],
+      location: { latitude: 12.25, longitude: 109.19 }
+    },
+    {
+      id: 'street',
+      displayName: { text: 'Tr\u1ea7n Ph\u00fa' },
+      types: ['route'],
+      location: { latitude: 12.25, longitude: 109.2 }
+    },
+    {
+      id: 'province',
+      displayName: { text: 'Kh\u00e1nh H\u00f2a' },
+      types: ['administrative_area_level_1', 'political'],
+      location: { latitude: 12.2, longitude: 109.1 }
+    }
+  ]
+  const fetch = async () => okJson({ places })
+  const any = await domain.searchNamedPlaces(
+    { query: 'C\u00e0-m\u00e8n Nha Trang', anyKind: true },
+    { googleKey: KEY, resolve, fetch }
+  )
+  assert.equal(any.area, null, 'a business first is never an area')
+  assert.deepEqual(
+    any.candidates.map((c) => `${c.providerId}:${c.trade}`),
+    ['camen:food']
+  )
+  // A food Find too: its kind is read from its types when Google names no primary type.
+  const food = await domain.searchNamedPlaces(
+    { query: 'C\u00e0-m\u00e8n Nha Trang' },
+    { googleKey: KEY, resolve, fetch }
+  )
+  assert.deepEqual(
+    food.candidates.map((c) => `${c.providerId}:${c.kind}`),
+    ['camen:restaurants']
+  )
+})
+
+test('a place Google types an establishment is a business even when its primaryType is geographic', async () => {
+  const restaurant = {
+    id: 'inbuilding',
+    displayName: { text: 'C\u00e0-m\u00e8n' },
+    primaryType: 'premise',
+    types: ['premise', 'restaurant', 'establishment'],
+    location: { latitude: 12.25, longitude: 109.19 }
+  }
+  const city = {
+    id: 'nhatrang',
+    displayName: { text: 'Nha Trang' },
+    primaryType: null,
+    types: ['locality', 'political'],
+    location: { latitude: 12.24, longitude: 109.19 }
+  }
+  const search = (places, anyKind) =>
+    domain.searchNamedPlaces(
+      { query: 'C\u00e0-m\u00e8n', anyKind },
+      { googleKey: KEY, resolve, fetch: async () => okJson({ places }) }
+    )
+  for (const anyKind of [true, false]) {
+    const kept = await search([restaurant], anyKind)
+    assert.deepEqual(
+      kept.candidates.map((c) => c.providerId),
+      ['inbuilding'],
+      `kept, anyKind ${anyKind}`
+    )
+    assert.equal(kept.area, null, 'a business first is never an area')
+    // An establishment with an area's primaryType is a business too, in the area judgment as in the list.
+    const typedArea = await search([{ ...restaurant, primaryType: 'locality' }], anyKind)
+    assert.equal(typedArea.area, null)
+    assert.equal(typedArea.candidates.length, 1)
+    const town = await search([city], anyKind)
+    assert.notEqual(town.area, null)
+    assert.deepEqual(town.candidates, [])
+  }
+  assert.equal((await search([restaurant], false)).candidates[0].kind, 'restaurants')
+})
+
 test('searchText maxPages: 1 stops after the first page even when it is short and names a next page', async () => {
   const f = fakeFetch({ places: () => okJson({ places: [place({})], nextPageToken: 'more' }) })
   const out = await searchPlacesText(

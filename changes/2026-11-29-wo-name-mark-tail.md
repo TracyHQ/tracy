@@ -1,0 +1,5 @@
+- **A name that is the business's mark plus a tail stays on the site; labels are cut between words** - Website Opportunities - #784 - `fix/wo-demo-finish-unasked` - 2026-11-29
+  **Affects:** the name decision of new research (`own-marks.mjs`) and every demo's suggested site label (`builds.js` `freeLabelFor`, `site-label.mjs`).
+  - A name is no longer "another name" (`name-differs-from-own-marks`) when it is the other name's mark plus a descriptive tail. The tail can follow " - ", " | ", " - " or ": ", with diacritics and case folded (`markPartOf`, `domain/name-mark.mjs`). A brand that really differs is still held (#1791).
+  - A suggested label uses the mark part of the name (`ca-men`, or `-demo` when it is too short). Every label that must be shortened is now cut at a word boundary.
+  **Why:** dev 29/11. "`Ca-men` - Com ca bien" was held off the site because its logo read "`Ca-men`". The site was then titled "Restaurant in Nha Trang" and labelled `restaurant-in-nha-tran`, cut mid-word.

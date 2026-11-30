@@ -41,8 +41,23 @@ export function siteLabelFor(name, { cms, suffix, max = DNS_LABEL_MAX } = {}) {
     .map((part) => `-${part}`)
     .join('')
   const room = Math.min(max - NAME_SLACK, max - COUNTER_ROOM - tail.length)
-  const head = trimDashes(slug(name).slice(0, room)) || 'site'
+  const head = trimDashes(wordsWithin(slug(name), room)) || 'site'
   return `${head}${tail}`
+}
+
+/**
+ * The words of a slug that fit `room`, cut between two words, never inside one (dev 29/11/2026: "Restaurant in Nha
+ * Trang" became `restaurant-in-nha-tran`); a first word longer than the room is all there is to cut.
+ */
+function wordsWithin(slugged, room) {
+  if (slugged.length <= room) return slugged
+  let out = ''
+  for (const word of slugged.split('-')) {
+    const next = out ? `${out}-${word}` : word
+    if (next.length > room) break
+    out = next
+  }
+  return out || slugged.slice(0, room)
 }
 
 /**

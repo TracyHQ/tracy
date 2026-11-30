@@ -92,6 +92,15 @@ const PICTURE_DESCRIBED_NEXT =
   'The model this session runs does not accept images, so read_image would fail — `description` is what an image-capable model saw in the picture. Write its alt from that.'
 const PICTURE_BLIND_NEXT =
   'Nothing could look at this picture: say so and ask the customer what it shows. Do not write an alt you have not seen.'
+/**
+ * The same answer in a build, which nobody answers (dev 29/11/2026, `Ca-men` on EmDash: the agent ended a 47-minute
+ * build on a question about a photo, and the build failed unchecked): it decides from the brief's labelled photos or
+ * leaves the picture, and says so in its final reply.
+ */
+export const BUILD_PICTURE_BLIND_NEXT =
+  'Nothing could look at this picture, and nobody answers during a build: do not ask what it shows. Decide from the brief\'s labelled photos (tracy_demo {operation:"media.look"} shows them with their labels), or leave this picture as it is; write no alt you have not seen, and say in your final reply which picture you left.'
+/** What the agent is told when nothing could look at a library picture: in a build, it decides alone. */
+export const pictureBlindNext = (build = false) => (build ? BUILD_PICTURE_BLIND_NEXT : PICTURE_BLIND_NEXT)
 
 /** …and when the picture rides the answer itself (W4): no second step, and the file still to cite. */
 const SEEN_NEXT =
@@ -434,9 +443,11 @@ async function handOver(ctx, shot) {
  * @param {import('./types.js').ToolRun | undefined} exec
  * @param {{ lookModel?: string }} config
  * @param {{ file: string, url: string }} shot
+ * @param {{ build?: boolean }} [options] - `build`: the session is an unattended build, which nobody answers.
  * @returns {Promise<{ picture?: PictureRef, description?: string, describedBy?: string, next: string }>}
  */
-export async function pageSeen(ctx, exec, config, shot) {
+export async function pageSeen(ctx, exec, config, shot, { build = false } = {}) {
+  const PICTURE_BLIND_NEXT = pictureBlindNext(build)
   const llm = /** @type {LlmService | undefined} */ (ctx.get?.('llm'))
   const route = sessionRoute(
     exec,

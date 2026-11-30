@@ -161,6 +161,84 @@ test('no doubt when the marks carry the chosen name, or once the owner chose the
   assert.equal(factDecisions(chosen).get(chosen.business.name.id).onSite, true)
 })
 
+test("a name that is the business's own mark plus a descriptive tail is no other name; a different brand still is", () => {
+  // Dev 29/11/2026 (`Ca-men`, Nha Trang): Google said "Ca-men - Com ca bien", the logo and Facebook the brand with the
+  // tagline written their own way; the name was left off and the site was called "Restaurant in Nha Trang".
+  const chosen = 'C\u00e0-m\u00e8n - C\u01a1m c\u00e1 bi\u1ec3n'
+  // The dev run's own pair (`nameClaims`, `brand.social.name`): Google's name and Facebook's, exactly as collected.
+  for (const mark of [
+    'C\u00e0-m\u00e8n',
+    'C\u00c0 M\u00c8N',
+    'C\u00e0 m\u00e8n - C\u01a1m c\u00e1 bi\u1ec3n Nha Trang',
+    'c\u00e0-m\u00e8n: c\u01a1m c\u00e1'
+  ])
+    assert.deepEqual(
+      ownMarkNamesOf({ chosen, claims: [{ source: 'facebook', name: mark, via: 'name' }] }),
+      [],
+      mark
+    )
+  // The other way round: a plain chosen name and a mark that adds its tail.
+  assert.deepEqual(
+    ownMarkNamesOf({
+      chosen: 'C\u00e0-m\u00e8n',
+      claims: [{ source: 'facebook', name: 'C\u00e0-m\u00e8n - Seafood rice', via: 'name' }]
+    }),
+    []
+  )
+  // A brand that really differs is still another name (#1791).
+  assert.deepEqual(
+    ownMarkNamesOf({
+      chosen,
+      claims: [{ source: 'facebook', name: 'Bi\u1ec3n Xanh - H\u1ea3i s\u1ea3n', via: 'name' }]
+    }).map((n) => n.name),
+    ['Bi\u1ec3n Xanh - H\u1ea3i s\u1ea3n']
+  )
+  assert.deepEqual(
+    ownMarkNamesOf({ chosen, logo: { readsAs: 'S\u00d3NG BI\u1ec2N', showsName: true } }).map((n) => n.name),
+    ['S\u00f3ng Bi\u1ec3n']
+  )
+  // A mark that only begins with the name's leading segment is another name: the whole mark must be that segment.
+  for (const [name, mark] of [
+    ['Harbour | Sport Club', 'Harbour Hotel'],
+    ['C\u00e0-m\u00e8n - C\u01a1m c\u00e1 bi\u1ec3n', 'C\u00e0-m\u00e8n H\u1ea3i S\u1ea3n'],
+    // The same leading segment with a tail of other words is another name too: one tail must hold the other.
+    ['Harbour | Sport Club', 'Harbour | Hotel'],
+    ['C\u00e0-m\u00e8n - C\u01a1m c\u00e1 bi\u1ec3n', 'C\u00e0 M\u00e8n \u2013 Seafood rice'],
+    ['C\u00e0-m\u00e8n - C\u01a1m c\u00e1 bi\u1ec3n', 'C\u00e0-m\u00e8n | C\u01a1m bi\u1ec3n Nha Trang']
+  ])
+    assert.deepEqual(
+      ownMarkNamesOf({ chosen: name, claims: [{ source: 'facebook', name: mark, via: 'name' }] }).map(
+        (n) => n.name
+      ),
+      [mark],
+      `${name} / ${mark}`
+    )
+  // Through the place profile: the name stays on the site.
+  const doc = placeProfileFromResearch({
+    identity: { id: 'o2', provider: 'google-places', providerId: 'ChIJcamen', name: chosen },
+    profile: {
+      name: chosen,
+      address: 'Nha Trang, Khanh Hoa, Vietnam',
+      nameClaims: [
+        { source: 'google', name: chosen, via: 'name' },
+        { source: 'facebook', name: 'C\u00e0 m\u00e8n - C\u01a1m c\u00e1 bi\u1ec3n Nha Trang', via: 'name' }
+      ],
+      nameCheck: { name: chosen, state: 'agreed', current: chosen, suggested: chosen }
+    },
+    brand: { logoResearch: { chosen: { readsAs: 'C\u00c0-M\u00c8N', showsName: true, mediaId: 'm-logo' } } },
+    posts: [],
+    sources: [],
+    madeAt: AT
+  })
+  assert.equal(doc.business.name.value, chosen)
+  assert.equal(doc.business.name.derivation, undefined)
+  assert.equal(
+    doc.conflicts.some((c) => c.target === 'business.name'),
+    false
+  )
+  assert.equal(factDecisions(doc).get(doc.business.name.id).onSite, true)
+})
+
 // ── 2. A website field that is a social page ────────────────────────────────────────────────────────────────────────
 
 test("Google's website field holding the Instagram page is no website: it is more evidence of the Instagram link", () => {
