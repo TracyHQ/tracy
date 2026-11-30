@@ -129,3 +129,17 @@ test('a heading and a button with the same words are measured as two texts, each
     )
   })
 })
+
+test('a heading the template closes with its own mark is the slot of the words before the mark', async (t) => {
+  // JA Diner EmDash (dev arabian-tea-em11, 30/11/2026): the footer prints "{title}.", and its three column titles had no
+  // character limit because no element read "Location" exactly.
+  const html = `<style>${FACE}h3{font:16px/20px monospace;margin:0;width:200px}</style>
+    <div data-kit-block="foot"><h3>Location.</h3><h3>Locations and more</h3></div>`
+  await withPage(t, html, 800, async (page) => {
+    const fit = await page.evaluate(readTextFit, {
+      block: 'foot',
+      texts: [{ id: 'title', text: 'Location' }]
+    })
+    assert.ok(fit.title, JSON.stringify(fit))
+  })
+})
