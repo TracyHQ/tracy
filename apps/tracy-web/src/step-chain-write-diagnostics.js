@@ -267,6 +267,19 @@ export function stepNineDiagnostics(step) {
       counts: counts(step?.report?.counts),
       // The lines that did not land, each with its masked reason: the report itself is removed with the step's files, and
       // without them a build said which check failed, not which write did not happen (dev em9b, 30/11/2026: 22 plan links).
+      // Whether the phone links stage could make the brief's phones callable, and why not (dev lat41, 27/11/2026: seven
+      // phone-callable blocks on JA Diner, with a plugin that advertises the operation, and no word of why).
+      phoneLinks: step?.report?.phoneLinks
+        ? {
+            supported: step.report.phoneLinks.supported === true,
+            ...(typeof step.report.phoneLinks.reason === 'string'
+              ? { reason: maskedReason(step.report.phoneLinks.reason) }
+              : {}),
+            skipped: list(step.report.phoneLinks.skipped).length,
+            written: list(step.report.phoneLinks.results).filter((r) => r?.status === 'written').length,
+            failed: list(step.report.phoneLinks.results).filter((r) => r?.status === 'failed').length
+          }
+        : null,
       notLanded: take(
         list(step?.report?.slots).filter((l) => NOT_LANDED.has(l?.status)),
         NOT_LANDED_LINES

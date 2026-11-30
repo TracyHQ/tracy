@@ -424,3 +424,20 @@ test('the write lines that did not land are kept with their masked reasons, the 
   )
   assert.ok(write.notLanded.every((l) => typeof l.reason === 'string' && !/example\.com/.test(l.reason)))
 })
+
+test('the phone links stage says whether it ran and why not, in counts and a masked reason', () => {
+  const report = {
+    status: 'done',
+    phoneLinks: {
+      supported: false,
+      reason: 'The Claude Cowork plugin does not advertise the exact-slot phone-link capability.',
+      skipped: [{ key: 'module-1.0' }],
+      results: [{ key: 'module-1.1', status: 'written' }]
+    }
+  }
+  const { write } = stepNineDiagnostics({ report, siteCheck: null })
+  assert.equal(write.phoneLinks.supported, false)
+  assert.match(write.phoneLinks.reason, /does not advertise/)
+  assert.deepEqual([write.phoneLinks.skipped, write.phoneLinks.written, write.phoneLinks.failed], [1, 1, 0])
+  assert.equal(stepNineDiagnostics({ report: { status: 'done' }, siteCheck: null }).write.phoneLinks, null)
+})
