@@ -67,6 +67,8 @@ export interface StepperInput {
   demo: DemoState
   /** When the ready demo was made, when known. */
   demoAt?: string | null
+  /** The code a failed demo action carries (`demoAction.error`), when known. */
+  demoError?: string | null
   /** The seller's approvals (#537); absent: the steps read without review states. */
   approval?: ApprovalInput | null
 }
@@ -276,7 +278,9 @@ export function stepperView(raw: StepperInput): StepperView {
           action = { kind: 'retry-build', labelKey: 'action.tryAgain' }
         } else if (input.demo === 'failed') {
           lineKey = 'stepper.stopped'
-          errorKey = 'stepper.build.failed'
+          // A demo whose agent stopped on a question says so (client-demo `endedOnQuestion`); any other, that it stopped.
+          errorKey =
+            input.demoError === 'AGENT_DEMO_ENDED_ASKING' ? 'demo.reason.asked' : 'stepper.build.failed'
           action = { kind: 'retry-build', labelKey: 'action.tryAgain' }
         } else if (input.demo === 'expired') {
           lineKey = 'stepper.build.expired'

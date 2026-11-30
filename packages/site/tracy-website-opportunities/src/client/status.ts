@@ -60,6 +60,7 @@ const REASONS = new Set([
   'agent_demo_turn_stopped',
   'agent_demo_turn_lost',
   'agent_demo_ended_unchecked',
+  'agent_demo_ended_asking',
   'brief_stale'
 ])
 

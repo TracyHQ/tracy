@@ -917,6 +917,21 @@ test('a customer’s own site: its steps say website, never demo or pilot, and t
   )
 })
 
+test('a build is told nobody answers it: it decides open choices itself and finishes with its check', () => {
+  // `Ca-men` on dev (29/11/2026): the agent ended a 47-minute turn asking which photo to use for the hero.
+  for (const cms of ['wordpress', 'joomla', 'emdash']) {
+    const { revision } = fixture()
+    revision.cms = cms
+    for (const steps of [clientSendSteps(revision), ownSiteInstructions(revision)]) {
+      assert.match(steps, /Nobody answers during this build/, cms)
+      assert.match(steps, /never ask a question and never end a turn on one/, cms)
+      assert.match(steps, /labelled photo whose subject best fits it/, cms)
+      assert.match(steps, /sent on once by Tracy to finish/, cms)
+      assert.doesNotMatch(steps, /A server never sends continuation/, cms)
+    }
+  }
+})
+
 // Plan "10/10" §3 (26/10/2026): words a check finds unreadable over a photo are fixed by toning that photo, so a saved
 // image's tone may be set later; its photo and crop stay as saved.
 test("a saved image's tone may be set or changed later; its photo and crop may not", () => {

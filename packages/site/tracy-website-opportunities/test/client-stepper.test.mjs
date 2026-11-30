@@ -113,6 +113,15 @@ test('a failed or expired demo keeps step 3 current with its own press', () => {
   assert.equal(expired.action?.kind, 'rebuild')
 })
 
+test('a demo whose agent stopped on a question says so; any other failure says the build stopped', () => {
+  // `Ca-men` on dev (29/11/2026): the card read only "The demo build stopped before it was finished".
+  const view = (demoError) => stepperView({ research: RESEARCHED, brief: BRIEF, demo: 'failed', demoError })
+  assert.equal(view('AGENT_DEMO_ENDED_ASKING').errorKey, 'demo.reason.asked')
+  assert.equal(view('AGENT_DEMO_ENDED_ASKING').action?.kind, 'retry-build')
+  for (const code of ['AGENT_DEMO_ENDED_UNCHECKED', null, undefined])
+    assert.equal(view(code).errorKey, 'stepper.build.failed', String(code))
+})
+
 test('a site built but needing review keeps step 3 current as a review, never Failed, with Try again', () => {
   const view = stepperView({ research: RESEARCHED, brief: BRIEF, demo: 'review' })
   assert.equal(view.current, 'build')

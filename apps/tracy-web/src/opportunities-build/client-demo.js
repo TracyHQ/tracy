@@ -313,7 +313,33 @@ export function renamedBeforeOf(qa) {
 /** A turn record closed this recently may still be reopened by a turn-stopping steer (see `endedUnchecked`). */
 const STEER_GRACE_MS = 120_000
 const QA_FAILURES = new Set(['DEMO_BASELINE_UNAVAILABLE', 'AGENT_DEMO_ENDED_UNCHECKED'])
-const qaFailure = (qa) => (QA_FAILURES.has(qa.reason) ? qa.reason : 'QA_NEEDS_REVIEW')
+const qaFailure = (qa) =>
+  qa.reason === 'AGENT_DEMO_ENDED_UNCHECKED' && qa.endedOn === 'question'
+    ? 'AGENT_DEMO_ENDED_ASKING'
+    : QA_FAILURES.has(qa.reason)
+      ? qa.reason
+      : 'QA_NEEDS_REVIEW'
+/** How long the finishing steer may take to open its turn before the build ends unchecked anyway (`steerToFinish`). */
+const FINISH_STEER_OPEN_MS = 10 * 60_000
+/** The request id of an action's one finishing steer: a turn on it is the build's own (`qa.expectedRequestIds`). */
+export const finishSteerId = (actionId) => `wo-demo-finish:${actionId}`
+/**
+ * The one message a demo whose turn ended without a passing check is sent on with (`steerToFinish`). Measured on dev
+ * (`Ca-men`, JA Restaurant on EmDash, 29/11/2026): after 47 minutes the agent ended its turn on a question about which
+ * photo to use for the hero; nobody answers a demo build, so the final check never ran.
+ */
+export const FINISH_STEER_TEXT =
+  'Nobody answers during this build: no person reads this chat until the build has ended, so a question here is never answered and the build stops unfinished. Do not ask anything. Decide every open choice yourself from the brief and the research — for a picture frame, the labelled photo whose subject best fits it — and say in your final reply what you chose. Finish the build now: make what is left, then call tracy_demo {operation:"check"}, repair every failure it names and check again, within this turn. End the turn only when a check passes or no check remains.'
+/**
+ * Whether a turn's last reply, as its record keeps it (`site_turn.reply`), ends on a question to the person: its last
+ * sentence ends with a question mark. A reply cut short or not kept says nothing.
+ * @param {{reply?: string | null, reply_state?: string | null} | null | undefined} turn
+ */
+export function endedOnQuestion(turn) {
+  if (typeof turn?.reply !== 'string' || turn.reply_state === 'truncated') return false
+  const tail = turn.reply.replace(/[\s*_`"'”’)\]»]+$/u, '')
+  return /[?？]$/u.test(tail)
+}
 
 export function createClientDemoService(deps) {
   const { pool, config, request, loadDomain } = deps
@@ -562,9 +588,11 @@ export function createClientDemoService(deps) {
         humanAccepted: false,
         reason: null
       }
-      // A Retry keeps the untouched baseline, never the previous turn's check job or verdict.
+      // A Retry keeps the untouched baseline, never the previous turn's check job, verdict or finishing steer.
       delete qa.clientCheck
       delete qa.clientChecks
+      delete qa.finishSteer
+      delete qa.endedOn
       await pool.query(
         `update wo_build set content=jsonb_set(content,'{agentDemo,clientChat}',$2::jsonb),qa=$3::jsonb where id=$1`,
         [
@@ -650,18 +678,62 @@ export function createClientDemoService(deps) {
    */
   async function endedUnchecked(state) {
     const qa = state.build?.qa
-    if (!qa?.expectedRequestIds?.length || qa.machinePassed || qa.state === 'failed') return false
-    if (qa.clientCheck?.state === 'running' && !checkLost(qa.clientCheck)) return false
+    if (!qa?.expectedRequestIds?.length || qa.machinePassed || qa.state === 'failed') return null
+    if (qa.clientCheck?.state === 'running' && !checkLost(qa.clientCheck)) return null
     const turns = (
       await pool.query(
-        `select state,end_reason,rpc_id,closed_at <= now() - make_interval(secs => $3) as settled
+        `select state,end_reason,rpc_id,reply,reply_state,closed_at <= now() - make_interval(secs => $3) as settled
       from site_turn where site_key=$1 and session_id=$2 order by opened_at desc`,
         [state.build.site_key, state.action.session_id, STEER_GRACE_MS / 1000]
       )
     ).rows
-    if (turns.some((t) => t.state === 'open')) return false
+    if (turns.some((t) => t.state === 'open')) return null
     const last = turns.find((t) => qa.expectedRequestIds.includes(t.rpc_id))
-    return last?.state === 'closed' && last.end_reason === 'completed' && last.settled === true
+    if (!(last?.state === 'closed' && last.end_reason === 'completed' && last.settled === true)) return null
+    // The finishing steer is being sent or was accepted, and has not opened its turn yet: the build waits for it, a
+    // bounded while (a send that never answered is bounded the same way).
+    const steer = qa.finishSteer
+    if (
+      steer &&
+      steer.accepted !== false &&
+      last.rpc_id !== steer.requestId &&
+      now() - new Date(steer.at).getTime() < FINISH_STEER_OPEN_MS
+    )
+      return null
+    return last
+  }
+  /**
+   * 🔒 A DEMO BUILD IS UNATTENDED, SO A TURN THAT ENDS UNCHECKED IS SENT ON ONCE (dev 29/11/2026, `Ca-men`): the agent
+   * ended its turn on a question to the person after 47 minutes, nobody answers a demo build, and the build failed
+   * AGENT_DEMO_ENDED_UNCHECKED with six findings open. The first such end sends one message into the same chat
+   * ({@link FINISH_STEER_TEXT}) through the sender the hand-off and the QA's repairs use (`deps.prompt`); its request
+   * id is named in `qa.expectedRequestIds` before it is sent, so its turn is the one judged next. One per action
+   * (`qa.finishSteer`, cleared by `send` for a Retry): a second unchecked end fails the build.
+   * @returns {Promise<boolean>} whether the build waits for the steer's turn
+   */
+  async function steerToFinish(state) {
+    if (typeof deps.prompt !== 'function' || state.build.qa?.finishSteer) return false
+    const requestId = finishSteerId(state.action.id)
+    const at = new Date(now()).toISOString()
+    const held = await pool.query(
+      `update wo_build set qa = qa || jsonb_build_object('finishSteer', $2::jsonb,
+        'expectedRequestIds', coalesce(qa->'expectedRequestIds','[]'::jsonb) || to_jsonb($3::text))
+      where id=$1 and not (qa ? 'finishSteer') and exists (select 1 from wo_demo_action where id=$4 and status='queued')
+      returning id`,
+      [state.build.id, JSON.stringify({ requestId, at, accepted: null }), requestId, state.action.id]
+    )
+    if (!held.rowCount) return false
+    const site = (await pool.query('select * from site where site_key=$1', [state.build.site_key])).rows[0]
+    const accepted = site
+      ? await deps
+          .prompt(site, state.account.email, state.action.session_id, requestId, FINISH_STEER_TEXT)
+          .catch(() => false)
+      : false
+    await pool.query(
+      `update wo_build set qa = jsonb_set(qa, '{finishSteer,accepted}', to_jsonb($2::boolean)) where id=$1`,
+      [state.build.id, accepted === true]
+    )
+    return accepted === true
   }
   async function reconcile(action) {
     const state = await load(action.account_id, action.id)
@@ -700,14 +772,22 @@ export function createClientDemoService(deps) {
      */
     if (!state.build?.content?.agentDemo?.clientChat?.submissions?.[state.action.id])
       return { state: 'awaiting-agent', step: state.build ? 'build' : 'brief' }
-    if (await endedUnchecked(state)) {
+    const unchecked = await endedUnchecked(state)
+    if (unchecked) {
+      if (await steerToFinish(state)) return { state: 'awaiting-agent', step: 'fill' }
+      // What the turn record knows of how it ended: its last reply asked the person something (`endedOnQuestion`).
+      const failed = {
+        state: 'failed',
+        reason: 'AGENT_DEMO_ENDED_UNCHECKED',
+        ...(endedOnQuestion(unchecked) ? { endedOn: 'question' } : {})
+      }
       // Written only while this action is still the live one: a worker that outlived a Retry leaves the build alone.
       await pool.query(
-        `update wo_build set qa=qa||'{"state":"failed","reason":"AGENT_DEMO_ENDED_UNCHECKED"}'::jsonb
+        `update wo_build set qa=qa||$3::jsonb
       where id=$1 and exists (select 1 from wo_demo_action where id=$2 and status='queued')`,
-        [state.build.id, state.action.id]
+        [state.build.id, state.action.id, JSON.stringify(failed)]
       )
-      return { terminal: true, state: 'failed', error: 'AGENT_DEMO_ENDED_UNCHECKED' }
+      return { terminal: true, state: 'failed', error: qaFailure(failed) }
     }
     // 🔒 AN EARLIER ACTION'S VERDICT IS NOT ITS RETRY'S (The Living Room local, 25/10/2026): the build's QA still read
     // the turn that ended unchecked, so the Retry closed with QA_NEEDS_REVIEW before its chat could be prepared, and

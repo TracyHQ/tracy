@@ -82,9 +82,13 @@ export async function suggestedLabel({ pool, config, domain, revision }) {
   return freeLabelFor({ pool, config, domain, name: siteNameOf(revision.brief) })
 }
 
-/** The first free label made from a business name (see `suggestedLabel`). */
+/**
+ * The first free label made from a business name (see `suggestedLabel`). 🔒 A name that is the business's mark plus a
+ * descriptive tail is labelled by its mark (`markPartOf`: "Ca-men - Com ca bien" → `ca-men`, dev 29/11/2026), never a
+ * cut sentence; a label the create door refuses as too short then takes `-demo`.
+ */
 export async function freeLabelFor({ pool, config, domain, name }) {
-  let base = domain.siteLabelFor(name, { max: SITE_LABEL_MAX })
+  let base = domain.siteLabelFor(domain.markPartOf?.(name) ?? name, { max: SITE_LABEL_MAX })
   if (siteLabelRefusal(base) !== null) base = `${base.slice(0, SITE_LABEL_MAX - 8).replace(/-+$/, '')}-demo`
   return domain.nextSiteLabel(base, new Set(await labelsHeldLike(pool, config, `${base}%`)))
 }

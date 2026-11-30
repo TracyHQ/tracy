@@ -19,6 +19,25 @@ export type SearchArea =
   | { kind: 'point'; lat: number; lon: number; label?: string }
   | { kind: 'text'; query: string; placeId?: string; sessionToken?: string }
 
+/** A suggestion the person picked: the words it put in the box and the area that pick searched (`pickedArea`). */
+export interface PickedSearch {
+  text: string
+  area: SearchArea
+}
+
+/**
+ * What Search runs for the place words in the box. 🔒 While the box still shows a picked suggestion's words, the area
+ * that pick searched (Find on dev, 29/11/2026: Search after picking "Nha Trang, Khanh Hoa, Vietnam" sent the words as
+ * a business name and listed the city itself as the one business found), without its spent suggestion session.
+ * Words of the person's own are a typed search: a business by name, or a place.
+ */
+export function submitArea(query: string, picked: PickedSearch | null): SearchArea {
+  if (picked === null || picked.text.trim() !== query.trim()) return { kind: 'text', query }
+  if (picked.area.kind !== 'text') return picked.area
+  const { sessionToken: _spent, ...again } = picked.area
+  return again
+}
+
 /** Radius choices; 50 km is Google's own cap and the server's. */
 export const RADII_M: readonly number[] = [500, 1000, 2000, 3000, 5000, 10_000, 20_000, 30_000, 50_000]
 export const DEFAULT_RADIUS_M = 3000

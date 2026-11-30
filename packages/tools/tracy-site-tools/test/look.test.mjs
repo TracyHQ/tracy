@@ -326,6 +326,22 @@ test('no image-capable model anywhere: the tool says nothing has seen the page, 
   assert.doesNotMatch(seen.next, /Open it with read_image/)
 })
 
+test('a library picture nothing could see: a customer chat asks the customer, a build decides alone', async () => {
+  // Dev 29/11/2026 (`Ca-men`, EmDash demo): the agent ended an unattended build on a question about a photo.
+  const { ctx } = lane({ catalog: [FLASH] })
+  const shot = { ...screenshot(), mediaType: 'image/png' }
+  const chat = await pageSeen(ctx, undefined, {}, shot)
+  assert.match(chat.next, /ask the customer what it shows/)
+  const build = await pageSeen(ctx, undefined, {}, shot, { build: true })
+  assert.doesNotMatch(build.next, /ask the customer/)
+  assert.match(build.next, /nobody answers during a build: do not ask/)
+  assert.match(build.next, /labelled photos \(tracy_demo \{operation:"media\.look"\}/)
+  assert.match(build.next, /write no alt you have not seen/)
+  // A page screenshot says nothing about asking, in a build or not.
+  const page = await pageSeen(ctx, undefined, {}, screenshot(), { build: true })
+  assert.match(page.next, /no image-capable model is available here/)
+})
+
 test('a model call that fails names the model that failed and still leaves the screenshot to cite', async () => {
   const { ctx } = lane({ answer: new Error('402 payment required') })
   const seen = await pageSeen(ctx, undefined, {}, screenshot())

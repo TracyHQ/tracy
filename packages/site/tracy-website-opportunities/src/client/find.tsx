@@ -36,7 +36,9 @@ import {
   depthFor,
   filtersOnKey,
   nearbyPlace,
-  searchBody
+  searchBody,
+  submitArea,
+  type PickedSearch
 } from './find-input.ts'
 import {
   type Flow,
@@ -180,6 +182,8 @@ export function FindView({
   const [text, setText] = useState('')
   const inputVersion = useRef(0)
   const searchVersion = useRef(0)
+  /** The suggestion last picked, or a remembered place put back in the box: what Search runs while its words stay. */
+  const picked = useRef<PickedSearch | null>(null)
   const [radius, setRadius] = useState(DEFAULT_RADIUS_M)
   const [searchedRadius, setSearchedRadius] = useState(DEFAULT_RADIUS_M)
   const [location, setLocation] = useState<LocationState>({ state: 'idle' })
@@ -314,9 +318,17 @@ export function FindView({
       setText(place.label)
       if (RADII_M.includes(within)) setRadius(within)
       setLastArea(place.search ?? { kind: 'point', lat: place.lat, lon: place.lon })
+      picked.current = {
+        text: place.label,
+        area: place.search ?? { kind: 'point', lat: place.lat, lon: place.lon }
+      }
       dispatch({ type: 'search-done', ...searchAnswer(answer) })
     } else if (step.kind === 'search') {
       setText(step.place.label)
+      picked.current = {
+        text: step.place.label,
+        area: step.place.search ?? { kind: 'point', lat: step.place.lat, lon: step.place.lon }
+      }
       void runSearch(
         step.place.search ?? { kind: 'point', lat: step.place.lat, lon: step.place.lon },
         advanced,
@@ -394,6 +406,7 @@ export function FindView({
     // The public door searches an area only: every pick becomes its point (no `intent: 'place'`).
     const area = isPublic ? await publicPickedArea(resolve, choice) : await pickedArea(resolve, choice)
     if (version !== inputVersion.current) return
+    picked.current = { text: choice.text, area }
     await runSearch(
       area.kind === 'text' && area.placeId ? { ...area, sessionToken: session } : area,
       advanced,
@@ -402,7 +415,7 @@ export function FindView({
   }
 
   const submit = async (): Promise<void> => {
-    if (input.kind === 'place') await runSearch({ kind: 'text', query: input.query })
+    if (input.kind === 'place') await runSearch(submitArea(input.query, picked.current))
     // One link typed in the search field is added in links mode, where its refusals and picker live.
     if (input.kind === 'link') {
       setLinkRows(rowsOf([text.trim()]))

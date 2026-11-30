@@ -15,7 +15,8 @@ import {
   depthFor,
   filtersOnKey,
   nextCuisines,
-  searchBody
+  searchBody,
+  submitArea
 } from '../src/client/find-input.ts'
 import { rowsOf, spreadPaste } from '@tracy/wo-views/link-rows-model'
 
@@ -279,4 +280,50 @@ test('several links pasted into the search field spread into the link rows; the 
     name: 'Harbour Sport Club'
   })
   assert.equal(spreadPaste(rowsOf(), 0, 'https://share.google/hscFakeLink01'), null)
+})
+
+test('Search with a picked suggestion still in the box searches the picked area, never the words as a business', () => {
+  // Find on dev (29/11/2026): picking "Nha Trang, Khanh Hoa, Vietnam" listed 20 places; pressing Search then sent
+  // {query, intent:"place"} and listed the city itself as the one business found.
+  const picked = {
+    text: 'Nha Trang, Khanh Hoa, Vietnam',
+    area: { kind: 'place', query: 'Nha Trang, Khanh Hoa, Vietnam' }
+  }
+  assert.deepEqual(submitArea('Nha Trang, Khanh Hoa, Vietnam', picked), picked.area)
+  assert.deepEqual(
+    searchBody(submitArea(' Nha Trang, Khanh Hoa, Vietnam ', picked), 3000),
+    searchBody(picked.area, 3000)
+  )
+  assert.equal(searchBody(submitArea('Nha Trang, Khanh Hoa, Vietnam', picked), 3000).intent, undefined)
+  // A point pick is searched at its point again.
+  const point = {
+    text: 'Tr\u1ea7n Ph\u00fa, Nha Trang',
+    area: { kind: 'point', lat: 12.24, lon: 109.19, label: 'Tr\u1ea7n Ph\u00fa, Nha Trang' }
+  }
+  assert.deepEqual(submitArea('Tr\u1ea7n Ph\u00fa, Nha Trang', point), point.area)
+  // A business pick searches its place again, without the spent suggestion session.
+  const business = {
+    text: 'C\u00e0-m\u00e8n - C\u01a1m c\u00e1 bi\u1ec3n',
+    area: {
+      kind: 'text',
+      query: 'C\u00e0-m\u00e8n - C\u01a1m c\u00e1 bi\u1ec3n',
+      placeId: 'ChIJcamen',
+      sessionToken: 's-1'
+    }
+  }
+  assert.deepEqual(submitArea('C\u00e0-m\u00e8n - C\u01a1m c\u00e1 bi\u1ec3n', business), {
+    kind: 'text',
+    query: 'C\u00e0-m\u00e8n - C\u01a1m c\u00e1 bi\u1ec3n',
+    placeId: 'ChIJcamen'
+  })
+  // Words edited after the pick, or no pick at all: a typed search for a business by name.
+  assert.deepEqual(submitArea('C\u00e0-m\u00e8n Nha Trang', picked), {
+    kind: 'text',
+    query: 'C\u00e0-m\u00e8n Nha Trang'
+  })
+  assert.deepEqual(submitArea('C\u00e0-m\u00e8n Nha Trang', null), {
+    kind: 'text',
+    query: 'C\u00e0-m\u00e8n Nha Trang'
+  })
+  assert.equal(searchBody(submitArea('C\u00e0-m\u00e8n Nha Trang', null), 3000).intent, 'place')
 })

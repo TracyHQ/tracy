@@ -9,6 +9,7 @@
 import { logoNameSpelling, nameKey } from './business-name.mjs'
 import { normalName, namesMatch } from './google-link.mjs'
 import { logoFactsOf } from './logo-facts.mjs'
+import { markSplitOf } from './name-mark.mjs'
 
 /** The sources whose words are the business's own mark: its logo and its social pages. */
 export const OWN_MARK_SOURCES = Object.freeze(
@@ -50,6 +51,32 @@ function expandedName(a, b) {
   let at = 0
   for (const word of long) if (word === short[at]) at += 1
   return at === short.length
+}
+
+/**
+ * A name that is the other's mark plus a descriptive tail (`markSplitOf`), diacritics, case, hyphens and punctuation
+ * folded: the leading segment of one is the other whole, or both have one leading segment and one tail is the other
+ * tail or a run of whole words inside it.
+ * "Ca-men - Com ca bien" and "Ca-men", or "Ca men - Com ca bien Nha Trang" (Facebook, dev 29/11/2026), are one
+ * business. 🔒 A prefix is not enough, and neither is a shared leading segment alone: "Harbour | Sport Club" is
+ * another name than "Harbour Hotel" and than "Harbour | Hotel", and "Bien Xanh - Hai san" than either.
+ * A mark of fewer than 4 letters is too short to tell.
+ */
+function markWithTail(a, b) {
+  const [splitA, splitB] = [markSplitOf(a), markSplitOf(b)]
+  const headA = splitA === null ? '' : nameKey(splitA.mark)
+  const headB = splitB === null ? '' : nameKey(splitB.mark)
+  // Whole against whole is `sameKey`'s and `namesMatch`'s; here one side is a leading segment, met whole.
+  if (headA.length >= 4 && headA === nameKey(b)) return true
+  if (headB.length >= 4 && headB === nameKey(a)) return true
+  if (headA.length < 4 || headA !== headB) return false
+  const words = (v) => normalName(v).split(' ').filter(Boolean)
+  const [tailA, tailB] = [words(splitA.tail), words(splitB.tail)]
+  const [short, long] = tailA.length <= tailB.length ? [tailA, tailB] : [tailB, tailA]
+  if (short.length === 0) return false
+  for (let at = 0; at + short.length <= long.length; at++)
+    if (short.every((w, i) => long[at + i] === w)) return true
+  return false
 }
 
 /**
@@ -109,7 +136,8 @@ export function ownMarkNamesOf({ chosen, claims = [], logo = null } = {}) {
         g.name !== null &&
         !sameKey(key, chosenKey) &&
         !namesMatch(g.name, chosen) &&
-        !expandedName(g.name, chosen)
+        !expandedName(g.name, chosen) &&
+        !markWithTail(g.name, chosen)
     )
     .map(([, g]) => ({ name: g.name, marks: g.marks }))
 }
