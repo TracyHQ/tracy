@@ -20,6 +20,32 @@ const each = (value) => (Array.isArray(value) ? value : [])
 /** Slot types that print as content; an icon, a url or a setting goes with its row, never alone. */
 const SHOWN = new Set(['text', 'image'])
 
+/**
+ * The slots that are the only words of a control the page keeps (ADR 0044, decision 31): the label of a kit link or button
+ * of the block, and in a block the kit lists as a form (`site.forms`), its button and field labels (a `*button_label` role:
+ * the submit's words, the email field's placeholder that names it). Emptied alone, they print a button with no words and a
+ * field nothing names. Dev arabian-tea-em9b (30/11/2026): the newsletter form of every page kept its button and its email
+ * field with their words emptied, twelve empty-controls blocks on six pages. By slot id, the control it names.
+ */
+function controlLabels(kit) {
+  const out = new Map()
+  const forms = new Set(each(kit?.site?.forms).map((f) => f?.block))
+  for (const block of each(kit?.blocks)) {
+    for (const link of each(block?.links))
+      if (typeof link?.labelId === 'string' && typeof link.id === 'string' && !out.has(link.labelId))
+        out.set(link.labelId, link.id)
+    if (forms.has(block?.id))
+      for (const slot of each(block?.slots))
+        if (
+          typeof slot?.id === 'string' &&
+          String(slot.role ?? '').endsWith('button_label') &&
+          !out.has(slot.id)
+        )
+          out.set(slot.id, `the form of ${block.id}`)
+  }
+  return out
+}
+
 /** The slot ids of the smallest unit that holds `id`: its list row, else itself. */
 function unitOf(kit, id) {
   for (const block of each(kit?.blocks))
@@ -56,6 +82,7 @@ export function closeDemoLeft({
 }) {
   const heldSlots = new Set(held)
   const kitSlots = kitSlotIndex(kit)
+  const controls = controlLabels(kit)
   const keptFrames = new Set(
     each(kit?.blocks).flatMap((b) =>
       each(b?.frames)
@@ -100,6 +127,19 @@ export function closeDemoLeft({
       continue
     }
     const { unit, ids } = unitOf(kit, slot)
+    // The only words of a control that stays keep their demo words, and the line fails (rung 3): no control with no words.
+    // A label of a list row leaves with its whole row, control and all, and climbs the ladder with it.
+    if (controls.has(slot) && ids.length === 1) {
+      lines.push({
+        slot,
+        key,
+        unit: slot,
+        rung: 'demo-remains',
+        reason: `${reason}; it is the only label of ${controls.get(slot)}, which stays on the page, so its demo words remain rather than print a control with no words`
+      })
+      done.add(slot)
+      continue
+    }
     const keys = ids.map((id) => ({ id, key: contentMapKey(id) }))
     const nativeUnit = keys.map(({ key: k }) => onSite.get(k))
     const hideable = keys.every(
