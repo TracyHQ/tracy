@@ -153,6 +153,7 @@ export async function runSite({ o, out, chromium, capture = null, log: say = log
       logoFiles: [...new Set(logoSlotsOf(map).map((s) => s.file))],
       siteName: adapter.siteName,
       brand,
+      textLogo: String(manifest.platform).toLowerCase() === 'emdash',
       log: say
     })
     const cms = adapter.cmsStrings?.() ?? null

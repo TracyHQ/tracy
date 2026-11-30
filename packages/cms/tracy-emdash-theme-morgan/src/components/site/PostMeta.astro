@@ -1,6 +1,7 @@
 ---
 /**
- * The meta line of an article (Joomla `dl.article-info`): the author with a person glyph, the date with a calendar glyph. Author names
+ * The meta line of an article (Joomla `dl.article-info`), a list so that the date is a list item of its own: the label rules
+ * (R8) never read two items of a list side by side as one heading cut in words: the author with a person glyph, the date with a calendar glyph. Author names
  * are plain text (the source's author listing pages do not exist here). The source also prints a hit counter; a static site has none
  * and the template does not invent one (DECISIONS D13).
  */
@@ -20,11 +21,11 @@ interface Props {
 const { post, tag, by, stamp, byStamp = {} } = Astro.props
 ---
 
-<div class="mg-meta">
+<ul class="mg-meta">
 	{post.author && (
-		<span class="mg-meta-author">
-			<PostGlyph name="user" /><span class="mg-sr" {...byStamp}>{by}</span>{' '}<span {...stamp('author')}>{post.author}</span>
-		</span>
+		<li class="mg-meta-author">
+			<PostGlyph name="user" /><span class="mg-sr" {...byStamp}>{by}{' '}</span><span {...stamp('author')}>{post.author}</span>
+		</li>
 	)}
-	{post.date && <span class="mg-meta-date"><PostGlyph name="calendar" /><time datetime={post.date} {...stamp('date')}>{formatDate(post.date, tag)}</time></span>}
-</div>
+	{post.date && <li class="mg-meta-date" {...stamp('date')}><PostGlyph name="calendar" /><time datetime={post.date}>{formatDate(post.date, tag)}</time></li>}
+</ul>

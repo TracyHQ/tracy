@@ -7,21 +7,21 @@
   "platform": "emdash",
   "contract": {
     "id": "tracy-morgan/emdash-0.x/0.1.0",
-    "contentMapSha256": "a823fbff54952303f6386f4ef471b427c738c88cff9c608c15ceec71d507f885",
+    "contentMapSha256": "8461540b26d45308a733e48fd7cf02568333e606d65069ea7cdd78344ce740a0",
     "presentationLockSha256": null
   },
-  "measuredAt": "2026-11-29T12:52:20.619Z",
+  "measuredAt": "2026-11-30T18:18:43.536Z",
   "viewports": [
     "desktop",
     "phone"
   ],
   "bound": {
-    "stamp": 1773,
+    "stamp": 1723,
     "clone": 156,
     "menu": 67,
     "entry": 309,
     "composite": 1,
-    "words": 767,
+    "words": 771,
     "media": 265,
     "route": 155
   },
@@ -36,20 +36,20 @@
   },
   "counts": {
     "text": {
-      "total": 644,
-      "matched": 634,
+      "total": 622,
+      "matched": 610,
       "locked": 0,
       "capture": 0,
       "captureLocked": 0,
-      "template": 5,
+      "template": 7,
       "core": 4,
       "unknown": 1,
       "catalogue": 0,
       "ignored": 8
     },
     "images": {
-      "total": 182,
-      "matched": 182,
+      "total": 181,
+      "matched": 181,
       "locked": 0,
       "capture": 0,
       "captureLocked": 0,
@@ -73,11 +73,20 @@
     }
   },
   "coverage": {
-    "text": 99.1,
+    "text": 98.7,
     "images": 100,
     "links": 96.1
   },
   "holes": [
+    {
+      "kind": "text",
+      "value": "End",
+      "class": "template",
+      "cause": "words in the template's own source",
+      "evidence": "nav > ul > li > a",
+      "pages": 4,
+      "firstPage": "/blog"
+    },
     {
       "kind": "text",
       "value": "Page # of #",
@@ -87,6 +96,15 @@
       "pages": 5,
       "firstPage": "/blog",
       "accepted": "Interface wording the template prints around a count or page number (not demo content a customer rewrites); the wording is the template's own and carries no business fact."
+    },
+    {
+      "kind": "text",
+      "value": "Start",
+      "class": "template",
+      "cause": "words in the template's own source",
+      "evidence": "nav > ul > li > a",
+      "pages": 4,
+      "firstPage": "/blog?start=6"
     },
     {
       "kind": "link",
@@ -357,9 +375,9 @@
     "roleVocabularyVersion": "place-content-roles/3",
     "applies": true,
     "r1": {
-      "facts": 73,
+      "facts": 165,
       "slots": 724,
-      "percent": 10.1
+      "percent": 22.8
     },
     "rules": {
       "R2": {
@@ -379,21 +397,8 @@
       },
       "R5": {
         "title": "keep on a fact role, or a face, signature or cut-out without a person, quote or business role",
-        "count": 38,
-        "keys": [
-          "testimonials.home-cases.items[0].img",
-          "testimonials.home-cases.items[0].avatar",
-          "testimonials.home-cases.items[1].img",
-          "testimonials.home-cases.items[1].avatar",
-          "testimonials.home-cases.items[2].img",
-          "testimonials.home-cases.items[2].avatar",
-          "testimonials.home-cases.items[3].img",
-          "testimonials.home-cases.items[3].avatar",
-          "testimonials.footer-quote.items[0].avatar",
-          "testimonials.footer-quote.items[1].avatar",
-          "testimonials.services-cases.items[0].img",
-          "testimonials.services-cases.items[0].avatar"
-        ]
+        "count": 0,
+        "keys": []
       },
       "R6": {
         "title": "link or list item inside a fact slot",
@@ -407,21 +412,8 @@
       },
       "R8": {
         "title": "adjacent short slots on one line (a cut heading)",
-        "count": 32,
-        "keys": [
-          "teams.home-team.items[0].position + teams.home-team.items[1].title",
-          "teams.home-team.items[2].title + teams.home-team.items[3].position",
-          "teams.about-team.items[0].position + teams.about-team.items[1].title",
-          "teams.about-team.items[5].title + teams.about-team.items[6].position",
-          "features_intro.about-intro.items[0].title + features_intro.about-intro.items[1].title",
-          "features_intro.about-intro.items[2].title + features_intro.about-intro.items[3].title",
-          "teams.about-team.items[6].position + teams.about-team.items[7].title",
-          "posts.strong-job-growth-is-back-payrolls-jump-in-june-well-above-expectations.author + posts.strong-job-growth-is-back-payrolls-jump-in-june-well-above-expectations.date",
-          "posts.how-co-parents-can-stay-on-the-same-financial-page.author + posts.how-co-parents-can-stay-on-the-same-financial-page.date",
-          "posts.basf-issues-profit-warning-on-u-s-china-trade-concerns-longe-and-parole.author + posts.basf-issues-profit-warning-on-u-s-china-trade-concerns-longe-and-parole.date",
-          "posts.student-loan-borrowers-who-say-they-were-defrauded-sue-betsy-devos-for-failing-to-cancel-their-debt.author + posts.student-loan-borrowers-who-say-they-were-defrauded-sue-betsy-devos-for-failing-to-cancel-their-debt.date",
-          "posts.heavy-debt-humbles-china-s-business-champions-including-the-jewelry-queen.author + posts.heavy-debt-humbles-china-s-business-champions-including-the-jewelry-queen.date"
-        ]
+        "count": 0,
+        "keys": []
       },
       "R9": {
         "title": "fact-like hole",

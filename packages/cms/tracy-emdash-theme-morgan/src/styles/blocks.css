@@ -22,22 +22,32 @@
 
 	/* slideshow */
 	.mg-slideshow { position: relative; background: var(--color-ink); }
-	.mg-slide { display: none; min-height: 650px; background-size: cover; background-position: center; color: #fff; } /* ds-keep: text on a picture under its dark veil: it keeps the veil's own white */
+	.mg-slide { display: none; min-height: 770px; background-size: cover; background-position: center; color: #fff; } /* ds-keep: text on a picture under its dark veil: it keeps the veil's own white */
 	.mg-slide.is-active { display: block; }
 	@media (max-width: 991.98px) { .mg-slide { background-position: 88% center; } }
 	@media (max-width: 767.98px) { .mg-br { display: none; } .mg-slide { position: relative; } .mg-slide::before { content: ""; position: absolute; inset: 0; background: linear-gradient(90deg, rgba(0, 0, 0, .55), rgba(0, 0, 0, .4)); } .mg-slide .mg-container { position: relative; } .mg-tiles-h { font-size: 28px; line-height: 36px; } }
-	.mg-slide-in { max-width: 540px; padding: 190px 0 120px; }
+	.mg-slide-in { max-width: 540px; padding: 280px 0 120px; } /* the source puts its button at y 530 to 590 of the 770 px picture at 1440 */
 	.mg-slide-h { font-size: 60px; line-height: 70px; font-weight: 700; color: #fff; margin-bottom: 25px; text-wrap: balance; } /* ds-keep: text on a picture under its dark veil: it keeps the veil's own white */
 	.mg-slide-p { font-size: 16px; line-height: 25px; color: rgba(255, 255, 255, .92); margin-bottom: 35px; max-width: 460px; } /* ds-keep: text on a picture under its dark veil: it keeps the veil's own white */
-	.mg-slide-tabs { position: absolute; left: 0; right: 0; bottom: 0; background: var(--color-bg); border-top: 1px solid var(--color-line-soft); }
+	.mg-slide-tabs { position: static; background: var(--color-bg); border-top: 1px solid var(--color-line-soft); } /* below the picture from 992 px up, as the source's tab bar (770 px picture, 91 px bar); dots over the picture under that */
 	.mg-slide-tabs > .mg-container { max-width: none; padding-inline: 0; }
-	.mg-slide-tabs ul { list-style: none; margin: 0; padding: 0; display: flex; }
-	.mg-slide-tabs li { flex: 1; text-align: center; border-left: 1px solid var(--color-line-soft); position: relative; }
+	.mg-slide-tabs ul { list-style: none; margin: 0; padding: 0; display: flex; overflow-x: auto; }
+	.mg-slide-tabs li { flex: 1 1 auto; text-align: center; border-left: 1px solid var(--color-line-soft); position: relative; }
 	.mg-slide-tabs li:first-child { border-left: 0; }
-	.mg-slide-tabs button { width: 100%; padding: 29px 10px; background: none; border: 0; font: inherit; font-size: 20px; line-height: 31px; font-weight: 500; color: var(--color-heading); cursor: pointer; }
+	.mg-slide-tabs button { white-space: nowrap; width: 100%; padding: 29px 10px; background: none; border: 0; font: inherit; font-size: 20px; line-height: 31px; font-weight: 500; color: var(--color-heading); cursor: pointer; }
 	.mg-slide-tabs li.is-active button { color: var(--color-accent-text); }
 	.mg-slide-tabs li.is-active::before { content: ""; position: absolute; left: 50%; top: -6px; width: 12px; height: 12px; background: var(--color-bg); transform: translateX(-50%) rotate(45deg); border-left: 1px solid var(--color-line-soft); border-top: 1px solid var(--color-line-soft); }
-	@media (max-width: 991.98px) { .mg-slide-h { font-size: 42px; line-height: 50px; } .mg-slide-in { padding: 120px 0 130px; } .mg-slide-tabs ul { overflow-x: auto; } .mg-slide-tabs li { flex: 0 0 auto; } }
+	@media (max-width: 991.98px) { .mg-slide-h { font-size: 42px; line-height: 50px; } .mg-slide-in { padding: 120px 0 130px; } }
+	/* under 992 px the source shows 8 px dots, centred 15 px above the foot of the picture, where it shows the tab bar from 992 px up */
+	@media (max-width: 991.98px) {
+		.mg-slide-tabs { position: absolute; left: 0; right: 0; bottom: 15px; background: transparent; border: 0; }
+		.mg-slide-tabs ul { justify-content: center; }
+		.mg-slide-tabs li { flex: 0 0 auto; border: 0; margin: 0 6px; }
+		.mg-slide-tabs li::before { display: none; }
+		.mg-slide-tabs button { display: block; width: 8px; height: 8px; padding: 0; box-sizing: content-box; border: 2px solid color-mix(in srgb, var(--ds-c-on-ink, #fff) 55%, transparent); border-radius: 50%; font-size: 0; line-height: 0; color: var(--ds-c-on-ink, #fff); background: transparent; } /* ds-keep: the label is hidden; its colour is for the contrast scan over the picture */
+		.mg-slide-tabs li.is-active button { color: var(--color-accent-on); background: var(--ds-c-accent-on-ink, var(--color-accent)); border-color: var(--ds-c-accent-on-ink, var(--color-accent)); }
+	}
+	@media (max-width: 576px) { .mg-slide { min-height: 440px; } .mg-slide-in { padding: 50px 0 70px; } }
 
 	/* cards with a lead on the left (acm-features 1) */
 	.mg-cards-intro { display: grid; grid-template-columns: 4fr 8fr; gap: 30px; align-items: start; }
@@ -50,6 +60,18 @@
 	.mg-card p { margin-bottom: 20px; }
 	@media (max-width: 991.98px) { .mg-cards-intro { grid-template-columns: 1fr; } .mg-cards-intro .mg-sec-title { margin-bottom: 30px; } }
 	@media (max-width: 575.98px) { .mg-cards { grid-template-columns: 1fr; } }
+	/* the Introducing block on a phone is the source's one-card slider: one card in view, two 50 px square buttons under it */
+	@media (max-width: 575.98px) {
+		.mg-cards-intro .mg-cards:not(.is-icons) { grid-template-columns: none; grid-auto-flow: column; grid-auto-columns: 100%; gap: 0; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; }
+		.mg-cards-intro .mg-cards:not(.is-icons)::-webkit-scrollbar { display: none; }
+		.mg-cards-intro .mg-cards:not(.is-icons) > .mg-card { scroll-snap-align: start; }
+	}
+	.mg-slider-nav { display: none; gap: 13px; margin: 25px 0 0 15px; }
+	@media (max-width: 575.98px) { .mg-slider-nav { display: flex; } }
+	.mg-slider-nav button { position: relative; width: 50px; height: 50px; padding: 0; border: 0; border-radius: var(--ds-btn-radius, 4px); background: color-mix(in srgb, var(--color-heading) 7%, var(--color-bg)); color: var(--color-heading); cursor: pointer; }
+	.mg-slider-nav button:disabled { opacity: .45; cursor: default; }
+	.mg-slider-nav button::before { content: ""; position: absolute; inset: 0; margin: auto; width: 14px; height: 14px; background: currentColor; -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M10 2L4 8l6 6' fill='none' stroke='black' stroke-width='2'/%3E%3C/svg%3E") center / contain no-repeat; mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M10 2L4 8l6 6' fill='none' stroke='black' stroke-width='2'/%3E%3C/svg%3E") center / contain no-repeat; }
+	.mg-slider-nav button.is-next::before { transform: scaleX(-1); }
 
 	/* icon boxes (acm-features 2) */
 	.mg-boxes { display: grid; grid-template-columns: repeat(var(--cols, 4), 1fr); gap: 30px; }
@@ -101,6 +123,7 @@
 	.mg-tile-row { display: grid; grid-template-columns: 1fr 1fr; }
 	.mg-tile { min-height: 582px; }
 	@media (max-width: 1199.98px) { .mg-tile { min-height: 0; } .mg-tile-pic { min-height: 320px; } }
+	@media (min-width: 576px) and (max-width: 991.98px) { .mg-tile { min-height: 442px; } .mg-tile-text { border-radius: var(--ds-card-radius, 0); } } /* a full-width tile of the source is 442 px tall and square: no corner role there */
 	.mg-tile-text { --tile-on: var(--ds-c-on-ink, #fff); padding: 90px 90px 40px; color: var(--tile-on); display: flex; flex-direction: column; }
 	.mg-tile-text.bg-lv-1 { background: var(--ds-c-ink, #1b3060); }
 	.mg-tile-text.bg-lv-2 { --tile-on: var(--ds-c-accent-on, #fff); background: var(--ds-c-accent, #336666); }
@@ -142,11 +165,13 @@
 	.mg-case h4 a { color: inherit; }
 	.mg-case p { margin-bottom: 10px; }
 	@media (max-width: 991.98px) { .mg-cases, .mg-cases.is-scroll { display: grid; grid-auto-flow: column; grid-template-columns: none; grid-auto-columns: calc((100% - 30px) / 2); overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; } .mg-cases > .mg-case { scroll-snap-align: start; } }
-	@media (max-width: 575.98px) { .mg-cases, .mg-cases.is-scroll { grid-auto-columns: 86%; } }
+	@media (max-width: 575.98px) { .mg-cases, .mg-cases.is-scroll { grid-auto-columns: 100%; } } /* the source shows one card across the content width */
 
 	/* client praise: quote cards in a row that scrolls sideways */
 	.mg-praise { display: flex; gap: 30px; overflow-x: auto; scroll-snap-type: x mandatory; padding: 0 max(15px, calc((100% - 1260px) / 2 + 15px)) 20px; scroll-padding-inline: max(15px, calc((100% - 1260px) / 2 + 15px)); scrollbar-width: none; }
 	.mg-praise::-webkit-scrollbar { display: none; }
+	@media (min-width: 992px) { .mg-praise { max-width: 1260px; margin-inline: auto; padding-inline: 15px; scroll-padding-inline: 15px; } } /* the source clips the strip at its container: no card shows past the content edge */
+	@media (max-width: 991.98px) { .mg-praise { padding-inline: calc((100% - min(390px, 85vw)) / 2); scroll-padding-inline: calc((100% - min(390px, 85vw)) / 2); } } /* the source centres the card in view, with its neighbours peeking on both sides */
 	.mg-quote-card { flex: 0 0 min(390px, 85vw); margin: 0; text-align: center; scroll-snap-align: center; }
 	.mg-quote-card blockquote { position: relative; box-sizing: border-box; min-height: 200px; margin: 0 0 30px; padding: 50px 40px 30px; background: var(--color-card); font-size: 14px; line-height: 25px; font-style: normal; box-shadow: 0 0 15px rgba(0, 0, 0, .04); }
 	.mg-quote-card blockquote::after { content: ""; position: absolute; left: 50%; top: 100%; margin-left: -15px; border: 15px solid transparent; border-top-color: var(--color-card); border-bottom-width: 0; }
@@ -196,7 +221,13 @@
 	@media (max-width: 575.98px) { .mg-footer-quote { padding: 60px 0; } .mg-fquote img { width: 60px; height: 60px; } }
 	.mg-fquote figcaption { display: flex; flex-direction: column; gap: 6px; font-size: 12px; color: color-mix(in srgb, var(--ds-c-on-ink, #fff) 60%, transparent); }
 	.mg-fquote strong { color: var(--ds-c-on-ink, #fff); font-weight: 500; font-size: 18px; }
+	.mg-pager { display: flex; justify-content: center; gap: 12px; margin: 60px 0 0; } /* the source's owl dots: 8 px rings 60 px under the cards */
+	.mg-pager button { box-sizing: content-box; width: 4px; height: 4px; padding: 0; border: 2px solid var(--color-heading); border-radius: 50%; background: transparent; cursor: pointer; }
+	.mg-pager button.is-active { background: var(--color-accent); border-color: var(--color-accent); } /* ds-keep: a dot is a circle drawn by the base rule above, not a corner role */
+	html[data-theme="dark"] .mg-pager button { border-color: var(--color-control-line); }
+	html[data-theme="dark"] .mg-pager button.is-active { background: var(--ds-c-accent-on-ink, var(--color-accent)); border-color: var(--ds-c-accent-on-ink, var(--color-accent)); }
 	.mg-dots { list-style: none; margin: 24px 0 0; padding: 0; display: flex; gap: 10px; }
+	@media (min-width: 576px) { .mg-dots { margin-left: 210px; } } /* the source's dots sit under the quote text, 210 px in from the picture's edge */
 	.mg-dots button { width: 8px; height: 8px; padding: 0; border-radius: 50%; border: 2px solid color-mix(in srgb, var(--ds-c-on-ink, #fff) 40%, transparent); background: transparent; cursor: pointer; }
 	.mg-dots button.is-active { background: var(--ds-c-accent-on-ink, var(--color-accent)); border-color: var(--ds-c-accent-on-ink, var(--color-accent)); } /* ds-keep: a dot is a circle drawn by the base rule above, not a corner role */
 
@@ -210,6 +241,10 @@
 	.mg-masthead-desc { color: rgba(255, 255, 255, .8); font-size: 18px; line-height: 30px; margin: 0; } /* ds-keep: text on a picture under its dark veil: it keeps the veil's own white */
 	@media (max-width: 767.98px) { .mg-masthead-title { font-size: var(--ds-size-display-phone, 38px); line-height: var(--ds-leading-display, 46px); } .mg-masthead-detail { padding: 64px 0; } }
 	.mg-masthead-detail.is-left { max-width: 500px; text-align: left; }
+	/* the title band heights of the source, measured on its live pages: 449 px on desktop, 426 px at 768, 324 px on a phone; the blog and search band is 30 px taller than the contract's text block on desktop and 50 px shorter on a phone */
+	.mg-masthead-detail.is-left { padding: 148px 0 149px; }
+	@media (min-width: 768px) and (max-width: 991.98px) { .mg-masthead-detail { padding: 121px 0 123px; } .mg-masthead-detail.is-left { padding: 136px 0 138px; } }
+	@media (max-width: 767.98px) { .mg-masthead-detail { padding: 54px 0; } .mg-masthead-detail.is-left { padding: 59px 0; } }
 }
 
 /* the dark side of the bands the source's dark mode does not reach: line icons and logos are inverted to read on dark cards */

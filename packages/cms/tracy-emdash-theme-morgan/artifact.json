@@ -7,7 +7,7 @@
 		"version": "0.1.0"
 	},
 	"demoContent": "JA Morgan",
-	"generatedAt": "2026-11-30T01:02:23.872Z",
+	"generatedAt": "2026-11-30T18:20:58.862Z",
 	"cms": {
 		"name": "emdash",
 		"version": "1.1.0"
@@ -75,16 +75,16 @@
 		"docs/content-model.md": "sha256:66d6432cb585decaac52da09a4d55a4f813502c164b17c40cb01b57f19bda169",
 		"docs/content-rules.md": "sha256:abcc6bab20fb84f34f8c1186a95622c6491005a92845cfd6f7c522d2fbf8cf9d",
 		"docs/design-system.md": "sha256:9857b016d93757429556fba09a6428315c689350896af960e7a2bdf9de562a78",
-		"docs/generated/inventory.json": "sha256:ef78ed496f3670439a237cf49d56a1d8623022a7014f8b8a0c7dca56f2033692",
+		"docs/generated/inventory.json": "sha256:2364c4e379779c0e277ac169d13393212f620bbfd5c8010859eec139bce20576",
 		"docs/generated/inventory.md": "sha256:50a7def9c1a4f2c4fc9be6c04526bf0257e88b9db166519b3103bcb2f3c30bc5",
 		"docs/install.md": "sha256:702d66fa1c0ca82fc23f7d7c940d029ee3af2fc0713a925bd54f3e30aa6243d2",
 		"docs/languages.md": "sha256:46108a25ebd4d4826848ba520bfb599e1f3f99553b0bbe2d0cd73064da175cb5",
 		"template.config.json": "sha256:cb2502b5a4b456914b753176d59cffd6e93ff73f692ac47234e70d8f75f1886c",
-		"seed/seed.json": "sha256:7a0f5b54cf0fb3cd71e25d4c43a8fea57d282bfb7173193e0248e8ecee6b2d8c",
-		"seed/media-map.json": "sha256:c2d4d4ccd423b5daf1c2a878b5cf382c26cdba577133cfde7926da703826f349",
-		"seed/field-map.json": "sha256:210eb30343ba6fc2179f4b3dd3f622df9d99d00b8cb36a42af8c60295df2bd54",
+		"seed/seed.json": "sha256:720ac213fc65ed7dfe8d3ae695b77a3907dd9d9f9b18f8a01caa179c5bfba292",
+		"seed/media-map.json": "sha256:3de862dca0d638807e888bf978dd9af6fe7aab5a8ea232707a4be46e4419f4d4",
+		"seed/field-map.json": "sha256:b3e34f046f77dcc2c2a3e25a31e90e06e3946c6d0025ccb943a96af8230b9144",
 		"pnpm-lock.yaml": "sha256:ce62479079dd519b387ed208f80c2182a76ce5a666762649c7cf2e4d85b05e7b",
 		"tools/forms.json": "sha256:60b56fbd7d35b91f90dd38cc469dc3ec9979250ec265b2e20f7435702e360d9c",
-		"seed/media/*": "sha256:68eb7ac4fb2ef7caf56676fb008436d4558bb42e4a35993595067305ede1a651 (93 files)"
+		"seed/media/*": "sha256:d6b477f910240a2cf77c58d8023768c796792161057d10be84c9762a95ae30a2 (93 files)"
 	}
 }

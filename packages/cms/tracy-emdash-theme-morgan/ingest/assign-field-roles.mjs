@@ -103,8 +103,20 @@ const SUB = {
     price: 'offering.price'
   },
   'gallery.items': { gallery_image: 'editorial.illustration', gallery_alt: 'editorial.paragraph' },
-  'testimonials.items': { desc: 'quote.text', author: 'quote.author_name' },
+  // the case cards and the quotes of Morgan carry the person in `img` or `avatar`, the name and the position beside it
+  'testimonials.items': {
+    desc: 'quote.text',
+    author: 'quote.author_name',
+    img: 'quote.author_image',
+    avatar: 'quote.author_image',
+    name: 'quote.author_name',
+    name_position: 'quote.author_context'
+  },
   'teams.items': {
+    avatar: 'person.image',
+    title: 'person.name',
+    position: 'person.role',
+    link: 'person.social_url',
     img: 'person.image',
     name_member: 'person.name',
     name_office: 'person.role',

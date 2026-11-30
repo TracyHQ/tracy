@@ -1,0 +1,73 @@
+---
+/**
+ * The pager under a strip of cards (the source's owl dots): one 8 px ring per card the strip can be moved to, the one in view
+ * filled. A strip that fits in its box has none. The dots are decorative (the strip scrolls and snaps by itself), so they are
+ * hidden from assistive technology.
+ */
+---
+
+<script>
+	document.querySelectorAll<HTMLElement>('[data-carousel]').forEach((strip) => {
+		const cards = [...strip.children] as HTMLElement[]
+		if (cards.length < 2) return
+		const each = strip.hasAttribute('data-pager-each')
+		const nav = strip.hasAttribute('data-nav')
+		let first = true
+		const make = () => {
+			if (strip.nextElementSibling?.matches('.mg-pager, .mg-slider-nav')) strip.nextElementSibling.remove()
+			const room = strip.scrollWidth - strip.clientWidth
+			if (room < 4) return
+			if (nav) {
+				const bar = document.createElement('div')
+				bar.className = 'mg-slider-nav'
+				bar.setAttribute('aria-hidden', 'true')
+				const [prev, next] = ['prev', 'next'].map((k) => {
+					const b = document.createElement('button')
+					b.type = 'button'
+					b.tabIndex = -1
+					b.className = `is-${k}`
+					bar.append(b)
+					return b
+				})
+				prev.addEventListener('click', () => strip.scrollBy({ left: -strip.clientWidth, behavior: 'smooth' }))
+				next.addEventListener('click', () => strip.scrollBy({ left: strip.clientWidth, behavior: 'smooth' }))
+				const edge = () => {
+					prev.disabled = strip.scrollLeft < 4
+					next.disabled = strip.scrollLeft > room - 4
+				}
+				strip.addEventListener('scroll', edge, { passive: true })
+				edge()
+				strip.after(bar)
+				return
+			}
+			const step = cards[1].offsetLeft - cards[0].offsetLeft
+			const count = each ? cards.length : Math.max(2, Math.round(room / step) + 1)
+			const bar = document.createElement('div')
+			bar.className = 'mg-pager'
+			bar.setAttribute('aria-hidden', 'true')
+			const dots = Array.from({ length: count }, (_, i) => {
+				const b = document.createElement('button')
+				b.type = 'button'
+				b.tabIndex = -1
+				b.addEventListener('click', () => strip.scrollTo({ left: Math.min(room, i * (each ? room / (count - 1) : step)), behavior: 'smooth' }))
+				bar.append(b)
+				return b
+			})
+			const mark = () => {
+				const at = Math.round((strip.scrollLeft / Math.max(1, room)) * (count - 1))
+				dots.forEach((d, i) => d.classList.toggle('is-active', i === at))
+			}
+			strip.addEventListener('scroll', mark, { passive: true })
+			mark()
+			strip.after(bar)
+			// under 992 px the source centres the card in view with its neighbours on both sides: it opens on the second card
+			if (each && first && window.matchMedia('(max-width: 991.98px)').matches && cards[1]) {
+				strip.scrollLeft = cards[1].offsetLeft - (strip.clientWidth - cards[1].offsetWidth) / 2
+				mark()
+			}
+			first = false
+		}
+		make()
+		window.addEventListener('resize', make)
+	})
+</script>

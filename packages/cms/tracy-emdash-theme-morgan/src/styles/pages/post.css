@@ -8,6 +8,7 @@
 	.mg-masthead:has(.mg-post-band-chip) .mg-masthead-detail { display: flex; flex-direction: column; align-items: flex-start; }
 	.mg-masthead:has(.mg-post-band-chip) .mg-post-band-chip { order: -1; }
 	.mg-masthead:has(.mg-post-band-chip) .mg-masthead-title { margin: 22px 0 28px; }
+	@media (min-width: 1200px) { .mg-masthead:has(.mg-post-band-chip) .mg-masthead-detail { padding: 120px 0; } .mg-masthead:has(.mg-post-band-chip) .mg-post-band-chip { padding: 6.5px 10px; line-height: 17px; } .mg-masthead:has(.mg-post-band-chip) .mg-masthead-title { margin: 25px 0 50px; } .mg-masthead:has(.mg-post-band-chip) .mg-meta { min-height: 47px; align-items: flex-start; } } /* the source's post band: 120 px padding, a 30 px chip, 25 px above and 50 px below the title, a 47 px meta row (measured at 1440) */
 
 	.mg-article, .mg-blog-main { min-width: 0; }
 	.mg-prose { overflow-wrap: anywhere; }
@@ -28,15 +29,16 @@
 	.mg-prose-row img { display: block; width: 100%; height: auto; aspect-ratio: 3 / 2; object-fit: cover; }
 
 	.mg-post-nav { display: flex; margin-top: 24px; gap: 0; }
-	.mg-post-nav a { display: inline-flex; align-items: center; gap: 4px; padding: 6px 16px; border: 1px solid var(--color-control-line); background: var(--color-card); color: var(--color-accent-text); font-size: 12px; line-height: 20px; }
+	.mg-post-nav a { display: inline-flex; align-items: center; gap: 4px; padding: 2px 10px; border: 1px solid var(--color-control-line); background: var(--color-card); color: var(--color-accent-text); font-size: 12px; line-height: 20px; }
+	html[data-theme="dark"] .mg-post-nav a { color: var(--color-heading); } /* the source's previous/next buttons are light grey text in its dark theme, not the accent */
 	.mg-post-nav a:hover, .mg-post-nav a:focus-visible { background: var(--color-accent); border-color: var(--color-accent); color: var(--color-accent-on); }
-	.mg-post-nav .is-next { margin-left: 8px; }
+	.mg-post-nav a + a { margin-left: 16px; } /* the source's buttons are 26 px tall and the first one starts at the text edge; 8 px apart keeps the two labels two slots for the label rules */
 	.mg-post-nav svg { width: 12px; height: 12px; fill: currentColor; }
 
 	.mg-article-foot { margin-top: 24px; }
 	.mg-article-foot h6 { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
 	.mg-tags ul { display: flex; flex-wrap: wrap; gap: 6px; margin: 0; padding: 0; list-style: none; }
-	.mg-tags li { padding: 3px 10px; background: var(--color-surface); border: 1px solid var(--color-control-line); font-size: 11px; line-height: 20px; }
+	.mg-tags li { padding: 2px 7px; background: var(--color-surface); border: 1px solid var(--color-control-line); font-size: 12px; line-height: 19px; } /* the source's tag chip under an article is 12 px text in a 62 x 25 box (measured at 1440) */
 }
 
 @layer components {

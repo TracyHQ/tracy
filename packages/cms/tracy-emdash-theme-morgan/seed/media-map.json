@@ -1416,8 +1416,8 @@
 			]
 		},
 		{
-			"key": "images/joomlart/others/bg_masthead",
-			"file": "images/joomlart/others/bg_masthead.jpg",
+			"key": "images/joomlart/others/bg-masthead-people",
+			"file": "images/joomlart/others/bg-masthead-people.jpg",
 			"alt": "",
 			"mime": "image/jpeg",
 			"sha256": "65a82da978ed0e565abff22c1923a43373ca0bb825c0c4314c5959a50c78701c",
@@ -1425,6 +1425,12 @@
 				{
 					"collection": "masthead",
 					"slug": "about-us",
+					"locale": "en",
+					"path": "background"
+				},
+				{
+					"collection": "masthead",
+					"slug": "blog",
 					"locale": "en",
 					"path": "background"
 				}
@@ -1452,12 +1458,6 @@
 			"mime": "image/jpeg",
 			"sha256": "50b28343616ed9b6ed7a64fd758f21570a70688b5d2a4d426f1bffc849000766",
 			"targets": [
-				{
-					"collection": "masthead",
-					"slug": "blog",
-					"locale": "en",
-					"path": "background"
-				},
 				{
 					"collection": "masthead",
 					"slug": "post",

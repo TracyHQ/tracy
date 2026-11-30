@@ -2,6 +2,7 @@
 /** acm-testimonial style-3 ("Our Happy Clients"): a centred heading and a row of quote cards, each with a round avatar, a name and a position. */
 import { mediaUrl } from '@/lib/media'
 import { stampFor } from '@/lib/stamps'
+import Pager from './Pager.astro'
 import Section from './Section.astro'
 import SectionHead from './SectionHead.astro'
 
@@ -18,7 +19,7 @@ const items = (entry.items ?? []) as Record<string, any>[]
 	<div class="mg-container">
 		<SectionHead entry={entry} collection="testimonials" center />
 	</div>
-	<div class="mg-praise" data-carousel>
+	<div class="mg-praise" data-carousel data-pager-each>
 		{items.map((it, i) => (
 			<figure class="mg-quote-card">
 				<blockquote {...$s(`items.${i}.member_description`)}>{it.member_description}</blockquote>
@@ -30,4 +31,5 @@ const items = (entry.items ?? []) as Record<string, any>[]
 			</figure>
 		))}
 	</div>
+<Pager />
 </Section>

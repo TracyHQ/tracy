@@ -2,6 +2,9 @@
 
 Version 0.1.0, unreleased, nothing pushed. Sessions 1 and 2 ended at their time limits. Evidence lives outside the repository.
 
+## Session 9 (what the dev Road found after the release)
+- Fixed at the source, in one commit: the demo image build (Dockerfile copies `patches/`), customize LANG-2 (fixture family names), content-coverage labels R5 and R8 (roles and markup, no pixel changed), kit gaps (logo spot read from the text lockup; sparse rows accepted with the source measurement) and the kit re-cut and approved again (same 10 errors). Details in DECISIONS D32 and the PR text.
+
 ## Session 8 (Contact at 768, button arrow, kit approved, chain on the final tree)
 - Contact band at 768 matches the source (150 px band, cards 254 px tall); the form button arrow is a drawn mask, so no glyph falls back to another font. The kit was re-cut twice with the same 10 EmDash-inherent errors, 41 lists, `notListed` 253, `kit-sections-check` 0, and approved by `hano-xbt` each time.
 - Final chain on pack-15 (contract revision 52): Fast Gate `fg-61` pass; four stage runs read (the six `en-search` tiles fresh, the rest carried from `fg-61` by tile path and shot hash), 0 notes; forms, admin round trip, recovery and security pass; independent verifier all PASS; ten receipts; `qa.mjs` 16/16. Release cut with `--tag tracy-morgan/emdash-0.x` from a fresh clean install, with `tracy_setting.json`, `design-system-roles.json` (unresolved 0) and `SHA256SUMS`; coverage on the released zip 0 unaccepted holes; readiness 0 FAIL; `road-precheck --stage release` CLEAR. Tokens did not change, so the palette stands.

@@ -1,0 +1,36 @@
+{
+  "id": "REG-PR-789-emdash-morgan-dev-road",
+  "kind": "fix",
+  "title": "JA Morgan EmDash passes what the dev Road found after the release",
+  "pr": 789,
+  "area": "cms/tracy-emdash-theme-morgan",
+  "cms": ["em"],
+  "needs": [],
+  "flaky_model": false,
+  "steps": [
+    "S1: In the TCH checkout with dependencies installed, run run.cmd.",
+    "S2: Confirm every test named in run.tests reports ok."
+  ],
+  "expect": [
+    "The Dockerfile copies patches/ before the install, no .mjs file of the package names a real Google Fonts family, the committed kit reads as approved with its logo spot and accepted sparse-row gaps, and the label rules R5 and R8 are 0 on the committed content map and coverage."
+  ],
+  "selectors": {},
+  "run": {
+    "cmd": [
+      "node",
+      "--test",
+      "--test-reporter=tap",
+      "--test-concurrency=1",
+      "apps/tracy-web/test/emdash-morgan-road.test.mjs",
+      "packages/cms/tracy-emdash-theme-morgan/tests/dockerfile-patches.test.mjs"
+    ],
+    "needs": [],
+    "tests": [
+      "the JA Morgan kit passes the Template kit road step as approved, with its logo spot and no open gap",
+      "the label rules R5 and R8 are 0 on the committed content map and its measured coverage",
+      "a team member, a quote author and a case picture play person or quote roles, never a keep on an illustration",
+      "no .mjs file of the package names a real Google Fonts family (the customization font reader scans every .mjs)",
+      "the Dockerfile copies patches/ before pnpm install, and every patch the workspace names is there"
+    ]
+  }
+}

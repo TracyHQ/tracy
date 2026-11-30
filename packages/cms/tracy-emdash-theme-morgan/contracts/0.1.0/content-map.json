@@ -1212,17 +1212,17 @@
         },
         "boxes": {
           "desktop": {
-            "width": 421,
-            "height": 281
+            "width": 435,
+            "height": 290
           },
           "phone": {
             "width": 360,
             "height": 240
           }
         },
-        "aspect": 1.4982,
+        "aspect": 1.5,
         "tolerance": 0.02,
-        "minWidth": 632,
+        "minWidth": 653,
         "crop": "cover"
       }
     },
@@ -1338,7 +1338,7 @@
         "measured": true,
         "boxes": {
           "desktop": {
-            "width": 315,
+            "width": 362,
             "height": 86
           },
           "phone": {
@@ -1409,17 +1409,17 @@
         },
         "boxes": {
           "desktop": {
-            "width": 421,
-            "height": 281
+            "width": 435,
+            "height": 290
           },
           "phone": {
             "width": 360,
             "height": 240
           }
         },
-        "aspect": 1.4982,
+        "aspect": 1.5,
         "tolerance": 0.02,
-        "minWidth": 632,
+        "minWidth": 653,
         "crop": "cover"
       }
     },
@@ -1607,14 +1607,14 @@
         "boxes": {
           "desktop": {
             "width": 1440,
-            "height": 764
+            "height": 692
           },
           "phone": {
             "width": 390,
             "height": 446
           }
         },
-        "aspect": 1.8848,
+        "aspect": 2.0809,
         "tolerance": 0.02,
         "minWidth": 1440,
         "crop": "cover"
@@ -1716,12 +1716,12 @@
         "measured": true,
         "boxes": {
           "desktop": {
-            "width": 68,
-            "height": 28
+            "width": 80,
+            "height": 24
           },
           "phone": {
-            "width": 68,
-            "height": 28
+            "width": 80,
+            "height": 24
           }
         },
         "lines": {
@@ -1729,10 +1729,10 @@
           "phone": 1
         },
         "maxChars": {
-          "desktop": 45,
-          "phone": 62
+          "desktop": 36,
+          "phone": 49
         },
-        "maxCharacters": 45,
+        "maxCharacters": 36,
         "casing": "none",
         "overflow": "rewrite"
       }
@@ -1825,14 +1825,14 @@
         "boxes": {
           "desktop": {
             "width": 1440,
-            "height": 694
+            "height": 692
           },
           "phone": {
             "width": 390,
             "height": 446
           }
         },
-        "aspect": 2.0749,
+        "aspect": 2.0809,
         "tolerance": 0.02,
         "minWidth": 1440,
         "crop": "cover"
@@ -2022,14 +2022,14 @@
         "boxes": {
           "desktop": {
             "width": 1440,
-            "height": 694
+            "height": 617
           },
           "phone": {
             "width": 390,
             "height": 408
           }
         },
-        "aspect": 2.0749,
+        "aspect": 2.3339,
         "tolerance": 0.02,
         "minWidth": 1440,
         "crop": "cover"
@@ -2147,7 +2147,7 @@
         "measured": true,
         "boxes": {
           "desktop": {
-            "width": 316,
+            "width": 367,
             "height": 56
           },
           "phone": {
@@ -2219,14 +2219,14 @@
         "boxes": {
           "desktop": {
             "width": 1440,
-            "height": 694
+            "height": 617
           },
           "phone": {
             "width": 390,
             "height": 408
           }
         },
-        "aspect": 2.0749,
+        "aspect": 2.3339,
         "tolerance": 0.02,
         "minWidth": 1440,
         "crop": "cover"
@@ -2416,14 +2416,14 @@
         "boxes": {
           "desktop": {
             "width": 1440,
-            "height": 764
+            "height": 692
           },
           "phone": {
             "width": 390,
             "height": 484
           }
         },
-        "aspect": 1.8848,
+        "aspect": 2.0809,
         "tolerance": 0.02,
         "minWidth": 1440,
         "crop": "cover"
@@ -2613,14 +2613,14 @@
         "boxes": {
           "desktop": {
             "width": 1440,
-            "height": 764
+            "height": 767
           },
           "phone": {
             "width": 390,
             "height": 484
           }
         },
-        "aspect": 1.8848,
+        "aspect": 1.8774,
         "tolerance": 0.02,
         "minWidth": 1440,
         "crop": "cover"
@@ -2810,14 +2810,14 @@
         "boxes": {
           "desktop": {
             "width": 1440,
-            "height": 694
+            "height": 617
           },
           "phone": {
             "width": 390,
             "height": 408
           }
         },
-        "aspect": 2.0749,
+        "aspect": 2.3339,
         "tolerance": 0.02,
         "minWidth": 1440,
         "crop": "cover"
@@ -2919,12 +2919,12 @@
         "measured": true,
         "boxes": {
           "desktop": {
-            "width": 59,
-            "height": 28
+            "width": 69,
+            "height": 24
           },
           "phone": {
-            "width": 59,
-            "height": 28
+            "width": 69,
+            "height": 24
           }
         },
         "lines": {
@@ -2932,10 +2932,10 @@
           "phone": 1
         },
         "maxChars": {
-          "desktop": 42,
-          "phone": 58
+          "desktop": 33,
+          "phone": 45
         },
-        "maxCharacters": 42,
+        "maxCharacters": 33,
         "casing": "none",
         "overflow": "rewrite"
       }
@@ -3028,14 +3028,14 @@
         "boxes": {
           "desktop": {
             "width": 1440,
-            "height": 764
+            "height": 692
           },
           "phone": {
             "width": 390,
             "height": 446
           }
         },
-        "aspect": 1.8848,
+        "aspect": 2.0809,
         "tolerance": 0.02,
         "minWidth": 1440,
         "crop": "cover"
@@ -3153,8 +3153,8 @@
         "measured": true,
         "boxes": {
           "desktop": {
-            "width": 333,
-            "height": 86
+            "width": 367,
+            "height": 56
           },
           "phone": {
             "width": 253,
@@ -3225,14 +3225,14 @@
         "boxes": {
           "desktop": {
             "width": 1440,
-            "height": 694
+            "height": 692
           },
           "phone": {
             "width": 390,
             "height": 446
           }
         },
-        "aspect": 2.0749,
+        "aspect": 2.0809,
         "tolerance": 0.02,
         "minWidth": 1440,
         "crop": "cover"
@@ -3350,7 +3350,7 @@
         "measured": true,
         "boxes": {
           "desktop": {
-            "width": 322,
+            "width": 370,
             "height": 56
           },
           "phone": {
@@ -3422,14 +3422,14 @@
         "boxes": {
           "desktop": {
             "width": 1440,
-            "height": 694
+            "height": 617
           },
           "phone": {
             "width": 390,
             "height": 408
           }
         },
-        "aspect": 2.0749,
+        "aspect": 2.3339,
         "tolerance": 0.02,
         "minWidth": 1440,
         "crop": "cover"
@@ -3531,12 +3531,12 @@
         "measured": true,
         "boxes": {
           "desktop": {
-            "width": 65,
-            "height": 28
+            "width": 80,
+            "height": 24
           },
           "phone": {
-            "width": 65,
-            "height": 28
+            "width": 80,
+            "height": 24
           }
         },
         "lines": {
@@ -3544,10 +3544,10 @@
           "phone": 1
         },
         "maxChars": {
-          "desktop": 48,
-          "phone": 66
+          "desktop": 36,
+          "phone": 49
         },
-        "maxCharacters": 48,
+        "maxCharacters": 36,
         "casing": "none",
         "overflow": "rewrite"
       }
@@ -3640,14 +3640,14 @@
         "boxes": {
           "desktop": {
             "width": 1440,
-            "height": 764
+            "height": 692
           },
           "phone": {
             "width": 390,
             "height": 446
           }
         },
-        "aspect": 1.8848,
+        "aspect": 2.0809,
         "tolerance": 0.02,
         "minWidth": 1440,
         "crop": "cover"
@@ -3837,14 +3837,14 @@
         "boxes": {
           "desktop": {
             "width": 1440,
-            "height": 694
+            "height": 692
           },
           "phone": {
             "width": 390,
             "height": 446
           }
         },
-        "aspect": 2.0749,
+        "aspect": 2.0809,
         "tolerance": 0.02,
         "minWidth": 1440,
         "crop": "cover"
@@ -3962,7 +3962,7 @@
         "measured": true,
         "boxes": {
           "desktop": {
-            "width": 328,
+            "width": 370,
             "height": 86
           },
           "phone": {
@@ -4034,14 +4034,14 @@
         "boxes": {
           "desktop": {
             "width": 1440,
-            "height": 764
+            "height": 767
           },
           "phone": {
             "width": 390,
             "height": 484
           }
         },
-        "aspect": 1.8848,
+        "aspect": 1.8774,
         "tolerance": 0.02,
         "minWidth": 1440,
         "crop": "cover"
@@ -4231,14 +4231,14 @@
         "boxes": {
           "desktop": {
             "width": 1440,
-            "height": 694
+            "height": 692
           },
           "phone": {
             "width": 390,
             "height": 446
           }
         },
-        "aspect": 2.0749,
+        "aspect": 2.0809,
         "tolerance": 0.02,
         "minWidth": 1440,
         "crop": "cover"
@@ -4428,14 +4428,14 @@
         "boxes": {
           "desktop": {
             "width": 1440,
-            "height": 764
+            "height": 767
           },
           "phone": {
             "width": 390,
             "height": 484
           }
         },
-        "aspect": 1.8848,
+        "aspect": 1.8774,
         "tolerance": 0.02,
         "minWidth": 1440,
         "crop": "cover"
@@ -4553,8 +4553,8 @@
         "measured": true,
         "boxes": {
           "desktop": {
-            "width": 329,
-            "height": 86
+            "width": 362,
+            "height": 56
           },
           "phone": {
             "width": 294,
@@ -4625,14 +4625,14 @@
         "boxes": {
           "desktop": {
             "width": 1440,
-            "height": 764
+            "height": 767
           },
           "phone": {
             "width": 390,
             "height": 484
           }
         },
-        "aspect": 1.8848,
+        "aspect": 1.8774,
         "tolerance": 0.02,
         "minWidth": 1440,
         "crop": "cover"
@@ -4822,14 +4822,14 @@
         "boxes": {
           "desktop": {
             "width": 1440,
-            "height": 764
+            "height": 692
           },
           "phone": {
             "width": 390,
             "height": 446
           }
         },
-        "aspect": 1.8848,
+        "aspect": 2.0809,
         "tolerance": 0.02,
         "minWidth": 1440,
         "crop": "cover"
@@ -5019,14 +5019,14 @@
         "boxes": {
           "desktop": {
             "width": 1440,
-            "height": 764
+            "height": 692
           },
           "phone": {
             "width": 390,
             "height": 484
           }
         },
-        "aspect": 1.8848,
+        "aspect": 2.0809,
         "tolerance": 0.02,
         "minWidth": 1440,
         "crop": "cover"
@@ -5215,17 +5215,17 @@
         },
         "boxes": {
           "desktop": {
-            "width": 421,
-            "height": 281
+            "width": 435,
+            "height": 290
           },
           "phone": {
             "width": 360,
             "height": 240
           }
         },
-        "aspect": 1.4982,
+        "aspect": 1.5,
         "tolerance": 0.02,
-        "minWidth": 632,
+        "minWidth": 653,
         "crop": "cover"
       }
     },
@@ -5341,7 +5341,7 @@
         "measured": true,
         "boxes": {
           "desktop": {
-            "width": 317,
+            "width": 364,
             "height": 86
           },
           "phone": {
@@ -5413,14 +5413,14 @@
         "boxes": {
           "desktop": {
             "width": 1440,
-            "height": 764
+            "height": 692
           },
           "phone": {
             "width": 390,
             "height": 446
           }
         },
-        "aspect": 1.8848,
+        "aspect": 2.0809,
         "tolerance": 0.02,
         "minWidth": 1440,
         "crop": "cover"
@@ -5610,14 +5610,14 @@
         "boxes": {
           "desktop": {
             "width": 1440,
-            "height": 764
+            "height": 767
           },
           "phone": {
             "width": 390,
             "height": 484
           }
         },
-        "aspect": 1.8848,
+        "aspect": 1.8774,
         "tolerance": 0.02,
         "minWidth": 1440,
         "crop": "cover"
@@ -5735,7 +5735,7 @@
         "measured": true,
         "boxes": {
           "desktop": {
-            "width": 352,
+            "width": 362,
             "height": 86
           },
           "phone": {
@@ -5807,14 +5807,14 @@
         "boxes": {
           "desktop": {
             "width": 1440,
-            "height": 764
+            "height": 767
           },
           "phone": {
             "width": 390,
             "height": 484
           }
         },
-        "aspect": 1.8848,
+        "aspect": 1.8774,
         "tolerance": 0.02,
         "minWidth": 1440,
         "crop": "cover"
@@ -6004,14 +6004,14 @@
         "boxes": {
           "desktop": {
             "width": 1440,
-            "height": 694
+            "height": 617
           },
           "phone": {
             "width": 390,
             "height": 408
           }
         },
-        "aspect": 2.0749,
+        "aspect": 2.3339,
         "tolerance": 0.02,
         "minWidth": 1440,
         "crop": "cover"
@@ -6164,12 +6164,12 @@
         "measured": true,
         "boxes": {
           "desktop": {
-            "width": 359,
+            "width": 347,
             "height": 89
           },
           "phone": {
-            "width": 238,
-            "height": 89
+            "width": 12,
+            "height": 12
           }
         },
         "lines": {
@@ -6177,10 +6177,10 @@
           "phone": 1
         },
         "maxChars": {
-          "desktop": 36,
-          "phone": 24
+          "desktop": 35,
+          "phone": 22
         },
-        "maxCharacters": 24,
+        "maxCharacters": 22,
         "casing": "none",
         "overflow": "rewrite"
       }
@@ -6299,14 +6299,14 @@
         "boxes": {
           "desktop": {
             "width": 1440,
-            "height": 650
+            "height": 770
           },
           "phone": {
             "width": 390,
-            "height": 650
+            "height": 440
           }
         },
-        "aspect": 2.2154,
+        "aspect": 1.8701,
         "tolerance": 0.02,
         "minWidth": 2160,
         "crop": "cover"
@@ -6332,12 +6332,12 @@
         "measured": true,
         "boxes": {
           "desktop": {
-            "width": 359,
+            "width": 385,
             "height": 89
           },
           "phone": {
-            "width": 276,
-            "height": 89
+            "width": 12,
+            "height": 12
           }
         },
         "lines": {
@@ -6345,10 +6345,10 @@
           "phone": 1
         },
         "maxChars": {
-          "desktop": 35,
-          "phone": 26
+          "desktop": 37,
+          "phone": 25
         },
-        "maxCharacters": 26,
+        "maxCharacters": 25,
         "casing": "none",
         "overflow": "rewrite"
       }
@@ -6573,12 +6573,12 @@
         "measured": true,
         "boxes": {
           "desktop": {
-            "width": 359,
+            "width": 418,
             "height": 89
           },
           "phone": {
-            "width": 309,
-            "height": 89
+            "width": 12,
+            "height": 12
           }
         },
         "lines": {
@@ -6586,10 +6586,10 @@
           "phone": 1
         },
         "maxChars": {
-          "desktop": 36,
-          "phone": 30
+          "desktop": 41,
+          "phone": 29
         },
-        "maxCharacters": 30,
+        "maxCharacters": 29,
         "casing": "none",
         "overflow": "rewrite"
       }
@@ -6829,18 +6829,18 @@
           },
           "phone": {
             "width": 360,
-            "height": 108
+            "height": 70
           }
         },
         "lines": {
           "desktop": 3,
-          "phone": 3
+          "phone": 2
         },
         "maxChars": {
-          "desktop": 69,
-          "phone": 81
+          "desktop": 72,
+          "phone": 56
         },
-        "maxCharacters": 69,
+        "maxCharacters": 56,
         "casing": "none",
         "overflow": "rewrite"
       }
@@ -6871,15 +6871,15 @@
         },
         "boxes": {
           "desktop": {
-            "width": 383,
-            "height": 246
+            "width": 385,
+            "height": 248
           },
           "phone": {
-            "width": 358,
-            "height": 230
+            "width": 360,
+            "height": 231
           }
         },
-        "aspect": 1.5569,
+        "aspect": 1.5524,
         "tolerance": 0.02,
         "minWidth": 390,
         "crop": "cover"
@@ -6903,11 +6903,11 @@
         "measured": true,
         "boxes": {
           "desktop": {
-            "width": 323,
+            "width": 236,
             "height": 30
           },
           "phone": {
-            "width": 298,
+            "width": 236,
             "height": 30
           }
         },
@@ -6916,10 +6916,10 @@
           "phone": 1
         },
         "maxChars": {
-          "desktop": 30,
-          "phone": 27
+          "desktop": 35,
+          "phone": 33
         },
-        "maxCharacters": 27,
+        "maxCharacters": 33,
         "casing": "none",
         "overflow": "rewrite"
       }
@@ -6942,23 +6942,23 @@
         "measured": true,
         "boxes": {
           "desktop": {
-            "width": 323,
-            "height": 100
+            "width": 385,
+            "height": 75
           },
           "phone": {
-            "width": 298,
-            "height": 100
+            "width": 360,
+            "height": 75
           }
         },
         "lines": {
-          "desktop": 4,
-          "phone": 4
+          "desktop": 3,
+          "phone": 3
         },
         "maxChars": {
-          "desktop": 180,
-          "phone": 164
+          "desktop": 162,
+          "phone": 150
         },
-        "maxCharacters": 164,
+        "maxCharacters": 150,
         "casing": "none",
         "overflow": "rewrite"
       }
@@ -7115,15 +7115,15 @@
         },
         "boxes": {
           "desktop": {
-            "width": 383,
-            "height": 246
+            "width": 385,
+            "height": 248
           },
           "phone": {
-            "width": 358,
-            "height": 230
+            "width": 360,
+            "height": 231
           }
         },
-        "aspect": 1.5569,
+        "aspect": 1.5524,
         "tolerance": 0.02,
         "minWidth": 390,
         "crop": "cover"
@@ -7147,11 +7147,11 @@
         "measured": true,
         "boxes": {
           "desktop": {
-            "width": 323,
+            "width": 213,
             "height": 30
           },
           "phone": {
-            "width": 298,
+            "width": 213,
             "height": 30
           }
         },
@@ -7160,10 +7160,10 @@
           "phone": 1
         },
         "maxChars": {
-          "desktop": 30,
-          "phone": 27
+          "desktop": 36,
+          "phone": 33
         },
-        "maxCharacters": 27,
+        "maxCharacters": 33,
         "casing": "none",
         "overflow": "rewrite"
       }
@@ -7186,23 +7186,23 @@
         "measured": true,
         "boxes": {
           "desktop": {
-            "width": 323,
+            "width": 385,
             "height": 75
           },
           "phone": {
-            "width": 298,
-            "height": 100
+            "width": 360,
+            "height": 75
           }
         },
         "lines": {
           "desktop": 3,
-          "phone": 4
+          "phone": 3
         },
         "maxChars": {
-          "desktop": 132,
-          "phone": 160
+          "desktop": 156,
+          "phone": 147
         },
-        "maxCharacters": 132,
+        "maxCharacters": 147,
         "casing": "none",
         "overflow": "rewrite"
       }
@@ -7411,7 +7411,7 @@
           },
           "phone": {
             "width": 390,
-            "height": 1656
+            "height": 1618
           }
         },
         "aspect": 1.7349,
@@ -7459,7 +7459,7 @@
           },
           "phone": {
             "width": 360,
-            "height": 108
+            "height": 105
           }
         },
         "lines": {
@@ -7467,10 +7467,10 @@
           "phone": 3
         },
         "maxChars": {
-          "desktop": 64,
-          "phone": 84
+          "desktop": 66,
+          "phone": 90
         },
-        "maxCharacters": 64,
+        "maxCharacters": 66,
         "casing": "none",
         "overflow": "rewrite"
       }
@@ -7598,11 +7598,11 @@
         "measured": true,
         "boxes": {
           "desktop": {
-            "width": 225,
+            "width": 153,
             "height": 30
           },
           "phone": {
-            "width": 300,
+            "width": 153,
             "height": 30
           }
         },
@@ -7842,11 +7842,11 @@
         "measured": true,
         "boxes": {
           "desktop": {
-            "width": 225,
+            "width": 179,
             "height": 30
           },
           "phone": {
-            "width": 300,
+            "width": 179,
             "height": 30
           }
         },
@@ -8086,11 +8086,11 @@
         "measured": true,
         "boxes": {
           "desktop": {
-            "width": 225,
+            "width": 184,
             "height": 30
           },
           "phone": {
-            "width": 300,
+            "width": 184,
             "height": 30
           }
         },
@@ -8330,11 +8330,11 @@
         "measured": true,
         "boxes": {
           "desktop": {
-            "width": 225,
+            "width": 159,
             "height": 30
           },
           "phone": {
-            "width": 300,
+            "width": 159,
             "height": 30
           }
         },
@@ -8627,8 +8627,8 @@
             "height": 90
           },
           "phone": {
-            "width": 342,
-            "height": 72
+            "width": 360,
+            "height": 70
           }
         },
         "lines": {
@@ -8636,10 +8636,10 @@
           "phone": 2
         },
         "maxChars": {
-          "desktop": 52,
-          "phone": 54
+          "desktop": 54,
+          "phone": 60
         },
-        "maxCharacters": 52,
+        "maxCharacters": 54,
         "casing": "none",
         "overflow": "rewrite"
       }
@@ -8699,14 +8699,14 @@
         "boxes": {
           "desktop": {
             "width": 720,
-            "height": 967
+            "height": 971
           },
           "phone": {
             "width": 390,
-            "height": 293
+            "height": 390
           }
         },
-        "aspect": 0.7446,
+        "aspect": 0.7415,
         "tolerance": 0.02,
         "minWidth": 960,
         "crop": "cover"
@@ -8762,7 +8762,7 @@
             "height": 25
           },
           "phone": {
-            "width": 342,
+            "width": 360,
             "height": 25
           }
         },
@@ -8772,9 +8772,9 @@
         },
         "maxChars": {
           "desktop": 58,
-          "phone": 45
+          "phone": 48
         },
-        "maxCharacters": 45,
+        "maxCharacters": 48,
         "casing": "none",
         "overflow": "rewrite"
       }
@@ -8835,8 +8835,8 @@
             "height": 90
           },
           "phone": {
-            "width": 342,
-            "height": 72
+            "width": 360,
+            "height": 70
           }
         },
         "lines": {
@@ -8844,10 +8844,10 @@
           "phone": 2
         },
         "maxChars": {
-          "desktop": 50,
-          "phone": 50
+          "desktop": 52,
+          "phone": 56
         },
-        "maxCharacters": 50,
+        "maxCharacters": 52,
         "casing": "none",
         "overflow": "rewrite"
       }
@@ -8911,7 +8911,7 @@
           },
           "phone": {
             "width": 390,
-            "height": 293
+            "height": 390
           }
         },
         "aspect": 0.973,
@@ -8950,9 +8950,9 @@
         },
         "maxChars": {
           "desktop": 57,
-          "phone": 44
+          "phone": 47
         },
-        "maxCharacters": 44,
+        "maxCharacters": 47,
         "casing": "none",
         "overflow": "rewrite"
       }
@@ -8991,7 +8991,7 @@
             "height": 25
           },
           "phone": {
-            "width": 342,
+            "width": 360,
             "height": 25
           }
         },
@@ -9001,9 +9001,9 @@
         },
         "maxChars": {
           "desktop": 57,
-          "phone": 45
+          "phone": 47
         },
-        "maxCharacters": 45,
+        "maxCharacters": 47,
         "casing": "none",
         "overflow": "rewrite"
       }
@@ -9064,8 +9064,8 @@
             "height": 90
           },
           "phone": {
-            "width": 342,
-            "height": 72
+            "width": 360,
+            "height": 70
           }
         },
         "lines": {
@@ -9073,10 +9073,10 @@
           "phone": 2
         },
         "maxChars": {
-          "desktop": 50,
-          "phone": 50
+          "desktop": 52,
+          "phone": 56
         },
-        "maxCharacters": 50,
+        "maxCharacters": 52,
         "casing": "none",
         "overflow": "rewrite"
       }
@@ -9136,14 +9136,14 @@
         "boxes": {
           "desktop": {
             "width": 720,
-            "height": 1072
+            "height": 991
           },
           "phone": {
             "width": 390,
-            "height": 293
+            "height": 390
           }
         },
-        "aspect": 0.6716,
+        "aspect": 0.7265,
         "tolerance": 0.02,
         "minWidth": 960,
         "crop": "cover"
@@ -9199,7 +9199,7 @@
             "height": 25
           },
           "phone": {
-            "width": 342,
+            "width": 360,
             "height": 25
           }
         },
@@ -9209,9 +9209,9 @@
         },
         "maxChars": {
           "desktop": 58,
-          "phone": 46
+          "phone": 48
         },
-        "maxCharacters": 46,
+        "maxCharacters": 48,
         "casing": "none",
         "overflow": "rewrite"
       }
@@ -9272,8 +9272,8 @@
             "height": 135
           },
           "phone": {
-            "width": 342,
-            "height": 108
+            "width": 360,
+            "height": 105
           }
         },
         "lines": {
@@ -9281,10 +9281,10 @@
           "phone": 3
         },
         "maxChars": {
-          "desktop": 78,
-          "phone": 78
+          "desktop": 81,
+          "phone": 87
         },
-        "maxCharacters": 78,
+        "maxCharacters": 81,
         "casing": "none",
         "overflow": "rewrite"
       }
@@ -9344,14 +9344,14 @@
         "boxes": {
           "desktop": {
             "width": 720,
-            "height": 821
+            "height": 825
           },
           "phone": {
             "width": 390,
-            "height": 293
+            "height": 390
           }
         },
-        "aspect": 0.877,
+        "aspect": 0.8727,
         "tolerance": 0.02,
         "minWidth": 960,
         "crop": "cover"
@@ -9407,7 +9407,7 @@
             "height": 25
           },
           "phone": {
-            "width": 342,
+            "width": 360,
             "height": 25
           }
         },
@@ -9417,9 +9417,9 @@
         },
         "maxChars": {
           "desktop": 57,
-          "phone": 44
+          "phone": 47
         },
-        "maxCharacters": 44,
+        "maxCharacters": 47,
         "casing": "none",
         "overflow": "rewrite"
       }
@@ -9480,8 +9480,8 @@
             "height": 135
           },
           "phone": {
-            "width": 342,
-            "height": 108
+            "width": 360,
+            "height": 105
           }
         },
         "lines": {
@@ -9489,10 +9489,10 @@
           "phone": 3
         },
         "maxChars": {
-          "desktop": 78,
-          "phone": 78
+          "desktop": 81,
+          "phone": 87
         },
-        "maxCharacters": 78,
+        "maxCharacters": 81,
         "casing": "none",
         "overflow": "rewrite"
       }
@@ -9552,14 +9552,14 @@
         "boxes": {
           "desktop": {
             "width": 720,
-            "height": 821
+            "height": 825
           },
           "phone": {
             "width": 390,
-            "height": 293
+            "height": 390
           }
         },
-        "aspect": 0.877,
+        "aspect": 0.8727,
         "tolerance": 0.02,
         "minWidth": 960,
         "crop": "cover"
@@ -9615,7 +9615,7 @@
             "height": 25
           },
           "phone": {
-            "width": 342,
+            "width": 360,
             "height": 25
           }
         },
@@ -9625,9 +9625,9 @@
         },
         "maxChars": {
           "desktop": 57,
-          "phone": 45
+          "phone": 47
         },
-        "maxCharacters": 45,
+        "maxCharacters": 47,
         "casing": "none",
         "overflow": "rewrite"
       }
@@ -9759,18 +9759,18 @@
           },
           "phone": {
             "width": 360,
-            "height": 108
+            "height": 70
           }
         },
         "lines": {
           "desktop": 3,
-          "phone": 3
+          "phone": 2
         },
         "maxChars": {
-          "desktop": 69,
-          "phone": 81
+          "desktop": 72,
+          "phone": 56
         },
-        "maxCharacters": 69,
+        "maxCharacters": 56,
         "casing": "none",
         "overflow": "rewrite"
       }
@@ -9833,11 +9833,11 @@
         "measured": true,
         "boxes": {
           "desktop": {
-            "width": 385,
+            "width": 153,
             "height": 30
           },
           "phone": {
-            "width": 360,
+            "width": 153,
             "height": 30
           }
         },
@@ -10077,11 +10077,11 @@
         "measured": true,
         "boxes": {
           "desktop": {
-            "width": 385,
+            "width": 179,
             "height": 30
           },
           "phone": {
-            "width": 360,
+            "width": 179,
             "height": 30
           }
         },
@@ -10321,11 +10321,11 @@
         "measured": true,
         "boxes": {
           "desktop": {
-            "width": 385,
+            "width": 184,
             "height": 30
           },
           "phone": {
-            "width": 360,
+            "width": 184,
             "height": 30
           }
         },
@@ -10565,11 +10565,11 @@
         "measured": true,
         "boxes": {
           "desktop": {
-            "width": 385,
+            "width": 159,
             "height": 30
           },
           "phone": {
-            "width": 360,
+            "width": 159,
             "height": 30
           }
         },
@@ -10829,7 +10829,7 @@
           },
           "phone": {
             "width": 390,
-            "height": 1656
+            "height": 1618
           }
         },
         "aspect": 1.7349,
@@ -10871,23 +10871,23 @@
         "measured": true,
         "boxes": {
           "desktop": {
-            "width": 810,
+            "width": 780,
             "height": 135
           },
           "phone": {
             "width": 360,
-            "height": 315
+            "height": 180
           }
         },
         "lines": {
           "desktop": 3,
-          "phone": 7
+          "phone": 5
         },
         "maxChars": {
           "desktop": 147,
-          "phone": 147
+          "phone": 145
         },
-        "maxCharacters": 147,
+        "maxCharacters": 145,
         "casing": "none",
         "overflow": "rewrite"
       }
@@ -10932,11 +10932,11 @@
         "measured": true,
         "boxes": {
           "desktop": {
-            "width": 180,
+            "width": 164,
             "height": 30
           },
           "phone": {
-            "width": 310,
+            "width": 164,
             "height": 30
           }
         },
@@ -11152,12 +11152,12 @@
         "measured": true,
         "boxes": {
           "desktop": {
-            "width": 180,
-            "height": 25
+            "width": 132,
+            "height": 26
           },
           "phone": {
-            "width": 310,
-            "height": 25
+            "width": 132,
+            "height": 26
           }
         },
         "lines": {
@@ -11165,10 +11165,10 @@
           "phone": 1
         },
         "maxChars": {
-          "desktop": 30,
-          "phone": 51
+          "desktop": 24,
+          "phone": 41
         },
-        "maxCharacters": 30,
+        "maxCharacters": 24,
         "casing": "none",
         "overflow": "rewrite"
       }
@@ -11213,11 +11213,11 @@
         "measured": true,
         "boxes": {
           "desktop": {
-            "width": 180,
+            "width": 160,
             "height": 30
           },
           "phone": {
-            "width": 310,
+            "width": 160,
             "height": 30
           }
         },
@@ -11433,12 +11433,12 @@
         "measured": true,
         "boxes": {
           "desktop": {
-            "width": 180,
-            "height": 25
+            "width": 122,
+            "height": 26
           },
           "phone": {
-            "width": 310,
-            "height": 25
+            "width": 122,
+            "height": 26
           }
         },
         "lines": {
@@ -11446,10 +11446,10 @@
           "phone": 1
         },
         "maxChars": {
-          "desktop": 28,
-          "phone": 49
+          "desktop": 22,
+          "phone": 39
         },
-        "maxCharacters": 28,
+        "maxCharacters": 22,
         "casing": "none",
         "overflow": "rewrite"
       }
@@ -11498,7 +11498,7 @@
             "height": 60
           },
           "phone": {
-            "width": 310,
+            "width": 231,
             "height": 30
           }
         },
@@ -11714,12 +11714,12 @@
         "measured": true,
         "boxes": {
           "desktop": {
-            "width": 180,
-            "height": 25
+            "width": 101,
+            "height": 26
           },
           "phone": {
-            "width": 310,
-            "height": 25
+            "width": 101,
+            "height": 26
           }
         },
         "lines": {
@@ -11727,10 +11727,10 @@
           "phone": 1
         },
         "maxChars": {
-          "desktop": 27,
-          "phone": 46
+          "desktop": 22,
+          "phone": 38
         },
-        "maxCharacters": 27,
+        "maxCharacters": 22,
         "casing": "none",
         "overflow": "rewrite"
       }
@@ -11775,11 +11775,11 @@
         "measured": true,
         "boxes": {
           "desktop": {
-            "width": 180,
+            "width": 167,
             "height": 30
           },
           "phone": {
-            "width": 310,
+            "width": 167,
             "height": 30
           }
         },
@@ -11995,12 +11995,12 @@
         "measured": true,
         "boxes": {
           "desktop": {
-            "width": 180,
-            "height": 25
+            "width": 145,
+            "height": 26
           },
           "phone": {
-            "width": 310,
-            "height": 25
+            "width": 145,
+            "height": 26
           }
         },
         "lines": {
@@ -12008,10 +12008,10 @@
           "phone": 1
         },
         "maxChars": {
-          "desktop": 26,
-          "phone": 46
+          "desktop": 21,
+          "phone": 37
         },
-        "maxCharacters": 26,
+        "maxCharacters": 21,
         "casing": "none",
         "overflow": "rewrite"
       }
@@ -12032,7 +12032,7 @@
         "measured": true,
         "boxes": {
           "desktop": {
-            "width": 810,
+            "width": 780,
             "height": 25
           },
           "phone": {
@@ -12045,7 +12045,7 @@
           "phone": 1
         },
         "maxChars": {
-          "desktop": 109,
+          "desktop": 105,
           "phone": 48
         },
         "maxCharacters": 48,
@@ -12090,14 +12090,14 @@
         "boxes": {
           "desktop": {
             "width": 1440,
-            "height": 1799
+            "height": 1649
           },
           "phone": {
             "width": 390,
-            "height": 3617
+            "height": 3422
           }
         },
-        "aspect": 0.8004,
+        "aspect": 0.8733,
         "tolerance": 0.02,
         "minWidth": 2160,
         "crop": "cover",
@@ -12120,23 +12120,23 @@
         "measured": true,
         "boxes": {
           "desktop": {
-            "width": 440,
-            "height": 76
+            "width": 390,
+            "height": 135
           },
           "phone": {
             "width": 312,
-            "height": 114
+            "height": 105
           }
         },
         "lines": {
-          "desktop": 2,
+          "desktop": 3,
           "phone": 3
         },
         "maxChars": {
-          "desktop": 62,
-          "phone": 66
+          "desktop": 72,
+          "phone": 75
         },
-        "maxCharacters": 62,
+        "maxCharacters": 72,
         "casing": "none",
         "overflow": "rewrite"
       }
@@ -12183,7 +12183,7 @@
           "phone": 1
         },
         "maxChars": {
-          "desktop": 57,
+          "desktop": 51,
           "phone": 40
         },
         "maxCharacters": 40,
@@ -12226,14 +12226,14 @@
         "boxes": {
           "desktop": {
             "width": 1440,
-            "height": 756
+            "height": 915
           },
           "phone": {
             "width": 390,
-            "height": 656
+            "height": 647
           }
         },
-        "aspect": 1.9048,
+        "aspect": 1.5738,
         "tolerance": 0.02,
         "minWidth": 2160,
         "crop": "cover"
@@ -12272,7 +12272,7 @@
         "measured": true,
         "boxes": {
           "desktop": {
-            "width": 440,
+            "width": 390,
             "height": 25
           },
           "phone": {
@@ -12285,7 +12285,7 @@
           "phone": 1
         },
         "maxChars": {
-          "desktop": 62,
+          "desktop": 55,
           "phone": 44
         },
         "maxCharacters": 44,
@@ -12367,7 +12367,7 @@
             "height": 60
           },
           "phone": {
-            "width": 340,
+            "width": 358,
             "height": 60
           }
         },
@@ -12377,9 +12377,9 @@
         },
         "maxChars": {
           "desktop": 56,
-          "phone": 42
+          "phone": 45
         },
-        "maxCharacters": 42,
+        "maxCharacters": 45,
         "casing": "none",
         "overflow": "rewrite"
       }
@@ -12424,7 +12424,7 @@
             "height": 60
           },
           "phone": {
-            "width": 340,
+            "width": 358,
             "height": 60
           }
         },
@@ -12434,9 +12434,9 @@
         },
         "maxChars": {
           "desktop": 57,
-          "phone": 43
+          "phone": 46
         },
-        "maxCharacters": 43,
+        "maxCharacters": 46,
         "casing": "none",
         "overflow": "rewrite"
       }
@@ -12481,7 +12481,7 @@
             "height": 60
           },
           "phone": {
-            "width": 340,
+            "width": 358,
             "height": 60
           }
         },
@@ -12491,9 +12491,9 @@
         },
         "maxChars": {
           "desktop": 50,
-          "phone": 37
+          "phone": 40
         },
-        "maxCharacters": 37,
+        "maxCharacters": 40,
         "casing": "none",
         "overflow": "rewrite"
       }
@@ -12622,7 +12622,7 @@
           },
           "phone": {
             "width": 360,
-            "height": 108
+            "height": 105
           }
         },
         "lines": {
@@ -12630,10 +12630,10 @@
           "phone": 3
         },
         "maxChars": {
-          "desktop": 64,
-          "phone": 84
+          "desktop": 66,
+          "phone": 90
         },
-        "maxCharacters": 64,
+        "maxCharacters": 66,
         "casing": "none",
         "overflow": "rewrite"
       }
@@ -12651,7 +12651,12 @@
       "type": "image",
       "sample": "images/joomlart/testimonials/item-1.jpg",
       "label": "Items 1 \u2014 Img",
-      "role": "editorial.illustration",
+      "role": "quote.author_image",
+      "group": {
+        "id": "testimonials.home-cases.items.0",
+        "item": 0,
+        "kind": "quote"
+      },
       "fit": {
         "measured": true,
         "kind": "avatar",
@@ -12668,8 +12673,8 @@
             "height": 249
           },
           "phone": {
-            "width": 308,
-            "height": 198
+            "width": 358,
+            "height": 230
           }
         },
         "aspect": 1.5582,
@@ -12741,19 +12746,19 @@
             "height": 75
           },
           "phone": {
-            "width": 248,
-            "height": 100
+            "width": 298,
+            "height": 75
           }
         },
         "lines": {
           "desktop": 3,
-          "phone": 4
+          "phone": 3
         },
         "maxChars": {
           "desktop": 141,
-          "phone": 140
+          "phone": 126
         },
-        "maxCharacters": 140,
+        "maxCharacters": 126,
         "casing": "none",
         "overflow": "rewrite"
       }
@@ -12791,7 +12796,12 @@
       "type": "image",
       "sample": "",
       "label": "Items 1 \u2014 Avatar",
-      "role": "editorial.illustration",
+      "role": "quote.author_image",
+      "group": {
+        "id": "testimonials.home-cases.items.0",
+        "item": 0,
+        "kind": "quote"
+      },
       "fit": {
         "measured": false,
         "kind": "avatar",
@@ -12813,7 +12823,12 @@
       "type": "text",
       "sample": "",
       "label": "Items 1 \u2014 Name",
-      "role": "editorial.heading",
+      "role": "quote.author_name",
+      "group": {
+        "id": "testimonials.home-cases.items.0",
+        "item": 0,
+        "kind": "quote"
+      },
       "nonVisual": true,
       "nonVisualFrom": "stored by the collection's repeater but not printed by Cases.astro, which prints desc, img, label, link, title: no box draws it in this section",
       "fit": {
@@ -12833,7 +12848,12 @@
       "type": "text",
       "sample": "",
       "label": "Items 1 \u2014 Name position",
-      "role": "editorial.heading",
+      "role": "quote.author_context",
+      "group": {
+        "id": "testimonials.home-cases.items.0",
+        "item": 0,
+        "kind": "quote"
+      },
       "nonVisual": true,
       "nonVisualFrom": "stored by the collection's repeater but not printed by Cases.astro, which prints desc, img, label, link, title: no box draws it in this section",
       "fit": {
@@ -12893,7 +12913,12 @@
       "type": "image",
       "sample": "images/joomlart/testimonials/item-2.jpg",
       "label": "Items 2 \u2014 Img",
-      "role": "editorial.illustration",
+      "role": "quote.author_image",
+      "group": {
+        "id": "testimonials.home-cases.items.1",
+        "item": 1,
+        "kind": "quote"
+      },
       "fit": {
         "measured": true,
         "kind": "avatar",
@@ -12910,8 +12935,8 @@
             "height": 249
           },
           "phone": {
-            "width": 308,
-            "height": 198
+            "width": 358,
+            "height": 230
           }
         },
         "aspect": 1.5582,
@@ -12981,7 +13006,7 @@
             "height": 60
           },
           "phone": {
-            "width": 248,
+            "width": 298,
             "height": 60
           }
         },
@@ -12990,10 +13015,10 @@
           "phone": 2
         },
         "maxChars": {
-          "desktop": 74,
-          "phone": 56
+          "desktop": 68,
+          "phone": 62
         },
-        "maxCharacters": 56,
+        "maxCharacters": 62,
         "casing": "none",
         "overflow": "rewrite"
       }
@@ -13054,7 +13079,12 @@
       "type": "image",
       "sample": "",
       "label": "Items 2 \u2014 Avatar",
-      "role": "editorial.illustration",
+      "role": "quote.author_image",
+      "group": {
+        "id": "testimonials.home-cases.items.1",
+        "item": 1,
+        "kind": "quote"
+      },
       "fit": {
         "measured": false,
         "kind": "avatar",
@@ -13076,7 +13106,12 @@
       "type": "text",
       "sample": "",
       "label": "Items 2 \u2014 Name",
-      "role": "editorial.heading",
+      "role": "quote.author_name",
+      "group": {
+        "id": "testimonials.home-cases.items.1",
+        "item": 1,
+        "kind": "quote"
+      },
       "nonVisual": true,
       "nonVisualFrom": "stored by the collection's repeater but not printed by Cases.astro, which prints desc, img, label, link, title: no box draws it in this section",
       "fit": {
@@ -13096,7 +13131,12 @@
       "type": "text",
       "sample": "",
       "label": "Items 2 \u2014 Name position",
-      "role": "editorial.heading",
+      "role": "quote.author_context",
+      "group": {
+        "id": "testimonials.home-cases.items.1",
+        "item": 1,
+        "kind": "quote"
+      },
       "nonVisual": true,
       "nonVisualFrom": "stored by the collection's repeater but not printed by Cases.astro, which prints desc, img, label, link, title: no box draws it in this section",
       "fit": {
@@ -13156,7 +13196,12 @@
       "type": "image",
       "sample": "images/joomlart/testimonials/item-3.jpg",
       "label": "Items 3 \u2014 Img",
-      "role": "editorial.illustration",
+      "role": "quote.author_image",
+      "group": {
+        "id": "testimonials.home-cases.items.2",
+        "item": 2,
+        "kind": "quote"
+      },
       "fit": {
         "measured": true,
         "kind": "avatar",
@@ -13173,8 +13218,8 @@
             "height": 249
           },
           "phone": {
-            "width": 308,
-            "height": 198
+            "width": 358,
+            "height": 230
           }
         },
         "aspect": 1.5582,
@@ -13244,19 +13289,19 @@
             "height": 90
           },
           "phone": {
-            "width": 248,
-            "height": 120
+            "width": 298,
+            "height": 90
           }
         },
         "lines": {
           "desktop": 3,
-          "phone": 4
+          "phone": 3
         },
         "maxChars": {
-          "desktop": 111,
-          "phone": 112
+          "desktop": 102,
+          "phone": 93
         },
-        "maxCharacters": 111,
+        "maxCharacters": 93,
         "casing": "none",
         "overflow": "rewrite"
       }
@@ -13288,7 +13333,7 @@
             "height": 75
           },
           "phone": {
-            "width": 248,
+            "width": 298,
             "height": 100
           }
         },
@@ -13298,7 +13343,7 @@
         },
         "maxChars": {
           "desktop": 138,
-          "phone": 140
+          "phone": 168
         },
         "maxCharacters": 138,
         "casing": "none",
@@ -13338,7 +13383,12 @@
       "type": "image",
       "sample": "",
       "label": "Items 3 \u2014 Avatar",
-      "role": "editorial.illustration",
+      "role": "quote.author_image",
+      "group": {
+        "id": "testimonials.home-cases.items.2",
+        "item": 2,
+        "kind": "quote"
+      },
       "fit": {
         "measured": false,
         "kind": "avatar",
@@ -13360,7 +13410,12 @@
       "type": "text",
       "sample": "",
       "label": "Items 3 \u2014 Name",
-      "role": "editorial.heading",
+      "role": "quote.author_name",
+      "group": {
+        "id": "testimonials.home-cases.items.2",
+        "item": 2,
+        "kind": "quote"
+      },
       "nonVisual": true,
       "nonVisualFrom": "stored by the collection's repeater but not printed by Cases.astro, which prints desc, img, label, link, title: no box draws it in this section",
       "fit": {
@@ -13380,7 +13435,12 @@
       "type": "text",
       "sample": "",
       "label": "Items 3 \u2014 Name position",
-      "role": "editorial.heading",
+      "role": "quote.author_context",
+      "group": {
+        "id": "testimonials.home-cases.items.2",
+        "item": 2,
+        "kind": "quote"
+      },
       "nonVisual": true,
       "nonVisualFrom": "stored by the collection's repeater but not printed by Cases.astro, which prints desc, img, label, link, title: no box draws it in this section",
       "fit": {
@@ -13440,7 +13500,12 @@
       "type": "image",
       "sample": "images/joomlart/testimonials/item-1.jpg",
       "label": "Items 4 \u2014 Img",
-      "role": "editorial.illustration",
+      "role": "quote.author_image",
+      "group": {
+        "id": "testimonials.home-cases.items.3",
+        "item": 3,
+        "kind": "quote"
+      },
       "fit": {
         "measured": true,
         "kind": "avatar",
@@ -13457,8 +13522,8 @@
             "height": 249
           },
           "phone": {
-            "width": 308,
-            "height": 198
+            "width": 358,
+            "height": 230
           }
         },
         "aspect": 1.5582,
@@ -13565,7 +13630,12 @@
       "type": "image",
       "sample": "",
       "label": "Items 4 \u2014 Avatar",
-      "role": "editorial.illustration",
+      "role": "quote.author_image",
+      "group": {
+        "id": "testimonials.home-cases.items.3",
+        "item": 3,
+        "kind": "quote"
+      },
       "fit": {
         "measured": false,
         "kind": "avatar",
@@ -13587,7 +13657,12 @@
       "type": "text",
       "sample": "",
       "label": "Items 4 \u2014 Name",
-      "role": "editorial.heading",
+      "role": "quote.author_name",
+      "group": {
+        "id": "testimonials.home-cases.items.3",
+        "item": 3,
+        "kind": "quote"
+      },
       "nonVisual": true,
       "nonVisualFrom": "stored by the collection's repeater but not printed by Cases.astro, which prints desc, img, label, link, title: no box draws it in this section",
       "fit": {
@@ -13607,7 +13682,12 @@
       "type": "text",
       "sample": "",
       "label": "Items 4 \u2014 Name position",
-      "role": "editorial.heading",
+      "role": "quote.author_context",
+      "group": {
+        "id": "testimonials.home-cases.items.3",
+        "item": 3,
+        "kind": "quote"
+      },
       "nonVisual": true,
       "nonVisualFrom": "stored by the collection's repeater but not printed by Cases.astro, which prints desc, img, label, link, title: no box draws it in this section",
       "fit": {
@@ -13756,7 +13836,12 @@
       "type": "image",
       "sample": "",
       "label": "Items 1 \u2014 Img",
-      "role": "editorial.illustration",
+      "role": "quote.author_image",
+      "group": {
+        "id": "testimonials.footer-quote.items.0",
+        "item": 0,
+        "kind": "quote"
+      },
       "fit": {
         "measured": false,
         "kind": "photo",
@@ -13861,7 +13946,12 @@
       "type": "image",
       "sample": "images/joomlart/testimonials/item-4.jpg",
       "label": "Items 1 \u2014 Avatar",
-      "role": "editorial.illustration",
+      "role": "quote.author_image",
+      "group": {
+        "id": "testimonials.footer-quote.items.0",
+        "item": 0,
+        "kind": "quote"
+      },
       "fit": {
         "measured": true,
         "kind": "avatar",
@@ -13878,8 +13968,8 @@
             "height": 180
           },
           "phone": {
-            "width": 96,
-            "height": 96
+            "width": 60,
+            "height": 60
           }
         },
         "aspect": 1,
@@ -13901,7 +13991,12 @@
       "type": "text",
       "sample": "Felicity Monteiro",
       "label": "Items 1 \u2014 Name",
-      "role": "editorial.heading",
+      "role": "quote.author_name",
+      "group": {
+        "id": "testimonials.footer-quote.items.0",
+        "item": 0,
+        "kind": "quote"
+      },
       "fit": {
         "measured": false
       }
@@ -13919,7 +14014,12 @@
       "type": "text",
       "sample": "CEO at Partner Inc.",
       "label": "Items 1 \u2014 Name position",
-      "role": "editorial.heading",
+      "role": "quote.author_context",
+      "group": {
+        "id": "testimonials.footer-quote.items.0",
+        "item": 0,
+        "kind": "quote"
+      },
       "fit": {
         "measured": false
       }
@@ -13977,7 +14077,12 @@
       "type": "image",
       "sample": "",
       "label": "Items 2 \u2014 Img",
-      "role": "editorial.illustration",
+      "role": "quote.author_image",
+      "group": {
+        "id": "testimonials.footer-quote.items.1",
+        "item": 1,
+        "kind": "quote"
+      },
       "fit": {
         "measured": false,
         "kind": "photo",
@@ -14082,7 +14187,12 @@
       "type": "image",
       "sample": "images/joomlart/testimonials/item-4.jpg",
       "label": "Items 2 \u2014 Avatar",
-      "role": "editorial.illustration",
+      "role": "quote.author_image",
+      "group": {
+        "id": "testimonials.footer-quote.items.1",
+        "item": 1,
+        "kind": "quote"
+      },
       "fit": {
         "measured": true,
         "kind": "avatar",
@@ -14099,8 +14209,8 @@
             "height": 180
           },
           "phone": {
-            "width": 96,
-            "height": 96
+            "width": 60,
+            "height": 60
           }
         },
         "aspect": 1,
@@ -14122,7 +14232,12 @@
       "type": "text",
       "sample": "Felicity Monteiro",
       "label": "Items 2 \u2014 Name",
-      "role": "editorial.heading",
+      "role": "quote.author_name",
+      "group": {
+        "id": "testimonials.footer-quote.items.1",
+        "item": 1,
+        "kind": "quote"
+      },
       "fit": {
         "measured": false
       }
@@ -14140,7 +14255,12 @@
       "type": "text",
       "sample": "CEO at Partner Inc.",
       "label": "Items 2 \u2014 Name position",
-      "role": "editorial.heading",
+      "role": "quote.author_context",
+      "group": {
+        "id": "testimonials.footer-quote.items.1",
+        "item": 1,
+        "kind": "quote"
+      },
       "fit": {
         "measured": false
       }
@@ -14291,18 +14411,18 @@
           },
           "phone": {
             "width": 360,
-            "height": 144
+            "height": 105
           }
         },
         "lines": {
           "desktop": 3,
-          "phone": 4
+          "phone": 3
         },
         "maxChars": {
-          "desktop": 90,
-          "phone": 108
+          "desktop": 93,
+          "phone": 84
         },
-        "maxCharacters": 90,
+        "maxCharacters": 84,
         "casing": "none",
         "overflow": "rewrite"
       }
@@ -14371,7 +14491,12 @@
       "type": "image",
       "sample": "images/joomlart/testimonials/item-12.jpg",
       "label": "Items 1 \u2014 Img",
-      "role": "editorial.illustration",
+      "role": "quote.author_image",
+      "group": {
+        "id": "testimonials.services-cases.items.0",
+        "item": 0,
+        "kind": "quote"
+      },
       "fit": {
         "measured": true,
         "kind": "avatar",
@@ -14388,8 +14513,8 @@
             "height": 249
           },
           "phone": {
-            "width": 308,
-            "height": 198
+            "width": 358,
+            "height": 230
           }
         },
         "aspect": 1.5582,
@@ -14440,7 +14565,7 @@
             "height": 90
           },
           "phone": {
-            "width": 248,
+            "width": 298,
             "height": 120
           }
         },
@@ -14449,10 +14574,10 @@
           "phone": 4
         },
         "maxChars": {
-          "desktop": 114,
-          "phone": 112
+          "desktop": 105,
+          "phone": 128
         },
-        "maxCharacters": 112,
+        "maxCharacters": 105,
         "casing": "none",
         "overflow": "rewrite"
       }
@@ -14515,7 +14640,12 @@
       "type": "image",
       "sample": "",
       "label": "Items 1 \u2014 Avatar",
-      "role": "editorial.illustration",
+      "role": "quote.author_image",
+      "group": {
+        "id": "testimonials.services-cases.items.0",
+        "item": 0,
+        "kind": "quote"
+      },
       "fit": {
         "measured": false,
         "kind": "avatar",
@@ -14537,7 +14667,12 @@
       "type": "text",
       "sample": "",
       "label": "Items 1 \u2014 Name",
-      "role": "editorial.heading",
+      "role": "quote.author_name",
+      "group": {
+        "id": "testimonials.services-cases.items.0",
+        "item": 0,
+        "kind": "quote"
+      },
       "nonVisual": true,
       "nonVisualFrom": "stored by the collection's repeater but not printed by Cases.astro, which prints desc, img, label, link, title: no box draws it in this section",
       "fit": {
@@ -14557,7 +14692,12 @@
       "type": "text",
       "sample": "",
       "label": "Items 1 \u2014 Name position",
-      "role": "editorial.heading",
+      "role": "quote.author_context",
+      "group": {
+        "id": "testimonials.services-cases.items.0",
+        "item": 0,
+        "kind": "quote"
+      },
       "nonVisual": true,
       "nonVisualFrom": "stored by the collection's repeater but not printed by Cases.astro, which prints desc, img, label, link, title: no box draws it in this section",
       "fit": {
@@ -14617,7 +14757,12 @@
       "type": "image",
       "sample": "images/joomlart/testimonials/item-13.jpg",
       "label": "Items 2 \u2014 Img",
-      "role": "editorial.illustration",
+      "role": "quote.author_image",
+      "group": {
+        "id": "testimonials.services-cases.items.1",
+        "item": 1,
+        "kind": "quote"
+      },
       "fit": {
         "measured": true,
         "kind": "avatar",
@@ -14634,8 +14779,8 @@
             "height": 249
           },
           "phone": {
-            "width": 308,
-            "height": 198
+            "width": 358,
+            "height": 230
           }
         },
         "aspect": 1.5582,
@@ -14686,19 +14831,19 @@
             "height": 90
           },
           "phone": {
-            "width": 248,
-            "height": 120
+            "width": 298,
+            "height": 90
           }
         },
         "lines": {
           "desktop": 3,
-          "phone": 4
+          "phone": 3
         },
         "maxChars": {
-          "desktop": 108,
-          "phone": 108
+          "desktop": 102,
+          "phone": 93
         },
-        "maxCharacters": 108,
+        "maxCharacters": 93,
         "casing": "none",
         "overflow": "rewrite"
       }
@@ -14761,7 +14906,12 @@
       "type": "image",
       "sample": "",
       "label": "Items 2 \u2014 Avatar",
-      "role": "editorial.illustration",
+      "role": "quote.author_image",
+      "group": {
+        "id": "testimonials.services-cases.items.1",
+        "item": 1,
+        "kind": "quote"
+      },
       "fit": {
         "measured": false,
         "kind": "avatar",
@@ -14783,7 +14933,12 @@
       "type": "text",
       "sample": "",
       "label": "Items 2 \u2014 Name",
-      "role": "editorial.heading",
+      "role": "quote.author_name",
+      "group": {
+        "id": "testimonials.services-cases.items.1",
+        "item": 1,
+        "kind": "quote"
+      },
       "nonVisual": true,
       "nonVisualFrom": "stored by the collection's repeater but not printed by Cases.astro, which prints desc, img, label, link, title: no box draws it in this section",
       "fit": {
@@ -14803,7 +14958,12 @@
       "type": "text",
       "sample": "",
       "label": "Items 2 \u2014 Name position",
-      "role": "editorial.heading",
+      "role": "quote.author_context",
+      "group": {
+        "id": "testimonials.services-cases.items.1",
+        "item": 1,
+        "kind": "quote"
+      },
       "nonVisual": true,
       "nonVisualFrom": "stored by the collection's repeater but not printed by Cases.astro, which prints desc, img, label, link, title: no box draws it in this section",
       "fit": {
@@ -14863,7 +15023,12 @@
       "type": "image",
       "sample": "images/joomlart/testimonials/item-10.jpg",
       "label": "Items 3 \u2014 Img",
-      "role": "editorial.illustration",
+      "role": "quote.author_image",
+      "group": {
+        "id": "testimonials.services-cases.items.2",
+        "item": 2,
+        "kind": "quote"
+      },
       "fit": {
         "measured": true,
         "kind": "avatar",
@@ -14880,8 +15045,8 @@
             "height": 249
           },
           "phone": {
-            "width": 308,
-            "height": 198
+            "width": 358,
+            "height": 230
           }
         },
         "aspect": 1.5582,
@@ -14932,19 +15097,19 @@
             "height": 90
           },
           "phone": {
-            "width": 248,
-            "height": 120
+            "width": 298,
+            "height": 90
           }
         },
         "lines": {
           "desktop": 3,
-          "phone": 4
+          "phone": 3
         },
         "maxChars": {
-          "desktop": 117,
-          "phone": 120
+          "desktop": 111,
+          "phone": 99
         },
-        "maxCharacters": 117,
+        "maxCharacters": 99,
         "casing": "none",
         "overflow": "rewrite"
       }
@@ -15007,7 +15172,12 @@
       "type": "image",
       "sample": "",
       "label": "Items 3 \u2014 Avatar",
-      "role": "editorial.illustration",
+      "role": "quote.author_image",
+      "group": {
+        "id": "testimonials.services-cases.items.2",
+        "item": 2,
+        "kind": "quote"
+      },
       "fit": {
         "measured": false,
         "kind": "avatar",
@@ -15029,7 +15199,12 @@
       "type": "text",
       "sample": "",
       "label": "Items 3 \u2014 Name",
-      "role": "editorial.heading",
+      "role": "quote.author_name",
+      "group": {
+        "id": "testimonials.services-cases.items.2",
+        "item": 2,
+        "kind": "quote"
+      },
       "nonVisual": true,
       "nonVisualFrom": "stored by the collection's repeater but not printed by Cases.astro, which prints desc, img, label, link, title: no box draws it in this section",
       "fit": {
@@ -15049,7 +15224,12 @@
       "type": "text",
       "sample": "",
       "label": "Items 3 \u2014 Name position",
-      "role": "editorial.heading",
+      "role": "quote.author_context",
+      "group": {
+        "id": "testimonials.services-cases.items.2",
+        "item": 2,
+        "kind": "quote"
+      },
       "nonVisual": true,
       "nonVisualFrom": "stored by the collection's repeater but not printed by Cases.astro, which prints desc, img, label, link, title: no box draws it in this section",
       "fit": {
@@ -15190,7 +15370,7 @@
           },
           "phone": {
             "width": 360,
-            "height": 36
+            "height": 35
           }
         },
         "lines": {
@@ -15198,10 +15378,10 @@
           "phone": 1
         },
         "maxChars": {
-          "desktop": 29,
-          "phone": 26
+          "desktop": 31,
+          "phone": 27
         },
-        "maxCharacters": 26,
+        "maxCharacters": 27,
         "casing": "none",
         "overflow": "rewrite"
       }
@@ -15219,7 +15399,12 @@
       "type": "image",
       "sample": "images/joomlart/testimonials/item-5.jpg",
       "label": "Items 1 \u2014 Img",
-      "role": "editorial.illustration",
+      "role": "quote.author_image",
+      "group": {
+        "id": "testimonials.services-praise.items.0",
+        "item": 0,
+        "kind": "quote"
+      },
       "fit": {
         "measured": true,
         "kind": "avatar",
@@ -15344,7 +15529,12 @@
       "type": "image",
       "sample": "",
       "label": "Items 1 \u2014 Avatar",
-      "role": "editorial.illustration",
+      "role": "quote.author_image",
+      "group": {
+        "id": "testimonials.services-praise.items.0",
+        "item": 0,
+        "kind": "quote"
+      },
       "fit": {
         "measured": false,
         "kind": "avatar",
@@ -15366,7 +15556,12 @@
       "type": "text",
       "sample": "Emma Button",
       "label": "Items 1 \u2014 Name",
-      "role": "editorial.heading",
+      "role": "quote.author_name",
+      "group": {
+        "id": "testimonials.services-praise.items.0",
+        "item": 0,
+        "kind": "quote"
+      },
       "fit": {
         "measured": true,
         "boxes": {
@@ -15405,7 +15600,12 @@
       "type": "text",
       "sample": "",
       "label": "Items 1 \u2014 Name position",
-      "role": "editorial.heading",
+      "role": "quote.author_context",
+      "group": {
+        "id": "testimonials.services-praise.items.0",
+        "item": 0,
+        "kind": "quote"
+      },
       "nonVisual": true,
       "nonVisualFrom": "stored by the collection's repeater but not printed by Praise.astro, which prints img, member_description, member_position, name: no box draws it in this section",
       "fit": {
@@ -15482,7 +15682,12 @@
       "type": "image",
       "sample": "images/joomlart/testimonials/item-6.jpg",
       "label": "Items 2 \u2014 Img",
-      "role": "editorial.illustration",
+      "role": "quote.author_image",
+      "group": {
+        "id": "testimonials.services-praise.items.1",
+        "item": 1,
+        "kind": "quote"
+      },
       "fit": {
         "measured": true,
         "kind": "avatar",
@@ -15607,7 +15812,12 @@
       "type": "image",
       "sample": "",
       "label": "Items 2 \u2014 Avatar",
-      "role": "editorial.illustration",
+      "role": "quote.author_image",
+      "group": {
+        "id": "testimonials.services-praise.items.1",
+        "item": 1,
+        "kind": "quote"
+      },
       "fit": {
         "measured": false,
         "kind": "avatar",
@@ -15629,7 +15839,12 @@
       "type": "text",
       "sample": "Shadrack Browne",
       "label": "Items 2 \u2014 Name",
-      "role": "editorial.heading",
+      "role": "quote.author_name",
+      "group": {
+        "id": "testimonials.services-praise.items.1",
+        "item": 1,
+        "kind": "quote"
+      },
       "fit": {
         "measured": true,
         "boxes": {
@@ -15668,7 +15883,12 @@
       "type": "text",
       "sample": "",
       "label": "Items 2 \u2014 Name position",
-      "role": "editorial.heading",
+      "role": "quote.author_context",
+      "group": {
+        "id": "testimonials.services-praise.items.1",
+        "item": 1,
+        "kind": "quote"
+      },
       "nonVisual": true,
       "nonVisualFrom": "stored by the collection's repeater but not printed by Praise.astro, which prints img, member_description, member_position, name: no box draws it in this section",
       "fit": {
@@ -15724,7 +15944,12 @@
       "type": "image",
       "sample": "images/joomlart/testimonials/item-7.jpg",
       "label": "Items 3 \u2014 Img",
-      "role": "editorial.illustration",
+      "role": "quote.author_image",
+      "group": {
+        "id": "testimonials.services-praise.items.2",
+        "item": 2,
+        "kind": "quote"
+      },
       "fit": {
         "measured": true,
         "kind": "avatar",
@@ -15849,7 +16074,12 @@
       "type": "image",
       "sample": "",
       "label": "Items 3 \u2014 Avatar",
-      "role": "editorial.illustration",
+      "role": "quote.author_image",
+      "group": {
+        "id": "testimonials.services-praise.items.2",
+        "item": 2,
+        "kind": "quote"
+      },
       "fit": {
         "measured": false,
         "kind": "avatar",
@@ -15871,7 +16101,12 @@
       "type": "text",
       "sample": "Ian Denton",
       "label": "Items 3 \u2014 Name",
-      "role": "editorial.heading",
+      "role": "quote.author_name",
+      "group": {
+        "id": "testimonials.services-praise.items.2",
+        "item": 2,
+        "kind": "quote"
+      },
       "fit": {
         "measured": true,
         "boxes": {
@@ -15910,7 +16145,12 @@
       "type": "text",
       "sample": "",
       "label": "Items 3 \u2014 Name position",
-      "role": "editorial.heading",
+      "role": "quote.author_context",
+      "group": {
+        "id": "testimonials.services-praise.items.2",
+        "item": 2,
+        "kind": "quote"
+      },
       "nonVisual": true,
       "nonVisualFrom": "stored by the collection's repeater but not printed by Praise.astro, which prints img, member_description, member_position, name: no box draws it in this section",
       "fit": {
@@ -15987,7 +16227,12 @@
       "type": "image",
       "sample": "images/joomlart/testimonials/item-8.jpg",
       "label": "Items 4 \u2014 Img",
-      "role": "editorial.illustration",
+      "role": "quote.author_image",
+      "group": {
+        "id": "testimonials.services-praise.items.3",
+        "item": 3,
+        "kind": "quote"
+      },
       "fit": {
         "measured": true,
         "kind": "avatar",
@@ -16112,7 +16357,12 @@
       "type": "image",
       "sample": "",
       "label": "Items 4 \u2014 Avatar",
-      "role": "editorial.illustration",
+      "role": "quote.author_image",
+      "group": {
+        "id": "testimonials.services-praise.items.3",
+        "item": 3,
+        "kind": "quote"
+      },
       "fit": {
         "measured": false,
         "kind": "avatar",
@@ -16134,7 +16384,12 @@
       "type": "text",
       "sample": "Tony Stark",
       "label": "Items 4 \u2014 Name",
-      "role": "editorial.heading",
+      "role": "quote.author_name",
+      "group": {
+        "id": "testimonials.services-praise.items.3",
+        "item": 3,
+        "kind": "quote"
+      },
       "maxCharacters": 47,
       "maxCharactersFrom": "declared by the theme: the person's name under a praise card's picture (Praise.astro, `strong` in a centred column); filled with running text until it gains a row beyond today's one row (Playwright, Chromium, 1440 / 768 / 390 px, the live site of this package (perf/slot-measure.mjs)): 57 characters at 1440 and 768 px, 47 at 390 px",
       "fit": {
@@ -16175,7 +16430,12 @@
       "type": "text",
       "sample": "",
       "label": "Items 4 \u2014 Name position",
-      "role": "editorial.heading",
+      "role": "quote.author_context",
+      "group": {
+        "id": "testimonials.services-praise.items.3",
+        "item": 3,
+        "kind": "quote"
+      },
       "nonVisual": true,
       "nonVisualFrom": "stored by the collection's repeater but not printed by Praise.astro, which prints img, member_description, member_position, name: no box draws it in this section",
       "fit": {
@@ -16235,7 +16495,12 @@
       "type": "image",
       "sample": "images/joomlart/testimonials/item-9.jpg",
       "label": "Items 5 \u2014 Img",
-      "role": "editorial.illustration",
+      "role": "quote.author_image",
+      "group": {
+        "id": "testimonials.services-praise.items.4",
+        "item": 4,
+        "kind": "quote"
+      },
       "fit": {
         "measured": true,
         "kind": "avatar",
@@ -16360,7 +16625,12 @@
       "type": "image",
       "sample": "",
       "label": "Items 5 \u2014 Avatar",
-      "role": "editorial.illustration",
+      "role": "quote.author_image",
+      "group": {
+        "id": "testimonials.services-praise.items.4",
+        "item": 4,
+        "kind": "quote"
+      },
       "fit": {
         "measured": false,
         "kind": "avatar",
@@ -16382,7 +16652,12 @@
       "type": "text",
       "sample": "Paris Lohan",
       "label": "Items 5 \u2014 Name",
-      "role": "editorial.heading",
+      "role": "quote.author_name",
+      "group": {
+        "id": "testimonials.services-praise.items.4",
+        "item": 4,
+        "kind": "quote"
+      },
       "maxCharacters": 47,
       "maxCharactersFrom": "declared by the theme: the person's name under a praise card's picture (Praise.astro, `strong` in a centred column); filled with running text until it gains a row beyond today's one row (Playwright, Chromium, 1440 / 768 / 390 px, the live site of this package (perf/slot-measure.mjs)): 57 characters at 1440 and 768 px, 47 at 390 px",
       "fit": {
@@ -16423,7 +16698,12 @@
       "type": "text",
       "sample": "",
       "label": "Items 5 \u2014 Name position",
-      "role": "editorial.heading",
+      "role": "quote.author_context",
+      "group": {
+        "id": "testimonials.services-praise.items.4",
+        "item": 4,
+        "kind": "quote"
+      },
       "nonVisual": true,
       "nonVisualFrom": "stored by the collection's repeater but not printed by Praise.astro, which prints img, member_description, member_position, name: no box draws it in this section",
       "fit": {
@@ -16597,12 +16877,12 @@
         "measured": true,
         "boxes": {
           "desktop": {
-            "width": 780,
-            "height": 53
+            "width": 818,
+            "height": 83
           },
           "phone": {
             "width": 360,
-            "height": 78
+            "height": 108
           }
         },
         "lines": {
@@ -16610,7 +16890,7 @@
           "phone": 2
         },
         "maxChars": {
-          "desktop": 100,
+          "desktop": 105,
           "phone": 84
         },
         "maxCharacters": 84,
@@ -16653,7 +16933,7 @@
           },
           "phone": {
             "width": 360,
-            "height": 36
+            "height": 35
           }
         },
         "lines": {
@@ -16661,10 +16941,10 @@
           "phone": 1
         },
         "maxChars": {
-          "desktop": 30,
-          "phone": 27
+          "desktop": 32,
+          "phone": 28
         },
-        "maxCharacters": 27,
+        "maxCharacters": 28,
         "casing": "none",
         "overflow": "rewrite"
       }
@@ -16682,7 +16962,12 @@
       "type": "image",
       "sample": "images/joomlart/teams/item-1.jpg",
       "label": "Items 1 \u2014 Avatar",
-      "role": "editorial.illustration",
+      "role": "person.image",
+      "group": {
+        "id": "teams.home-team.items.0",
+        "item": 0,
+        "kind": "person"
+      },
       "fit": {
         "measured": true,
         "kind": "avatar",
@@ -16722,7 +17007,12 @@
       "type": "text",
       "sample": "Bahrrett Thomas",
       "label": "Items 1 \u2014 Title",
-      "role": "editorial.heading",
+      "role": "person.name",
+      "group": {
+        "id": "teams.home-team.items.0",
+        "item": 0,
+        "kind": "person"
+      },
       "fit": {
         "measured": true,
         "boxes": {
@@ -16740,10 +17030,10 @@
           "phone": 1
         },
         "maxChars": {
-          "desktop": 26,
-          "phone": 34
+          "desktop": 25,
+          "phone": 32
         },
-        "maxCharacters": 26,
+        "maxCharacters": 25,
         "casing": "none",
         "overflow": "rewrite"
       }
@@ -16761,7 +17051,12 @@
       "type": "text",
       "sample": "Founder & CEO",
       "label": "Items 1 \u2014 Position",
-      "role": "editorial.paragraph",
+      "role": "person.role",
+      "group": {
+        "id": "teams.home-team.items.0",
+        "item": 0,
+        "kind": "person"
+      },
       "fit": {
         "measured": true,
         "boxes": {
@@ -16800,7 +17095,12 @@
       "type": "image",
       "sample": "images/joomlart/teams/item-2.jpg",
       "label": "Items 2 \u2014 Avatar",
-      "role": "editorial.illustration",
+      "role": "person.image",
+      "group": {
+        "id": "teams.home-team.items.1",
+        "item": 1,
+        "kind": "person"
+      },
       "fit": {
         "measured": true,
         "kind": "avatar",
@@ -16840,7 +17140,12 @@
       "type": "text",
       "sample": "Patrick M. O'Connell",
       "label": "Items 2 \u2014 Title",
-      "role": "editorial.heading",
+      "role": "person.name",
+      "group": {
+        "id": "teams.home-team.items.1",
+        "item": 1,
+        "kind": "person"
+      },
       "fit": {
         "measured": true,
         "boxes": {
@@ -16858,10 +17163,10 @@
           "phone": 1
         },
         "maxChars": {
-          "desktop": 30,
-          "phone": 38
+          "desktop": 28,
+          "phone": 36
         },
-        "maxCharacters": 30,
+        "maxCharacters": 28,
         "casing": "none",
         "overflow": "rewrite"
       }
@@ -16879,7 +17184,12 @@
       "type": "text",
       "sample": "Management",
       "label": "Items 2 \u2014 Position",
-      "role": "editorial.paragraph",
+      "role": "person.role",
+      "group": {
+        "id": "teams.home-team.items.1",
+        "item": 1,
+        "kind": "person"
+      },
       "fit": {
         "measured": false
       }
@@ -16897,7 +17207,12 @@
       "type": "image",
       "sample": "images/joomlart/teams/item-3.jpg",
       "label": "Items 3 \u2014 Avatar",
-      "role": "editorial.illustration",
+      "role": "person.image",
+      "group": {
+        "id": "teams.home-team.items.2",
+        "item": 2,
+        "kind": "person"
+      },
       "fit": {
         "measured": true,
         "kind": "avatar",
@@ -16937,7 +17252,12 @@
       "type": "text",
       "sample": "Siggi Campel",
       "label": "Items 3 \u2014 Title",
-      "role": "editorial.heading",
+      "role": "person.name",
+      "group": {
+        "id": "teams.home-team.items.2",
+        "item": 2,
+        "kind": "person"
+      },
       "fit": {
         "measured": true,
         "boxes": {
@@ -16955,10 +17275,10 @@
           "phone": 1
         },
         "maxChars": {
-          "desktop": 27,
-          "phone": 35
+          "desktop": 25,
+          "phone": 33
         },
-        "maxCharacters": 27,
+        "maxCharacters": 25,
         "casing": "none",
         "overflow": "rewrite"
       }
@@ -16976,7 +17296,12 @@
       "type": "text",
       "sample": "Management",
       "label": "Items 3 \u2014 Position",
-      "role": "editorial.paragraph",
+      "role": "person.role",
+      "group": {
+        "id": "teams.home-team.items.2",
+        "item": 2,
+        "kind": "person"
+      },
       "fit": {
         "measured": false
       }
@@ -16994,7 +17319,12 @@
       "type": "image",
       "sample": "images/joomlart/teams/item-4.jpg",
       "label": "Items 4 \u2014 Avatar",
-      "role": "editorial.illustration",
+      "role": "person.image",
+      "group": {
+        "id": "teams.home-team.items.3",
+        "item": 3,
+        "kind": "person"
+      },
       "fit": {
         "measured": true,
         "kind": "avatar",
@@ -17034,7 +17364,12 @@
       "type": "text",
       "sample": "Bruce Wayne",
       "label": "Items 4 \u2014 Title",
-      "role": "editorial.heading",
+      "role": "person.name",
+      "group": {
+        "id": "teams.home-team.items.3",
+        "item": 3,
+        "kind": "person"
+      },
       "fit": {
         "measured": true,
         "boxes": {
@@ -17052,10 +17387,10 @@
           "phone": 1
         },
         "maxChars": {
-          "desktop": 25,
-          "phone": 32
+          "desktop": 23,
+          "phone": 30
         },
-        "maxCharacters": 25,
+        "maxCharacters": 23,
         "casing": "none",
         "overflow": "rewrite"
       }
@@ -17073,7 +17408,12 @@
       "type": "text",
       "sample": "Business Executive",
       "label": "Items 4 \u2014 Position",
-      "role": "editorial.paragraph",
+      "role": "person.role",
+      "group": {
+        "id": "teams.home-team.items.3",
+        "item": 3,
+        "kind": "person"
+      },
       "fit": {
         "measured": true,
         "boxes": {
@@ -17115,12 +17455,12 @@
         "measured": true,
         "boxes": {
           "desktop": {
-            "width": 780,
-            "height": 53
+            "width": 818,
+            "height": 83
           },
           "phone": {
             "width": 360,
-            "height": 78
+            "height": 108
           }
         },
         "lines": {
@@ -17128,7 +17468,7 @@
           "phone": 2
         },
         "maxChars": {
-          "desktop": 47,
+          "desktop": 52,
           "phone": 31
         },
         "maxCharacters": 31,
@@ -17263,7 +17603,7 @@
           },
           "phone": {
             "width": 360,
-            "height": 36
+            "height": 35
           }
         },
         "lines": {
@@ -17271,10 +17611,10 @@
           "phone": 1
         },
         "maxChars": {
-          "desktop": 30,
-          "phone": 27
+          "desktop": 32,
+          "phone": 28
         },
-        "maxCharacters": 27,
+        "maxCharacters": 28,
         "casing": "none",
         "overflow": "rewrite"
       }
@@ -17292,7 +17632,12 @@
       "type": "image",
       "sample": "images/joomlart/teams/item-1.jpg",
       "label": "Items 1 \u2014 Avatar",
-      "role": "editorial.illustration",
+      "role": "person.image",
+      "group": {
+        "id": "teams.about-team.items.0",
+        "item": 0,
+        "kind": "person"
+      },
       "fit": {
         "measured": true,
         "kind": "avatar",
@@ -17332,7 +17677,12 @@
       "type": "text",
       "sample": "Bahrrett Thomas",
       "label": "Items 1 \u2014 Title",
-      "role": "editorial.heading",
+      "role": "person.name",
+      "group": {
+        "id": "teams.about-team.items.0",
+        "item": 0,
+        "kind": "person"
+      },
       "fit": {
         "measured": true,
         "boxes": {
@@ -17350,10 +17700,10 @@
           "phone": 1
         },
         "maxChars": {
-          "desktop": 26,
-          "phone": 34
+          "desktop": 25,
+          "phone": 32
         },
-        "maxCharacters": 26,
+        "maxCharacters": 25,
         "casing": "none",
         "overflow": "rewrite"
       }
@@ -17371,7 +17721,12 @@
       "type": "text",
       "sample": "Founder & CEO",
       "label": "Items 1 \u2014 Position",
-      "role": "editorial.paragraph",
+      "role": "person.role",
+      "group": {
+        "id": "teams.about-team.items.0",
+        "item": 0,
+        "kind": "person"
+      },
       "fit": {
         "measured": true,
         "boxes": {
@@ -17410,7 +17765,12 @@
       "type": "image",
       "sample": "images/joomlart/teams/item-2.jpg",
       "label": "Items 2 \u2014 Avatar",
-      "role": "editorial.illustration",
+      "role": "person.image",
+      "group": {
+        "id": "teams.about-team.items.1",
+        "item": 1,
+        "kind": "person"
+      },
       "fit": {
         "measured": true,
         "kind": "avatar",
@@ -17450,7 +17810,12 @@
       "type": "text",
       "sample": "Patrick M. O'Connell",
       "label": "Items 2 \u2014 Title",
-      "role": "editorial.heading",
+      "role": "person.name",
+      "group": {
+        "id": "teams.about-team.items.1",
+        "item": 1,
+        "kind": "person"
+      },
       "fit": {
         "measured": true,
         "boxes": {
@@ -17468,10 +17833,10 @@
           "phone": 1
         },
         "maxChars": {
-          "desktop": 30,
-          "phone": 38
+          "desktop": 28,
+          "phone": 36
         },
-        "maxCharacters": 30,
+        "maxCharacters": 28,
         "casing": "none",
         "overflow": "rewrite"
       }
@@ -17489,7 +17854,12 @@
       "type": "text",
       "sample": "Management",
       "label": "Items 2 \u2014 Position",
-      "role": "editorial.paragraph",
+      "role": "person.role",
+      "group": {
+        "id": "teams.about-team.items.1",
+        "item": 1,
+        "kind": "person"
+      },
       "fit": {
         "measured": false
       }
@@ -17507,7 +17877,12 @@
       "type": "image",
       "sample": "images/joomlart/teams/item-3.jpg",
       "label": "Items 3 \u2014 Avatar",
-      "role": "editorial.illustration",
+      "role": "person.image",
+      "group": {
+        "id": "teams.about-team.items.2",
+        "item": 2,
+        "kind": "person"
+      },
       "fit": {
         "measured": true,
         "kind": "avatar",
@@ -17547,7 +17922,12 @@
       "type": "text",
       "sample": "Siggi Campel",
       "label": "Items 3 \u2014 Title",
-      "role": "editorial.heading",
+      "role": "person.name",
+      "group": {
+        "id": "teams.about-team.items.2",
+        "item": 2,
+        "kind": "person"
+      },
       "fit": {
         "measured": true,
         "boxes": {
@@ -17565,10 +17945,10 @@
           "phone": 1
         },
         "maxChars": {
-          "desktop": 27,
-          "phone": 35
+          "desktop": 25,
+          "phone": 33
         },
-        "maxCharacters": 27,
+        "maxCharacters": 25,
         "casing": "none",
         "overflow": "rewrite"
       }
@@ -17586,7 +17966,12 @@
       "type": "text",
       "sample": "Management",
       "label": "Items 3 \u2014 Position",
-      "role": "editorial.paragraph",
+      "role": "person.role",
+      "group": {
+        "id": "teams.about-team.items.2",
+        "item": 2,
+        "kind": "person"
+      },
       "fit": {
         "measured": false
       }
@@ -17604,7 +17989,12 @@
       "type": "image",
       "sample": "images/joomlart/teams/item-4.jpg",
       "label": "Items 4 \u2014 Avatar",
-      "role": "editorial.illustration",
+      "role": "person.image",
+      "group": {
+        "id": "teams.about-team.items.3",
+        "item": 3,
+        "kind": "person"
+      },
       "fit": {
         "measured": true,
         "kind": "avatar",
@@ -17644,7 +18034,12 @@
       "type": "text",
       "sample": "Bruce Wayne",
       "label": "Items 4 \u2014 Title",
-      "role": "editorial.heading",
+      "role": "person.name",
+      "group": {
+        "id": "teams.about-team.items.3",
+        "item": 3,
+        "kind": "person"
+      },
       "fit": {
         "measured": true,
         "boxes": {
@@ -17662,10 +18057,10 @@
           "phone": 1
         },
         "maxChars": {
-          "desktop": 25,
-          "phone": 32
+          "desktop": 23,
+          "phone": 30
         },
-        "maxCharacters": 25,
+        "maxCharacters": 23,
         "casing": "none",
         "overflow": "rewrite"
       }
@@ -17683,7 +18078,12 @@
       "type": "text",
       "sample": "Business Executive",
       "label": "Items 4 \u2014 Position",
-      "role": "editorial.paragraph",
+      "role": "person.role",
+      "group": {
+        "id": "teams.about-team.items.3",
+        "item": 3,
+        "kind": "person"
+      },
       "fit": {
         "measured": false
       }
@@ -17701,7 +18101,12 @@
       "type": "image",
       "sample": "images/joomlart/teams/item-5.jpg",
       "label": "Items 5 \u2014 Avatar",
-      "role": "editorial.illustration",
+      "role": "person.image",
+      "group": {
+        "id": "teams.about-team.items.4",
+        "item": 4,
+        "kind": "person"
+      },
       "fit": {
         "measured": true,
         "kind": "avatar",
@@ -17741,7 +18146,12 @@
       "type": "text",
       "sample": "Mario Alvarez",
       "label": "Items 5 \u2014 Title",
-      "role": "editorial.heading",
+      "role": "person.name",
+      "group": {
+        "id": "teams.about-team.items.4",
+        "item": 4,
+        "kind": "person"
+      },
       "fit": {
         "measured": true,
         "boxes": {
@@ -17759,10 +18169,10 @@
           "phone": 1
         },
         "maxChars": {
-          "desktop": 29,
-          "phone": 37
+          "desktop": 27,
+          "phone": 35
         },
-        "maxCharacters": 29,
+        "maxCharacters": 27,
         "casing": "none",
         "overflow": "rewrite"
       }
@@ -17780,7 +18190,12 @@
       "type": "text",
       "sample": "Business Executive",
       "label": "Items 5 \u2014 Position",
-      "role": "editorial.paragraph",
+      "role": "person.role",
+      "group": {
+        "id": "teams.about-team.items.4",
+        "item": 4,
+        "kind": "person"
+      },
       "fit": {
         "measured": false
       }
@@ -17798,7 +18213,12 @@
       "type": "image",
       "sample": "images/joomlart/teams/item-6.jpg",
       "label": "Items 6 \u2014 Avatar",
-      "role": "editorial.illustration",
+      "role": "person.image",
+      "group": {
+        "id": "teams.about-team.items.5",
+        "item": 5,
+        "kind": "person"
+      },
       "fit": {
         "measured": true,
         "kind": "avatar",
@@ -17838,7 +18258,12 @@
       "type": "text",
       "sample": "Clara Vega ",
       "label": "Items 6 \u2014 Title",
-      "role": "editorial.heading",
+      "role": "person.name",
+      "group": {
+        "id": "teams.about-team.items.5",
+        "item": 5,
+        "kind": "person"
+      },
       "fit": {
         "measured": true,
         "boxes": {
@@ -17856,10 +18281,10 @@
           "phone": 1
         },
         "maxChars": {
-          "desktop": 28,
-          "phone": 36
+          "desktop": 26,
+          "phone": 34
         },
-        "maxCharacters": 28,
+        "maxCharacters": 26,
         "casing": "none",
         "overflow": "rewrite"
       }
@@ -17877,7 +18302,12 @@
       "type": "text",
       "sample": "Chief Operating Officer",
       "label": "Items 6 \u2014 Position",
-      "role": "editorial.paragraph",
+      "role": "person.role",
+      "group": {
+        "id": "teams.about-team.items.5",
+        "item": 5,
+        "kind": "person"
+      },
       "fit": {
         "measured": false
       }
@@ -17895,7 +18325,12 @@
       "type": "image",
       "sample": "images/joomlart/teams/item-7.jpg",
       "label": "Items 7 \u2014 Avatar",
-      "role": "editorial.illustration",
+      "role": "person.image",
+      "group": {
+        "id": "teams.about-team.items.6",
+        "item": 6,
+        "kind": "person"
+      },
       "fit": {
         "measured": true,
         "kind": "avatar",
@@ -17935,7 +18370,12 @@
       "type": "text",
       "sample": "Ellen Owens ",
       "label": "Items 7 \u2014 Title",
-      "role": "editorial.heading",
+      "role": "person.name",
+      "group": {
+        "id": "teams.about-team.items.6",
+        "item": 6,
+        "kind": "person"
+      },
       "fit": {
         "measured": true,
         "boxes": {
@@ -17953,10 +18393,10 @@
           "phone": 1
         },
         "maxChars": {
-          "desktop": 26,
-          "phone": 34
+          "desktop": 24,
+          "phone": 32
         },
-        "maxCharacters": 26,
+        "maxCharacters": 24,
         "casing": "none",
         "overflow": "rewrite"
       }
@@ -17974,7 +18414,12 @@
       "type": "text",
       "sample": "Sales Manager",
       "label": "Items 7 \u2014 Position",
-      "role": "editorial.paragraph",
+      "role": "person.role",
+      "group": {
+        "id": "teams.about-team.items.6",
+        "item": 6,
+        "kind": "person"
+      },
       "fit": {
         "measured": true,
         "boxes": {
@@ -18013,7 +18458,12 @@
       "type": "image",
       "sample": "images/joomlart/teams/item-8.jpg",
       "label": "Items 8 \u2014 Avatar",
-      "role": "editorial.illustration",
+      "role": "person.image",
+      "group": {
+        "id": "teams.about-team.items.7",
+        "item": 7,
+        "kind": "person"
+      },
       "fit": {
         "measured": true,
         "kind": "avatar",
@@ -18053,7 +18503,12 @@
       "type": "text",
       "sample": "Delores Brady",
       "label": "Items 8 \u2014 Title",
-      "role": "editorial.heading",
+      "role": "person.name",
+      "group": {
+        "id": "teams.about-team.items.7",
+        "item": 7,
+        "kind": "person"
+      },
       "fit": {
         "measured": true,
         "boxes": {
@@ -18071,10 +18526,10 @@
           "phone": 1
         },
         "maxChars": {
-          "desktop": 27,
-          "phone": 35
+          "desktop": 26,
+          "phone": 33
         },
-        "maxCharacters": 27,
+        "maxCharacters": 26,
         "casing": "none",
         "overflow": "rewrite"
       }
@@ -18092,7 +18547,12 @@
       "type": "text",
       "sample": "Chief Operating Officer",
       "label": "Items 8 \u2014 Position",
-      "role": "editorial.paragraph",
+      "role": "person.role",
+      "group": {
+        "id": "teams.about-team.items.7",
+        "item": 7,
+        "kind": "person"
+      },
       "fit": {
         "measured": false
       }
@@ -18261,17 +18721,17 @@
         },
         "boxes": {
           "desktop": {
-            "width": 160,
-            "height": 160
+            "width": 152,
+            "height": 152
           },
           "phone": {
-            "width": 160,
-            "height": 160
+            "width": 152,
+            "height": 125
           }
         },
         "aspect": 1,
         "tolerance": 0.02,
-        "minWidth": 160,
+        "minWidth": 152,
         "crop": "contain"
       }
     },
@@ -18321,17 +18781,17 @@
         },
         "boxes": {
           "desktop": {
-            "width": 160,
-            "height": 160
+            "width": 152,
+            "height": 152
           },
           "phone": {
-            "width": 160,
-            "height": 160
+            "width": 152,
+            "height": 125
           }
         },
         "aspect": 1,
         "tolerance": 0.02,
-        "minWidth": 160,
+        "minWidth": 152,
         "crop": "contain"
       }
     },
@@ -18381,17 +18841,17 @@
         },
         "boxes": {
           "desktop": {
-            "width": 160,
-            "height": 160
+            "width": 152,
+            "height": 152
           },
           "phone": {
-            "width": 160,
-            "height": 160
+            "width": 152,
+            "height": 125
           }
         },
         "aspect": 1,
         "tolerance": 0.02,
-        "minWidth": 160,
+        "minWidth": 152,
         "crop": "contain"
       }
     },
@@ -18441,17 +18901,17 @@
         },
         "boxes": {
           "desktop": {
-            "width": 160,
-            "height": 160
+            "width": 152,
+            "height": 152
           },
           "phone": {
-            "width": 160,
-            "height": 160
+            "width": 152,
+            "height": 125
           }
         },
         "aspect": 1,
         "tolerance": 0.02,
-        "minWidth": 160,
+        "minWidth": 152,
         "crop": "contain"
       }
     },
@@ -18501,17 +18961,17 @@
         },
         "boxes": {
           "desktop": {
-            "width": 160,
-            "height": 160
+            "width": 152,
+            "height": 152
           },
           "phone": {
-            "width": 160,
-            "height": 160
+            "width": 152,
+            "height": 125
           }
         },
         "aspect": 1,
         "tolerance": 0.02,
-        "minWidth": 160,
+        "minWidth": 152,
         "crop": "contain"
       }
     },
@@ -18561,17 +19021,17 @@
         },
         "boxes": {
           "desktop": {
-            "width": 160,
-            "height": 160
+            "width": 152,
+            "height": 152
           },
           "phone": {
-            "width": 160,
-            "height": 160
+            "width": 152,
+            "height": 125
           }
         },
         "aspect": 1,
         "tolerance": 0.02,
-        "minWidth": 160,
+        "minWidth": 152,
         "crop": "contain"
       }
     },
@@ -18742,14 +19202,14 @@
         "boxes": {
           "desktop": {
             "width": 1440,
-            "height": 422
+            "height": 449
           },
           "phone": {
             "width": 390,
-            "height": 344
+            "height": 324
           }
         },
-        "aspect": 3.4123,
+        "aspect": 3.2071,
         "tolerance": 0.02,
         "minWidth": 2160,
         "crop": "cover"
@@ -18819,7 +19279,7 @@
         "field": "background"
       },
       "type": "image",
-      "sample": "images/joomlart/others/bg_masthead.jpg",
+      "sample": "images/joomlart/others/bg-masthead-people.jpg",
       "label": "Background",
       "role": "editorial.illustration",
       "fit": {
@@ -18831,14 +19291,14 @@
         "boxes": {
           "desktop": {
             "width": 1440,
-            "height": 422
+            "height": 449
           },
           "phone": {
             "width": 390,
-            "height": 344
+            "height": 324
           }
         },
-        "aspect": 3.4123,
+        "aspect": 3.2071,
         "tolerance": 0.02,
         "minWidth": 2160,
         "crop": "cover"
@@ -18991,14 +19451,14 @@
         "boxes": {
           "desktop": {
             "width": 1440,
-            "height": 392
+            "height": 449
           },
           "phone": {
             "width": 390,
-            "height": 284
+            "height": 324
           }
         },
-        "aspect": 3.6735,
+        "aspect": 3.2071,
         "tolerance": 0.02,
         "minWidth": 2160,
         "crop": "cover"
@@ -19049,25 +19509,11 @@
       "label": "Background",
       "role": "editorial.illustration",
       "fit": {
-        "measured": true,
+        "measured": false,
         "kind": "photo",
         "replace": "photo",
         "transparent": null,
-        "source": null,
-        "boxes": {
-          "desktop": {
-            "width": 1440,
-            "height": 392
-          },
-          "phone": {
-            "width": 390,
-            "height": 284
-          }
-        },
-        "aspect": 3.6735,
-        "tolerance": 0.02,
-        "minWidth": 2160,
-        "crop": "cover"
+        "source": null
       }
     },
     {
@@ -19115,25 +19561,11 @@
       "label": "Background",
       "role": "editorial.illustration",
       "fit": {
-        "measured": true,
+        "measured": false,
         "kind": "photo",
         "replace": "photo",
         "transparent": null,
-        "source": null,
-        "boxes": {
-          "desktop": {
-            "width": 1440,
-            "height": 392
-          },
-          "phone": {
-            "width": 390,
-            "height": 284
-          }
-        },
-        "aspect": 3.6735,
-        "tolerance": 0.02,
-        "minWidth": 2160,
-        "crop": "cover"
+        "source": null
       }
     },
     {
@@ -19175,8 +19607,8 @@
         "measured": true,
         "boxes": {
           "desktop": {
-            "width": 59,
-            "height": 28
+            "width": 69,
+            "height": 24
           },
           "phone": {
             "width": 79,
@@ -19188,10 +19620,10 @@
           "phone": 1
         },
         "maxChars": {
-          "desktop": 42,
+          "desktop": 33,
           "phone": 40
         },
-        "maxCharacters": 40,
+        "maxCharacters": 33,
         "casing": "none",
         "overflow": "rewrite"
       }
@@ -19219,21 +19651,15 @@
           "desktop": {
             "width": 259,
             "height": 20
-          },
-          "phone": {
-            "width": 259,
-            "height": 20
           }
         },
         "lines": {
-          "desktop": 1,
-          "phone": 1
+          "desktop": 1
         },
         "maxChars": {
-          "desktop": 205,
-          "phone": 60
+          "desktop": 205
         },
-        "maxCharacters": 60,
+        "maxCharacters": 205,
         "casing": "none",
         "overflow": "rewrite"
       }
@@ -19261,19 +19687,13 @@
           "desktop": {
             "width": 76,
             "height": 20
-          },
-          "phone": {
-            "width": 76,
-            "height": 20
           }
         },
         "lines": {
-          "desktop": 1,
-          "phone": 1
+          "desktop": 1
         },
         "maxChars": {
-          "desktop": 15,
-          "phone": 15
+          "desktop": 15
         },
         "maxCharacters": 15,
         "casing": "none",
@@ -19624,7 +20044,7 @@
         "measured": true,
         "boxes": {
           "desktop": {
-            "width": 263,
+            "width": 262,
             "height": 26
           },
           "phone": {
@@ -19637,10 +20057,10 @@
           "phone": 1
         },
         "maxChars": {
-          "desktop": 32,
+          "desktop": 31,
           "phone": 43
         },
-        "maxCharacters": 32,
+        "maxCharacters": 31,
         "casing": "none",
         "overflow": "rewrite"
       }
@@ -19661,7 +20081,7 @@
         "measured": true,
         "boxes": {
           "desktop": {
-            "width": 263,
+            "width": 262,
             "height": 26
           },
           "phone": {
@@ -19698,7 +20118,7 @@
         "measured": true,
         "boxes": {
           "desktop": {
-            "width": 263,
+            "width": 262,
             "height": 26
           },
           "phone": {
@@ -21454,7 +21874,7 @@
           },
           "phone": {
             "width": 360,
-            "height": 36
+            "height": 35
           }
         },
         "lines": {
@@ -21463,9 +21883,9 @@
         },
         "maxChars": {
           "desktop": 27,
-          "phone": 24
+          "phone": 25
         },
-        "maxCharacters": 24,
+        "maxCharacters": 25,
         "casing": "none",
         "overflow": "rewrite"
       }
@@ -21486,7 +21906,7 @@
         "measured": true,
         "boxes": {
           "desktop": {
-            "width": 206,
+            "width": 239,
             "height": 30
           },
           "phone": {
@@ -21499,10 +21919,10 @@
           "phone": 1
         },
         "maxChars": {
-          "desktop": 19,
+          "desktop": 22,
           "phone": 29
         },
-        "maxCharacters": 19,
+        "maxCharacters": 22,
         "casing": "none",
         "overflow": "rewrite"
       }
@@ -21528,7 +21948,7 @@
         "measured": true,
         "boxes": {
           "desktop": {
-            "width": 206,
+            "width": 239,
             "height": 44
           },
           "phone": {
@@ -21541,7 +21961,7 @@
           "phone": 1
         },
         "maxChars": {
-          "desktop": 60,
+          "desktop": 68,
           "phone": 45
         },
         "maxCharacters": 45,
@@ -21565,7 +21985,7 @@
         "measured": true,
         "boxes": {
           "desktop": {
-            "width": 206,
+            "width": 239,
             "height": 30
           },
           "phone": {
@@ -21578,10 +21998,10 @@
           "phone": 1
         },
         "maxChars": {
-          "desktop": 20,
+          "desktop": 23,
           "phone": 31
         },
-        "maxCharacters": 20,
+        "maxCharacters": 23,
         "casing": "none",
         "overflow": "rewrite"
       }
@@ -21607,7 +22027,7 @@
         "measured": true,
         "boxes": {
           "desktop": {
-            "width": 206,
+            "width": 239,
             "height": 22
           },
           "phone": {
@@ -21620,10 +22040,10 @@
           "phone": 1
         },
         "maxChars": {
-          "desktop": 27,
+          "desktop": 31,
           "phone": 41
         },
-        "maxCharacters": 27,
+        "maxCharacters": 31,
         "casing": "none",
         "overflow": "rewrite"
       }
@@ -21644,7 +22064,7 @@
         "measured": true,
         "boxes": {
           "desktop": {
-            "width": 206,
+            "width": 239,
             "height": 30
           },
           "phone": {
@@ -21657,10 +22077,10 @@
           "phone": 1
         },
         "maxChars": {
-          "desktop": 17,
+          "desktop": 20,
           "phone": 26
         },
-        "maxCharacters": 17,
+        "maxCharacters": 20,
         "casing": "none",
         "overflow": "rewrite"
       }
@@ -21686,7 +22106,7 @@
         "measured": true,
         "boxes": {
           "desktop": {
-            "width": 206,
+            "width": 239,
             "height": 22
           },
           "phone": {
@@ -21699,10 +22119,10 @@
           "phone": 1
         },
         "maxChars": {
-          "desktop": 26,
+          "desktop": 30,
           "phone": 40
         },
-        "maxCharacters": 26,
+        "maxCharacters": 30,
         "casing": "none",
         "overflow": "rewrite"
       }
@@ -21723,7 +22143,7 @@
         "measured": true,
         "boxes": {
           "desktop": {
-            "width": 206,
+            "width": 239,
             "height": 30
           },
           "phone": {
@@ -21736,10 +22156,10 @@
           "phone": 1
         },
         "maxChars": {
-          "desktop": 19,
+          "desktop": 22,
           "phone": 29
         },
-        "maxCharacters": 19,
+        "maxCharacters": 22,
         "casing": "none",
         "overflow": "rewrite"
       }
@@ -21773,12 +22193,12 @@
         "measured": true,
         "boxes": {
           "desktop": {
-            "width": 435,
+            "width": 510,
             "height": 45
           },
           "phone": {
-            "width": 342,
-            "height": 36
+            "width": 360,
+            "height": 35
           }
         },
         "lines": {
@@ -21786,10 +22206,10 @@
           "phone": 1
         },
         "maxChars": {
-          "desktop": 23,
-          "phone": 18
+          "desktop": 28,
+          "phone": 20
         },
-        "maxCharacters": 18,
+        "maxCharacters": 20,
         "casing": "none",
         "overflow": "rewrite"
       }
@@ -21810,11 +22230,11 @@
         "measured": true,
         "boxes": {
           "desktop": {
-            "width": 435,
+            "width": 510,
             "height": 25
           },
           "phone": {
-            "width": 342,
+            "width": 360,
             "height": 50
           }
         },
@@ -21823,10 +22243,10 @@
           "phone": 2
         },
         "maxChars": {
-          "desktop": 70,
-          "phone": 110
+          "desktop": 82,
+          "phone": 116
         },
-        "maxCharacters": 70,
+        "maxCharacters": 82,
         "casing": "none",
         "overflow": "rewrite"
       }
@@ -21933,11 +22353,11 @@
         "measured": true,
         "boxes": {
           "desktop": {
-            "width": 143,
+            "width": 167,
             "height": 67
           },
           "phone": {
-            "width": 143,
+            "width": 167,
             "height": 67
           }
         },
@@ -21947,9 +22367,9 @@
         },
         "maxChars": {
           "desktop": 53,
-          "phone": 42
+          "phone": 44
         },
-        "maxCharacters": 42,
+        "maxCharacters": 44,
         "casing": "none",
         "overflow": "rewrite"
       }
@@ -21979,14 +22399,14 @@
         "boxes": {
           "desktop": {
             "width": 720,
-            "height": 816
+            "height": 818
           },
           "phone": {
             "width": 390,
-            "height": 293
+            "height": 178
           }
         },
-        "aspect": 0.8824,
+        "aspect": 0.8802,
         "tolerance": 0.02,
         "minWidth": 1080,
         "crop": "cover",
@@ -22404,9 +22824,29 @@
       "max": 1,
       "maxFrom": "demo-count"
     },
+    "teams.about-team.items": {
+      "items": 8,
+      "shown": 8,
+      "uniform": true,
+      "whenFewer": "neutral",
+      "min": null,
+      "minFrom": "unknown",
+      "max": 8,
+      "maxFrom": "demo-count"
+    },
+    "teams.home-team.items": {
+      "items": 4,
+      "shown": 4,
+      "uniform": true,
+      "whenFewer": "neutral",
+      "min": null,
+      "minFrom": "unknown",
+      "max": 4,
+      "maxFrom": "demo-count"
+    },
     "testimonials.footer-quote.items": {
       "items": 2,
-      "shown": 0,
+      "shown": 2,
       "uniform": true,
       "whenFewer": "neutral",
       "min": null,
@@ -22416,7 +22856,7 @@
     },
     "testimonials.home-cases.items": {
       "items": 4,
-      "shown": 2,
+      "shown": 4,
       "uniform": true,
       "whenFewer": "neutral",
       "min": null,
@@ -22426,7 +22866,7 @@
     },
     "testimonials.services-cases.items": {
       "items": 3,
-      "shown": 0,
+      "shown": 3,
       "uniform": true,
       "whenFewer": "neutral",
       "min": null,
@@ -22436,7 +22876,7 @@
     },
     "testimonials.services-praise.items": {
       "items": 5,
-      "shown": 0,
+      "shown": 5,
       "uniform": true,
       "whenFewer": "neutral",
       "min": null,

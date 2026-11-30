@@ -7,6 +7,7 @@ import { postPath } from '@/lib/posts'
 import { mediaUrl } from '@/lib/media'
 import { stampFor } from '@/lib/stamps'
 import PostGlyph from './PostGlyph.astro'
+import { getTaxonomyTerms } from 'emdash'
 
 interface Props {
   chrome: Chrome
@@ -22,6 +23,14 @@ const cats = new Map<string, { label: string; n: number }>()
 for (const p of posts)
   if (p.category)
     cats.set(p.category.slug, { label: p.category.label, n: (cats.get(p.category.slug)?.n ?? 0) + 1 })
+// the source lists the categories by count, then in the order of its category tree (the taxonomy's own order)
+const termOrder = new Map<string, number>()
+try {
+  ;(await getTaxonomyTerms('category')).forEach((t, i) => termOrder.set(t.slug, i))
+} catch {}
+const catRows = [...cats.entries()]
+  .sort(([a, x], [b, y]) => y.n - x.n || (termOrder.get(a) ?? 999) - (termOrder.get(b) ?? 999))
+  .map(([, c]) => c)
 const tags = [
   ...new Set(
     posts.flatMap((p) =>
@@ -57,7 +66,7 @@ const tags = [
 		<section class="mg-side-block">
 			<h3 class="mg-side-title" {...$c('categories_label')}>{site.categories_label}</h3>
 			<ul class="mg-side-cats">
-				{[...cats.values()].map((c) => <li><PostGlyph name="folder" /><div class="mg-cat-name">{c.label}</div> <div class="mg-cat-count">({c.n})</div></li>)}
+				{catRows.map((c) => <li><PostGlyph name="folder" /><div class="mg-cat-name">{c.label}</div>&nbsp;<div class="mg-cat-count">({c.n})</div></li>)}
 			</ul>
 		</section>
 	)}

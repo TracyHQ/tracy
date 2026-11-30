@@ -15,6 +15,7 @@
 	@media (max-width: 575.98px) { .mg-contact-cards { grid-template-columns: 1fr; gap: 15px; } .mg-contact-card { min-height: 0; padding: 40px 25px 32px; } }
 
 	.mg-sec-contact-form .mg-split-pic img { object-position: 0% center; }
+	@media (min-width: 576px) and (max-width: 991.98px) { .mg-sec-contact-form .mg-split.is-left .mg-split-in { padding-block: 30px; } } /* the source form box sits 30 px from the section edges (measured at 768) */
 	.mg-contact-form .mg-sec-h { color: var(--color-on-ink); font-size: 36px; margin-bottom: 20px; }
 	.mg-contact-form .mg-lead { font-size: 14px; line-height: 25px; margin: 0 0 40px; }
 
@@ -24,16 +25,18 @@
 		width: 100%; background: transparent; border: 0; border-bottom: 1px solid color-mix(in srgb, var(--color-on-ink) 50%, transparent); border-radius: var(--ds-input-radius, 0); color: var(--color-on-ink); padding: 10px 0; font: inherit; box-shadow: none;
 	}
 	.mg-split.is-secondary textarea { min-height: 110px; }
+	/* the source's field is a 30 px line under its label and 85 px apart (measured at 1440, 768 and 390) */
+	.mg-split.is-secondary input { height: 30px; padding: 0; }
+	.mg-split.is-secondary textarea { height: 42px; min-height: 42px; padding: 6px 0 0; }
+	.mg-sec-contact-form .mg-split.is-secondary textarea { height: 132px; min-height: 132px; }
 	/* the Contact page's own form band: the source's 60 px fields, 150 px message and the form column that starts on its 825 px line (desktop only) */
-	.mg-sec-contact-form .mg-split.is-secondary input { height: 60px; padding: 0; }
-	.mg-sec-contact-form .mg-split.is-secondary textarea { height: 150px; min-height: 150px; padding: 12px 0; }
 	.mg-split.is-secondary .ec-form-submit::after, .mg-split.is-secondary button[type="submit"]::after { content: ""; display: inline-block; width: 14px; height: 14px; margin-left: 10px; vertical-align: -2px; background: currentColor; -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M2 8h11M9 3l5 5-5 5' fill='none' stroke='black' stroke-width='2'/%3E%3C/svg%3E") center / contain no-repeat; mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M2 8h11M9 3l5 5-5 5' fill='none' stroke='black' stroke-width='2'/%3E%3C/svg%3E") center / contain no-repeat; } /* the source's form button carries the same small arrow as its other buttons */
 	.mg-split.is-secondary input:focus, .mg-split.is-secondary textarea:focus { outline: 0; border-bottom-color: var(--color-accent); }
 	.mg-split.is-secondary .ec-form-submit, .mg-split.is-secondary button[type="submit"] {
 		margin-top: 20px; padding: 20px 30px; border: 1px solid var(--color-accent); background: var(--color-accent); color: var(--color-accent-on); font: inherit; font-weight: 700; cursor: pointer; border-radius: var(--ds-btn-radius, 0);
 	}
 	.mg-split.is-secondary .ec-form-submit:hover { background: var(--color-accent-hover); border-color: var(--color-accent-hover); }
-	.mg-split.is-secondary .ec-form-field { margin-bottom: 24px; }
+	.mg-split.is-secondary .ec-form-field { margin-bottom: 29px; }
 	.mg-split.is-secondary .ec-form-field--half { display: inline-block; width: calc(50% - 12px); vertical-align: top; }
 	.mg-split.is-secondary .ec-form-field--half + .ec-form-field--half { margin-left: 20px; }
 	@media (max-width: 575.98px) { .mg-split.is-secondary .ec-form-field--half { display: block; width: 100%; margin-left: 0; } .mg-split.is-secondary .ec-form-field--half + .ec-form-field--half { margin-left: 0; } }

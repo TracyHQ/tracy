@@ -27,12 +27,12 @@ const icons = items.length > 0 && items.every((it) => /\.png$/i.test(mediaUrl(it
 	<div class="mg-container">
 		<div class="mg-cards-intro">
 			<SectionHead entry={entry} collection="features_intro" lead={entry.block_intro} />
-			<div class:list={['mg-cards', icons && 'is-icons']} style={`--cols:${cols}`}>
+			<div class:list={['mg-cards', icons && 'is-icons']} style={`--cols:${cols}`} data-carousel={icons ? undefined : ''} data-nav={icons ? undefined : ''}>
 				{items.map((it, i) => (
 					<article class="mg-card">
 						{it.img && <img src={mediaUrl(it.img) ?? ''} alt="" width={icons ? 75 : 420} height={icons ? 75 : 270} loading="lazy" {...$s(`items.${i}.img`)} />}
 						<div class="mg-card-body">
-							<h4 {...$s(`items.${i}.title`)}>{it.title}</h4>
+							<h4><span class="mg-ft" {...$s(`items.${i}.title`)}>{it.title}</span></h4>
 							<p {...$s(`items.${i}.description`)}>{it.description}</p>
 							{it.link && live(it.link) && <a class="mg-round" href={dataHref(it.link, (p) => href(locale, p))} aria-label={it.title}><PostGlyph name="arrow" /></a>}
 						</div>

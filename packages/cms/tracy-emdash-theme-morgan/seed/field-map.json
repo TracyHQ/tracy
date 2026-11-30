@@ -372,14 +372,14 @@
       "subRoles": {
         "desc": "quote.text",
         "author": "quote.author_name",
-        "img": "editorial.illustration",
+        "img": "quote.author_image",
+        "avatar": "quote.author_image",
+        "name": "quote.author_name",
+        "name_position": "quote.author_context",
         "label": "editorial.button_label",
         "title": "editorial.heading",
         "link": "editorial.navigation_url",
         "content": "editorial.paragraph",
-        "avatar": "editorial.illustration",
-        "name": "editorial.heading",
-        "name_position": "editorial.heading",
         "member_description": "editorial.paragraph",
         "member_position": "editorial.paragraph"
       },
@@ -440,15 +440,15 @@
       "target": "repeater",
       "label": "Items",
       "subRoles": {
+        "avatar": "person.image",
+        "title": "person.name",
+        "position": "person.role",
+        "link": "person.social_url",
         "img": "person.image",
         "name_member": "person.name",
         "name_office": "person.role",
         "description": "person.bio",
-        "link_social": "person.social_url",
-        "avatar": "editorial.illustration",
-        "title": "editorial.heading",
-        "position": "editorial.paragraph",
-        "link": "editorial.navigation_url"
+        "link_social": "person.social_url"
       },
       "group": {
         "kind": "person"

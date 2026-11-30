@@ -39,7 +39,7 @@
 	--color-border: var(--color-line);
 	--color-input: var(--color-line);
 	--color-ring: var(--color-accent);
-	--radius: var(--ds-card-radius, 0);
+	--radius: var(--ds-card-radius, 4px);
 }
 
 /* the source's dark mode (css/darkmode.css): page #0f1320, cards #1a2032, lines #2a3247, text #a7b0c2, headings #f2f4f8 */

@@ -58,7 +58,7 @@ export async function fetchStyles({ pages, siteUrl, hostHeader }) {
 }
 
 /**
- * @param {{browser: object, siteUrl: string, hostHeader?: string, idx: object, pages: Array<{pageId: string, path: string, slug: string}>, logoFiles: string[], siteName: string|null, brand: string[], log?: Function}} o
+ * @param {{browser: object, siteUrl: string, hostHeader?: string, idx: object, pages: Array<{pageId: string, path: string, slug: string}>, logoFiles: string[], siteName: string|null, brand: string[], textLogo?: boolean, log?: Function}} o
  */
 export async function browseSite({
   browser,
@@ -69,6 +69,7 @@ export async function browseSite({
   logoFiles,
   siteName,
   brand,
+  textLogo = false,
   log = () => {}
 }) {
   const ctx = await openKitContext(browser, { width: 1440, siteUrl, hostHeader })
@@ -87,7 +88,7 @@ export async function browseSite({
       const page = opened.page
       try {
         const facts = await page.evaluate(readPage, { siteName, contactPattern: CONTACT_PATTERN })
-        const first = await page.evaluate(readLogos, { logoFiles, siteName, brand })
+        const first = await page.evaluate(readLogos, { logoFiles, siteName, brand, textLogo })
         const theme = first.opensOn.markers[0] ?? 'base'
         reads.push({
           ...p,
@@ -100,14 +101,14 @@ export async function browseSite({
         // A logo the template shows only on a phone (a smaller mark in the bar) is read at phone width.
         await page.setViewportSize({ width: PHONE, height: 900 })
         await page.waitForTimeout(250)
-        const phone = await page.evaluate(readLogos, { logoFiles, siteName, brand: [] })
+        const phone = await page.evaluate(readLogos, { logoFiles, siteName, brand: [], textLogo })
         logoReads.push({ pageId: p.pageId, theme, opening: true, width: PHONE, logos: phone.logos })
         await page.setViewportSize({ width: 1440, height: 900 })
         await page.waitForTimeout(250)
         const other = await page.evaluate(switchTheme)
         if (other) {
           await page.waitForTimeout(250)
-          const second = await page.evaluate(readLogos, { logoFiles, siteName, brand: [] })
+          const second = await page.evaluate(readLogos, { logoFiles, siteName, brand: [], textLogo })
           logoReads.push({ pageId: p.pageId, theme: other, opening: false, logos: second.logos })
         }
         log('read', p.path, first.logos.length, 'logos')

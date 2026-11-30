@@ -31,7 +31,7 @@ Astro.response.headers.set('cache-control', 'no-store')
 const q = (Astro.url.searchParams.get('q') ?? '').trim().slice(0, 200)
 const [all, masthead, found] = await Promise.all([
   loadPosts(locale),
-  section('masthead', 'blog', locale),
+  section('masthead', 'search', locale),
   q
     ? search(q, { collections: ['posts'], locale, status: 'published', limit: 50 })
         .then((r: any) => r.items ?? r)
