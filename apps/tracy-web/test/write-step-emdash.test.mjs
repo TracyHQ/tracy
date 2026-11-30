@@ -181,6 +181,9 @@ test('an EmDash Diner run writes its words into the entries and empties the hidd
       ['Find us', '/contact-us']
     ]
   )
+  // Each kept menu label's line names the page its item opens, for the site check's plan links (dev em11, 30/11/2026).
+  assert.equal(line('menu.primary.2.label')?.menuPath, '/about-us')
+  assert.equal(line('menu.primary.6.label')?.menuPath, '/contact-us')
   // The dropped page's entry is a draft: no visitor reaches it.
   assert.equal(site.entry('pages', 'offers').status, 'draft')
   assert.equal(site.entry('pages', 'about-us').status, 'published')

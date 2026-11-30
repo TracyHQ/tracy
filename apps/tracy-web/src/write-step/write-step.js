@@ -98,6 +98,23 @@ function fileProblems({ plan, copy, kitRef }, problems) {
   return out
 }
 
+/**
+ * Each main menu item's label line names the page the item opens (`menuPath`): a navigation link is printed with the menu's
+ * words, not the page title the kit ties it to, and the site check's plan links read them so (plan-links.js). Before (dev
+ * arabian-tea-em11, 30/11/2026) EmDash's header links were "printed by no page" though each led to its page.
+ */
+function withMenuPaths(lines, mainMenu) {
+  const paths = new Map(
+    (Array.isArray(mainMenu?.items) ? mainMenu.items : [])
+      .filter((i) => typeof i?.slot === 'string' && typeof i.path === 'string')
+      .map((i) => [i.slot, i.path])
+  )
+  if (!paths.size) return lines
+  return lines.map((line) =>
+    paths.has(line.slot) && line.menuPath === undefined ? { ...line, menuPath: paths.get(line.slot) } : line
+  )
+}
+
 /** The content map keys of this mapping the site does not have: nothing to write them to. */
 function missingOnSite({ reading, changes }) {
   const onSite = new Set((Array.isArray(reading.slots) ? reading.slots : []).map((s) => s?.key))
@@ -255,6 +272,7 @@ export async function runWriteStep(input) {
     lines = withGuardFindings(withUnaddressable(lines, report.unaddressable), report.guard.findings)
     lines = withPhoneLinks(withTextFallback(withEmphasis(lines, emphasis), fallbacks), phoneLinks)
     lines = withClosing(lines, closing, emptied)
+    lines = withMenuPaths(lines, extras?.mainMenu)
     const followedForms = followClosedForms(lines, kit.doc, formLines)
     const discharged = new Set(followedForms.filter((line, i) => line !== lines[i]).map((line) => line.slot))
     lines = followedForms
