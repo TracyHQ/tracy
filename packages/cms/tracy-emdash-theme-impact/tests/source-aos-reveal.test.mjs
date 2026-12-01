@@ -21,7 +21,9 @@ const serve = () =>
       r.writeHead(200, { 'content-type': 'text/html; charset=utf-8' })
       r.end(PAGE)
     })
-    srv.listen(0, '127.0.0.1', () => res({ origin: `http://127.0.0.1:${srv.address().port}`, close: () => new Promise((r) => srv.close(r)) }))
+    srv.listen(0, '127.0.0.1', () =>
+      res({ origin: `http://127.0.0.1:${srv.address().port}`, close: () => new Promise((r) => srv.close(r)) })
+    )
   })
 const opacity = (p) => p.evaluate(() => getComputedStyle(document.getElementById('late')).opacity)
 
