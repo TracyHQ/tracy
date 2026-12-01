@@ -35,7 +35,7 @@ export async function frozenPlaceProfileOf(pool, { accountId, opportunityId }) {
     seenAt: frozen.assessment.seenAt ?? {},
     // The facts the brief states (schema 2); an older brief states none of its own, so the card judges them all.
     factIds: Array.isArray(row.brief?.facts) ? row.brief.facts.map((f) => f.id) : null,
-    // While that brief holds the business name, the neutral identity the site goes by instead (`siteNameOf`).
+    // While that brief holds the business name, the name the site goes by instead (`siteNameOf`).
     ...(nameHeldOf(row.brief) && siteNameOf(row.brief) ? { siteName: siteNameOf(row.brief) } : {})
   }
 }

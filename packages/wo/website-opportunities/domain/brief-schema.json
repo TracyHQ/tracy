@@ -569,11 +569,11 @@
             "official": { "type": "boolean" },
             "name": {
               "type": ["string", "null"],
-              "description": "The decided business name; null while that name is held off the site (see nameHeld)."
+              "description": "The decided business name. While that name is held off the site (see nameHeld): the mark every name the business goes by shares, else null."
             },
             "nameHeld": {
               "type": "object",
-              "description": "Present while the business name is held off the site: the brand names nobody, and the held name, its reasons and the other names the business uses are in the Missing entry of the field named here.",
+              "description": "Present while the business name is held off the site: the brand names nobody but the mark every name shares, and the held name, its reasons and the other names the business uses are in the Missing entry of the field named here.",
               "required": ["missing", "reasons"],
               "properties": {
                 "missing": { "const": "name" },

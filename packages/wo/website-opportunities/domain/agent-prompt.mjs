@@ -6,7 +6,7 @@ import { neutralItemName, SECTION_ACTIONS, sectionAction } from './section-fills
 import { forbiddenFillers } from './slot-fill-manifest.mjs'
 import { TRADE_WORDS, businessWords, otherKindWords } from './trade-words.mjs'
 import { untrackedUrl } from './social-links.mjs'
-import { siteNameOf } from './held-name.mjs'
+import { heldSharedMarkOf, siteNameOf } from './held-name.mjs'
 import { briefHeroUsp } from './hero-usp.mjs'
 
 // 🔒 No filler stands in for a fact (plan §7, 26/10/2026): these words show only as a sourced value.
@@ -70,7 +70,13 @@ export function withheldLines(brief) {
     // The business's logo carries a name its own marks give: the picture may stay, its words go nowhere in text.
     ...(held.some((h) => h.field === 'name')
       ? [
-          '   A withheld business name may still show inside the logo picture; it is written nowhere in the text, the page title, the meta description or an alt text.'
+          '   A withheld business name may still show inside the logo picture; it is written nowhere in the text, the page title, the meta description or an alt text.',
+          // 🔒 The mark every name shares is the name the site goes by (`held-name.mjs`): it is no withheld name.
+          ...(heldSharedMarkOf(brief)
+            ? [
+                `   Where a page names the business, it writes ${JSON.stringify(heldSharedMarkOf(brief))}, the mark every withheld name begins with, and never one of the full names.`
+              ]
+            : [])
         ]
       : [])
   ]

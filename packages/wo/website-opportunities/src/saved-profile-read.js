@@ -59,8 +59,8 @@ export async function savedPlaceProfileOf(pool, { host, accountId, opp }) {
       decidedBy: f.decidedBy,
       reasons: f.reasons
     }))
-  // While the name is held (the brief froze it off and the owner has not shown it since), the card names the neutral
-  // identity the site goes by instead (`siteNameOf`), so it never reads as the name on the site.
+  // While the name is held (the brief froze it off and the owner has not shown it since), the card names what the
+  // site goes by instead (`siteNameOf`: the mark every name shares, else the neutral identity), so it never reads as the name on the site.
   const nameOff = decisions.some((d) => d.field === 'name' && d.onSite === false)
   return {
     profile: untracked(stampDecisions(saved, decided)),
