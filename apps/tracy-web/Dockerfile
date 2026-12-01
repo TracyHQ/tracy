@@ -124,6 +124,7 @@ COPY packages/cms/tracy-emdash-theme-impact/contracts ./src/contracts/tracy-impa
 COPY packages/cms/tracy-emdash-theme-nova/contracts ./src/contracts/tracy-nova/emdash-0.x
 COPY packages/cms/tracy-emdash-theme-morgan/contracts ./src/contracts/tracy-morgan/emdash-0.x
 COPY packages/cms/tracy-emdash-theme-essence/contracts ./src/contracts/tracy-essence/emdash-0.x
+COPY packages/cms/tracy-emdash-theme-vega/contracts ./src/contracts/tracy-vega/emdash-0.x
 # What a Joomla quickstart ships translated for its own demo copy, beside the contracts (same release/version folders):
 # "Apply" with a language the template does not carry translates what the site holds, and a string the template already
 # translated is not asked of a model again (`tracy-seeder/src/shipped-translations.mjs`, `lib/seeder.js` `seederDataDir`).
@@ -166,7 +167,9 @@ COPY packages/cms/tracy-emdash-theme-impact/template.config.json ./src/emdash-to
 COPY packages/cms/tracy-emdash-theme-nova/template.config.json ./src/emdash-tool/tracy-nova/template.config.json
 COPY packages/cms/tracy-emdash-theme-morgan/template.config.json ./src/emdash-tool/tracy-morgan/template.config.json
 COPY packages/cms/tracy-emdash-theme-essence/seed/seed.json packages/cms/tracy-emdash-theme-essence/seed/personalize.json packages/cms/tracy-emdash-theme-essence/seed/questions.json packages/cms/tracy-emdash-theme-essence/seed/media-map.json packages/cms/tracy-emdash-theme-essence/seed/field-map.json ./src/emdash-tool/tracy-essence/seed/
+COPY packages/cms/tracy-emdash-theme-vega/seed/seed.json packages/cms/tracy-emdash-theme-vega/seed/personalize.json packages/cms/tracy-emdash-theme-vega/seed/questions.json packages/cms/tracy-emdash-theme-vega/seed/media-map.json packages/cms/tracy-emdash-theme-vega/seed/field-map.json ./src/emdash-tool/tracy-vega/seed/
 COPY packages/cms/tracy-emdash-theme-essence/template.config.json ./src/emdash-tool/tracy-essence/template.config.json
+COPY packages/cms/tracy-emdash-theme-vega/template.config.json ./src/emdash-tool/tracy-vega/template.config.json
 # Image-only placement measures and hashes the release's original demo files; metadata maps alone cannot prove ownership.
 # These are template seed files (about 45 MB across the six templates), never collected customer media.
 COPY packages/cms/tracy-emdash-theme-business/seed/media ./src/emdash-tool/tracy-business/seed/media
@@ -190,7 +193,9 @@ COPY packages/cms/tracy-emdash-theme-impact/seed/content-api-map.json ./src/emda
 COPY packages/cms/tracy-emdash-theme-nova/seed/content-api-map.json ./src/emdash-tool/tracy-nova/seed/content-api-map.json
 COPY packages/cms/tracy-emdash-theme-morgan/seed/content-api-map.json ./src/emdash-tool/tracy-morgan/seed/content-api-map.json
 COPY packages/cms/tracy-emdash-theme-essence/seed/media ./src/emdash-tool/tracy-essence/seed/media
+COPY packages/cms/tracy-emdash-theme-vega/seed/media ./src/emdash-tool/tracy-vega/seed/media
 COPY packages/cms/tracy-emdash-theme-essence/seed/content-api-map.json ./src/emdash-tool/tracy-essence/seed/content-api-map.json
+COPY packages/cms/tracy-emdash-theme-vega/seed/content-api-map.json ./src/emdash-tool/tracy-vega/seed/content-api-map.json
 # The content seeder's own modules (`lib/seeder.js`): "Apply" in the Add site popup writes a new site's words
 # with the planners and the door calls the seeder uses, not a second copy of their rules. Only the leaf
 # modules are loaded at run time (the plan-* / apply-* / model / picture ones: they import nothing outside
@@ -274,8 +279,11 @@ COPY packages/cms/tracy-emdash-theme-impact/seed/site-model.json ./src/emdash-te
 COPY packages/cms/tracy-emdash-theme-nova/seed/site-model.json ./src/emdash-templates/tracy-nova/seed/site-model.json
 COPY packages/cms/tracy-emdash-theme-morgan/seed/site-model.json ./src/emdash-templates/tracy-morgan/seed/site-model.json
 COPY packages/cms/tracy-emdash-theme-essence/artifact.json ./src/emdash-templates/tracy-essence/artifact.json
+COPY packages/cms/tracy-emdash-theme-vega/artifact.json ./src/emdash-templates/tracy-vega/artifact.json
 COPY packages/cms/tracy-emdash-theme-essence/seed/personalize.json ./src/emdash-templates/tracy-essence/seed/personalize.json
+COPY packages/cms/tracy-emdash-theme-vega/seed/personalize.json ./src/emdash-templates/tracy-vega/seed/personalize.json
 COPY packages/cms/tracy-emdash-theme-essence/seed/site-model.json ./src/emdash-templates/tracy-essence/seed/site-model.json
+COPY packages/cms/tracy-emdash-theme-vega/seed/site-model.json ./src/emdash-templates/tracy-vega/seed/site-model.json
 COPY packages/fleet/tracy-fleet-operation/scripts/provision/emdash/personalize ./src/emdash-templates
 # The built harness SPA (Plan 4 Task 2) — `dist/` is gitignored (built with `pnpm --filter
 # @tracy/harness-web build`, same reasoning RULE #3 (CLAUDE.md §2) gives `lib/client.js`: this one is NOT a

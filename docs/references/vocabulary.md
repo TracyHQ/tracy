@@ -429,6 +429,7 @@ from the block below, and the block must not keep dead names. `scripts/check-voc
 @tracy/emdash-theme-morgan
 @tracy/emdash-theme-restaurant
 @tracy/emdash-theme-saas
+@tracy/emdash-theme-vega
 @tracy/harness-web
 @tracy/host
 @tracy/i18n

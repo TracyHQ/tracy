@@ -1,0 +1,1318 @@
+{
+  "schemaVersion": "tracy-personalize/v1",
+  "note": "What tools/personalize.mjs changes on a customer's copy of THIS template from their questionnaire answers (seed/questions.json). Five kinds, and the difference between them is what may be INVENTED: `identity` is the customer's own words, written exactly (an answer they did not give EMPTIES the field — it never keeps the demo value); `replace` rewrites the demo brand everywhere it appears; `copy` is prose a model writes for their sector, with the demo text as the length-and-register reference; `rewrite` does the same for whole demo entries; `facts` are CLAIMS about a real business — counts, founding years, certifications, named clients, prices — and those are REMOVED, never written, because a made-up \"380 projects since 2004\" is a lie in the customer's name. `hide` unpublishes pages that are nothing but claims and drops their menu items. Values use {name} {NAME} {initials} {phone} {address} {year} {sector}; a rule whose value needs an answer the customer did not give is skipped and reported, never guessed. Fill every list for this template's own collections, slugs and fields — an empty map means a customer's site keeps the demo words.",
+  "settings": {
+    "title": "{name}"
+  },
+  "brand": {
+    "note": "Where the customer's brand pictures go (tools/personalize.mjs writeBrand, from the kit's brand PR; a tool without it ignores this block): the light or only logo to core settings.logo, the favicon to core settings.favicon, and the dark-background logo to the image field below, made on the site when its schema has none. Name the chrome entry the header and footer read (references/brand-and-pages.md).",
+    "logoDark": {
+      "collection": "chrome",
+      "slug": "chrome",
+      "field": "logo_dark",
+      "label": "Logo for dark backgrounds"
+    }
+  },
+  "identity": [
+    {
+      "collection": "chrome",
+      "slug": "chrome",
+      "field": "brand_name",
+      "value": "{name}"
+    },
+    {
+      "collection": "chrome",
+      "slug": "chrome",
+      "field": "copyright",
+      "value": {
+        "en": "Copyright © {year} {name}. All Rights Reserved.",
+        "vi": "Bản quyền © {year} {name}. Bảo lưu mọi quyền.",
+        "de": "Copyright © {year} {name}. Alle Rechte vorbehalten.",
+        "fr": "Copyright © {year} {name}. Tous droits réservés.",
+        "it": "Copyright © {year} {name}. Tutti i diritti riservati.",
+        "nl": "Copyright © {year} {name}. Alle rechten voorbehouden.",
+        "es": "Copyright © {year} {name}. Todos los derechos reservados.",
+        "zh": "版权所有 © {year} {name}。保留所有权利。"
+      }
+    },
+    {
+      "collection": "chrome",
+      "slug": "chrome",
+      "field": "company_phone",
+      "value": "{phone}",
+      "unanswered": "keep-demo"
+    },
+    {
+      "collection": "chrome",
+      "slug": "chrome",
+      "field": "company_email",
+      "value": "{email}",
+      "unanswered": "keep-demo"
+    },
+    {
+      "collection": "chrome",
+      "slug": "chrome",
+      "field": "company_address",
+      "value": "{address}",
+      "unanswered": "keep-demo"
+    },
+    {
+      "collection": "contact_info",
+      "slug": "header-contact",
+      "field": "number",
+      "value": "{phone}",
+      "unanswered": "keep-demo"
+    },
+    {
+      "collection": "contact",
+      "slug": "contact-layout",
+      "field": "address",
+      "value": "{address}",
+      "unanswered": "keep-demo"
+    },
+    {
+      "collection": "contact",
+      "slug": "contact-layout",
+      "field": "phone",
+      "value": "{phone}",
+      "unanswered": "keep-demo"
+    },
+    {
+      "collection": "contact",
+      "slug": "contact-layout",
+      "field": "email",
+      "value": "{email}",
+      "unanswered": "keep-demo"
+    },
+    {
+      "collection": "pages",
+      "slug": "home",
+      "field": "title",
+      "value": "{name}",
+      "unanswered": "keep-demo"
+    },
+    {
+      "collection": "social",
+      "slug": "social",
+      "field": "items",
+      "value": [],
+      "from": "social",
+      "item": {
+        "title": "{name}",
+        "link": "{url}"
+      }
+    },
+    {
+      "collection": "contact",
+      "slug": "contact-layout",
+      "field": "socials",
+      "value": [],
+      "from": "social",
+      "item": {
+        "network": "{network}",
+        "title": "{name}",
+        "url": "{url}"
+      }
+    }
+  ],
+  "replace": [
+    {
+      "find": "JA Vega",
+      "with": "{name}"
+    },
+    {
+      "find": "ja_vega",
+      "with": "{name}"
+    },
+    {
+      "find": "Vega",
+      "with": "{name}",
+      "word": true
+    }
+  ],
+  "demoCompanyNames": [
+    "JA Vega",
+    "ja_vega",
+    "Vega"
+  ],
+  "copy": [
+    {
+      "collection": "chrome",
+      "slug": "chrome",
+      "field": "subscribe_title",
+      "brief": "a short invitation to subscribe to this business's newsletter (an IT solutions company: IT consultancy, cloud, app development, security and managed services), no number",
+      "maxWords": 12
+    },
+    {
+      "collection": "chrome",
+      "slug": "chrome",
+      "field": "news_title",
+      "brief": "a heading for the news section of this business's site",
+      "maxWords": 8
+    },
+    {
+      "collection": "chrome",
+      "slug": "chrome",
+      "field": "mega_intro",
+      "brief": "one short sentence about what this business does (an IT solutions company: IT consultancy, cloud, app development, security and managed services), no brand name",
+      "maxWords": 10
+    },
+    {
+      "collection": "features_intro",
+      "slug": "home-services",
+      "field": "main_title",
+      "brief": "a heading above the list of this business's services (an IT solutions company: IT consultancy, cloud, app development, security and managed services), no brand name",
+      "maxWords": 8
+    },
+    {
+      "collection": "features_intro",
+      "slug": "home-feature-1",
+      "field": "main_title",
+      "brief": "a heading about this business's technology partners",
+      "maxWords": 8
+    },
+    {
+      "collection": "features_intro",
+      "slug": "home-feature-1",
+      "field": "info_title",
+      "brief": "a heading for one strength of this business (an IT solutions company: IT consultancy, cloud, app development, security and managed services)",
+      "maxWords": 8
+    },
+    {
+      "collection": "features_intro",
+      "slug": "home-feature-1",
+      "field": "info_desc",
+      "brief": "a short paragraph about that strength of this business (an IT solutions company: IT consultancy, cloud, app development, security and managed services), no number",
+      "maxWords": 30
+    },
+    {
+      "collection": "features_intro",
+      "slug": "home-feature-2",
+      "field": "info_title",
+      "brief": "a heading for one strength of this business (an IT solutions company: IT consultancy, cloud, app development, security and managed services)",
+      "maxWords": 8
+    },
+    {
+      "collection": "features_intro",
+      "slug": "home-feature-2",
+      "field": "info_desc",
+      "brief": "a short paragraph about that strength of this business (an IT solutions company: IT consultancy, cloud, app development, security and managed services), no number",
+      "maxWords": 30
+    },
+    {
+      "collection": "features_intro",
+      "slug": "home-feature-3",
+      "field": "info_title",
+      "brief": "a heading for one strength of this business (an IT solutions company: IT consultancy, cloud, app development, security and managed services)",
+      "maxWords": 8
+    },
+    {
+      "collection": "features_intro",
+      "slug": "home-feature-3",
+      "field": "info_desc",
+      "brief": "a short paragraph about that strength of this business (an IT solutions company: IT consultancy, cloud, app development, security and managed services), no number",
+      "maxWords": 30
+    },
+    {
+      "collection": "hero",
+      "slug": "about-why",
+      "field": "title",
+      "brief": "a short label for the About page's video band",
+      "maxWords": 4
+    },
+    {
+      "collection": "testimonials",
+      "slug": "home-testimonials",
+      "field": "main_title",
+      "brief": "a heading above customer reviews",
+      "maxWords": 8
+    },
+    {
+      "collection": "testimonials",
+      "slug": "testimonials-bottom",
+      "field": "main_title",
+      "brief": "a heading above customer reviews",
+      "maxWords": 8
+    },
+    {
+      "collection": "teams",
+      "slug": "home-team",
+      "field": "team_desc",
+      "brief": "a heading above the team of this business",
+      "maxWords": 8
+    },
+    {
+      "collection": "teams",
+      "slug": "about-team",
+      "field": "team_desc",
+      "brief": "a heading above the leadership team of this business",
+      "maxWords": 8
+    },
+    {
+      "collection": "cta",
+      "slug": "home-cta",
+      "field": "cta_desc",
+      "brief": "a question that invites a visitor to contact this business",
+      "maxWords": 10
+    },
+    {
+      "collection": "cta",
+      "slug": "about-cta",
+      "field": "cta_desc",
+      "brief": "a short line about this business's core value",
+      "maxWords": 10
+    },
+    {
+      "collection": "cta",
+      "slug": "service-cta",
+      "field": "cta_desc",
+      "brief": "a short offer of help from this business",
+      "maxWords": 6
+    },
+    {
+      "collection": "clients",
+      "slug": "home-partners",
+      "field": "short_desc",
+      "brief": "one line about this business's partners, the first words in a <span>",
+      "maxWords": 14
+    },
+    {
+      "collection": "clients",
+      "slug": "about-partners",
+      "field": "short_desc",
+      "brief": "one line about this business's partners, the first words in a <span>",
+      "maxWords": 14
+    },
+    {
+      "collection": "contact",
+      "slug": "contact-layout",
+      "field": "info_intro",
+      "brief": "two sentences that invite a visitor to get in touch with this business",
+      "maxWords": 30
+    },
+    {
+      "collection": "pages",
+      "slug": "about-us",
+      "field": "summary",
+      "brief": "one sentence that opens the About page of this business",
+      "maxWords": 16
+    },
+    {
+      "collection": "pages",
+      "slug": "portfolio",
+      "field": "summary",
+      "brief": "one sentence that opens the Portfolio page of this business",
+      "maxWords": 16
+    },
+    {
+      "collection": "pages",
+      "slug": "category-blog",
+      "field": "summary",
+      "brief": "one sentence that opens the News page of this business",
+      "maxWords": 16
+    },
+    {
+      "collection": "pages",
+      "slug": "managed-services",
+      "field": "summary",
+      "brief": "one sentence that opens this service page (managed services) of this business",
+      "maxWords": 20
+    },
+    {
+      "collection": "pages",
+      "slug": "software-development",
+      "field": "summary",
+      "brief": "one sentence that opens this service page (software development) of this business",
+      "maxWords": 20
+    },
+    {
+      "collection": "pages",
+      "slug": "cloud-services",
+      "field": "summary",
+      "brief": "one sentence that opens this service page (cloud services) of this business",
+      "maxWords": 20
+    },
+    {
+      "collection": "pages",
+      "slug": "app-development",
+      "field": "summary",
+      "brief": "one sentence that opens this service page (app development) of this business",
+      "maxWords": 20
+    },
+    {
+      "collection": "pages",
+      "slug": "it-consultancy",
+      "field": "summary",
+      "brief": "one sentence that opens this service page (it consultancy) of this business",
+      "maxWords": 20
+    },
+    {
+      "collection": "pages",
+      "slug": "database-security",
+      "field": "summary",
+      "brief": "one sentence that opens this service page (database security) of this business",
+      "maxWords": 20
+    },
+    {
+      "collection": "pages",
+      "slug": "about-us",
+      "field": "title",
+      "brief": "the heading of the About page (the demo says \"Who We Are\"), as this business (an IT solutions company: IT consultancy, cloud, app development, security and managed services) would call it, no brand name; keep the demo's words when they already fit",
+      "maxWords": 6
+    },
+    {
+      "collection": "pages",
+      "slug": "services",
+      "field": "title",
+      "brief": "the name of the Services overview page, as this business (an IT solutions company: IT consultancy, cloud, app development, security and managed services) would call it, no brand name; keep the demo's words when they already fit",
+      "maxWords": 6
+    },
+    {
+      "collection": "pages",
+      "slug": "portfolio",
+      "field": "title",
+      "brief": "the heading of the Portfolio page, about the work this business shows (the demo says \"Standing out from competitors\"), as this business (an IT solutions company: IT consultancy, cloud, app development, security and managed services) would call it, no brand name; keep the demo's words when they already fit",
+      "maxWords": 6
+    },
+    {
+      "collection": "pages",
+      "slug": "category-blog",
+      "field": "title",
+      "brief": "the name of the News page, as this business (an IT solutions company: IT consultancy, cloud, app development, security and managed services) would call it, no brand name; keep the demo's words when they already fit",
+      "maxWords": 6
+    },
+    {
+      "collection": "pages",
+      "slug": "featured-articles",
+      "field": "title",
+      "brief": "the name of the page of featured news articles, as this business (an IT solutions company: IT consultancy, cloud, app development, security and managed services) would call it, no brand name; keep the demo's words when they already fit",
+      "maxWords": 6
+    },
+    {
+      "collection": "pages",
+      "slug": "contact",
+      "field": "title",
+      "brief": "the name of the Contact page, as this business (an IT solutions company: IT consultancy, cloud, app development, security and managed services) would call it, no brand name; keep the demo's words when they already fit",
+      "maxWords": 6
+    },
+    {
+      "collection": "pages",
+      "slug": "author-listing",
+      "field": "title",
+      "brief": "the name of the page that lists the authors of the news, as this business (an IT solutions company: IT consultancy, cloud, app development, security and managed services) would call it, no brand name; keep the demo's words when they already fit",
+      "maxWords": 6
+    },
+    {
+      "collection": "pages",
+      "slug": "tagged-items",
+      "field": "title",
+      "brief": "the name of the page that lists the articles of one tag, as this business (an IT solutions company: IT consultancy, cloud, app development, security and managed services) would call it, no brand name; keep the demo's words when they already fit",
+      "maxWords": 6
+    },
+    {
+      "collection": "pages",
+      "slug": "home",
+      "field": "summary",
+      "brief": "one sentence that says what this business (an IT solutions company: IT consultancy, cloud, app development, security and managed services) does and for whom, for its home page, no number",
+      "maxWords": 24
+    },
+    {
+      "collection": "pages",
+      "slug": "featured-articles",
+      "field": "summary",
+      "brief": "one sentence that opens the page of featured news articles of this business",
+      "maxWords": 20
+    },
+    {
+      "collection": "pages",
+      "slug": "contact",
+      "field": "summary",
+      "brief": "one sentence that invites a visitor to contact this business",
+      "maxWords": 20
+    },
+    {
+      "collection": "pages",
+      "slug": "services",
+      "field": "summary",
+      "brief": "one sentence that opens the Services overview page of this business",
+      "maxWords": 20
+    },
+    {
+      "collection": "pages",
+      "slug": "author-listing",
+      "field": "summary",
+      "brief": "one sentence that opens the page listing the authors of this business's news",
+      "maxWords": 20
+    },
+    {
+      "collection": "pages",
+      "slug": "tagged-items",
+      "field": "summary",
+      "brief": "one sentence that opens the page listing this business's articles of one topic",
+      "maxWords": 20
+    },
+    {
+      "collection": "pages",
+      "slug": "managed-services",
+      "field": "faq_title",
+      "brief": "a short heading above the questions and answers about this service (managed services) of this business",
+      "maxWords": 6
+    },
+    {
+      "collection": "pages",
+      "slug": "software-development",
+      "field": "faq_title",
+      "brief": "a short heading above the questions and answers about this service (software development) of this business",
+      "maxWords": 6
+    },
+    {
+      "collection": "pages",
+      "slug": "cloud-services",
+      "field": "faq_title",
+      "brief": "a short heading above the questions and answers about this service (cloud services) of this business",
+      "maxWords": 6
+    },
+    {
+      "collection": "pages",
+      "slug": "app-development",
+      "field": "faq_title",
+      "brief": "a short heading above the questions and answers about this service (app development) of this business",
+      "maxWords": 6
+    },
+    {
+      "collection": "pages",
+      "slug": "it-consultancy",
+      "field": "faq_title",
+      "brief": "a short heading above the questions and answers about this service (IT consultancy) of this business",
+      "maxWords": 6
+    },
+    {
+      "collection": "pages",
+      "slug": "database-security",
+      "field": "faq_title",
+      "brief": "a short heading above the questions and answers about this service (database security) of this business",
+      "maxWords": 6
+    },
+    {
+      "collection": "hero",
+      "slug": "about-why",
+      "field": "main_title",
+      "brief": "a heading on the About page about why customers choose this business (an IT solutions company: IT consultancy, cloud, app development, security and managed services), no number, no place, no claim of being the best",
+      "maxWords": 10
+    },
+    {
+      "collection": "hero",
+      "slug": "about-why",
+      "field": "bottom_desc",
+      "brief": "two sentences on the About page about how this business (an IT solutions company: IT consultancy, cloud, app development, security and managed services) works with its customers, no number of years",
+      "maxWords": 35
+    },
+    {
+      "collection": "teams",
+      "slug": "about-team",
+      "field": "main_title",
+      "brief": "a short heading above the leadership team of this business",
+      "maxWords": 6
+    }
+  ],
+  "rewrite": [
+    {
+      "collection": "posts",
+      "slugs": [
+        "cybersecurity-takeaways-from-china-s-largest-data-breach",
+        "navigating-the-risks-of-ai-in-autonomous-vehicle-development",
+        "decoding-the-impact-of-blockchain-on-financial-services",
+        "the-future-of-work-how-robotics-is-shaping-industries",
+        "the-rise-of-smart-cities-technology-and-sustainability",
+        "the-role-of-machine-learning-in-personalizing-consumer-experiences",
+        "the-digital-divide-bridging-the-gap-in-internet-access-worldwide",
+        "the-impact-of-cloud-computing-on-small-business-efficiency",
+        "biometrics-in-security-trends-and-ethical-considerations-2024"
+      ],
+      "brief": "one news article this business (an IT solutions company: IT consultancy, cloud, app development, security and managed services) would publish for its customers: a practical story, tip or news from its work (tags: three short topic words, one per line)",
+      "fields": [
+        "title",
+        "body",
+        "tags"
+      ],
+      "body": "body",
+      "bodyWords": 160,
+      "batch": 3,
+      "decides": [
+        "title"
+      ]
+    },
+    {
+      "collection": "posts",
+      "slugs": [
+        "project-sentinel-advanced-database-encryption",
+        "the-future-of-artificial-intelligence-trends-and-innovations",
+        "exploring-quantum-computing-beyond-classical-limits",
+        "cybersecurity-in-the-digital-age-protecting-your-data",
+        "renewable-energy-technologies-powering-the-future",
+        "the-evolution-of-cloud-computing-benefits-and-challenges",
+        "augmented-reality-enhancing-real-world-experiences",
+        "blockchain-revolution-applications-beyond-cryptocurrency",
+        "the-role-of-machine-learning-in-business-intelligence",
+        "smart-cities-integrating-technology-for-urban-growth",
+        "virtual-reality-immersive-experiences-for-everyone",
+        "the-potential-of-genetic-engineering-in-medicine",
+        "the-advancements-in-renewable-energy-technologies",
+        "digital-transformation-adapting-to-the-new-normal",
+        "ethical-considerations-in-artificial-intelligence",
+        "the-future-of-work-remote-and-hybrid-models",
+        "the-impact-of-technology-on-healthcare-delivery",
+        "smart-home-technologies-convenience-and-security",
+        "the-role-of-technology-in-environmental-sustainability",
+        "revolutionizing-agriculture-with-agritech-innovations",
+        "the-power-of-digital-twins-in-manufacturing",
+        "the-rise-of-telemedicine-a-new-era-in-healthcare",
+        "exploring-the-capabilities-of-crispr-technology",
+        "advancements-in-space-exploration-technologies",
+        "wearable-health-tech-monitoring-and-wellness",
+        "the-future-of-renewable-energy-storage-solutions",
+        "advancing-personalized-medicine-with-genomics",
+        "the-evolution-of-smart-assistants-in-daily-life",
+        "the-intersection-of-technology-and-privacy",
+        "breakthroughs-in-nanotechnology-applications",
+        "the-future-of-electric-and-autonomous-drones",
+        "enhancing-customer-experience-with-ai-chatbots",
+        "the-potential-of-smart-contracts-in-blockchain",
+        "emerging-trends-in-mobile-app-development",
+        "the-role-of-technology-in-climate-change-mitigation",
+        "the-impact-of-3d-printing-on-manufacturing",
+        "exploring-the-future-of-augmented-reality-in-retail",
+        "the-role-of-ai-in-financial-forecasting-2024",
+        "the-future-of-workspaces-smart-office-technologies",
+        "enhancing-public-safety-with-surveillance-technologies",
+        "the-role-of-big-data-in-market-research-2024",
+        "the-impact-of-ai-on-supply-chain-management",
+        "exploring-the-capabilities-of-ai-in-content-creation",
+        "the-role-of-technology-in-enhancing-accessibility",
+        "the-impact-of-quantum-computing-on-cryptography",
+        "advancements-in-human-computer-interaction",
+        "the-role-of-ai-in-environmental-monitoring"
+      ],
+      "brief": "one portfolio project this business (an IT solutions company: IT consultancy, cloud, app development, security and managed services) would show: the story of a piece of work for a customer (tags: three short topic words, one per line; project_lead: one sentence on what was done; project_type: the kind of work in two or three words; project_cta_title and project_cta_desc: a short heading and one or two sentences that invite a visitor to start a project with this business)",
+      "fields": [
+        "title",
+        "body",
+        "tags",
+        "project_lead",
+        "project_type",
+        "project_cta_title",
+        "project_cta_desc"
+      ],
+      "body": "body",
+      "bodyWords": 120,
+      "batch": 4,
+      "decides": [
+        "title"
+      ]
+    },
+    {
+      "collection": "pages",
+      "slugs": [
+        "managed-services",
+        "software-development",
+        "cloud-services",
+        "app-development",
+        "it-consultancy",
+        "database-security"
+      ],
+      "brief": "one service page of this business (an IT solutions company: IT consultancy, cloud, app development, security and managed services): what the service is and how it helps",
+      "fields": [
+        "title",
+        "body"
+      ],
+      "body": "body",
+      "bodyWords": 120,
+      "batch": 3,
+      "decides": [
+        "title"
+      ]
+    }
+  ],
+  "blocks": [
+    {
+      "collection": "hero",
+      "slug": "home-hero",
+      "field": "items",
+      "itemFields": [
+        "title",
+        "desc",
+        "button",
+        "button_2"
+      ],
+      "brief": "the home hero of this business (an IT solutions company: IT consultancy, cloud, app development, security and managed services): a main heading, a sentence and two short button labels",
+      "maxCharacters": {
+        "title": 90,
+        "desc": 220,
+        "button": 24,
+        "button_2": 24
+      }
+    },
+    {
+      "collection": "features_intro",
+      "slug": "home-services",
+      "field": "items",
+      "itemFields": [
+        "title",
+        "description"
+      ],
+      "brief": "one service of this business: a short name (title) and one sentence (description)",
+      "maxCharacters": {
+        "title": 40,
+        "description": 200
+      }
+    },
+    {
+      "collection": "chrome",
+      "slug": "chrome",
+      "field": "mega_cards",
+      "itemFields": [
+        "title"
+      ],
+      "brief": "one service name of this business",
+      "maxCharacters": {
+        "title": 40
+      }
+    },
+    {
+      "collection": "features_intro",
+      "slug": "about-features",
+      "field": "items",
+      "itemFields": [
+        "title",
+        "description"
+      ],
+      "brief": "one value of this business: a short word (title) and one sentence (description)",
+      "maxCharacters": {
+        "title": 30,
+        "description": 160
+      }
+    },
+    {
+      "collection": "features_intro",
+      "slug": "home-feature-1",
+      "field": "items",
+      "itemFields": [
+        "title",
+        "desc"
+      ],
+      "brief": "one benefit of this business: a short name (title) and one sentence (desc)",
+      "maxCharacters": {
+        "title": 40,
+        "desc": 120
+      }
+    },
+    {
+      "collection": "features_intro",
+      "slug": "home-feature-3",
+      "field": "items",
+      "itemFields": [
+        "title"
+      ],
+      "brief": "one benefit of this business, a short name",
+      "maxCharacters": {
+        "title": 40
+      }
+    },
+    {
+      "collection": "testimonials",
+      "slug": "home-testimonials",
+      "field": "items",
+      "itemFields": [
+        "description",
+        "author_position"
+      ],
+      "brief": "a customer's review of this business and the person's job title",
+      "maxCharacters": {
+        "description": 200,
+        "author_position": 40
+      }
+    },
+    {
+      "collection": "testimonials",
+      "slug": "testimonials-bottom",
+      "field": "items",
+      "itemFields": [
+        "description",
+        "author_position"
+      ],
+      "brief": "a customer's review of this business and the person's job title",
+      "maxCharacters": {
+        "description": 200,
+        "author_position": 40
+      }
+    },
+    {
+      "collection": "teams",
+      "slug": "home-team",
+      "field": "items",
+      "itemFields": [
+        "team_position"
+      ],
+      "brief": "a job title in this business",
+      "maxCharacters": {
+        "team_position": 40
+      }
+    },
+    {
+      "collection": "teams",
+      "slug": "about-team",
+      "field": "items",
+      "itemFields": [
+        "team_position"
+      ],
+      "brief": "a job title in this business",
+      "maxCharacters": {
+        "team_position": 40
+      }
+    },
+    {
+      "collection": "pages",
+      "slug": "managed-services",
+      "field": "benefits",
+      "itemFields": [
+        "title",
+        "desc"
+      ],
+      "brief": "one benefit of this service (managed services) of this business: a short name (title) and one sentence (desc), no number",
+      "maxCharacters": {
+        "title": 40,
+        "desc": 120
+      }
+    },
+    {
+      "collection": "pages",
+      "slug": "managed-services",
+      "field": "faq",
+      "itemFields": [
+        "q",
+        "a"
+      ],
+      "brief": "one question a customer asks about this service (managed services) of this business (q) and its answer in two or three sentences (a), no price, no number, no promise of a time",
+      "maxCharacters": {
+        "q": 90,
+        "a": 260
+      }
+    },
+    {
+      "collection": "pages",
+      "slug": "software-development",
+      "field": "benefits",
+      "itemFields": [
+        "title",
+        "desc"
+      ],
+      "brief": "one benefit of this service (software development) of this business: a short name (title) and one sentence (desc), no number",
+      "maxCharacters": {
+        "title": 40,
+        "desc": 120
+      }
+    },
+    {
+      "collection": "pages",
+      "slug": "software-development",
+      "field": "faq",
+      "itemFields": [
+        "q",
+        "a"
+      ],
+      "brief": "one question a customer asks about this service (software development) of this business (q) and its answer in two or three sentences (a), no price, no number, no promise of a time",
+      "maxCharacters": {
+        "q": 90,
+        "a": 260
+      }
+    },
+    {
+      "collection": "pages",
+      "slug": "cloud-services",
+      "field": "benefits",
+      "itemFields": [
+        "title",
+        "desc"
+      ],
+      "brief": "one benefit of this service (cloud services) of this business: a short name (title) and one sentence (desc), no number",
+      "maxCharacters": {
+        "title": 40,
+        "desc": 120
+      }
+    },
+    {
+      "collection": "pages",
+      "slug": "cloud-services",
+      "field": "faq",
+      "itemFields": [
+        "q",
+        "a"
+      ],
+      "brief": "one question a customer asks about this service (cloud services) of this business (q) and its answer in two or three sentences (a), no price, no number, no promise of a time",
+      "maxCharacters": {
+        "q": 90,
+        "a": 260
+      }
+    },
+    {
+      "collection": "pages",
+      "slug": "app-development",
+      "field": "benefits",
+      "itemFields": [
+        "title",
+        "desc"
+      ],
+      "brief": "one benefit of this service (app development) of this business: a short name (title) and one sentence (desc), no number",
+      "maxCharacters": {
+        "title": 40,
+        "desc": 120
+      }
+    },
+    {
+      "collection": "pages",
+      "slug": "app-development",
+      "field": "faq",
+      "itemFields": [
+        "q",
+        "a"
+      ],
+      "brief": "one question a customer asks about this service (app development) of this business (q) and its answer in two or three sentences (a), no price, no number, no promise of a time",
+      "maxCharacters": {
+        "q": 90,
+        "a": 260
+      }
+    },
+    {
+      "collection": "pages",
+      "slug": "it-consultancy",
+      "field": "benefits",
+      "itemFields": [
+        "title",
+        "desc"
+      ],
+      "brief": "one benefit of this service (IT consultancy) of this business: a short name (title) and one sentence (desc), no number",
+      "maxCharacters": {
+        "title": 40,
+        "desc": 120
+      }
+    },
+    {
+      "collection": "pages",
+      "slug": "it-consultancy",
+      "field": "faq",
+      "itemFields": [
+        "q",
+        "a"
+      ],
+      "brief": "one question a customer asks about this service (IT consultancy) of this business (q) and its answer in two or three sentences (a), no price, no number, no promise of a time",
+      "maxCharacters": {
+        "q": 90,
+        "a": 260
+      }
+    },
+    {
+      "collection": "pages",
+      "slug": "database-security",
+      "field": "benefits",
+      "itemFields": [
+        "title",
+        "desc"
+      ],
+      "brief": "one benefit of this service (database security) of this business: a short name (title) and one sentence (desc), no number",
+      "maxCharacters": {
+        "title": 40,
+        "desc": 120
+      }
+    },
+    {
+      "collection": "pages",
+      "slug": "database-security",
+      "field": "faq",
+      "itemFields": [
+        "q",
+        "a"
+      ],
+      "brief": "one question a customer asks about this service (database security) of this business (q) and its answer in two or three sentences (a), no price, no number, no promise of a time",
+      "maxCharacters": {
+        "q": 90,
+        "a": 260
+      }
+    }
+  ],
+  "facts": [
+    {
+      "collection": "features_intro",
+      "slug": "home-stats",
+      "field": "items",
+      "why": "counters of the demo company (years, team members, satisfaction, projects, retention)"
+    },
+    {
+      "collection": "features_intro",
+      "slug": "home-feature-2",
+      "field": "items",
+      "why": "counters of the demo company (satisfied clients, completed projects)"
+    },
+    {
+      "collection": "testimonials",
+      "slug": "home-testimonials",
+      "field": "items",
+      "itemFields": [
+        "statics_number",
+        "statics_desc"
+      ],
+      "why": "figures a customer claims (a rate, profits, a response time)"
+    },
+    {
+      "collection": "testimonials",
+      "slug": "testimonials-bottom",
+      "field": "items",
+      "itemFields": [
+        "statics_number",
+        "statics_desc"
+      ],
+      "why": "figures a customer claims (growth, savings, revenue)"
+    },
+    {
+      "collection": "hero",
+      "slug": "home-hero",
+      "field": "items",
+      "itemFields": [
+        "avatar_title"
+      ],
+      "why": "a count of users"
+    },
+    {
+      "collection": "hero",
+      "slug": "about-why",
+      "field": "items",
+      "why": "the demo company's founding year, client count and project count"
+    },
+    {
+      "collection": "clients",
+      "slug": "home-partners",
+      "field": "items",
+      "why": "logos of named partner companies"
+    },
+    {
+      "collection": "clients",
+      "slug": "about-partners",
+      "field": "items",
+      "why": "logos of named partner companies"
+    },
+    {
+      "collection": "chrome",
+      "slug": "chrome",
+      "field": "subscribe_title",
+      "why": "a count of subscribers (150K+ designers)"
+    },
+    {
+      "collection": "authors",
+      "slug": "admin",
+      "field": "name",
+      "why": "a named demo person of the Author listing (name, job title, photograph)"
+    },
+    {
+      "collection": "authors",
+      "slug": "admin",
+      "field": "title",
+      "why": "a named demo person of the Author listing (name, job title, photograph)"
+    },
+    {
+      "collection": "authors",
+      "slug": "admin",
+      "field": "photo",
+      "why": "a named demo person of the Author listing (name, job title, photograph)"
+    },
+    {
+      "collection": "authors",
+      "slug": "elsa-anderson",
+      "field": "name",
+      "why": "a named demo person of the Author listing (name, job title, photograph)"
+    },
+    {
+      "collection": "authors",
+      "slug": "elsa-anderson",
+      "field": "title",
+      "why": "a named demo person of the Author listing (name, job title, photograph)"
+    },
+    {
+      "collection": "authors",
+      "slug": "elsa-anderson",
+      "field": "photo",
+      "why": "a named demo person of the Author listing (name, job title, photograph)"
+    },
+    {
+      "collection": "authors",
+      "slug": "perry-fitzgerald",
+      "field": "name",
+      "why": "a named demo person of the Author listing (name, job title, photograph)"
+    },
+    {
+      "collection": "authors",
+      "slug": "perry-fitzgerald",
+      "field": "title",
+      "why": "a named demo person of the Author listing (name, job title, photograph)"
+    },
+    {
+      "collection": "authors",
+      "slug": "perry-fitzgerald",
+      "field": "photo",
+      "why": "a named demo person of the Author listing (name, job title, photograph)"
+    },
+    {
+      "collection": "authors",
+      "slug": "nelson-knight",
+      "field": "name",
+      "why": "a named demo person of the Author listing (name, job title, photograph)"
+    },
+    {
+      "collection": "authors",
+      "slug": "nelson-knight",
+      "field": "title",
+      "why": "a named demo person of the Author listing (name, job title, photograph)"
+    },
+    {
+      "collection": "authors",
+      "slug": "nelson-knight",
+      "field": "photo",
+      "why": "a named demo person of the Author listing (name, job title, photograph)"
+    },
+    {
+      "collection": "authors",
+      "slug": "ron-hudson",
+      "field": "name",
+      "why": "a named demo person of the Author listing (name, job title, photograph)"
+    },
+    {
+      "collection": "authors",
+      "slug": "ron-hudson",
+      "field": "title",
+      "why": "a named demo person of the Author listing (name, job title, photograph)"
+    },
+    {
+      "collection": "authors",
+      "slug": "ron-hudson",
+      "field": "photo",
+      "why": "a named demo person of the Author listing (name, job title, photograph)"
+    },
+    {
+      "collection": "authors",
+      "slug": "tabitha-murphy",
+      "field": "name",
+      "why": "a named demo person of the Author listing (name, job title, photograph)"
+    },
+    {
+      "collection": "authors",
+      "slug": "tabitha-murphy",
+      "field": "title",
+      "why": "a named demo person of the Author listing (name, job title, photograph)"
+    },
+    {
+      "collection": "authors",
+      "slug": "tabitha-murphy",
+      "field": "photo",
+      "why": "a named demo person of the Author listing (name, job title, photograph)"
+    },
+    {
+      "collection": "authors",
+      "slug": "becky-newton",
+      "field": "name",
+      "why": "a named demo person of the Author listing (name, job title, photograph)"
+    },
+    {
+      "collection": "authors",
+      "slug": "becky-newton",
+      "field": "title",
+      "why": "a named demo person of the Author listing (name, job title, photograph)"
+    },
+    {
+      "collection": "authors",
+      "slug": "becky-newton",
+      "field": "photo",
+      "why": "a named demo person of the Author listing (name, job title, photograph)"
+    },
+    {
+      "collection": "authors",
+      "slug": "kari-mitchell",
+      "field": "name",
+      "why": "a named demo person of the Author listing (name, job title, photograph)"
+    },
+    {
+      "collection": "authors",
+      "slug": "kari-mitchell",
+      "field": "title",
+      "why": "a named demo person of the Author listing (name, job title, photograph)"
+    },
+    {
+      "collection": "authors",
+      "slug": "kari-mitchell",
+      "field": "photo",
+      "why": "a named demo person of the Author listing (name, job title, photograph)"
+    },
+    {
+      "collection": "authors",
+      "slug": "ignacio-cook",
+      "field": "name",
+      "why": "a named demo person of the Author listing (name, job title, photograph)"
+    },
+    {
+      "collection": "authors",
+      "slug": "ignacio-cook",
+      "field": "title",
+      "why": "a named demo person of the Author listing (name, job title, photograph)"
+    },
+    {
+      "collection": "authors",
+      "slug": "ignacio-cook",
+      "field": "photo",
+      "why": "a named demo person of the Author listing (name, job title, photograph)"
+    },
+    {
+      "collection": "posts",
+      "field": "author",
+      "why": "named authors of the demo articles (the Author listing's people are removed too)"
+    },
+    {
+      "collection": "posts",
+      "field": "author_avatar",
+      "why": "pictures of the demo authors"
+    },
+    {
+      "collection": "posts",
+      "field": "project_client",
+      "why": "a client company of a demo project"
+    },
+    {
+      "collection": "posts",
+      "field": "project_link",
+      "why": "another company's address (the demo project's link)"
+    },
+    {
+      "collection": "posts",
+      "field": "project_day",
+      "why": "the date of a demo project"
+    },
+    {
+      "collection": "posts",
+      "field": "project_rating",
+      "why": "a rating of a demo project"
+    },
+    {
+      "collection": "posts",
+      "field": "tasks",
+      "why": "figures a demo project claims (+245% time on page, -56% load time)"
+    }
+  ],
+  "hide": [],
+  "labels": [
+    {
+      "collection": "chrome"
+    },
+    {
+      "collection": "contact"
+    },
+    {
+      "collection": "pages",
+      "fields": [
+        "title"
+      ]
+    },
+    {
+      "collection": "contact_info",
+      "fields": [
+        "title_number",
+        "btn_title"
+      ]
+    },
+    {
+      "collection": "hero",
+      "fields": [
+        "button",
+        "button_2"
+      ]
+    },
+    {
+      "collection": "features_intro",
+      "fields": [
+        "button",
+        "bottom_btn_title",
+        "main_title",
+        "title",
+        "items"
+      ]
+    },
+    {
+      "collection": "cta",
+      "fields": [
+        "cta_title",
+        "items"
+      ]
+    },
+    {
+      "collection": "teams",
+      "fields": [
+        "team_title",
+        "title"
+      ]
+    },
+    {
+      "collection": "testimonials",
+      "fields": [
+        "title"
+      ]
+    },
+    {
+      "collection": "clients",
+      "fields": [
+        "title"
+      ]
+    },
+    {
+      "collection": "social",
+      "fields": [
+        "title",
+        "items"
+      ]
+    },
+    {
+      "collection": "posts",
+      "fields": [
+        "project_cta_label"
+      ]
+    }
+  ],
+  "keptText": [
+    "chrome/chrome.not_found_text",
+    "chrome/chrome.empty_list_text",
+    "chrome/chrome.subscribe_unbound_text",
+    "contact/contact-layout.intro"
+  ],
+  "forms": [
+    {
+      "slug": "contact",
+      "fields": {
+        "name": "the visitor's name",
+        "email": "the visitor's e-mail address",
+        "subject": "what the visitor is writing about",
+        "message": "the visitor's message"
+      },
+      "brief": "the contact form of this business"
+    },
+    {
+      "slug": "subscribe",
+      "fields": {
+        "email": "the visitor's e-mail address"
+      },
+      "brief": "the newsletter box of this business"
+    }
+  ],
+  "terms": [
+    {
+      "taxonomy": "category",
+      "collections": [
+        "posts"
+      ],
+      "brief": "a category of news or project this business publishes"
+    }
+  ]
+}

@@ -1,0 +1,300 @@
+---
+/**
+ * The page header of JA Vega: logo, main menu with two mega panels (Services, Portfolio), the contact block (phone and button), the
+ * theme switch and, below 992 px, the off-canvas menu. The header overlaps the first band of the page and is dark in both themes.
+ * Every word is CMS content (`chrome` entry, the `contact_info` entry, the menus, the latest projects).
+ */
+import type { Chrome, ChromeMenuItem } from '@/lib/chrome'
+import { stampFor } from '@/lib/stamps'
+import { href } from '@/lib/i18n'
+import { brandLogos, logoSpots } from '@/lib/brand'
+import { getSiteSettings } from 'emdash'
+import { liveLinks } from '@/lib/link-gate'
+import { menuUrls, pruneMenu } from '@/lib/menu-gate'
+import { dataHref } from '@/lib/data-links'
+import { section } from '@/lib/content'
+import { isProject, postPath } from '@/lib/posts'
+import { loadPostsInOrder } from '@/components/site/vega-posts'
+import { mediaUrl } from '@/lib/media'
+import { telHref } from '@/lib/tel'
+import BrandLogo from '@/components/site/BrandLogo.astro'
+import ThemeToggle from '@/components/site/ThemeToggle.astro'
+import { DEMO_LOGO } from '@/lib/demo-logo'
+
+interface Props {
+  chrome: Chrome
+  currentPath?: string
+}
+const { chrome, currentPath = '/' } = Astro.props
+const { site, locale } = chrome
+const $c = stampFor(Astro.request, 'chrome', chrome.entry)
+const settings = await getSiteSettings()
+const logos = brandLogos(settings, site.logo_dark, site.brand_name)
+const live = await liveLinks(Astro.request, locale, menuUrls(chrome.primary))
+const primary = pruneMenu(chrome.primary, live)
+const own = (url: string) => (url ? (dataHref(url, (p) => href(locale, p)) ?? '') : '')
+const contact = await section('contact_info', 'header-contact', locale)
+const $h = stampFor(
+  Astro.request,
+  'contact_info',
+  contact ? { id: contact.id, slug: 'header-contact' } : null
+)
+const megaCards: { img_icon?: Parameters<typeof mediaUrl>[0]; title?: string; link?: string }[] =
+  Array.isArray(site.mega_cards) ? site.mega_cards : []
+const latest = (await loadPostsInOrder(locale)).filter(isProject).slice(0, 3)
+const industry: { label?: string }[] = Array.isArray(site.industry_items) ? site.industry_items : []
+const current = (url: string) =>
+  url === '/' ? currentPath === '/' : currentPath === url || currentPath.startsWith(`${url}/`)
+const services = primary.find((i) => i.url === '/services')
+const portfolio = primary.find((i) => i.url === '/portfolio')
+const kind = (i: ChromeMenuItem) =>
+  i.url === '/services' ? 'services' : i.url === '/portfolio' ? 'portfolio' : ''
+// each top item with its mega panel kind, worked out here so the markup maps with an expression body (no `return (`
+// between the tags, which the Road's LANG-2 scan reads as text)
+const menu = primary.map((item) => {
+  const k = kind(item)
+  return { item, k, hasMega: k !== '' && item.children.length > 0 }
+})
+const phoneHref = contact ? telHref(contact.number) : null
+---
+
+<header class="vg-header" id="vg-header">
+	<div class="vg-container vg-header-in">
+		<a class="vg-brand" href={href(locale, '/')} aria-label={site.brand_name}><BrandLogo spots={logoSpots(logos, 'dark')} alt={logos.alt || site.brand_name} imgClass="vg-logo-img"><img class="vg-logo-img" src={DEMO_LOGO} alt={site.brand_name} width="139" height="60" /></BrandLogo></a>
+		<nav class="vg-nav" aria-label={site.nav_label} {...$c('nav_label')}>
+			<ul class="vg-menu">
+				{menu.map(({ item, k, hasMega }) => (
+						<li class:list={['vg-menu-item', hasMega && 'has-mega']} data-mega={hasMega ? k : undefined}>
+							<a class="vg-menu-link" href={own(item.url)} aria-current={current(item.url) ? 'page' : undefined} aria-haspopup={hasMega ? 'true' : undefined} aria-expanded={hasMega ? 'false' : undefined}>{item.label}{hasMega && <span class="vg-caret" aria-hidden="true"></span>}</a>
+							{hasMega && k === 'services' && (
+								<div class="vg-mega" data-mega-panel>
+									<div class="vg-container vg-mega-in">
+										<div class="vg-mega-col">
+											<h3 class="vg-mega-title" {...$c('mega_services_title')}>{site.mega_services_title}</h3>
+											<ul class="vg-mega-list">
+												<li class="vg-oc-back"><button type="button" data-oc-back><svg width="8" height="12" viewBox="0 0 8 12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 1 2 6l4 5" /></svg>{item.label}</button></li>
+								{item.children.map((c) => <li><a href={own(c.url)}>{c.label}</a></li>)}
+											</ul>
+										</div>
+										<div class="vg-mega-col vg-mega-wide">
+											<h3 class="vg-mega-title" {...$c('mega_challenges_title')}>{site.mega_challenges_title}</h3>
+											<div class="vg-mega-cards">
+												{megaCards.filter((i) => i.title && i.link).map((i) => (
+													<a class="vg-mega-card" href={own(i.link ?? '')} {...$c.block('mega_cards')}>
+														{mediaUrl(i.img_icon) && <img src={mediaUrl(i.img_icon) ?? ''} alt="" width="40" height="40" loading="eager" />}
+														<span>{i.title}</span>
+													</a>
+												))}
+											</div>
+										</div>
+										<div class="vg-mega-col vg-mega-side">
+											<h3 class="vg-mega-title" {...$c('mega_industry_title')}>{site.mega_industry_title}</h3>
+											<ul class="vg-mega-list">
+												{industry.filter((i) => i.label).map((i) => <li><span>{i.label}</span></li>)}
+											</ul>
+										</div>
+									</div>
+								</div>
+							)}
+							{hasMega && k === 'portfolio' && (
+								<div class="vg-mega" data-mega-panel>
+									<div class="vg-container vg-mega-in is-portfolio">
+										<div class="vg-mega-col vg-mega-intro">
+											<p class="vg-mega-lead" {...$c('mega_intro')}>{site.mega_intro}</p>
+										</div>
+										<div class="vg-mega-col">
+											<h3 class="vg-mega-title" {...$c('mega_portfolio_title')}>{site.mega_portfolio_title}</h3>
+											<ul class="vg-mega-list">
+												<li class="vg-oc-back"><button type="button" data-oc-back><svg width="8" height="12" viewBox="0 0 8 12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 1 2 6l4 5" /></svg>{item.label}</button></li>
+								{item.children.map((c) => <li><a href={own(c.url)}>{c.label}</a></li>)}
+											</ul>
+										</div>
+										<div class="vg-mega-col vg-mega-side">
+											<h3 class="vg-mega-title" {...$c('mega_latest_title')}>{site.mega_latest_title}</h3>
+											<ul class="vg-mega-posts">
+												{latest.map((p) => (
+													<li>
+														<a href={href(locale, postPath(p))}>
+															{mediaUrl(p.cover) && <img src={mediaUrl(p.cover) ?? ''} alt="" width="50" height="50" loading="eager" />}
+															<span>{p.title}</span>
+														</a>
+													</li>
+												))}
+											</ul>
+										</div>
+									</div>
+								</div>
+							)}
+						</li>
+				))}
+			</ul>
+		</nav>
+		<div class="vg-header-r">
+			<ThemeToggle label={site.theme_toggle_label} stamp={$c('theme_toggle_label')} />
+			{contact?.number && (
+				<div class="vg-header-phone" {...$h()}>
+					{contact.title_number && <span class="vg-header-phone-label" {...$h('title_number')}>{contact.title_number}</span>}
+					{phoneHref ? <a class="vg-header-phone-number" href={phoneHref} {...$h('number')}>{contact.number}</a> : <span class="vg-header-phone-number" {...$h('number')}>{contact.number}</span>}
+				</div>
+			)}
+			{contact?.btn_title && own(contact.btn_link) && (
+				<a class="vg-btn is-primary vg-header-btn" href={own(contact.btn_link)} {...$h('btn_title')}>{contact.btn_title}</a>
+			)}
+			<button type="button" class="vg-menu-toggle" data-offcanvas-open aria-controls="vg-offcanvas" aria-expanded="false" aria-label={site.open_menu_label} {...$c('open_menu_label')}>
+				<span class="vg-bars" aria-hidden="true"></span>
+			</button>
+		</div>
+	</div>
+</header>
+
+<div class="vg-offcanvas" id="vg-offcanvas" data-offcanvas>
+	<div class="vg-offcanvas-panel" role="dialog" aria-modal="true" aria-label={site.menu_label}>
+		<div class="vg-offcanvas-top">
+			<a class="vg-brand" href={href(locale, '/')} aria-label={site.brand_name}><BrandLogo spots={logoSpots(logos, 'dark')} alt={logos.alt || site.brand_name} imgClass="vg-logo-img"><img class="vg-logo-img" src={DEMO_LOGO} alt={site.brand_name} width="139" height="60" /></BrandLogo></a>
+			<button type="button" class="vg-offcanvas-close" data-offcanvas-close aria-label={site.close_menu_label} {...$c('close_menu_label')}>
+				<svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M3 3l10 10M13 3 3 13" /></svg>
+			</button>
+		</div>
+		<nav aria-label={site.menu_label}>
+			<ul class="vg-oc-menu">
+				{primary.map((item) => (
+					<li class:list={['vg-oc-item', item.children.length > 0 && 'has-sub']}>
+						<div class="vg-oc-row">
+							<a href={own(item.url)} aria-current={current(item.url) ? 'page' : undefined}>{item.label}</a>
+							{item.children.length > 0 && (
+								<button type="button" class="vg-oc-sub-btn" aria-expanded="false" aria-label={`${site.sub_menu_label}: ${item.label}`}>
+									<svg width="10" height="14" viewBox="0 0 10 14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 2l6 5-6 5" /></svg>
+								</button>
+							)}
+						</div>
+						{item.children.length > 0 && (
+							<ul class="vg-oc-sub" hidden>
+								<li class="vg-oc-back"><button type="button" data-oc-back><svg width="8" height="12" viewBox="0 0 8 12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 1 2 6l4 5" /></svg>{item.label}</button></li>
+								{item.children.map((c) => <li><a href={own(c.url)}>{c.label}</a></li>)}
+							</ul>
+						)}
+					</li>
+				))}
+			</ul>
+		</nav>
+	</div>
+	<button type="button" class="vg-offcanvas-backdrop" data-offcanvas-close tabindex="-1" aria-hidden="true"></button>
+</div>
+
+<script>
+	// theme switch: the storage key and the first-paint script are in Base.astro (the same key)
+	const key = () => {
+		const ds = document.getElementById('tracy-ds-slot')?.getAttribute('data-ds')
+		const worn = document.documentElement.hasAttribute('data-ds-worn')
+		return worn && ds ? `tracy-vega-theme@${ds}` : 'tracy-vega-theme'
+	}
+	const root = document.documentElement
+	const sync = () => document.querySelectorAll('[data-theme-toggle]').forEach((b) => b.setAttribute('aria-pressed', String(root.getAttribute('data-theme') === 'dark')))
+	sync()
+	document.querySelectorAll('[data-theme-toggle]').forEach((b) =>
+		b.addEventListener('click', () => {
+			const dark = root.getAttribute('data-theme') !== 'dark'
+			if (dark) root.setAttribute('data-theme', 'dark')
+			else root.removeAttribute('data-theme')
+			try {
+				localStorage.setItem(key(), dark ? 'dark' : 'light')
+			} catch {}
+			sync()
+		})
+	)
+	// mega panels: hover and focus open them by CSS; a click or a key keeps aria-expanded true to the state
+	document.querySelectorAll<HTMLElement>('.vg-menu-item.has-mega').forEach((li) => {
+		const link = li.querySelector<HTMLElement>(':scope > .vg-menu-link')
+		const set = (open: boolean) => {
+			li.classList.toggle('is-open', open)
+			link?.setAttribute('aria-expanded', String(open))
+		}
+		// the pointer may cross a neighbouring item on its diagonal to the panel: leaving closes after a short grace, and an item only takes over (closing the open one) once the pointer rests on it for a moment
+		let grace = 0
+		let intent = 0
+		const enter = () => {
+			window.clearTimeout(grace)
+			const others = document.querySelectorAll<HTMLElement>('.vg-menu-item.has-mega.is-open')
+			const takeOver = () => {
+				others.forEach((o) => {
+					if (o !== li) o.dispatchEvent(new CustomEvent('vg-mega-close'))
+				})
+				set(true)
+			}
+			if (![...others].some((o) => o !== li)) return takeOver()
+			window.clearTimeout(intent)
+			intent = window.setTimeout(takeOver, 120)
+		}
+		li.addEventListener('mouseenter', enter)
+		// after Escape the pointer is still over the item: moving it opens the panel again, as :hover would
+		li.addEventListener('mousemove', () => {
+			if (!li.classList.contains('is-open') && li.matches(':hover')) enter()
+		})
+		li.addEventListener('mouseleave', () => {
+			window.clearTimeout(intent)
+			window.clearTimeout(grace)
+			grace = window.setTimeout(() => set(false), 250)
+		})
+		li.addEventListener('vg-mega-close', () => {
+			window.clearTimeout(grace)
+			set(false)
+		})
+		li.addEventListener('focusin', () => {
+			if (li.dataset.closing) return void delete li.dataset.closing
+			set(true)
+		})
+		li.addEventListener('focusout', (e) => {
+			if (!li.contains((e as FocusEvent).relatedTarget as Node)) set(false)
+		})
+	})
+	// Escape closes the open panel wherever the focus is (the pointer may be the only thing that opened it) and returns the focus to its link
+	document.addEventListener('keydown', (e) => {
+		if ((e as KeyboardEvent).key !== 'Escape') return
+		const li = document.querySelector<HTMLElement>('.vg-menu-item.has-mega.is-open')
+		if (!li) return
+		li.classList.remove('is-open')
+		li.dataset.closing = '1'
+		const link = li.querySelector<HTMLElement>(':scope > .vg-menu-link')
+		link?.setAttribute('aria-expanded', 'false')
+		link?.focus()
+	})
+	// off-canvas
+	const oc = document.getElementById('vg-offcanvas')
+	const opener = document.querySelector<HTMLElement>('[data-offcanvas-open]')
+	const open = (v: boolean) => {
+		if (!oc) return
+		oc.classList.toggle('is-open', v)
+		if (!v) oc.querySelectorAll('.vg-oc-item.is-open').forEach((i) => ocSub(i, false))
+		document.body.classList.toggle('vg-oc-open', v)
+		opener?.setAttribute('aria-expanded', String(v))
+		if (v) oc.querySelector<HTMLElement>('[data-offcanvas-close]')?.focus()
+		else opener?.focus()
+	}
+	opener?.addEventListener('click', () => open(true))
+	oc?.querySelectorAll('[data-offcanvas-close]').forEach((b) => b.addEventListener('click', () => open(false)))
+	oc?.addEventListener('keydown', (e) => {
+		if ((e as KeyboardEvent).key === 'Escape') open(false)
+	})
+	// a sub menu replaces the list (as the source's drill-down does) with a back row on top
+	const ocMenu = oc?.querySelector<HTMLElement>('.vg-oc-menu')
+	const ocSub = (item: Element | null, show: boolean) => {
+		const btn = item?.querySelector<HTMLElement>('.vg-oc-sub-btn')
+		const sub = item?.querySelector<HTMLElement>('.vg-oc-sub')
+		btn?.setAttribute('aria-expanded', String(show))
+		if (sub) sub.hidden = !show
+		item?.classList.toggle('is-open', show)
+		ocMenu?.classList.toggle('is-sub', show)
+		return btn
+	}
+	oc?.querySelectorAll<HTMLElement>('.vg-oc-sub-btn').forEach((b) =>
+		b.addEventListener('click', () => {
+			const item = b.closest('.vg-oc-item')
+			ocSub(item, b.getAttribute('aria-expanded') !== 'true')
+			item?.querySelector<HTMLElement>('[data-oc-back]')?.focus()
+		})
+	)
+	oc?.querySelectorAll<HTMLElement>('[data-oc-back]').forEach((b) =>
+		b.addEventListener('click', () => ocSub(b.closest('.vg-oc-item'), false)?.focus())
+	)
+	matchMedia('(min-width: 992px)').addEventListener('change', (e) => e.matches && open(false))
+</script>

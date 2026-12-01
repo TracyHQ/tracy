@@ -1,0 +1,155 @@
+{
+  "pages": [
+    {
+      "path": "/",
+      "slug": "home",
+      "view": "home"
+    },
+    {
+      "path": "/contact",
+      "slug": "contact",
+      "view": "contact"
+    },
+    {
+      "path": "/about-us",
+      "slug": "about-us",
+      "view": "about-us"
+    },
+    {
+      "path": "/services/managed-services",
+      "slug": "managed-services",
+      "view": "service"
+    },
+    {
+      "path": "/services/software-development",
+      "slug": "software-development",
+      "view": "service"
+    },
+    {
+      "path": "/services/cloud-services",
+      "slug": "cloud-services",
+      "view": "service"
+    },
+    {
+      "path": "/services/app-development",
+      "slug": "app-development",
+      "view": "service"
+    },
+    {
+      "path": "/services/it-consultancy",
+      "slug": "it-consultancy",
+      "view": "service"
+    },
+    {
+      "path": "/services/database-security",
+      "slug": "database-security",
+      "view": "service"
+    },
+    {
+      "path": "/services",
+      "slug": "services",
+      "view": "services"
+    },
+    {
+      "path": "/category-blog",
+      "slug": "category-blog",
+      "view": "list"
+    },
+    {
+      "path": "/portfolio",
+      "slug": "portfolio",
+      "view": "list"
+    },
+    {
+      "path": "/featured-articles",
+      "slug": "featured-articles",
+      "view": "featured-articles"
+    },
+    {
+      "path": "/author-listing",
+      "slug": "author-listing",
+      "view": "list"
+    },
+    {
+      "path": "/tagged-items",
+      "slug": "tagged-items",
+      "view": "list"
+    },
+    {
+      "path": "/portfolio/database-security",
+      "slug": "database-security",
+      "view": "service"
+    },
+    {
+      "path": "/portfolio/it-consultancy",
+      "slug": "it-consultancy",
+      "view": "service"
+    },
+    {
+      "path": "/portfolio/app-development",
+      "slug": "app-development",
+      "view": "service"
+    },
+    {
+      "path": "/portfolio/cloud-services",
+      "slug": "cloud-services",
+      "view": "service"
+    },
+    {
+      "path": "/portfolio/software-development",
+      "slug": "software-development",
+      "view": "service"
+    },
+    {
+      "path": "/portfolio/managed-services",
+      "slug": "managed-services",
+      "view": "service"
+    }
+  ],
+  "lists": [
+    {
+      "path": "/category-blog",
+      "type": "posts"
+    },
+    {
+      "path": "/portfolio",
+      "type": "posts"
+    },
+    {
+      "path": "/featured-articles",
+      "type": "posts"
+    },
+    {
+      "path": "/author-listing",
+      "type": "authors"
+    },
+    {
+      "path": "/tagged-items",
+      "type": "posts"
+    },
+    {
+      "path": "/portfolio/database-security",
+      "type": "posts"
+    },
+    {
+      "path": "/portfolio/it-consultancy",
+      "type": "posts"
+    },
+    {
+      "path": "/portfolio/app-development",
+      "type": "posts"
+    },
+    {
+      "path": "/portfolio/cloud-services",
+      "type": "posts"
+    },
+    {
+      "path": "/portfolio/software-development",
+      "type": "posts"
+    },
+    {
+      "path": "/portfolio/managed-services",
+      "type": "posts"
+    }
+  ]
+}

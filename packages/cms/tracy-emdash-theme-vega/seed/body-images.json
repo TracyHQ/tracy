@@ -1,0 +1,434 @@
+[
+  {
+    "collection": "pages",
+    "slug": "managed-services",
+    "locale": "en",
+    "path": "body[5].asset",
+    "file": "images/joomlart/services/icons/layers.png",
+    "alt": ""
+  },
+  {
+    "collection": "pages",
+    "slug": "managed-services",
+    "locale": "en",
+    "path": "body[7].asset",
+    "file": "images/joomlart/services/icons/apps-add.png",
+    "alt": ""
+  },
+  {
+    "collection": "pages",
+    "slug": "managed-services",
+    "locale": "en",
+    "path": "body[9].asset",
+    "file": "images/joomlart/services/icons/paint%20bucket.png",
+    "alt": ""
+  },
+  {
+    "collection": "pages",
+    "slug": "managed-services",
+    "locale": "en",
+    "path": "body[11].asset",
+    "file": "images/joomlart/services/icons/globe.png",
+    "alt": ""
+  },
+  {
+    "collection": "pages",
+    "slug": "managed-services",
+    "locale": "en",
+    "path": "body[13].asset",
+    "file": "images/joomlart/services/icons/fi.png",
+    "alt": ""
+  },
+  {
+    "collection": "pages",
+    "slug": "managed-services",
+    "locale": "en",
+    "path": "body[16].asset",
+    "file": "images/joomlart/others/item-1.jpg",
+    "alt": ""
+  },
+  {
+    "collection": "pages",
+    "slug": "software-development",
+    "locale": "en",
+    "path": "body[5].asset",
+    "file": "images/joomlart/services/icons/layers.png",
+    "alt": ""
+  },
+  {
+    "collection": "pages",
+    "slug": "software-development",
+    "locale": "en",
+    "path": "body[7].asset",
+    "file": "images/joomlart/services/icons/apps-add.png",
+    "alt": ""
+  },
+  {
+    "collection": "pages",
+    "slug": "software-development",
+    "locale": "en",
+    "path": "body[9].asset",
+    "file": "images/joomlart/services/icons/paint%20bucket.png",
+    "alt": ""
+  },
+  {
+    "collection": "pages",
+    "slug": "software-development",
+    "locale": "en",
+    "path": "body[11].asset",
+    "file": "images/joomlart/services/icons/globe.png",
+    "alt": ""
+  },
+  {
+    "collection": "pages",
+    "slug": "software-development",
+    "locale": "en",
+    "path": "body[13].asset",
+    "file": "images/joomlart/services/icons/fi.png",
+    "alt": ""
+  },
+  {
+    "collection": "pages",
+    "slug": "software-development",
+    "locale": "en",
+    "path": "body[16].asset",
+    "file": "images/joomlart/others/item-1.jpg",
+    "alt": ""
+  },
+  {
+    "collection": "pages",
+    "slug": "cloud-services",
+    "locale": "en",
+    "path": "body[5].asset",
+    "file": "images/joomlart/services/icons/layers.png",
+    "alt": ""
+  },
+  {
+    "collection": "pages",
+    "slug": "cloud-services",
+    "locale": "en",
+    "path": "body[7].asset",
+    "file": "images/joomlart/services/icons/apps-add.png",
+    "alt": ""
+  },
+  {
+    "collection": "pages",
+    "slug": "cloud-services",
+    "locale": "en",
+    "path": "body[9].asset",
+    "file": "images/joomlart/services/icons/paint%20bucket.png",
+    "alt": ""
+  },
+  {
+    "collection": "pages",
+    "slug": "cloud-services",
+    "locale": "en",
+    "path": "body[11].asset",
+    "file": "images/joomlart/services/icons/globe.png",
+    "alt": ""
+  },
+  {
+    "collection": "pages",
+    "slug": "cloud-services",
+    "locale": "en",
+    "path": "body[13].asset",
+    "file": "images/joomlart/services/icons/fi.png",
+    "alt": ""
+  },
+  {
+    "collection": "pages",
+    "slug": "cloud-services",
+    "locale": "en",
+    "path": "body[16].asset",
+    "file": "images/joomlart/others/item-1.jpg",
+    "alt": ""
+  },
+  {
+    "collection": "pages",
+    "slug": "app-development",
+    "locale": "en",
+    "path": "body[5].asset",
+    "file": "images/joomlart/services/icons/layers.png",
+    "alt": ""
+  },
+  {
+    "collection": "pages",
+    "slug": "app-development",
+    "locale": "en",
+    "path": "body[7].asset",
+    "file": "images/joomlart/services/icons/apps-add.png",
+    "alt": ""
+  },
+  {
+    "collection": "pages",
+    "slug": "app-development",
+    "locale": "en",
+    "path": "body[9].asset",
+    "file": "images/joomlart/services/icons/paint%20bucket.png",
+    "alt": ""
+  },
+  {
+    "collection": "pages",
+    "slug": "app-development",
+    "locale": "en",
+    "path": "body[11].asset",
+    "file": "images/joomlart/services/icons/globe.png",
+    "alt": ""
+  },
+  {
+    "collection": "pages",
+    "slug": "app-development",
+    "locale": "en",
+    "path": "body[13].asset",
+    "file": "images/joomlart/services/icons/fi.png",
+    "alt": ""
+  },
+  {
+    "collection": "pages",
+    "slug": "app-development",
+    "locale": "en",
+    "path": "body[16].asset",
+    "file": "images/joomlart/others/item-1.jpg",
+    "alt": ""
+  },
+  {
+    "collection": "pages",
+    "slug": "it-consultancy",
+    "locale": "en",
+    "path": "body[5].asset",
+    "file": "images/joomlart/services/icons/layers.png",
+    "alt": ""
+  },
+  {
+    "collection": "pages",
+    "slug": "it-consultancy",
+    "locale": "en",
+    "path": "body[7].asset",
+    "file": "images/joomlart/services/icons/apps-add.png",
+    "alt": ""
+  },
+  {
+    "collection": "pages",
+    "slug": "it-consultancy",
+    "locale": "en",
+    "path": "body[9].asset",
+    "file": "images/joomlart/services/icons/paint%20bucket.png",
+    "alt": ""
+  },
+  {
+    "collection": "pages",
+    "slug": "it-consultancy",
+    "locale": "en",
+    "path": "body[11].asset",
+    "file": "images/joomlart/services/icons/globe.png",
+    "alt": ""
+  },
+  {
+    "collection": "pages",
+    "slug": "it-consultancy",
+    "locale": "en",
+    "path": "body[13].asset",
+    "file": "images/joomlart/services/icons/fi.png",
+    "alt": ""
+  },
+  {
+    "collection": "pages",
+    "slug": "it-consultancy",
+    "locale": "en",
+    "path": "body[16].asset",
+    "file": "images/joomlart/others/item-1.jpg",
+    "alt": ""
+  },
+  {
+    "collection": "pages",
+    "slug": "database-security",
+    "locale": "en",
+    "path": "body[5].asset",
+    "file": "images/joomlart/services/icons/layers.png",
+    "alt": ""
+  },
+  {
+    "collection": "pages",
+    "slug": "database-security",
+    "locale": "en",
+    "path": "body[7].asset",
+    "file": "images/joomlart/services/icons/apps-add.png",
+    "alt": ""
+  },
+  {
+    "collection": "pages",
+    "slug": "database-security",
+    "locale": "en",
+    "path": "body[9].asset",
+    "file": "images/joomlart/services/icons/paint%20bucket.png",
+    "alt": ""
+  },
+  {
+    "collection": "pages",
+    "slug": "database-security",
+    "locale": "en",
+    "path": "body[11].asset",
+    "file": "images/joomlart/services/icons/globe.png",
+    "alt": ""
+  },
+  {
+    "collection": "pages",
+    "slug": "database-security",
+    "locale": "en",
+    "path": "body[13].asset",
+    "file": "images/joomlart/services/icons/fi.png",
+    "alt": ""
+  },
+  {
+    "collection": "pages",
+    "slug": "database-security",
+    "locale": "en",
+    "path": "body[16].asset",
+    "file": "images/joomlart/others/item-1.jpg",
+    "alt": ""
+  },
+  {
+    "collection": "posts",
+    "slug": "cybersecurity-takeaways-from-china-s-largest-data-breach",
+    "locale": "en",
+    "path": "body[10].asset",
+    "file": "images/joomlart/blogs/intro/item-3.jpg",
+    "alt": ""
+  },
+  {
+    "collection": "posts",
+    "slug": "cybersecurity-takeaways-from-china-s-largest-data-breach",
+    "locale": "en",
+    "path": "body[11].asset",
+    "file": "images/joomlart/blogs/intro/item-4.jpg",
+    "alt": ""
+  },
+  {
+    "collection": "posts",
+    "slug": "navigating-the-risks-of-ai-in-autonomous-vehicle-development",
+    "locale": "en",
+    "path": "body[10].asset",
+    "file": "images/joomlart/blogs/intro/item-3.jpg",
+    "alt": ""
+  },
+  {
+    "collection": "posts",
+    "slug": "navigating-the-risks-of-ai-in-autonomous-vehicle-development",
+    "locale": "en",
+    "path": "body[11].asset",
+    "file": "images/joomlart/blogs/intro/item-4.jpg",
+    "alt": ""
+  },
+  {
+    "collection": "posts",
+    "slug": "decoding-the-impact-of-blockchain-on-financial-services",
+    "locale": "en",
+    "path": "body[10].asset",
+    "file": "images/joomlart/blogs/intro/item-3.jpg",
+    "alt": ""
+  },
+  {
+    "collection": "posts",
+    "slug": "decoding-the-impact-of-blockchain-on-financial-services",
+    "locale": "en",
+    "path": "body[11].asset",
+    "file": "images/joomlart/blogs/intro/item-4.jpg",
+    "alt": ""
+  },
+  {
+    "collection": "posts",
+    "slug": "the-future-of-work-how-robotics-is-shaping-industries",
+    "locale": "en",
+    "path": "body[10].asset",
+    "file": "images/joomlart/blogs/intro/item-3.jpg",
+    "alt": ""
+  },
+  {
+    "collection": "posts",
+    "slug": "the-future-of-work-how-robotics-is-shaping-industries",
+    "locale": "en",
+    "path": "body[11].asset",
+    "file": "images/joomlart/blogs/intro/item-4.jpg",
+    "alt": ""
+  },
+  {
+    "collection": "posts",
+    "slug": "the-rise-of-smart-cities-technology-and-sustainability",
+    "locale": "en",
+    "path": "body[10].asset",
+    "file": "images/joomlart/blogs/intro/item-3.jpg",
+    "alt": ""
+  },
+  {
+    "collection": "posts",
+    "slug": "the-rise-of-smart-cities-technology-and-sustainability",
+    "locale": "en",
+    "path": "body[11].asset",
+    "file": "images/joomlart/blogs/intro/item-4.jpg",
+    "alt": ""
+  },
+  {
+    "collection": "posts",
+    "slug": "the-role-of-machine-learning-in-personalizing-consumer-experiences",
+    "locale": "en",
+    "path": "body[10].asset",
+    "file": "images/joomlart/blogs/intro/item-3.jpg",
+    "alt": ""
+  },
+  {
+    "collection": "posts",
+    "slug": "the-role-of-machine-learning-in-personalizing-consumer-experiences",
+    "locale": "en",
+    "path": "body[11].asset",
+    "file": "images/joomlart/blogs/intro/item-4.jpg",
+    "alt": ""
+  },
+  {
+    "collection": "posts",
+    "slug": "the-digital-divide-bridging-the-gap-in-internet-access-worldwide",
+    "locale": "en",
+    "path": "body[10].asset",
+    "file": "images/joomlart/blogs/intro/item-3.jpg",
+    "alt": ""
+  },
+  {
+    "collection": "posts",
+    "slug": "the-digital-divide-bridging-the-gap-in-internet-access-worldwide",
+    "locale": "en",
+    "path": "body[11].asset",
+    "file": "images/joomlart/blogs/intro/item-4.jpg",
+    "alt": ""
+  },
+  {
+    "collection": "posts",
+    "slug": "the-impact-of-cloud-computing-on-small-business-efficiency",
+    "locale": "en",
+    "path": "body[10].asset",
+    "file": "images/joomlart/blogs/intro/item-3.jpg",
+    "alt": ""
+  },
+  {
+    "collection": "posts",
+    "slug": "the-impact-of-cloud-computing-on-small-business-efficiency",
+    "locale": "en",
+    "path": "body[11].asset",
+    "file": "images/joomlart/blogs/intro/item-4.jpg",
+    "alt": ""
+  },
+  {
+    "collection": "posts",
+    "slug": "biometrics-in-security-trends-and-ethical-considerations-2024",
+    "locale": "en",
+    "path": "body[10].asset",
+    "file": "images/joomlart/blogs/intro/item-3.jpg",
+    "alt": ""
+  },
+  {
+    "collection": "posts",
+    "slug": "biometrics-in-security-trends-and-ethical-considerations-2024",
+    "locale": "en",
+    "path": "body[11].asset",
+    "file": "images/joomlart/blogs/intro/item-4.jpg",
+    "alt": ""
+  }
+]

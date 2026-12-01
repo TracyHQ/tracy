@@ -72,7 +72,8 @@ test('the full row set is the release set: checks, both test shards, six EmDash 
     'build check (tests emdash-morgan)',
     'build check (tests emdash-nova)',
     'build check (tests emdash-restaurant)',
-    'build check (tests emdash-saas)'
+    'build check (tests emdash-saas)',
+    'build check (tests emdash-vega)'
   ])
 })
 

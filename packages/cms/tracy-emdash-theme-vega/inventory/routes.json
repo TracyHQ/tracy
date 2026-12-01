@@ -1,0 +1,636 @@
+{
+  "source": "source/snapshot",
+  "note": "from the model routes (Joomla SEF paths, rewrite on). Pages marked not-ported are Joomla system pages (DECISIONS D8). The crawl serves the cloud services page at /services/cloud-services-2 (D11).",
+  "routes": [
+    {
+      "path": "/",
+      "kind": "page",
+      "type": null,
+      "slug": null,
+      "port": "port"
+    },
+    {
+      "path": "/login-form",
+      "kind": "page",
+      "type": null,
+      "slug": null,
+      "port": "not-ported (D8)"
+    },
+    {
+      "path": "/registration-form",
+      "kind": "page",
+      "type": null,
+      "slug": null,
+      "port": "not-ported (D8)"
+    },
+    {
+      "path": "/profile",
+      "kind": "page",
+      "type": null,
+      "slug": null,
+      "port": "not-ported (D8)"
+    },
+    {
+      "path": "/typography",
+      "kind": "page",
+      "type": null,
+      "slug": null,
+      "port": "not-ported (D8)"
+    },
+    {
+      "path": "/error-page",
+      "kind": "page",
+      "type": null,
+      "slug": null,
+      "port": "not-ported (D8)"
+    },
+    {
+      "path": "/offline-pages",
+      "kind": "page",
+      "type": null,
+      "slug": null,
+      "port": "not-ported (D8)"
+    },
+    {
+      "path": "/featured-articles",
+      "kind": "page",
+      "type": null,
+      "slug": null,
+      "port": "port"
+    },
+    {
+      "path": "/blog-detail",
+      "kind": "page",
+      "type": null,
+      "slug": null,
+      "port": "port"
+    },
+    {
+      "path": "/contact",
+      "kind": "page",
+      "type": null,
+      "slug": null,
+      "port": "port"
+    },
+    {
+      "path": "/about-us",
+      "kind": "page",
+      "type": null,
+      "slug": null,
+      "port": "port"
+    },
+    {
+      "path": "/services/managed-services",
+      "kind": "page",
+      "type": null,
+      "slug": null,
+      "port": "port"
+    },
+    {
+      "path": "/services/software-development",
+      "kind": "page",
+      "type": null,
+      "slug": null,
+      "port": "port"
+    },
+    {
+      "path": "/services/cloud-services",
+      "kind": "page",
+      "type": null,
+      "slug": null,
+      "port": "port"
+    },
+    {
+      "path": "/services/app-development",
+      "kind": "page",
+      "type": null,
+      "slug": null,
+      "port": "port"
+    },
+    {
+      "path": "/services/it-consultancy",
+      "kind": "page",
+      "type": null,
+      "slug": null,
+      "port": "port"
+    },
+    {
+      "path": "/services/database-security",
+      "kind": "page",
+      "type": null,
+      "slug": null,
+      "port": "port"
+    },
+    {
+      "path": "/services",
+      "kind": "page",
+      "type": null,
+      "slug": null,
+      "port": "port"
+    },
+    {
+      "path": "/smart-search",
+      "kind": "list",
+      "type": "posts",
+      "slug": null,
+      "port": "not-ported (D8)"
+    },
+    {
+      "path": "/category-blog",
+      "kind": "list",
+      "type": "posts",
+      "slug": null,
+      "port": "port"
+    },
+    {
+      "path": "/author-listing",
+      "kind": "list",
+      "type": "posts",
+      "slug": null,
+      "port": "port"
+    },
+    {
+      "path": "/portfolio",
+      "kind": "list",
+      "type": "posts",
+      "slug": null,
+      "port": "port"
+    },
+    {
+      "path": "/portfolio/database-security",
+      "kind": "list",
+      "type": "posts",
+      "slug": null,
+      "port": "port"
+    },
+    {
+      "path": "/portfolio/it-consultancy",
+      "kind": "list",
+      "type": "posts",
+      "slug": null,
+      "port": "port"
+    },
+    {
+      "path": "/portfolio/app-development",
+      "kind": "list",
+      "type": "posts",
+      "slug": null,
+      "port": "port"
+    },
+    {
+      "path": "/portfolio/cloud-services",
+      "kind": "list",
+      "type": "posts",
+      "slug": null,
+      "port": "port"
+    },
+    {
+      "path": "/portfolio/software-development",
+      "kind": "list",
+      "type": "posts",
+      "slug": null,
+      "port": "port"
+    },
+    {
+      "path": "/portfolio/managed-services",
+      "kind": "list",
+      "type": "posts",
+      "slug": null,
+      "port": "port"
+    },
+    {
+      "path": "/tagged-items",
+      "kind": "list",
+      "type": "posts",
+      "slug": null,
+      "port": "not-ported (D8)"
+    },
+    {
+      "path": "/tag-business",
+      "kind": "list",
+      "type": "posts",
+      "slug": null,
+      "port": "port"
+    },
+    {
+      "path": "/tag-technology",
+      "kind": "list",
+      "type": "posts",
+      "slug": null,
+      "port": "port"
+    },
+    {
+      "path": "/tag-services",
+      "kind": "list",
+      "type": "posts",
+      "slug": null,
+      "port": "port"
+    },
+    {
+      "path": "/tag-marketing",
+      "kind": "list",
+      "type": "posts",
+      "slug": null,
+      "port": "port"
+    },
+    {
+      "path": "/tag-security",
+      "kind": "list",
+      "type": "posts",
+      "slug": null,
+      "port": "port"
+    },
+    {
+      "path": "/tag-app",
+      "kind": "list",
+      "type": "posts",
+      "slug": null,
+      "port": "port"
+    },
+    {
+      "path": "/category-blog/cybersecurity-takeaways-from-china-s-largest-data-breach",
+      "kind": "detail",
+      "type": "posts",
+      "slug": "cybersecurity-takeaways-from-china-s-largest-data-breach",
+      "port": "port"
+    },
+    {
+      "path": "/category-blog/navigating-the-risks-of-ai-in-autonomous-vehicle-development",
+      "kind": "detail",
+      "type": "posts",
+      "slug": "navigating-the-risks-of-ai-in-autonomous-vehicle-development",
+      "port": "port"
+    },
+    {
+      "path": "/category-blog/decoding-the-impact-of-blockchain-on-financial-services",
+      "kind": "detail",
+      "type": "posts",
+      "slug": "decoding-the-impact-of-blockchain-on-financial-services",
+      "port": "port"
+    },
+    {
+      "path": "/category-blog/the-future-of-work-how-robotics-is-shaping-industries",
+      "kind": "detail",
+      "type": "posts",
+      "slug": "the-future-of-work-how-robotics-is-shaping-industries",
+      "port": "port"
+    },
+    {
+      "path": "/category-blog/the-rise-of-smart-cities-technology-and-sustainability",
+      "kind": "detail",
+      "type": "posts",
+      "slug": "the-rise-of-smart-cities-technology-and-sustainability",
+      "port": "port"
+    },
+    {
+      "path": "/category-blog/the-role-of-machine-learning-in-personalizing-consumer-experiences",
+      "kind": "detail",
+      "type": "posts",
+      "slug": "the-role-of-machine-learning-in-personalizing-consumer-experiences",
+      "port": "port"
+    },
+    {
+      "path": "/category-blog/the-digital-divide-bridging-the-gap-in-internet-access-worldwide",
+      "kind": "detail",
+      "type": "posts",
+      "slug": "the-digital-divide-bridging-the-gap-in-internet-access-worldwide",
+      "port": "port"
+    },
+    {
+      "path": "/category-blog/the-impact-of-cloud-computing-on-small-business-efficiency",
+      "kind": "detail",
+      "type": "posts",
+      "slug": "the-impact-of-cloud-computing-on-small-business-efficiency",
+      "port": "port"
+    },
+    {
+      "path": "/portfolio/database-security/project-sentinel-advanced-database-encryption",
+      "kind": "detail",
+      "type": "posts",
+      "slug": "project-sentinel-advanced-database-encryption",
+      "port": "port"
+    },
+    {
+      "path": "/portfolio/database-security/the-future-of-artificial-intelligence-trends-and-innovations",
+      "kind": "detail",
+      "type": "posts",
+      "slug": "the-future-of-artificial-intelligence-trends-and-innovations",
+      "port": "port"
+    },
+    {
+      "path": "/portfolio/database-security/exploring-quantum-computing-beyond-classical-limits",
+      "kind": "detail",
+      "type": "posts",
+      "slug": "exploring-quantum-computing-beyond-classical-limits",
+      "port": "port"
+    },
+    {
+      "path": "/portfolio/database-security/cybersecurity-in-the-digital-age-protecting-your-data",
+      "kind": "detail",
+      "type": "posts",
+      "slug": "cybersecurity-in-the-digital-age-protecting-your-data",
+      "port": "port"
+    },
+    {
+      "path": "/portfolio/database-security/renewable-energy-technologies-powering-the-future",
+      "kind": "detail",
+      "type": "posts",
+      "slug": "renewable-energy-technologies-powering-the-future",
+      "port": "port"
+    },
+    {
+      "path": "/portfolio/database-security/the-evolution-of-cloud-computing-benefits-and-challenges",
+      "kind": "detail",
+      "type": "posts",
+      "slug": "the-evolution-of-cloud-computing-benefits-and-challenges",
+      "port": "port"
+    },
+    {
+      "path": "/portfolio/database-security/augmented-reality-enhancing-real-world-experiences",
+      "kind": "detail",
+      "type": "posts",
+      "slug": "augmented-reality-enhancing-real-world-experiences",
+      "port": "port"
+    },
+    {
+      "path": "/portfolio/database-security/blockchain-revolution-applications-beyond-cryptocurrency",
+      "kind": "detail",
+      "type": "posts",
+      "slug": "blockchain-revolution-applications-beyond-cryptocurrency",
+      "port": "port"
+    },
+    {
+      "path": "/portfolio/it-consultancy/the-role-of-machine-learning-in-business-intelligence",
+      "kind": "detail",
+      "type": "posts",
+      "slug": "the-role-of-machine-learning-in-business-intelligence",
+      "port": "port"
+    },
+    {
+      "path": "/portfolio/it-consultancy/smart-cities-integrating-technology-for-urban-growth",
+      "kind": "detail",
+      "type": "posts",
+      "slug": "smart-cities-integrating-technology-for-urban-growth",
+      "port": "port"
+    },
+    {
+      "path": "/portfolio/it-consultancy/virtual-reality-immersive-experiences-for-everyone",
+      "kind": "detail",
+      "type": "posts",
+      "slug": "virtual-reality-immersive-experiences-for-everyone",
+      "port": "port"
+    },
+    {
+      "path": "/portfolio/it-consultancy/the-potential-of-genetic-engineering-in-medicine",
+      "kind": "detail",
+      "type": "posts",
+      "slug": "the-potential-of-genetic-engineering-in-medicine",
+      "port": "port"
+    },
+    {
+      "path": "/portfolio/it-consultancy/the-advancements-in-renewable-energy-technologies",
+      "kind": "detail",
+      "type": "posts",
+      "slug": "the-advancements-in-renewable-energy-technologies",
+      "port": "port"
+    },
+    {
+      "path": "/portfolio/it-consultancy/digital-transformation-adapting-to-the-new-normal",
+      "kind": "detail",
+      "type": "posts",
+      "slug": "digital-transformation-adapting-to-the-new-normal",
+      "port": "port"
+    },
+    {
+      "path": "/portfolio/it-consultancy/ethical-considerations-in-artificial-intelligence",
+      "kind": "detail",
+      "type": "posts",
+      "slug": "ethical-considerations-in-artificial-intelligence",
+      "port": "port"
+    },
+    {
+      "path": "/portfolio/it-consultancy/the-future-of-work-remote-and-hybrid-models",
+      "kind": "detail",
+      "type": "posts",
+      "slug": "the-future-of-work-remote-and-hybrid-models",
+      "port": "port"
+    },
+    {
+      "path": "/portfolio/app-development/the-impact-of-technology-on-healthcare-delivery",
+      "kind": "detail",
+      "type": "posts",
+      "slug": "the-impact-of-technology-on-healthcare-delivery",
+      "port": "port"
+    },
+    {
+      "path": "/portfolio/app-development/smart-home-technologies-convenience-and-security",
+      "kind": "detail",
+      "type": "posts",
+      "slug": "smart-home-technologies-convenience-and-security",
+      "port": "port"
+    },
+    {
+      "path": "/portfolio/app-development/the-role-of-technology-in-environmental-sustainability",
+      "kind": "detail",
+      "type": "posts",
+      "slug": "the-role-of-technology-in-environmental-sustainability",
+      "port": "port"
+    },
+    {
+      "path": "/portfolio/app-development/revolutionizing-agriculture-with-agritech-innovations",
+      "kind": "detail",
+      "type": "posts",
+      "slug": "revolutionizing-agriculture-with-agritech-innovations",
+      "port": "port"
+    },
+    {
+      "path": "/portfolio/app-development/the-power-of-digital-twins-in-manufacturing",
+      "kind": "detail",
+      "type": "posts",
+      "slug": "the-power-of-digital-twins-in-manufacturing",
+      "port": "port"
+    },
+    {
+      "path": "/portfolio/app-development/the-rise-of-telemedicine-a-new-era-in-healthcare",
+      "kind": "detail",
+      "type": "posts",
+      "slug": "the-rise-of-telemedicine-a-new-era-in-healthcare",
+      "port": "port"
+    },
+    {
+      "path": "/portfolio/app-development/exploring-the-capabilities-of-crispr-technology",
+      "kind": "detail",
+      "type": "posts",
+      "slug": "exploring-the-capabilities-of-crispr-technology",
+      "port": "port"
+    },
+    {
+      "path": "/portfolio/app-development/advancements-in-space-exploration-technologies",
+      "kind": "detail",
+      "type": "posts",
+      "slug": "advancements-in-space-exploration-technologies",
+      "port": "port"
+    },
+    {
+      "path": "/portfolio/cloud-services/wearable-health-tech-monitoring-and-wellness",
+      "kind": "detail",
+      "type": "posts",
+      "slug": "wearable-health-tech-monitoring-and-wellness",
+      "port": "port"
+    },
+    {
+      "path": "/portfolio/cloud-services/the-future-of-renewable-energy-storage-solutions",
+      "kind": "detail",
+      "type": "posts",
+      "slug": "the-future-of-renewable-energy-storage-solutions",
+      "port": "port"
+    },
+    {
+      "path": "/portfolio/cloud-services/advancing-personalized-medicine-with-genomics",
+      "kind": "detail",
+      "type": "posts",
+      "slug": "advancing-personalized-medicine-with-genomics",
+      "port": "port"
+    },
+    {
+      "path": "/portfolio/cloud-services/the-evolution-of-smart-assistants-in-daily-life",
+      "kind": "detail",
+      "type": "posts",
+      "slug": "the-evolution-of-smart-assistants-in-daily-life",
+      "port": "port"
+    },
+    {
+      "path": "/portfolio/cloud-services/the-intersection-of-technology-and-privacy",
+      "kind": "detail",
+      "type": "posts",
+      "slug": "the-intersection-of-technology-and-privacy",
+      "port": "port"
+    },
+    {
+      "path": "/portfolio/cloud-services/breakthroughs-in-nanotechnology-applications",
+      "kind": "detail",
+      "type": "posts",
+      "slug": "breakthroughs-in-nanotechnology-applications",
+      "port": "port"
+    },
+    {
+      "path": "/portfolio/cloud-services/the-future-of-electric-and-autonomous-drones",
+      "kind": "detail",
+      "type": "posts",
+      "slug": "the-future-of-electric-and-autonomous-drones",
+      "port": "port"
+    },
+    {
+      "path": "/portfolio/cloud-services/enhancing-customer-experience-with-ai-chatbots",
+      "kind": "detail",
+      "type": "posts",
+      "slug": "enhancing-customer-experience-with-ai-chatbots",
+      "port": "port"
+    },
+    {
+      "path": "/portfolio/software-development/the-potential-of-smart-contracts-in-blockchain",
+      "kind": "detail",
+      "type": "posts",
+      "slug": "the-potential-of-smart-contracts-in-blockchain",
+      "port": "port"
+    },
+    {
+      "path": "/portfolio/software-development/emerging-trends-in-mobile-app-development",
+      "kind": "detail",
+      "type": "posts",
+      "slug": "emerging-trends-in-mobile-app-development",
+      "port": "port"
+    },
+    {
+      "path": "/portfolio/software-development/the-role-of-technology-in-climate-change-mitigation",
+      "kind": "detail",
+      "type": "posts",
+      "slug": "the-role-of-technology-in-climate-change-mitigation",
+      "port": "port"
+    },
+    {
+      "path": "/portfolio/software-development/the-impact-of-3d-printing-on-manufacturing",
+      "kind": "detail",
+      "type": "posts",
+      "slug": "the-impact-of-3d-printing-on-manufacturing",
+      "port": "port"
+    },
+    {
+      "path": "/portfolio/software-development/exploring-the-future-of-augmented-reality-in-retail",
+      "kind": "detail",
+      "type": "posts",
+      "slug": "exploring-the-future-of-augmented-reality-in-retail",
+      "port": "port"
+    },
+    {
+      "path": "/portfolio/software-development/the-role-of-ai-in-financial-forecasting-2024",
+      "kind": "detail",
+      "type": "posts",
+      "slug": "the-role-of-ai-in-financial-forecasting-2024",
+      "port": "port"
+    },
+    {
+      "path": "/portfolio/software-development/the-future-of-workspaces-smart-office-technologies",
+      "kind": "detail",
+      "type": "posts",
+      "slug": "the-future-of-workspaces-smart-office-technologies",
+      "port": "port"
+    },
+    {
+      "path": "/portfolio/managed-services/enhancing-public-safety-with-surveillance-technologies",
+      "kind": "detail",
+      "type": "posts",
+      "slug": "enhancing-public-safety-with-surveillance-technologies",
+      "port": "port"
+    },
+    {
+      "path": "/portfolio/managed-services/the-role-of-big-data-in-market-research-2024",
+      "kind": "detail",
+      "type": "posts",
+      "slug": "the-role-of-big-data-in-market-research-2024",
+      "port": "port"
+    },
+    {
+      "path": "/portfolio/managed-services/the-impact-of-ai-on-supply-chain-management",
+      "kind": "detail",
+      "type": "posts",
+      "slug": "the-impact-of-ai-on-supply-chain-management",
+      "port": "port"
+    },
+    {
+      "path": "/portfolio/managed-services/exploring-the-capabilities-of-ai-in-content-creation",
+      "kind": "detail",
+      "type": "posts",
+      "slug": "exploring-the-capabilities-of-ai-in-content-creation",
+      "port": "port"
+    },
+    {
+      "path": "/portfolio/managed-services/the-role-of-technology-in-enhancing-accessibility",
+      "kind": "detail",
+      "type": "posts",
+      "slug": "the-role-of-technology-in-enhancing-accessibility",
+      "port": "port"
+    },
+    {
+      "path": "/portfolio/managed-services/the-impact-of-quantum-computing-on-cryptography",
+      "kind": "detail",
+      "type": "posts",
+      "slug": "the-impact-of-quantum-computing-on-cryptography",
+      "port": "port"
+    },
+    {
+      "path": "/portfolio/managed-services/advancements-in-human-computer-interaction",
+      "kind": "detail",
+      "type": "posts",
+      "slug": "advancements-in-human-computer-interaction",
+      "port": "port"
+    },
+    {
+      "path": "/portfolio/managed-services/the-role-of-ai-in-environmental-monitoring",
+      "kind": "detail",
+      "type": "posts",
+      "slug": "the-role-of-ai-in-environmental-monitoring",
+      "port": "port"
+    }
+  ]
+}

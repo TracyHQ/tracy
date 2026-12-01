@@ -14,7 +14,7 @@
 // Browser: Playwright's bundled Chromium. Screenshots are JPEG to keep evidence small.
 import { mkdirSync, writeFileSync } from 'node:fs'
 import path from 'node:path'
-import { launchBrowser } from './qa-browser.mjs'
+import { launchBrowser, revealAos } from './qa-browser.mjs'
 
 const args = process.argv.slice(2)
 const base = args[0]
@@ -31,10 +31,7 @@ const opt = (name, dflt) => {
 }
 const pages = (opt('--pages', '') || '').split(',').filter(Boolean)
 const darkAttr = opt('--dark-attr', 'data-theme')
-const blocked = (opt('--block', '') || '')
-  .split(',')
-  .map((h) => h.trim().toLowerCase())
-  .filter(Boolean)
+const blocked = (opt('--block', '') || '').split(',').map((h) => h.trim().toLowerCase()).filter(Boolean)
 const isBlocked = (url) => {
   try {
     const host = new URL(url).hostname.toLowerCase()
@@ -82,10 +79,7 @@ for (const page of pages) {
           deviceScaleFactor: 1,
           reducedMotion: 'reduce'
         })
-        if (blocked.length)
-          await ctx.route('**/*', (route) =>
-            isBlocked(route.request().url()) ? route.abort() : route.continue()
-          )
+        if (blocked.length) await ctx.route('**/*', (route) => (isBlocked(route.request().url()) ? route.abort() : route.continue()))
         const p = await ctx.newPage()
         const errors = []
         p.on('console', (m) => {
@@ -103,6 +97,7 @@ for (const page of pages) {
           await p.waitForTimeout(300)
         }
         await p.evaluate(() => document.fonts.ready)
+        await revealAos(p)
         const slug = page
           .replace(/\.html$/, '')
           .replace(/[^a-zA-Z0-9]+/g, '-')
@@ -117,9 +112,7 @@ for (const page of pages) {
           h1: [...document.querySelectorAll('h1')].map((e) => e.textContent.trim()),
           fonts: [
             ...new Set(
-              [...document.querySelectorAll('body *')]
-                .slice(0, 3000)
-                .map((e) => getComputedStyle(e).fontFamily)
+              [...document.querySelectorAll('body *')].slice(0, 3000).map((e) => getComputedStyle(e).fontFamily)
             )
           ].slice(0, 12),
           bodyBg: getComputedStyle(document.body).backgroundColor,
@@ -137,12 +130,7 @@ for (const page of pages) {
           `ok ${slug} ${vpName} ${theme} ${m.scrollWidth}x${m.scrollHeight}${m.overflowX ? ' OVERFLOW' : ''}${errors.length ? ` errors=${errors.length}` : ''}`
         )
       } catch (error) {
-        manifest.failed.push({
-          page,
-          viewport: vpName,
-          theme,
-          error: String(error.message ?? error).split('\n')[0]
-        })
+        manifest.failed.push({ page, viewport: vpName, theme, error: String(error.message ?? error).split('\n')[0] })
         console.log(`FAILED ${page} ${vpName} ${theme}: ${manifest.failed.at(-1).error}`)
       } finally {
         await ctx?.close()
@@ -152,7 +140,5 @@ for (const page of pages) {
 }
 await browser.close()
 writeFileSync(path.join(outDir, 'render-manifest.json'), JSON.stringify(manifest, null, '\t') + '\n')
-console.log(
-  `wrote ${manifest.pages.length} renders to ${outDir}${manifest.failed.length ? `, ${manifest.failed.length} FAILED` : ''}`
-)
+console.log(`wrote ${manifest.pages.length} renders to ${outDir}${manifest.failed.length ? `, ${manifest.failed.length} FAILED` : ''}`)
 process.exitCode = manifest.failed.length ? 1 : 0

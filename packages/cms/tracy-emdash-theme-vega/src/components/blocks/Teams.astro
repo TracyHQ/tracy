@@ -1,0 +1,73 @@
+---
+/** Team (acm `teams`). style-1 (Home): the eyebrow pill and large line with arrow buttons above a carousel of photo cards. style-2 (About): a photo grid with a name label. */
+import type { Chrome } from '@/lib/chrome'
+import { stampFor } from '@/lib/stamps'
+import { headingHtml } from '@/lib/heading-html'
+import { mediaUrl } from '@/lib/media'
+import { sectionWrap } from '@/lib/section-style'
+import SectionHead from '@/components/blocks/SectionHead.astro'
+
+interface Props {
+  chrome: Chrome
+  row: Record<string, any>
+  style?: string
+  info?: { spacing?: { top?: string | null; bottom?: string | null } } | null
+}
+const { chrome, row, style = 'style-1', info } = Astro.props
+const $s = stampFor(Astro.request, 'teams', { id: row.id, slug: row.slug })
+const items: Record<string, any>[] = Array.isArray(row.items)
+  ? row.items.filter((i: any) => i && i.title)
+  : []
+const cols = ['2', '3', '4'].includes(String(row.columns)) ? String(row.columns) : '4'
+const carId = `vg-team-${row.slug}`
+---
+
+<section class:list={[sectionWrap(row.slug, info), 'vg-team']} {...$s()}>
+	<div class="vg-container">
+		{style === 'style-1' ? (
+			<div class="vg-team-head">
+				<div>
+					{row.team_title && <p class="vg-eyebrow" {...$s('team_title')}><span class="vg-eyebrow-dot" aria-hidden="true"></span>{row.team_title}</p>}
+					{row.team_desc && <h2 class="vg-main-title is-start" set:html={headingHtml(row.team_desc)} {...$s('team_desc')} />}
+				</div>
+				<div class="vg-car-arrows">
+					<button type="button" class="vg-car-btn" data-vg-car-go={carId} data-dir="prev" aria-label={chrome.site.slider_prev_label}>
+						<svg width="14" height="14" viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13 7H1M6 2 1 7l5 5" /></svg>
+					</button>
+					<button type="button" class="vg-car-btn" data-vg-car-go={carId} data-dir="next" aria-label={chrome.site.slider_next_label}>
+						<svg width="14" height="14" viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M1 7h12M8 2l5 5-5 5" /></svg>
+					</button>
+				</div>
+			</div>
+			<div class="vg-car vg-team-car" data-vg-car data-vg-car-id={carId} data-speed="500" style={`--vg-cols:${cols}`}>
+				<div class="vg-car-view">
+					<ul class="vg-car-track">
+						{items.map((i) => (
+							<li class="vg-team-card" {...$s.block('items')}>
+								{mediaUrl(i.img) && <img src={mediaUrl(i.img) ?? ''} alt="" width="400" height="400" loading="eager" decoding="async" />}
+								<strong>{i.title}</strong>
+								<span>{i.team_position}</span>
+							</li>
+						))}
+					</ul>
+				</div>
+			</div>
+		) : (
+			<>
+				<SectionHead eyebrow={row.title} title={row.main_title || row.team_desc} stamp={$s} titleField={row.main_title ? 'main_title' : 'team_desc'} />
+				<ul class={`vg-team-grid cols-${cols}`}>
+					{items.map((i) => (
+						<li class="vg-team-tile" {...$s.block('items')}>
+							{mediaUrl(i.img) && <img src={mediaUrl(i.img) ?? ''} alt="" width="400" height="400" loading="eager" decoding="async" />}
+							<span class="vg-team-label"><strong>{i.title}</strong><span>{i.team_position}</span></span>
+						</li>
+					))}
+				</ul>
+			</>
+		)}
+	</div>
+</section>
+
+<script>
+	import "@/lib/carousel-client"
+</script>

@@ -1,0 +1,10 @@
+# Content gaps — tracy-vega (P1, from the crawl and the model)
+
+- 20 asset references in the crawl do not resolve (`inventory/assets.json`): `chosen-sprite.png` and `html5.js` (Joomla admin form widget and an IE shim, not drawn on the public site) and `images/joomlart/services/icons/paint bucket.png` (the file name holds a space, the page prints it unencoded; the release has the file, the static mirror serves it only encoded). Source defects, not the target.
+- Inter Tight is requested from Google Fonts at run time by the source (`css?family=Inter+Tight:400,500,700,600`); the snapshot holds no font file for it. The files are fetched from that request into `src/fonts/` at P3 (D6).
+- The crawl serves the cloud services page at `/services/cloud-services-2` while the model says `/services/cloud-services` (D11); `tag-app` is in the model routes and not in the crawl (no link reaches it).
+- The category-blog and portfolio archives print "More Articles …" link-only titles under the cards (Joomla core string `COM_CONTENT_MORE_ARTICLES`); the EmDash list pages by the cards alone.
+- The source animates section titles and block items with AOS: a page rendered without scrolling shows blank bands (checks.md 10). Source renders for comparison must scroll first (`render-source.mjs` does not; `visual-qa.mjs` is checked at P3).
+- Front-end account pages (login, registration, profile), Typography, Offline and Error demo pages, Smart Search and Tagged Items: not ported (D8). The footer items that point at them are left out (D9).
+- Footer "Join us" items (Careers, Open Positions) and the mega-menu items under "Industry focus" (Banks & Insurance, Healthcare, Non Profit, Consulting Providers, Industry Manufacturing, Transportation Logistics) have no target page in the source either (`#` links in the released WordPress port too); they print as plain labels (no link) until the customer gives a page.
+- Demo contact data (address, phone, mail) and the social links are the vendor's samples; they are content fields that the personalize map replaces.

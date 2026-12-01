@@ -27,6 +27,29 @@ import { casesFor } from './qa-contract.mjs'
 // process visual-qa spawns for mega-hover inherits the environment, so it makes the same choice.
 // It is only the same CHOICE, not a checked one: visual-qa records its own `browserIdentity()` in
 // the report and does not compare the version the child reports against it.
+/**
+ * Show every element a scroll-reveal library (AOS: `[data-aos]`, `.aos-init`) holds invisible, before a shot of the SOURCE.
+ * A full-page screenshot does not scroll, and AOS also hides an element again when it leaves the screen, so a page captured
+ * after a walk still has blank bands (JA Vega home, 2026-11-25). Walk the page, then neutralise the hidden state: the capture
+ * is a picture of the settled page, which is what a visitor ends up reading.
+ */
+export async function revealAos(page) {
+  await page.evaluate(async () => {
+    const h = document.documentElement.scrollHeight
+    for (let y = 0; y < h; y += 500) {
+      window.scrollTo(0, y)
+      await new Promise((r) => setTimeout(r, 40))
+    }
+    window.scrollTo(0, 0)
+    for (const el of document.querySelectorAll('[data-aos]')) el.classList.add('aos-animate')
+  })
+  await page.addStyleTag({
+    content:
+      '[data-aos],[data-aos].aos-init{opacity:1 !important;transform:none !important;transition:none !important;animation:none !important}'
+  })
+  await page.waitForTimeout(100)
+}
+
 export function browserChoice(env = process.env) {
   if (env.RENDER_CHROME_PATH) return { launch: 'executable', executablePath: env.RENDER_CHROME_PATH }
   if (env.RENDER_CHROME_CHANNEL) return { launch: 'channel', channel: env.RENDER_CHROME_CHANNEL }

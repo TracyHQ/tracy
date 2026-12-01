@@ -1,0 +1,1640 @@
+{
+	"generatedAt": "2026-11-26T07:26:19.345Z",
+	"fields": {
+		"pages.title": {
+			"source": "text",
+			"target": "string",
+			"label": "Title",
+			"role": "editorial.heading"
+		},
+		"pages.body": {
+			"source": "prose",
+			"target": "portableText",
+			"label": "Body",
+			"role": "editorial.paragraph"
+		},
+		"pages.view": {
+			"source": "text",
+			"target": "string",
+			"label": "View"
+		},
+		"pages.summary": {
+			"source": "text",
+			"target": "string",
+			"label": "Summary",
+			"role": "editorial.paragraph"
+		},
+		"pages.faq_title": {
+			"source": "text",
+			"target": "string",
+			"label": "Faq title",
+			"role": "editorial.heading"
+		},
+		"pages.banner": {
+			"source": "image",
+			"target": "image",
+			"label": "Banner",
+			"role": "editorial.illustration"
+		},
+		"pages.benefits": {
+			"source": "group",
+			"target": "repeater",
+			"label": "Benefits",
+			"subRoles": {
+				"title": "editorial.heading",
+				"desc": "editorial.paragraph"
+			}
+		},
+		"pages.faq": {
+			"source": "group",
+			"target": "repeater",
+			"label": "Faq",
+			"subRoles": {
+				"q": "editorial.paragraph",
+				"a": "editorial.paragraph"
+			}
+		},
+		"pages.icon": {
+			"source": "image",
+			"target": "image",
+			"label": "Icon",
+			"role": "editorial.illustration"
+		},
+		"pages.sort": {
+			"source": "text",
+			"target": "string",
+			"label": "Sort",
+			"role": "editorial.paragraph"
+		},
+		"pages.path": {
+			"source": "text",
+			"target": "string",
+			"label": "Path"
+		},
+		"posts.title": {
+			"source": "text",
+			"target": "string",
+			"label": "Title",
+			"role": "article.title"
+		},
+		"posts.excerpt": {
+			"source": "prose",
+			"target": "portableText",
+			"label": "Excerpt",
+			"role": "article.lead"
+		},
+		"posts.body": {
+			"source": "prose",
+			"target": "portableText",
+			"label": "Body",
+			"role": "editorial.paragraph"
+		},
+		"posts.date": {
+			"source": "date",
+			"target": "datetime",
+			"label": "Date",
+			"role": "article.date"
+		},
+		"posts.cover": {
+			"source": "image",
+			"target": "image",
+			"label": "Cover",
+			"role": "article.image"
+		},
+		"posts.created": {
+			"source": "date",
+			"target": "datetime",
+			"label": "Created",
+			"role": "article.date"
+		},
+		"posts.author": {
+			"source": "text",
+			"target": "string",
+			"label": "Author",
+			"role": "person.name",
+			"group": {
+				"kind": "person",
+				"name": "author"
+			}
+		},
+		"posts.author_avatar": {
+			"source": "image",
+			"target": "image",
+			"label": "Author avatar",
+			"role": "person.image",
+			"group": {
+				"kind": "person",
+				"name": "author"
+			}
+		},
+		"posts.tags": {
+			"source": "text",
+			"target": "string",
+			"label": "Tags",
+			"role": "editorial.menu_label"
+		},
+		"posts.hits": {
+			"source": "text",
+			"target": "string",
+			"label": "Hits",
+			"role": "editorial.design_element"
+		},
+		"posts.banner": {
+			"source": "image",
+			"target": "image",
+			"label": "Banner",
+			"role": "editorial.illustration"
+		},
+		"posts.project_client": {
+			"source": "text",
+			"target": "string",
+			"label": "Project client",
+			"role": "editorial.paragraph"
+		},
+		"posts.project_logo": {
+			"source": "image",
+			"target": "image",
+			"label": "Project logo",
+			"role": "editorial.illustration"
+		},
+		"posts.project_type": {
+			"source": "text",
+			"target": "string",
+			"label": "Project type",
+			"role": "editorial.paragraph"
+		},
+		"posts.project_day": {
+			"source": "text",
+			"target": "string",
+			"label": "Project day",
+			"role": "editorial.paragraph"
+		},
+		"posts.project_link": {
+			"source": "text",
+			"target": "string",
+			"label": "Project link",
+			"role": "editorial.navigation_url"
+		},
+		"posts.project_rating": {
+			"source": "text",
+			"target": "string",
+			"label": "Project rating",
+			"role": "editorial.paragraph"
+		},
+		"posts.project_lead": {
+			"source": "text",
+			"target": "string",
+			"label": "Project lead",
+			"role": "editorial.paragraph"
+		},
+		"posts.project_cta_title": {
+			"source": "text",
+			"target": "string",
+			"label": "Project cta title",
+			"role": "editorial.heading"
+		},
+		"posts.project_cta_desc": {
+			"source": "text",
+			"target": "string",
+			"label": "Project cta desc",
+			"role": "editorial.paragraph"
+		},
+		"posts.project_cta_label": {
+			"source": "text",
+			"target": "string",
+			"label": "Project cta label",
+			"role": "editorial.button_label"
+		},
+		"posts.project_cta_link": {
+			"source": "text",
+			"target": "string",
+			"label": "Project cta link",
+			"role": "editorial.paragraph"
+		},
+		"posts.sort": {
+			"source": "text",
+			"target": "string",
+			"label": "Sort",
+			"role": "editorial.design_element"
+		},
+		"posts.featured": {
+			"source": "text",
+			"target": "string",
+			"label": "Featured",
+			"role": "editorial.paragraph"
+		},
+		"posts.tasks": {
+			"source": "group",
+			"target": "repeater",
+			"label": "Tasks",
+			"subRoles": {
+				"title": "editorial.heading",
+				"label": "editorial.button_label"
+			}
+		},
+		"posts.gallery": {
+			"source": "group",
+			"target": "repeater",
+			"label": "Gallery",
+			"subRoles": {
+				"img": "editorial.illustration",
+				"alt": "editorial.paragraph"
+			}
+		},
+		"posts.path": {
+			"source": "text",
+			"target": "string",
+			"label": "Path"
+		},
+		"contact_info.title_number": {
+			"source": "text",
+			"target": "string",
+			"label": "Title number",
+			"role": "editorial.heading"
+		},
+		"contact_info.number": {
+			"source": "text",
+			"target": "string",
+			"label": "Number",
+			"role": "contact.phone",
+			"group": {
+				"kind": "contact",
+				"name": "contact"
+			}
+		},
+		"contact_info.btn_title": {
+			"source": "text",
+			"target": "string",
+			"label": "Btn title",
+			"role": "editorial.heading"
+		},
+		"contact_info.btn_link": {
+			"source": "url",
+			"target": "string",
+			"label": "Btn link",
+			"role": "editorial.navigation_url"
+		},
+		"contact_info.btn_type": {
+			"source": "text",
+			"target": "string",
+			"label": "Btn type",
+			"role": "editorial.design_element"
+		},
+		"contact_info.title": {
+			"source": "text",
+			"target": "string",
+			"label": "Title",
+			"role": "editorial.heading"
+		},
+		"hero.title": {
+			"source": "text",
+			"target": "string",
+			"label": "Title",
+			"role": "editorial.heading"
+		},
+		"hero.id_video": {
+			"source": "text",
+			"target": "string",
+			"label": "Id video",
+			"role": "editorial.paragraph"
+		},
+		"hero.image": {
+			"source": "image",
+			"target": "image",
+			"label": "Image",
+			"role": "editorial.illustration"
+		},
+		"hero.items": {
+			"source": "group",
+			"target": "repeater",
+			"label": "Items",
+			"subRoles": {
+				"avatar": "stat.proof_image",
+				"hero_bg": "editorial.illustration",
+				"title": "editorial.heading",
+				"desc": "editorial.paragraph",
+				"button": "editorial.button_label",
+				"btn_link": "editorial.navigation_url",
+				"button_2": "editorial.button_label",
+				"btn_link_2": "editorial.navigation_url",
+				"avatar_title": "editorial.heading",
+				"image_decor": "editorial.illustration",
+				"intro": "editorial.paragraph"
+			},
+			"group": {
+				"kind": "claim"
+			}
+		},
+		"hero.main_title": {
+			"source": "text",
+			"target": "string",
+			"label": "Main title",
+			"role": "editorial.heading"
+		},
+		"hero.bottom_desc": {
+			"source": "text",
+			"target": "string",
+			"label": "Bottom desc",
+			"role": "editorial.paragraph"
+		},
+		"hero.bottom_btn_title": {
+			"source": "text",
+			"target": "string",
+			"label": "Bottom btn title",
+			"role": "editorial.heading"
+		},
+		"hero.bottom_btn_link": {
+			"source": "text",
+			"target": "string",
+			"label": "Bottom btn link",
+			"role": "editorial.button_label"
+		},
+		"hero.bottom_btn_type": {
+			"source": "text",
+			"target": "string",
+			"label": "Bottom btn type",
+			"role": "editorial.design_element"
+		},
+		"features_intro.columns": {
+			"source": "text",
+			"target": "string",
+			"label": "Columns",
+			"role": "editorial.design_element"
+		},
+		"features_intro.align": {
+			"source": "text",
+			"target": "string",
+			"label": "Align",
+			"role": "editorial.design_element"
+		},
+		"features_intro.border": {
+			"source": "text",
+			"target": "string",
+			"label": "Border",
+			"role": "editorial.paragraph"
+		},
+		"features_intro.title": {
+			"source": "text",
+			"target": "string",
+			"label": "Title",
+			"role": "editorial.heading"
+		},
+		"features_intro.intro_img": {
+			"source": "image",
+			"target": "image",
+			"label": "Intro img",
+			"role": "editorial.illustration"
+		},
+		"features_intro.align_media": {
+			"source": "text",
+			"target": "string",
+			"label": "Align media",
+			"role": "editorial.design_element"
+		},
+		"features_intro.info_sub": {
+			"source": "text",
+			"target": "string",
+			"label": "Info sub",
+			"role": "editorial.paragraph"
+		},
+		"features_intro.info_title": {
+			"source": "text",
+			"target": "string",
+			"label": "Info title",
+			"role": "editorial.heading"
+		},
+		"features_intro.info_desc": {
+			"source": "text",
+			"target": "string",
+			"label": "Info desc",
+			"role": "editorial.paragraph"
+		},
+		"features_intro.button": {
+			"source": "text",
+			"target": "string",
+			"label": "Button",
+			"role": "editorial.button_label"
+		},
+		"features_intro.btn_link": {
+			"source": "url",
+			"target": "string",
+			"label": "Btn link",
+			"role": "editorial.navigation_url"
+		},
+		"features_intro.btn_type": {
+			"source": "text",
+			"target": "string",
+			"label": "Btn type",
+			"role": "editorial.design_element"
+		},
+		"features_intro.list_type": {
+			"source": "text",
+			"target": "string",
+			"label": "List type",
+			"role": "editorial.paragraph"
+		},
+		"features_intro.ft_link": {
+			"source": "url",
+			"target": "string",
+			"label": "Ft link",
+			"role": "editorial.navigation_url"
+		},
+		"features_intro.ft_title": {
+			"source": "text",
+			"target": "string",
+			"label": "Ft title",
+			"role": "editorial.heading"
+		},
+		"features_intro.slide_bg": {
+			"source": "text",
+			"target": "string",
+			"label": "Slide bg",
+			"role": "editorial.paragraph"
+		},
+		"features_intro.items": {
+			"source": "group",
+			"target": "repeater",
+			"label": "Items",
+			"subRoles": {
+				"intro": "editorial.illustration",
+				"img_icon": "editorial.illustration",
+				"title": "editorial.heading",
+				"desc": "editorial.paragraph",
+				"highlight": "editorial.design_element",
+				"description": "editorial.paragraph",
+				"link": "editorial.navigation_url",
+				"stt_color": "editorial.design_element",
+				"number": "editorial.heading",
+				"background_type": "editorial.design_element",
+				"columns": "editorial.design_element",
+				"dot_color": "editorial.design_element",
+				"sub_title": "editorial.heading",
+				"list_features": "editorial.paragraph",
+				"full_desc": "editorial.paragraph",
+				"apply_position": "editorial.paragraph",
+				"apply_time": "editorial.paragraph",
+				"btn_title": "editorial.button_label",
+				"btn_link": "editorial.navigation_url",
+				"btn_type": "editorial.design_element",
+				"more_text": "editorial.navigation_url",
+				"font_icon": "editorial.paragraph",
+				"logo": "editorial.illustration"
+			}
+		},
+		"features_intro.main_title": {
+			"source": "text",
+			"target": "string",
+			"label": "Main title",
+			"role": "editorial.heading"
+		},
+		"features_intro.bottom_desc": {
+			"source": "text",
+			"target": "string",
+			"label": "Bottom desc",
+			"role": "editorial.paragraph"
+		},
+		"features_intro.bottom_btn_title": {
+			"source": "text",
+			"target": "string",
+			"label": "Bottom btn title",
+			"role": "editorial.heading"
+		},
+		"features_intro.bottom_btn_link": {
+			"source": "text",
+			"target": "string",
+			"label": "Bottom btn link",
+			"role": "editorial.navigation_url"
+		},
+		"features_intro.bottom_btn_type": {
+			"source": "text",
+			"target": "string",
+			"label": "Bottom btn type",
+			"role": "editorial.design_element"
+		},
+		"testimonials.columns": {
+			"source": "text",
+			"target": "string",
+			"label": "Columns",
+			"role": "editorial.design_element"
+		},
+		"testimonials.align": {
+			"source": "text",
+			"target": "string",
+			"label": "Align",
+			"role": "editorial.design_element"
+		},
+		"testimonials.vote_brand": {
+			"source": "image",
+			"target": "image",
+			"label": "Vote brand",
+			"role": "editorial.illustration"
+		},
+		"testimonials.vote_brand_dark": {
+			"source": "image",
+			"target": "image",
+			"label": "Vote brand dark",
+			"role": "editorial.illustration"
+		},
+		"testimonials.title": {
+			"source": "text",
+			"target": "string",
+			"label": "Title",
+			"role": "editorial.heading"
+		},
+		"testimonials.items": {
+			"source": "group",
+			"target": "repeater",
+			"label": "Items",
+			"subRoles": {
+				"description": "quote.text",
+				"avatar": "quote.author_image",
+				"author_name": "quote.author_name",
+				"author_position": "quote.author_context",
+				"statics_number": "stat.value",
+				"statics_desc": "stat.label"
+			},
+			"group": {
+				"kind": "quote"
+			}
+		},
+		"testimonials.main_title": {
+			"source": "text",
+			"target": "string",
+			"label": "Main title",
+			"role": "editorial.heading"
+		},
+		"testimonials.bottom_desc": {
+			"source": "text",
+			"target": "string",
+			"label": "Bottom desc",
+			"role": "editorial.paragraph"
+		},
+		"testimonials.bottom_btn_title": {
+			"source": "text",
+			"target": "string",
+			"label": "Bottom btn title",
+			"role": "editorial.heading"
+		},
+		"testimonials.bottom_btn_link": {
+			"source": "text",
+			"target": "string",
+			"label": "Bottom btn link",
+			"role": "editorial.button_label"
+		},
+		"testimonials.bottom_btn_type": {
+			"source": "text",
+			"target": "string",
+			"label": "Bottom btn type",
+			"role": "editorial.design_element"
+		},
+		"teams.team_title": {
+			"source": "text",
+			"target": "string",
+			"label": "Team title",
+			"role": "editorial.heading"
+		},
+		"teams.team_desc": {
+			"source": "text",
+			"target": "string",
+			"label": "Team desc",
+			"role": "editorial.paragraph"
+		},
+		"teams.columns": {
+			"source": "text",
+			"target": "string",
+			"label": "Columns",
+			"role": "editorial.design_element"
+		},
+		"teams.title": {
+			"source": "text",
+			"target": "string",
+			"label": "Title",
+			"role": "editorial.heading"
+		},
+		"teams.items": {
+			"source": "group",
+			"target": "repeater",
+			"label": "Items",
+			"subRoles": {
+				"img": "person.image",
+				"title": "person.name",
+				"team_position": "person.role",
+				"link": "person.social_url"
+			},
+			"group": {
+				"kind": "person"
+			}
+		},
+		"teams.main_title": {
+			"source": "text",
+			"target": "string",
+			"label": "Main title",
+			"role": "editorial.heading"
+		},
+		"teams.bottom_desc": {
+			"source": "text",
+			"target": "string",
+			"label": "Bottom desc",
+			"role": "editorial.paragraph"
+		},
+		"teams.bottom_btn_title": {
+			"source": "text",
+			"target": "string",
+			"label": "Bottom btn title",
+			"role": "editorial.heading"
+		},
+		"teams.bottom_btn_link": {
+			"source": "text",
+			"target": "string",
+			"label": "Bottom btn link",
+			"role": "editorial.button_label"
+		},
+		"teams.bottom_btn_type": {
+			"source": "text",
+			"target": "string",
+			"label": "Bottom btn type",
+			"role": "editorial.design_element"
+		},
+		"cta.cta_title": {
+			"source": "text",
+			"target": "string",
+			"label": "Cta title",
+			"role": "editorial.heading"
+		},
+		"cta.cta_desc": {
+			"source": "text",
+			"target": "string",
+			"label": "Cta desc",
+			"role": "editorial.paragraph"
+		},
+		"cta.cta_bg": {
+			"source": "image",
+			"target": "image",
+			"label": "Cta bg",
+			"role": "editorial.illustration"
+		},
+		"cta.title": {
+			"source": "text",
+			"target": "string",
+			"label": "Title",
+			"role": "editorial.heading"
+		},
+		"cta.items": {
+			"source": "group",
+			"target": "repeater",
+			"label": "Items",
+			"subRoles": {
+				"btn_title": "editorial.button_label",
+				"btn_link": "editorial.navigation_url",
+				"btn_type": "editorial.design_element"
+			}
+		},
+		"cta.main_title": {
+			"source": "text",
+			"target": "string",
+			"label": "Main title",
+			"role": "editorial.heading"
+		},
+		"cta.bottom_desc": {
+			"source": "text",
+			"target": "string",
+			"label": "Bottom desc",
+			"role": "editorial.paragraph"
+		},
+		"cta.bottom_btn_title": {
+			"source": "text",
+			"target": "string",
+			"label": "Bottom btn title",
+			"role": "editorial.heading"
+		},
+		"cta.bottom_btn_link": {
+			"source": "text",
+			"target": "string",
+			"label": "Bottom btn link",
+			"role": "editorial.button_label"
+		},
+		"cta.bottom_btn_type": {
+			"source": "text",
+			"target": "string",
+			"label": "Bottom btn type",
+			"role": "editorial.design_element"
+		},
+		"social.title": {
+			"source": "text",
+			"target": "string",
+			"label": "Title",
+			"role": "editorial.heading"
+		},
+		"social.items": {
+			"source": "group",
+			"target": "repeater",
+			"label": "Items",
+			"subRoles": {
+				"font_icon": "editorial.item_icon",
+				"title": "editorial.menu_label",
+				"link": "editorial.navigation_url"
+			}
+		},
+		"social.main_title": {
+			"source": "text",
+			"target": "string",
+			"label": "Main title",
+			"role": "editorial.heading"
+		},
+		"social.bottom_desc": {
+			"source": "text",
+			"target": "string",
+			"label": "Bottom desc",
+			"role": "editorial.paragraph"
+		},
+		"social.bottom_btn_title": {
+			"source": "text",
+			"target": "string",
+			"label": "Bottom btn title",
+			"role": "editorial.heading"
+		},
+		"social.bottom_btn_link": {
+			"source": "text",
+			"target": "string",
+			"label": "Bottom btn link",
+			"role": "editorial.button_label"
+		},
+		"social.bottom_btn_type": {
+			"source": "text",
+			"target": "string",
+			"label": "Bottom btn type",
+			"role": "editorial.design_element"
+		},
+		"clients.short_desc": {
+			"source": "text",
+			"target": "string",
+			"label": "Short desc",
+			"role": "editorial.paragraph"
+		},
+		"clients.title": {
+			"source": "text",
+			"target": "string",
+			"label": "Title",
+			"role": "editorial.heading"
+		},
+		"clients.items": {
+			"source": "group",
+			"target": "repeater",
+			"label": "Items",
+			"subRoles": {
+				"logo": "editorial.illustration",
+				"title": "editorial.paragraph",
+				"link": "editorial.navigation_url",
+				"client_logo": "editorial.illustration",
+				"client_name": "editorial.heading",
+				"client_link": "editorial.navigation_url"
+			}
+		},
+		"clients.main_title": {
+			"source": "text",
+			"target": "string",
+			"label": "Main title",
+			"role": "editorial.heading"
+		},
+		"clients.bottom_desc": {
+			"source": "text",
+			"target": "string",
+			"label": "Bottom desc",
+			"role": "editorial.paragraph"
+		},
+		"clients.bottom_btn_title": {
+			"source": "text",
+			"target": "string",
+			"label": "Bottom btn title",
+			"role": "editorial.heading"
+		},
+		"clients.bottom_btn_link": {
+			"source": "text",
+			"target": "string",
+			"label": "Bottom btn link",
+			"role": "editorial.button_label"
+		},
+		"clients.bottom_btn_type": {
+			"source": "text",
+			"target": "string",
+			"label": "Bottom btn type",
+			"role": "editorial.design_element"
+		},
+		"authors.name": {
+			"source": "text",
+			"target": "string",
+			"label": "Name",
+			"role": "editorial.heading"
+		},
+		"authors.title": {
+			"source": "text",
+			"target": "string",
+			"label": "Title",
+			"role": "editorial.heading"
+		},
+		"authors.photo": {
+			"source": "image",
+			"target": "image",
+			"label": "Photo",
+			"role": "editorial.illustration"
+		},
+		"chrome.title": {
+			"source": "text",
+			"target": "string",
+			"label": "Title",
+			"role": "editorial.heading"
+		},
+		"chrome.brand_name": {
+			"source": "text",
+			"target": "string",
+			"label": "Brand name",
+			"role": "business.name",
+			"group": {
+				"kind": "business",
+				"name": "identity"
+			}
+		},
+		"chrome.company_title": {
+			"source": "text",
+			"target": "string",
+			"label": "Company title",
+			"role": "editorial.heading"
+		},
+		"chrome.company_address_label": {
+			"source": "text",
+			"target": "string",
+			"label": "Company address label",
+			"role": "editorial.button_label"
+		},
+		"chrome.company_address": {
+			"source": "text",
+			"target": "string",
+			"label": "Company address",
+			"role": "contact.address",
+			"group": {
+				"kind": "contact",
+				"name": "contact"
+			}
+		},
+		"chrome.company_phone_label": {
+			"source": "text",
+			"target": "string",
+			"label": "Company phone label",
+			"role": "editorial.button_label"
+		},
+		"chrome.company_phone": {
+			"source": "text",
+			"target": "string",
+			"label": "Company phone",
+			"role": "contact.phone",
+			"group": {
+				"kind": "contact",
+				"name": "contact"
+			}
+		},
+		"chrome.company_email_label": {
+			"source": "text",
+			"target": "string",
+			"label": "Company email label",
+			"role": "editorial.button_label"
+		},
+		"chrome.company_email": {
+			"source": "text",
+			"target": "string",
+			"label": "Company email",
+			"role": "contact.email",
+			"group": {
+				"kind": "contact",
+				"name": "contact"
+			}
+		},
+		"chrome.footer_solutions_title": {
+			"source": "text",
+			"target": "string",
+			"label": "Footer solutions title",
+			"role": "editorial.heading"
+		},
+		"chrome.footer_join_us_title": {
+			"source": "text",
+			"target": "string",
+			"label": "Footer join us title",
+			"role": "editorial.heading"
+		},
+		"chrome.footer_explore_title": {
+			"source": "text",
+			"target": "string",
+			"label": "Footer explore title",
+			"role": "editorial.heading"
+		},
+		"chrome.footer_resources_title": {
+			"source": "text",
+			"target": "string",
+			"label": "Footer resources title",
+			"role": "editorial.heading"
+		},
+		"chrome.subscribe_title": {
+			"source": "text",
+			"target": "string",
+			"label": "Subscribe title",
+			"role": "editorial.heading"
+		},
+		"chrome.subscribe_placeholder": {
+			"source": "text",
+			"target": "string",
+			"label": "Subscribe placeholder",
+			"role": "editorial.button_label"
+		},
+		"chrome.subscribe_button": {
+			"source": "text",
+			"target": "string",
+			"label": "Subscribe button",
+			"role": "editorial.button_label"
+		},
+		"chrome.subscribe_label": {
+			"source": "text",
+			"target": "string",
+			"label": "Subscribe label",
+			"role": "editorial.button_label"
+		},
+		"chrome.copyright": {
+			"source": "text",
+			"target": "string",
+			"label": "Copyright",
+			"role": "business.copyright",
+			"group": {
+				"kind": "business",
+				"name": "identity"
+			}
+		},
+		"chrome.subscribe_form_id": {
+			"source": "text",
+			"target": "string",
+			"label": "Subscribe form id",
+			"role": "editorial.paragraph"
+		},
+		"chrome.subscribe_unbound_text": {
+			"source": "text",
+			"target": "string",
+			"label": "Subscribe unbound text",
+			"role": "editorial.paragraph"
+		},
+		"chrome.skip_label": {
+			"source": "text",
+			"target": "string",
+			"label": "Skip label",
+			"role": "editorial.button_label"
+		},
+		"chrome.menu_label": {
+			"source": "text",
+			"target": "string",
+			"label": "Menu label",
+			"role": "editorial.button_label"
+		},
+		"chrome.close_label": {
+			"source": "text",
+			"target": "string",
+			"label": "Close label",
+			"role": "editorial.button_label"
+		},
+		"chrome.prev_label": {
+			"source": "text",
+			"target": "string",
+			"label": "Prev label",
+			"role": "editorial.button_label"
+		},
+		"chrome.next_label": {
+			"source": "text",
+			"target": "string",
+			"label": "Next label",
+			"role": "editorial.button_label"
+		},
+		"chrome.more_label": {
+			"source": "text",
+			"target": "string",
+			"label": "More label",
+			"role": "editorial.button_label"
+		},
+		"chrome.read_more": {
+			"source": "text",
+			"target": "string",
+			"label": "Read more",
+			"role": "editorial.button_label"
+		},
+		"chrome.by_label": {
+			"source": "text",
+			"target": "string",
+			"label": "By label",
+			"role": "editorial.button_label"
+		},
+		"chrome.share_label": {
+			"source": "text",
+			"target": "string",
+			"label": "Share label",
+			"role": "editorial.button_label"
+		},
+		"chrome.not_found_code": {
+			"source": "text",
+			"target": "string",
+			"label": "Not found code"
+		},
+		"chrome.not_found_title": {
+			"source": "text",
+			"target": "string",
+			"label": "Not found title",
+			"role": "editorial.heading"
+		},
+		"chrome.not_found_text": {
+			"source": "text",
+			"target": "string",
+			"label": "Not found text",
+			"role": "editorial.paragraph"
+		},
+		"chrome.not_found_back_label": {
+			"source": "text",
+			"target": "string",
+			"label": "Not found back label",
+			"role": "editorial.button_label"
+		},
+		"chrome.theme_toggle_label": {
+			"source": "text",
+			"target": "string",
+			"label": "Theme toggle label",
+			"role": "editorial.button_label"
+		},
+		"chrome.breadcrumb_home": {
+			"source": "text",
+			"target": "string",
+			"label": "Breadcrumb home",
+			"role": "editorial.paragraph"
+		},
+		"chrome.page_of": {
+			"source": "text",
+			"target": "string",
+			"label": "Page of",
+			"role": "editorial.paragraph"
+		},
+		"chrome.more_projects_title": {
+			"source": "text",
+			"target": "string",
+			"label": "More projects title",
+			"role": "editorial.heading"
+		},
+		"chrome.other_services_title": {
+			"source": "text",
+			"target": "string",
+			"label": "Other services title",
+			"role": "editorial.heading"
+		},
+		"chrome.related_title": {
+			"source": "text",
+			"target": "string",
+			"label": "Related title",
+			"role": "editorial.heading"
+		},
+		"chrome.about_project": {
+			"source": "text",
+			"target": "string",
+			"label": "About project",
+			"role": "editorial.paragraph"
+		},
+		"chrome.the_results": {
+			"source": "text",
+			"target": "string",
+			"label": "The results",
+			"role": "editorial.paragraph"
+		},
+		"chrome.client_label": {
+			"source": "text",
+			"target": "string",
+			"label": "Client label",
+			"role": "editorial.button_label"
+		},
+		"chrome.date_label": {
+			"source": "text",
+			"target": "string",
+			"label": "Date label",
+			"role": "editorial.button_label"
+		},
+		"chrome.type_label": {
+			"source": "text",
+			"target": "string",
+			"label": "Type label",
+			"role": "editorial.button_label"
+		},
+		"chrome.link_label": {
+			"source": "text",
+			"target": "string",
+			"label": "Link label",
+			"role": "editorial.button_label"
+		},
+		"chrome.rating_label": {
+			"source": "text",
+			"target": "string",
+			"label": "Rating label",
+			"role": "editorial.button_label"
+		},
+		"chrome.category_label": {
+			"source": "text",
+			"target": "string",
+			"label": "Category label",
+			"role": "editorial.button_label"
+		},
+		"chrome.portfolio_label": {
+			"source": "text",
+			"target": "string",
+			"label": "Portfolio label",
+			"role": "editorial.button_label"
+		},
+		"chrome.services_label": {
+			"source": "text",
+			"target": "string",
+			"label": "Services label",
+			"role": "editorial.button_label"
+		},
+		"chrome.testimonials_label": {
+			"source": "text",
+			"target": "string",
+			"label": "Testimonials label",
+			"role": "editorial.button_label"
+		},
+		"chrome.mega_industry_title": {
+			"source": "text",
+			"target": "string",
+			"label": "Mega industry title",
+			"role": "editorial.heading"
+		},
+		"chrome.news_title": {
+			"source": "text",
+			"target": "string",
+			"label": "News title",
+			"role": "editorial.heading"
+		},
+		"chrome.news_eyebrow": {
+			"source": "text",
+			"target": "string",
+			"label": "News eyebrow",
+			"role": "editorial.paragraph"
+		},
+		"chrome.news_button": {
+			"source": "text",
+			"target": "string",
+			"label": "News button",
+			"role": "editorial.button_label"
+		},
+		"chrome.success_eyebrow": {
+			"source": "text",
+			"target": "string",
+			"label": "Success eyebrow",
+			"role": "editorial.paragraph"
+		},
+		"chrome.success_title": {
+			"source": "text",
+			"target": "string",
+			"label": "Success title",
+			"role": "editorial.heading"
+		},
+		"chrome.success_button": {
+			"source": "text",
+			"target": "string",
+			"label": "Success button",
+			"role": "editorial.button_label"
+		},
+		"chrome.header_menu_label": {
+			"source": "text",
+			"target": "string",
+			"label": "Header menu label",
+			"role": "editorial.button_label"
+		},
+		"chrome.logo_dark": {
+			"source": "image",
+			"target": "image",
+			"label": "Logo dark",
+			"role": "business.logo",
+			"group": {
+				"kind": "business",
+				"name": "identity"
+			}
+		},
+		"chrome.industry_items": {
+			"source": "group",
+			"target": "repeater",
+			"label": "Industry items",
+			"subRoles": {
+				"label": "editorial.button_label"
+			}
+		},
+		"chrome.mega_cards": {
+			"source": "group",
+			"target": "repeater",
+			"label": "Mega cards",
+			"subRoles": {
+				"img_icon": "editorial.illustration",
+				"title": "editorial.heading",
+				"link": "editorial.navigation_url"
+			}
+		},
+		"chrome.nav_label": {
+			"source": "text",
+			"target": "string",
+			"label": "Nav label",
+			"role": "editorial.button_label"
+		},
+		"chrome.breadcrumb_label": {
+			"source": "text",
+			"target": "string",
+			"label": "Breadcrumb label",
+			"role": "editorial.button_label"
+		},
+		"chrome.open_menu_label": {
+			"source": "text",
+			"target": "string",
+			"label": "Open menu label",
+			"role": "editorial.button_label"
+		},
+		"chrome.close_menu_label": {
+			"source": "text",
+			"target": "string",
+			"label": "Close menu label",
+			"role": "editorial.button_label"
+		},
+		"chrome.sub_menu_label": {
+			"source": "text",
+			"target": "string",
+			"label": "Sub menu label",
+			"role": "editorial.button_label"
+		},
+		"chrome.back_to_top_label": {
+			"source": "text",
+			"target": "string",
+			"label": "Back to top label",
+			"role": "editorial.button_label"
+		},
+		"chrome.mega_services_title": {
+			"source": "text",
+			"target": "string",
+			"label": "Mega services title",
+			"role": "editorial.heading"
+		},
+		"chrome.mega_challenges_title": {
+			"source": "text",
+			"target": "string",
+			"label": "Mega challenges title",
+			"role": "editorial.heading"
+		},
+		"chrome.mega_portfolio_title": {
+			"source": "text",
+			"target": "string",
+			"label": "Mega portfolio title",
+			"role": "editorial.heading"
+		},
+		"chrome.mega_latest_title": {
+			"source": "text",
+			"target": "string",
+			"label": "Mega latest title",
+			"role": "editorial.heading"
+		},
+		"chrome.mega_intro": {
+			"source": "text",
+			"target": "string",
+			"label": "Mega intro",
+			"role": "editorial.paragraph"
+		},
+		"chrome.footer_nav_label": {
+			"source": "text",
+			"target": "string",
+			"label": "Footer nav label",
+			"role": "editorial.button_label"
+		},
+		"chrome.social_label": {
+			"source": "text",
+			"target": "string",
+			"label": "Social label",
+			"role": "editorial.button_label"
+		},
+		"chrome.slider_prev_label": {
+			"source": "text",
+			"target": "string",
+			"label": "Slider prev label",
+			"role": "editorial.button_label"
+		},
+		"chrome.slider_next_label": {
+			"source": "text",
+			"target": "string",
+			"label": "Slider next label",
+			"role": "editorial.button_label"
+		},
+		"chrome.slider_dots_label": {
+			"source": "text",
+			"target": "string",
+			"label": "Slider dots label",
+			"role": "editorial.button_label"
+		},
+		"chrome.slide_label": {
+			"source": "text",
+			"target": "string",
+			"label": "Slide label",
+			"role": "editorial.button_label"
+		},
+		"chrome.share_title": {
+			"source": "text",
+			"target": "string",
+			"label": "Share title",
+			"role": "editorial.heading"
+		},
+		"chrome.play_video_label": {
+			"source": "text",
+			"target": "string",
+			"label": "Play video label",
+			"role": "editorial.button_label"
+		},
+		"chrome.rating_text": {
+			"source": "text",
+			"target": "string",
+			"label": "Rating text",
+			"role": "editorial.paragraph"
+		},
+		"chrome.share_facebook_label": {
+			"source": "text",
+			"target": "string",
+			"label": "Share facebook label",
+			"role": "editorial.button_label"
+		},
+		"chrome.share_whatsapp_label": {
+			"source": "text",
+			"target": "string",
+			"label": "Share whatsapp label",
+			"role": "editorial.button_label"
+		},
+		"chrome.share_twitter_label": {
+			"source": "text",
+			"target": "string",
+			"label": "Share twitter label",
+			"role": "editorial.button_label"
+		},
+		"chrome.share_linkedin_label": {
+			"source": "text",
+			"target": "string",
+			"label": "Share linkedin label",
+			"role": "editorial.button_label"
+		},
+		"chrome.pager_nav_label": {
+			"source": "text",
+			"target": "string",
+			"label": "Pager nav label",
+			"role": "editorial.button_label"
+		},
+		"chrome.pager_first_label": {
+			"source": "text",
+			"target": "string",
+			"label": "Pager first label",
+			"role": "editorial.button_label"
+		},
+		"chrome.pager_prev_label": {
+			"source": "text",
+			"target": "string",
+			"label": "Pager prev label",
+			"role": "editorial.button_label"
+		},
+		"chrome.pager_next_label": {
+			"source": "text",
+			"target": "string",
+			"label": "Pager next label",
+			"role": "editorial.button_label"
+		},
+		"chrome.pager_last_label": {
+			"source": "text",
+			"target": "string",
+			"label": "Pager last label",
+			"role": "editorial.button_label"
+		},
+		"chrome.pager_page_label": {
+			"source": "text",
+			"target": "string",
+			"label": "Pager page label",
+			"role": "editorial.button_label"
+		},
+		"chrome.pager_goto_label": {
+			"source": "text",
+			"target": "string",
+			"label": "Pager goto label",
+			"role": "editorial.button_label"
+		},
+		"chrome.page_counter_label": {
+			"source": "text",
+			"target": "string",
+			"label": "Page counter label",
+			"role": "editorial.button_label"
+		},
+		"chrome.by_author_label": {
+			"source": "text",
+			"target": "string",
+			"label": "By author label",
+			"role": "editorial.button_label"
+		},
+		"chrome.min_read": {
+			"source": "text",
+			"target": "string",
+			"label": "Min read",
+			"role": "editorial.button_label"
+		},
+		"chrome.view_project_label": {
+			"source": "text",
+			"target": "string",
+			"label": "View project label",
+			"role": "editorial.button_label"
+		},
+		"chrome.related_projects_eyebrow": {
+			"source": "text",
+			"target": "string",
+			"label": "Related projects eyebrow",
+			"role": "editorial.paragraph"
+		},
+		"chrome.faq_open_label": {
+			"source": "text",
+			"target": "string",
+			"label": "Faq open label",
+			"role": "editorial.button_label"
+		},
+		"chrome.author_label": {
+			"source": "text",
+			"target": "string",
+			"label": "Author label",
+			"role": "editorial.button_label"
+		},
+		"chrome.empty_list_text": {
+			"source": "text",
+			"target": "string",
+			"label": "Empty list text",
+			"role": "editorial.paragraph"
+		},
+		"chrome.learn_more_label": {
+			"source": "text",
+			"target": "string",
+			"label": "Learn more label",
+			"role": "editorial.button_label"
+		},
+		"contact.title": {
+			"source": "text",
+			"target": "string",
+			"label": "Title",
+			"role": "editorial.heading"
+		},
+		"contact.info_title": {
+			"source": "text",
+			"target": "string",
+			"label": "Info title",
+			"role": "editorial.heading"
+		},
+		"contact.info_intro": {
+			"source": "text",
+			"target": "string",
+			"label": "Info intro",
+			"role": "editorial.paragraph"
+		},
+		"contact.phone_label": {
+			"source": "text",
+			"target": "string",
+			"label": "Phone label",
+			"role": "editorial.button_label"
+		},
+		"contact.phone": {
+			"source": "text",
+			"target": "string",
+			"label": "Phone",
+			"role": "contact.phone",
+			"group": {
+				"kind": "contact",
+				"name": "contact"
+			}
+		},
+		"contact.email_label": {
+			"source": "text",
+			"target": "string",
+			"label": "Email label",
+			"role": "editorial.button_label"
+		},
+		"contact.email": {
+			"source": "text",
+			"target": "string",
+			"label": "Email",
+			"role": "contact.email",
+			"group": {
+				"kind": "contact",
+				"name": "contact"
+			}
+		},
+		"contact.address_label": {
+			"source": "text",
+			"target": "string",
+			"label": "Address label",
+			"role": "editorial.button_label"
+		},
+		"contact.address": {
+			"source": "text",
+			"target": "string",
+			"label": "Address",
+			"role": "contact.address",
+			"group": {
+				"kind": "contact",
+				"name": "contact"
+			}
+		},
+		"contact.follow_label": {
+			"source": "text",
+			"target": "string",
+			"label": "Follow label",
+			"role": "editorial.button_label"
+		},
+		"contact.heading": {
+			"source": "text",
+			"target": "string",
+			"label": "Heading",
+			"role": "editorial.heading"
+		},
+		"contact.intro": {
+			"source": "text",
+			"target": "string",
+			"label": "Intro",
+			"role": "editorial.paragraph"
+		},
+		"contact.name_label": {
+			"source": "text",
+			"target": "string",
+			"label": "Name label",
+			"role": "editorial.button_label"
+		},
+		"contact.email_field_label": {
+			"source": "text",
+			"target": "string",
+			"label": "Email field label",
+			"role": "editorial.button_label"
+		},
+		"contact.subject_label": {
+			"source": "text",
+			"target": "string",
+			"label": "Subject label",
+			"role": "editorial.button_label"
+		},
+		"contact.message_label": {
+			"source": "text",
+			"target": "string",
+			"label": "Message label",
+			"role": "editorial.button_label"
+		},
+		"contact.submit_label": {
+			"source": "text",
+			"target": "string",
+			"label": "Submit label",
+			"role": "editorial.button_label"
+		},
+		"contact.required_note": {
+			"source": "text",
+			"target": "string",
+			"label": "Required note",
+			"role": "editorial.paragraph"
+		},
+		"contact.form_id": {
+			"source": "text",
+			"target": "string",
+			"label": "Form id"
+		},
+		"contact.banner": {
+			"source": "image",
+			"target": "image",
+			"label": "Banner",
+			"role": "editorial.illustration"
+		},
+		"contact.socials": {
+			"source": "group",
+			"target": "repeater",
+			"label": "Socials",
+			"subRoles": {
+				"network": "editorial.paragraph",
+				"title": "editorial.heading"
+			}
+		}
+	},
+	"roleVocabularyVersion": "place-content-roles/3",
+	"settings": {
+		"title": {
+			"role": "business.name",
+			"group": {
+				"kind": "business",
+				"name": "identity"
+			}
+		},
+		"tagline": {
+			"role": "business.tagline",
+			"group": {
+				"kind": "business",
+				"name": "identity"
+			}
+		}
+	},
+	"taxonomyRoles": {
+		"category": {
+			"role": "editorial.heading"
+		}
+	},
+	"slotRoles": {}
+}
