@@ -1,0 +1,66 @@
+---
+/** Image beside text (acm `features-intro` style-2): a rounded picture on one side; a small label, a title, a line, a list of figures or icons, one button. */
+import type { Chrome } from '@/lib/chrome'
+import { href } from '@/lib/i18n'
+import { stampFor } from '@/lib/stamps'
+import { dataHref } from '@/lib/data-links'
+import { headingHtml } from '@/lib/heading-html'
+import { mediaUrl } from '@/lib/media'
+import { sectionWrap } from '@/lib/section-style'
+import SectionHead from '@/components/blocks/SectionHead.astro'
+import Arrow from '@/components/site/Arrow.astro'
+
+interface Props {
+  chrome: Chrome
+  row: Record<string, any>
+  style?: string
+  info?: { spacing?: { top?: string | null; bottom?: string | null } } | null
+}
+const { chrome, row, info } = Astro.props
+const $s = stampFor(Astro.request, 'features_intro', { id: row.id, slug: row.slug })
+const url = (l?: string) =>
+  l && l.trim() && l.trim() !== '#' ? (dataHref(l.trim(), (p) => href(chrome.locale, p)) ?? '') : ''
+const items: Record<string, any>[] = Array.isArray(row.items)
+  ? row.items.filter((i: any) => i && (i.title || i.desc))
+  : []
+// the icon of an item is inline SVG the editor pastes into the `intro` field; only a lone <svg> element is drawn, anything else is text
+const svgOnly = (v: unknown): string | null => {
+  const t = String(v ?? '').trim()
+  return /^<svg[\s>][\s\S]*<\/svg>$/i.test(t) && !/<script|\son\w+\s*=|javascript:|<foreignObject/i.test(t)
+    ? t
+    : null
+}
+const horizontal = row.list_type === 'horizontal'
+const imgRight = row.align_media === 'right'
+---
+
+<section class:list={[sectionWrap(row.slug, info), 'vg-split']} {...$s()}>
+	<div class="vg-container">
+		<SectionHead eyebrow={row.main_title ? row.title : ''} title={row.main_title} stamp={$s} />
+		<div class:list={['vg-split-in', imgRight && 'is-image-right']}>
+			{mediaUrl(row.intro_img) && (
+				<div class="vg-split-media"><img src={mediaUrl(row.intro_img) ?? ''} alt="" width="640" height="640" loading="lazy" decoding="async" /></div>
+			)}
+			<div class="vg-split-text">
+				{row.info_sub && <p class="vg-split-sub" {...$s('info_sub')}>{row.info_sub}</p>}
+				{row.info_title && <h3 class="vg-split-title" set:html={headingHtml(row.info_title)} {...$s('info_title')} />}
+				{row.info_desc && <p class="vg-split-desc" {...$s('info_desc')}>{row.info_desc}</p>}
+				{items.length > 0 && (
+					<ul class:list={['vg-split-list', horizontal && 'is-horizontal']}>
+						{items.map((i) => {
+							const svg = svgOnly(i.intro)
+							return (
+								<li class="vg-split-item" {...$s.block('items')}>
+									{svg ? <span class="vg-split-icon" set:html={svg} /> : i.intro ? <span class="vg-split-figure">{i.intro}</span> : null}
+									{i.title && <strong class="vg-split-item-title">{i.title}</strong>}
+									{i.desc && <span class="vg-split-item-desc">{i.desc}</span>}
+								</li>
+							)
+						})}
+					</ul>
+				)}
+				{row.button && url(row.btn_link) && <a class="vg-btn is-primary" href={url(row.btn_link)} {...$s('button')}>{row.button}<Arrow /></a>}
+			</div>
+		</div>
+	</div>
+</section>

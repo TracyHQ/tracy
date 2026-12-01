@@ -1,0 +1,56 @@
+---
+/** The news band of the Home (module "Blog & News"): the eyebrow, the title and a button on the left, the first three articles by title on the right. */
+import type { Chrome } from '@/lib/chrome'
+import { href } from '@/lib/i18n'
+import { formatDay } from '@/components/site/vega-posts'
+import { stampFor } from '@/lib/stamps'
+import { mediaUrl } from '@/lib/media'
+import { loadPosts, isProject, postPath } from '@/lib/posts'
+import { livePosts } from '@/lib/link-gate'
+import { uiTag } from '@/lib/ui'
+import SectionHead from '@/components/blocks/SectionHead.astro'
+import Arrow from '@/components/site/Arrow.astro'
+
+interface Props {
+  chrome: Chrome
+}
+const { chrome } = Astro.props
+const { site, locale } = chrome
+const $c = stampFor(Astro.request, 'chrome', chrome.entry)
+const all = (await loadPosts(locale)).filter((p) => !isProject(p))
+const posts = (
+  await livePosts(
+    Astro.request,
+    locale,
+    all.sort((a, b) => a.title.localeCompare(b.title))
+  )
+).slice(0, 3)
+const tag = uiTag(locale)
+---
+
+{posts.length > 0 && (
+	<section class="vg-mod vg-top-large vg-bottom-large vg-bg-normal vg-news" id="vg-news">
+		<div class="vg-container vg-news-in">
+			<div class="vg-news-intro">
+				<p class="vg-eyebrow" {...$c('news_eyebrow')}><span class="vg-eyebrow-dot" aria-hidden="true"></span>{site.news_eyebrow}</p>
+				<h2 class="vg-main-title is-start" {...$c('news_title')}>{site.news_title}</h2>
+				<a class="vg-btn is-primary" href={href(locale, '/category-blog')} {...$c('news_button')}>{site.news_button}<Arrow /></a>
+			</div>
+			<ul class="vg-news-list">
+				{posts.map((p) => (
+					<li class="vg-news-item" {...stampFor(Astro.request, 'posts', { id: p.id, slug: p.slug })()}>
+						{mediaUrl(p.cover) && <a class="vg-news-pic" href={href(locale, postPath(p))} tabindex="-1" aria-hidden="true"><img src={mediaUrl(p.cover) ?? ''} alt="" width="200" height="150" loading="lazy" decoding="async" /></a>}
+						<div class="vg-news-body">
+							<p class="vg-news-meta">
+								<time datetime={p.created.slice(0, 10)}>{formatDay(p.created, tag)}</time>
+								{p.hits && <span class="vg-news-hits"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z" /><circle cx="12" cy="12" r="3" /></svg>{p.hits}</span>}
+								{p.tags.length > 0 && <span class="vg-news-tags">{p.tags.map((t) => <a class="vg-chip-tag" href={href(locale, `/tag/${t.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '')}`)}>{t}</a>)}</span>}
+							</p>
+							<h3 class="vg-news-title"><a href={href(locale, postPath(p))}>{p.title}</a></h3>
+						</div>
+					</li>
+				))}
+			</ul>
+		</div>
+	</section>
+)}

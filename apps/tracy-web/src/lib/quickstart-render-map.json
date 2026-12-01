@@ -1350,5 +1350,59 @@
       "en:accordion": ["/help-faqs"],
       "en:contact": ["/contact"]
     }
+  },
+  "tracy-vega": {
+    "revision": 2,
+    "sourceSha256": "71f5d1a77ad6f49c61de1a4b06a91eb2372ddd14abb6d9245e3454479eca03d9",
+    "collections": {
+      "en:chrome": [
+        "/",
+        "/about-us",
+        "/contact",
+        "/services",
+        "/services/it-consultancy",
+        "/category-blog",
+        "/category-blog/cybersecurity-takeaways-from-china-s-largest-data-breach",
+        "/portfolio",
+        "/portfolio/it-consultancy",
+        "/portfolio/it-consultancy/the-role-of-machine-learning-in-business-intelligence",
+        "/404",
+        "/author-listing",
+        "/featured-articles",
+        "/tagged-items",
+        "/tag/business"
+      ],
+      "en:hero": ["/", "/about-us"],
+      "en:features_intro": ["/", "/about-us"],
+      "en:testimonials": ["/", "/portfolio"],
+      "en:teams": ["/", "/about-us"],
+      "en:cta": ["/", "/about-us", "/services/it-consultancy"],
+      "en:clients": ["/", "/about-us"],
+      "en:posts": [
+        "/",
+        "/category-blog",
+        "/category-blog/cybersecurity-takeaways-from-china-s-largest-data-breach",
+        "/portfolio",
+        "/portfolio/it-consultancy",
+        "/portfolio/it-consultancy/the-role-of-machine-learning-in-business-intelligence",
+        "/featured-articles",
+        "/tagged-items",
+        "/tag/business"
+      ],
+      "en:contact": ["/contact"],
+      "en:pages": [
+        "/contact",
+        "/services",
+        "/services/it-consultancy",
+        "/category-blog",
+        "/portfolio",
+        "/portfolio/it-consultancy",
+        "/author-listing",
+        "/featured-articles",
+        "/tagged-items",
+        "/tag/business"
+      ],
+      "en:authors": ["/author-listing"]
+    }
   }
 }

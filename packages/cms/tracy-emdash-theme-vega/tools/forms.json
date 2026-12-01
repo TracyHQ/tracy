@@ -1,0 +1,86 @@
+{
+  "_note": "Forms plugin definitions: the contact form of the Contact page (Name, Email, Subject, Message), stored by the Forms plugin and mailed to the notification address. The visible words come from the `contact` entry (contact-layout); the labels here are the field definitions the plugin validates against. Created by tools/seed-apply.mjs forms; the id is bound by template.config.json forms.bindings. The footer box is the second form (subscribe-en): as WordPress 1.1.16 does (inc/extra.php, wp_ja_vega_newsletter_shortcode), the address is mailed to the site owner as a subscription request; nothing is posted to a third party.",
+  "forms": [
+    {
+      "name": "Contact form (EN)",
+      "slug": "contact-en",
+      "pages": [
+        {
+          "fields": [
+            {
+              "id": "name-en",
+              "type": "text",
+              "label": "Name",
+              "name": "name",
+              "required": true,
+              "width": "half",
+              "placeholder": ""
+            },
+            {
+              "id": "email-en",
+              "type": "email",
+              "label": "Email",
+              "name": "email",
+              "required": true,
+              "width": "half",
+              "placeholder": ""
+            },
+            {
+              "id": "subject-en",
+              "type": "text",
+              "label": "Subject",
+              "name": "subject",
+              "required": true,
+              "width": "full",
+              "placeholder": ""
+            },
+            {
+              "id": "message-en",
+              "type": "textarea",
+              "label": "Message",
+              "name": "message",
+              "required": true,
+              "width": "full",
+              "placeholder": ""
+            }
+          ]
+        }
+      ],
+      "settings": {
+        "confirmationMessage": "Thank you for your message.",
+        "notifyEmails": ["hello@ja-vega.example"],
+        "digestEnabled": false,
+        "spamProtection": "honeypot",
+        "submitLabel": "Send your request",
+        "retentionDays": 0
+      }
+    },
+    {
+      "name": "Subscribe form (EN)",
+      "slug": "subscribe-en",
+      "pages": [
+        {
+          "fields": [
+            {
+              "id": "email-sub-en",
+              "type": "email",
+              "label": "Email",
+              "name": "email",
+              "required": true,
+              "width": "full",
+              "placeholder": "Email"
+            }
+          ]
+        }
+      ],
+      "settings": {
+        "confirmationMessage": "Thank you. Your subscription request was sent to the site owner.",
+        "notifyEmails": ["hello@ja-vega.example"],
+        "digestEnabled": false,
+        "spamProtection": "honeypot",
+        "submitLabel": "Subscribe",
+        "retentionDays": 0
+      }
+    }
+  ]
+}

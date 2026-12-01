@@ -1,0 +1,37 @@
+---
+/** Clients (acm `clients` style-1): one line (a coloured lead word) above a centred row of logos. */
+import type { Chrome } from '@/lib/chrome'
+import { href } from '@/lib/i18n'
+import { stampFor } from '@/lib/stamps'
+import { dataHref } from '@/lib/data-links'
+import { headingHtml } from '@/lib/heading-html'
+import { mediaUrl } from '@/lib/media'
+import { sectionWrap } from '@/lib/section-style'
+
+interface Props {
+  chrome: Chrome
+  row: Record<string, any>
+  style?: string
+  info?: { spacing?: { top?: string | null; bottom?: string | null } } | null
+}
+const { chrome, row, info } = Astro.props
+const $s = stampFor(Astro.request, 'clients', { id: row.id, slug: row.slug })
+const url = (l?: string) =>
+  l && l.trim() && l.trim() !== '#' ? (dataHref(l.trim(), (p) => href(chrome.locale, p)) ?? '') : ''
+const items: Record<string, any>[] = Array.isArray(row.items)
+  ? row.items.filter((i: any) => mediaUrl(i?.client_logo))
+  : []
+---
+
+<section class:list={[sectionWrap(row.slug, info), 'vg-clients']} {...$s()}>
+	<div class="vg-container">
+		{row.short_desc && <p class="vg-clients-lead" set:html={headingHtml(row.short_desc)} {...$s('short_desc')} />}
+		<ul class="vg-clients-list">
+			{items.map((i) => (
+				<li {...$s.block('items')}>
+					{url(i.client_link) ? <a href={url(i.client_link)}><img src={mediaUrl(i.client_logo) ?? ''} alt={i.client_name || ''} height="36" loading="lazy" decoding="async" /></a> : <img src={mediaUrl(i.client_logo) ?? ''} alt={i.client_name || ''} height="36" loading="lazy" decoding="async" />}
+				</li>
+			))}
+		</ul>
+	</div>
+</section>

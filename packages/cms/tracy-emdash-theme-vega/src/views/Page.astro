@@ -1,0 +1,56 @@
+---
+/** A plain page: the About page (the sections of `page-layout.json` under a title band) and the Services page (the cards of every service under a title band). */
+import Base from '@/layouts/Base.astro'
+import PageOwner from '@/components/site/PageOwner.astro'
+import Masthead from '@/components/site/Masthead.astro'
+import Sections from '@/components/blocks/Sections.astro'
+import NotFound from '@/views/NotFound.astro'
+import { section, sections } from '@/lib/content'
+import { stampFor } from '@/lib/stamps'
+import { href } from '@/lib/i18n'
+import { mediaUrl } from '@/lib/media'
+import { liveLinks } from '@/lib/link-gate'
+
+const { chrome, locale, path, slug } = Astro.props
+const page = await section('pages', slug, locale)
+const $p = stampFor(Astro.request, 'pages', page)
+const services =
+  slug === 'services'
+    ? (await sections('pages', locale))
+        .filter((p) => p.view === 'service')
+        .sort((a, b) => String(a.sort).localeCompare(String(b.sort)))
+    : []
+const live = await liveLinks(
+  Astro.request,
+  locale,
+  services.map((s) => s.path)
+)
+const site = chrome.site
+---
+
+{!page ? <NotFound chrome={chrome} locale={locale} path={path} /> : (
+	<Base chrome={chrome} bodyClass="vg-overlap" title={page.title} description={page.summary || null} currentPath={path} content={{ collection: 'pages', id: page.id, slug, toPath: () => path }}>
+		<main id="main" class={`vg-pg vg-pg--${slug}`}>
+			<PageOwner stamp={$p} />
+			<Masthead title={page.title} desc={page.summary} stamp={$p} />
+			{slug === 'services' ? (
+				<section class="vg-mod vg-top-large vg-bottom-large vg-bg-normal">
+					<div class="vg-container">
+						<ul class="vg-cards-grid cols-3 is-start">
+							{services.map((o) => (
+								<li class="vg-card is-link" {...stampFor(Astro.request, 'pages', { id: o.id, slug: o.slug })()}>
+									{mediaUrl(o.icon) && <img class="vg-card-icon" src={mediaUrl(o.icon) ?? ''} alt="" width="48" height="48" loading="lazy" />}
+									<h3 class="vg-card-title">{o.title}</h3>
+									<p class="vg-card-desc">{o.summary}</p>
+									{live(o.path) && <a class="vg-card-link vg-read-more" href={href(locale, o.path)} {...stampFor(Astro.request, 'chrome', chrome.entry)('read_more')}>{site.read_more}</a>}
+								</li>
+							))}
+						</ul>
+					</div>
+				</section>
+			) : (
+				<Sections chrome={chrome} path={path} />
+			)}
+		</main>
+	</Base>
+)}

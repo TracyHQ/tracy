@@ -110,7 +110,9 @@ const STANDALONE = [
   // JA Morgan (EmDash port of the JA Morgan Joomla site): same shape as the nine above.
   'packages/cms/tracy-emdash-theme-morgan',
   // JA Impact (EmDash port of the JA Impact Joomla site): same shape as the ten above.
-  'packages/cms/tracy-emdash-theme-impact'
+  'packages/cms/tracy-emdash-theme-impact',
+  // JA Vega (EmDash port of the JA Vega Joomla site): same shape as the eleven above.
+  'packages/cms/tracy-emdash-theme-vega'
 ] as const
 
 /** One run group: the command that runs it, and the test files that command picks up. */
@@ -132,7 +134,7 @@ const GROUPS: readonly CoverageGroup[] = [
   {
     run: 'standalone',
     files:
-      /^packages\/cms\/tracy-emdash-theme-(base|business|saas|coffee|restaurant|diner|fresco|essence|nova|morgan|impact)\/tests\/[^/]+\.test\.mjs$/
+      /^packages\/cms\/tracy-emdash-theme-(base|business|saas|coffee|restaurant|diner|fresco|essence|nova|morgan|impact|vega)\/tests\/[^/]+\.test\.mjs$/
   }
 ]
 
@@ -168,6 +170,7 @@ const PARTS = [
   'standalone:nova',
   'standalone:morgan',
   'standalone:impact',
+  'standalone:vega',
   'vendor',
   'rest',
   'owner'
@@ -1700,6 +1703,7 @@ function main(): void {
       else if (spec.part === 'standalone:nova') runStandalone(STANDALONE[8])
       else if (spec.part === 'standalone:morgan') runStandalone(STANDALONE[9])
       else if (spec.part === 'standalone:impact') runStandalone(STANDALONE[10])
+      else if (spec.part === 'standalone:vega') runStandalone(STANDALONE[11])
       else if (spec.part === 'vendor') runVendor()
       else if (spec.part === 'owner') runOwner(spec.owner ?? '', spec.shard)
       else {

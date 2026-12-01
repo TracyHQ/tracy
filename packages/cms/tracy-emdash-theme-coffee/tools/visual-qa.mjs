@@ -52,6 +52,7 @@ import { execFile } from 'node:child_process'
 import { promisify } from 'node:util'
 import { pathToFileURL } from 'node:url'
 import { contractHash } from './qa-contract.mjs'
+import { revealAos } from './qa-browser.mjs'
 import { shownPath } from './distribution.mjs'
 import { summaryLine, takeVerbose } from './cli-output.mjs'
 import { resolveFastGate, planMarkdown } from './fast-gate.mjs'
@@ -633,6 +634,8 @@ async function measureAxis(spec, variant) {
             // `sourcePending` is for, and the retry that follows is what answers a latched render.
             await ref.waitForLoadState('networkidle').catch(() => {})
             await ref.waitForTimeout(200)
+            // A scroll-reveal source (AOS) hides bands again once they leave the screen: show them for the shot (JA Vega, 2026-11-25).
+            await revealAos(ref)
           }
           // Ask whether the source is actually showing its pictures, and say so when it is not.
           // `prepare()` above already scrolls, which is what a plain-HTML source's lazy images need; the

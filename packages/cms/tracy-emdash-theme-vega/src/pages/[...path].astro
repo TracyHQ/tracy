@@ -1,0 +1,83 @@
+---
+/**
+ * One router for every locale. Astro resolves `Astro.currentLocale` from the URL, so a single catch-all serves the whole
+ * site; unknown paths render the 404 view with a 404 status. Route table: seed/site-model.json routes: the home, the pages of
+ * the header menu, the service pages, the news list at `/category-blog` with an article at `/category-blog/<slug>`, the portfolio at `/portfolio` with its category lists
+ * `/portfolio/<category>` and a project at `/portfolio/<category>/<slug>`.
+ */
+export const prerender = false
+import { splitPath } from '@/lib/i18n'
+import { getEmDashEntry } from 'emdash'
+import { loadChrome } from '@/lib/chrome'
+import Home from '@/views/Home.astro'
+import Page from '@/views/Page.astro'
+import Service from '@/views/Service.astro'
+import Contact from '@/views/Contact.astro'
+import List from '@/views/List.astro'
+import Authors from '@/views/Authors.astro'
+import Tagged from '@/views/Tagged.astro'
+import Post from '@/views/Post.astro'
+import NotFound from '@/views/NotFound.astro'
+import { childLive } from '@/lib/link-gate'
+import { loadPosts } from '@/lib/posts'
+
+const { locale, path } = splitPath(Astro.url.pathname)
+const chrome = await loadChrome(locale)
+const segs = path.split('/').filter(Boolean)
+const clean = segs.length === 0 ? '/' : `/${segs.join('/')}`
+
+type View = { component: any; props: Record<string, unknown> } | null
+let view: View = null
+const SLUG = /^[a-z0-9][a-z0-9-]*$/
+const SERVICES = [
+  'managed-services',
+  'software-development',
+  'cloud-services',
+  'app-development',
+  'it-consultancy',
+  'database-security'
+]
+const CATEGORIES = SERVICES
+if (clean === '/') view = { component: Home, props: {} }
+else if (clean === '/about-us' || clean === '/services') view = { component: Page, props: { slug: segs[0] } }
+else if (clean === '/contact') view = { component: Contact, props: {} }
+else if (clean === '/author-listing') view = { component: Authors, props: {} }
+else if (clean === '/tagged-items') view = { component: Tagged, props: {} }
+else if (clean === '/featured-articles') view = { component: List, props: { kind: 'featured' } }
+else if (segs.length === 2 && segs[0] === 'tag' && SLUG.test(segs[1]))
+  view = { component: List, props: { kind: 'tag', tag: segs[1] } }
+else if (clean === '/category-blog') view = { component: List, props: { kind: 'news' } }
+else if (clean === '/portfolio') view = { component: List, props: { kind: 'portfolio' } }
+else if (segs.length === 2 && segs[0] === 'services' && SERVICES.includes(segs[1]))
+  view = { component: Service, props: { slug: segs[1] } }
+else if (segs.length === 2 && segs[0] === 'portfolio' && CATEGORIES.includes(segs[1]))
+  view = { component: List, props: { kind: 'portfolio', category: segs[1] } }
+else if (segs.length === 2 && segs[0] === 'category-blog' && SLUG.test(segs[1]))
+  view = { component: Post, props: { slug: segs[1] } }
+else if (segs.length === 3 && segs[0] === 'portfolio' && CATEGORIES.includes(segs[1]) && SLUG.test(segs[2]))
+  view = { component: Post, props: { slug: segs[2] } }
+
+// an article address with no published article behind it answers 404 here, before any view streams (a status set deep inside a view comes too late on a built server)
+if (view && (view.component === Post || view.component === Page || view.component === Service)) {
+  const { entry } = await getEmDashEntry(
+    view.component === Post ? 'posts' : 'pages',
+    String(view.props.slug),
+    { locale }
+  )
+  if (!entry) view = null
+}
+if (view && view.component === List && view.props.kind === 'tag') {
+  const slugOf = (t: string) =>
+    t
+      .toLowerCase()
+      .replace(/[^a-z0-9]+/g, '-')
+      .replace(/^-|-$/g, '')
+  if (!(await loadPosts(locale)).some((p) => p.tags.some((t) => slugOf(t) === view?.props.tag))) view = null
+}
+// a page the customer unticked (its record is unpublished), and everything that hangs under it, answers 404
+if (view && !(await childLive(Astro.request, locale, clean))) view = null
+const Component = view?.component ?? NotFound
+if (!view) Astro.response.status = 404
+---
+
+<Component chrome={chrome} locale={locale} path={path} {...(view?.props ?? {})} />

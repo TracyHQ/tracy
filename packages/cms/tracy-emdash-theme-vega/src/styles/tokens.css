@@ -1,0 +1,58 @@
+/*
+ * JA Vega design tokens. Light values are the source template's own (etc/theme/default.json, scss/tpl/theme.tpl.scss and the compiled
+ * template.css, measured on the rendered source home: inventory/visual-contract.md); dark values are the source's `css/darkmode.css`
+ * `--dm-*` palette. Every colour reads its Design-system role first (`--ds-c-<role>`, the names of design-system-roles.json) and keeps
+ * the template's own value as the fallback, so with no system worn the site looks exactly as designed.
+ */
+@theme {
+	--font-display: var(--ds-font-display, var(--font-inter-tight), "Inter Tight", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif);
+	--font-body: var(--ds-font-body, var(--font-inter-tight), "Inter Tight", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif);
+
+	--color-bg: var(--ds-c-bg, #ffffff);
+	--color-band: var(--ds-c-surface-warm, #fafafa);
+	--color-surface: var(--ds-c-surface, #ffffff);
+	--color-fg: var(--ds-c-fg, #757575);
+	--color-heading: var(--ds-c-heading, #050505);
+	--color-meta: var(--ds-c-meta, #757575);
+	--color-line: var(--ds-c-border, #e5e5e5);
+
+	--color-accent: var(--ds-c-accent, #1d4ed8);
+	--color-accent-on: var(--ds-c-accent-on, #ffffff);
+	--color-accent-hover: var(--ds-c-accent-hover, #1d4ed8);
+	--color-accent-text: var(--ds-c-accent-text, #1d4ed8);
+	--color-accent-light: color-mix(in srgb, var(--color-accent) 10%, var(--color-bg));
+	/* the dark header, hero and footer, and the words on them (dark in both themes) */
+	--color-ink: var(--ds-c-ink, #121316);
+	/* the ground of the header and of the dark bands (GROUND-2): the ink in light, the quiet raised surface in dark */
+	--color-ink-ground: var(--color-ink);
+	--color-on-ink: var(--ds-c-on-ink, #ffffff);
+	--color-on-ink-muted: color-mix(in srgb, var(--color-on-ink) 60%, transparent);
+	--color-warn: var(--ds-c-warn, #f59e0b);
+	--color-star: var(--ds-c-warn, #f5b942);
+
+	/* shadcn semantic tokens, mapped onto the design */
+	--color-background: var(--color-bg);
+	--color-foreground: var(--color-fg);
+	--color-primary: var(--color-accent);
+	--color-primary-foreground: var(--color-accent-on);
+	--color-card: var(--color-surface);
+	--color-card-foreground: var(--color-fg);
+	--color-border: var(--color-line);
+	--color-input: var(--color-line);
+	--color-ring: var(--color-accent);
+	--radius: var(--ds-card-radius, 0.5rem);
+}
+
+html[data-theme="dark"] {
+	--color-ink-ground: var(--ds-c-surface-warm, #121316);
+	--color-bg: var(--ds-c-bg, #0f141c);
+	--color-band: var(--ds-c-surface-warm, #161d28);
+	--color-surface: var(--ds-c-surface, #161d28);
+	--color-fg: var(--ds-c-fg, #c7ccd4);
+	--color-heading: var(--ds-c-heading, #f1f3f6);
+	--color-meta: var(--ds-c-muted, #8b94a3);
+	--color-line: var(--ds-c-border, #2a323d);
+	--color-accent: var(--ds-c-accent, #3b8bff);
+	--color-accent-text: var(--ds-c-accent-text, #3b8bff);
+	color-scheme: dark;
+}

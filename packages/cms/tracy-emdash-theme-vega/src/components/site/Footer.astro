@@ -1,0 +1,106 @@
+---
+/**
+ * The page footer of JA Vega: the Company block (address, phone, mail and the social row), four link columns (Solutions, Join us,
+ * Explore, Resources), the subscribe box and the copyright lines. Dark in both themes. The columns keep the titles of the source
+ * and link only pages this template has (DECISIONS L1); a column with no page keeps its title and its place. Every word is CMS
+ * content (`chrome` entry, `social` entry, the menus).
+ */
+import type { Chrome, ChromeMenuItem } from '@/lib/chrome'
+import { networkOf } from '@/lib/chrome'
+import { stampFor } from '@/lib/stamps'
+import { fill, href } from '@/lib/i18n'
+import { liveLinks } from '@/lib/link-gate'
+import { menuUrls, pruneMenu } from '@/lib/menu-gate'
+import { dataHref } from '@/lib/data-links'
+import { telHref } from '@/lib/tel'
+import SocialIcon from '@/components/site/SocialIcon.astro'
+import FooterLinks from '@/components/site/FooterLinks.astro'
+import SubscribeForm from '@/components/site/SubscribeForm.astro'
+
+interface Props {
+  chrome: Chrome
+  currentPath?: string
+}
+const { chrome, currentPath } = Astro.props
+const { site, locale } = chrome
+const $c = stampFor(Astro.request, 'chrome', chrome.entry)
+const copyright = fill(site.copyright, { year: new Date().getUTCFullYear(), name: site.brand_name })
+const live = await liveLinks(Astro.request, locale, [
+  ...menuUrls(chrome.footer.solutions),
+  ...menuUrls(chrome.footer.joinUs),
+  ...menuUrls(chrome.footer.explore),
+  ...menuUrls(chrome.footer.resources)
+])
+const own = (url: string) => (url ? (dataHref(url, (p) => href(locale, p)) ?? '') : '')
+const col = (title: string, titleField: string, items: ChromeMenuItem[]) => ({
+  title,
+  titleField,
+  items: pruneMenu(items, live)
+})
+const solutions = col(site.footer_solutions_title, 'footer_solutions_title', chrome.footer.solutions)
+const joinUs = col(site.footer_join_us_title, 'footer_join_us_title', chrome.footer.joinUs)
+const explore = col(site.footer_explore_title, 'footer_explore_title', chrome.footer.explore)
+const resources = col(site.footer_resources_title, 'footer_resources_title', chrome.footer.resources)
+const social = chrome.social['social']
+const phone = telHref(site.company_phone)
+const mail = String(site.company_email ?? '').trim()
+---
+
+<footer class="vg-footer" id="vg-footer">
+	<div class="vg-container">
+		<div class="vg-footer-grid">
+			<div class="vg-footer-col vg-footer-company">
+				<h3 class="vg-footer-title" {...$c('company_title')}>{site.company_title}</h3>
+				<ul class="vg-company">
+					{site.company_address && <li><span {...$c('company_address_label')}>{site.company_address_label}</span><span {...$c('company_address')}>{site.company_address}</span></li>}
+					{site.company_phone && <li><span {...$c('company_phone_label')}>{site.company_phone_label}</span>{phone ? <a href={phone} {...$c('company_phone')}>{site.company_phone}</a> : <span {...$c('company_phone')}>{site.company_phone}</span>}</li>}
+					{mail && <li><span {...$c('company_email_label')}>{site.company_email_label}</span><a href={`mailto:${mail}`} {...$c('company_email')}>{mail}</a></li>}
+				</ul>
+				{social && social.items.length > 0 && (
+					<div class="vg-social" aria-label={site.social_label} {...stampFor(Astro.request, 'social', social.entry)()}>
+						{social.items.map((it) => {
+							const net = networkOf(it.font_icon, it.title)
+							return it.link && it.link !== '#' ? (
+								<a class="vg-social-item" href={it.link} title={it.title} aria-label={it.title}><SocialIcon name={net} size={16} /></a>
+							) : (
+								<span class="vg-social-item" title={it.title}><SocialIcon name={net} size={16} /></span>
+							)
+						})}
+					</div>
+				)}
+			</div>
+			<div class="vg-footer-col vg-footer-a">
+				<div class="vg-footer-sub">
+					<h3 class="vg-footer-title" {...$c(solutions.titleField)}>{solutions.title}</h3>
+					<FooterLinks items={solutions.items} title={solutions.title} current={currentPath} own={own} />
+				</div>
+				<div class="vg-footer-sub">
+					<h3 class="vg-footer-title vg-footer-title-2" {...$c(joinUs.titleField)}>{joinUs.title}</h3>
+					<FooterLinks items={joinUs.items} title={joinUs.title} current={currentPath} own={own} />
+				</div>
+			</div>
+			<div class="vg-footer-col vg-footer-b">
+				<h3 class="vg-footer-title" {...$c(explore.titleField)}>{explore.title}</h3>
+				<FooterLinks items={explore.items} title={explore.title} current={currentPath} own={own} />
+			</div>
+			<div class="vg-footer-col vg-footer-c">
+				<h3 class="vg-footer-title" {...$c(resources.titleField)}>{resources.title}</h3>
+				<FooterLinks items={resources.items} title={resources.title} current={currentPath} own={own} />
+			</div>
+			<div class="vg-subscribe">
+				<h3 class="vg-subscribe-title" {...$c('subscribe_title')}>{site.subscribe_title}</h3>
+				<SubscribeForm chrome={chrome} stamp={$c} />
+			</div>
+		</div>
+	</div>
+	<div class="vg-container">
+		<div class="vg-copyright">
+			<p {...$c('copyright')}>{copyright}</p>
+		</div>
+	</div>
+</footer>
+<a href="#top" class="vg-back-to-top" data-vg-top aria-label={site.back_to_top_label} {...$c('back_to_top_label')}><svg viewBox="0 0 1792 1792" width="16" height="16" aria-hidden="true"><path fill="currentColor" transform="translate(0 1536) scale(1 -1)" d="M1683 205l-166 -165q-19 -19 -45 -19t-45 19l-531 531l-531 -531q-19 -19 -45 -19t-45 19l-166 165q-19 19 -19 45.5t19 45.5l742 741q19 19 45 19t45 -19l742 -741q19 -19 19 -45.5t-19 -45.5z" /></svg></a>
+
+<script>
+	import "@/lib/carousel-client"
+</script>

@@ -1,0 +1,48 @@
+---
+/**
+ * The Tagged Items page: one alphabetical list of linked titles, the service pages and the tagged articles together, and nothing else
+ * (WordPress 1.1.16 page 189 of its database holds only the `jv-tag-list` of `h3` links; the Joomla filter bar - title search box, limit select - has no
+ * counterpart there, and `templates/archive.html` has none either; DECISIONS L15).
+ */
+import Base from '@/layouts/Base.astro'
+import PageOwner from '@/components/site/PageOwner.astro'
+import Masthead from '@/components/site/Masthead.astro'
+import NotFound from '@/views/NotFound.astro'
+import { section, sections } from '@/lib/content'
+import { stampFor } from '@/lib/stamps'
+import { href } from '@/lib/i18n'
+import { postPath } from '@/lib/posts'
+import { livePosts, liveLinks } from '@/lib/link-gate'
+import { loadPostsInOrder } from '@/components/site/vega-posts'
+
+const { chrome, locale, path } = Astro.props
+const page = await section('pages', 'tagged-items', locale)
+const $p = stampFor(Astro.request, 'pages', page)
+const posts = (await livePosts(Astro.request, locale, await loadPostsInOrder(locale))).filter(
+  (p) => p.tags.length > 0
+)
+const services = (await sections('pages', locale)).filter((p) => p.view === 'service')
+const liveService = await liveLinks(
+  Astro.request,
+  locale,
+  services.map((p) => p.path)
+)
+const items = [
+  ...services.filter((p) => liveService(p.path)).map((p) => ({ title: String(p.title), to: String(p.path) })),
+  ...posts.map((p) => ({ title: p.title, to: postPath(p) }))
+].sort((a, b) => a.title.localeCompare(b.title))
+---
+
+{!page ? <NotFound chrome={chrome} locale={locale} path={path} /> : (
+	<Base chrome={chrome} bodyClass="vg-overlap" title={page.title} description={page.summary || null} currentPath={path} content={{ collection: 'pages', id: page.id, slug: 'tagged-items', toPath: () => path }}>
+		<main id="main" class="vg-pg vg-pg--tagged">
+			<PageOwner stamp={$p} />
+			<Masthead title={page.title} desc={page.summary} stamp={$p} />
+			<div class="vg-container vg-list">
+				<ul class="vg-tag-list">
+					{items.map((i) => <li><a href={href(locale, i.to)}>{i.title}</a></li>)}
+				</ul>
+			</div>
+		</main>
+	</Base>
+)}

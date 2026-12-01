@@ -1,0 +1,5 @@
+Inter Tight, bundled in src/fonts/ (the four files of the Google Fonts request css?family=Inter+Tight:400,500,700,600, v9).
+
+Inter Tight: Copyright 2020 The Inter Project Authors (https://github.com/rsms/inter)
+
+This Font Software is licensed under the SIL Open Font License, Version 1.1. The licence text is at https://openfontlicense.org

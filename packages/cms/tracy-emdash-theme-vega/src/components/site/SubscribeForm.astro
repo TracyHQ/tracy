@@ -1,0 +1,34 @@
+---
+/**
+ * The footer's subscribe box. As the WordPress port does (inc/extra.php, wp_ja_vega_newsletter_shortcode), the address is sent to the
+ * site owner as a subscription request: here the Forms plugin's form `subscribe-en` (bound to `chrome.subscribe_form_id`) mails it to
+ * the notification address; nothing is posted to a third party. With no form bound the box is drawn disabled, with its label, never a fake submit.
+ */
+import { blockComponents } from '@emdash-cms/plugin-forms/astro'
+import FormWords from '@/components/site/FormWords.astro'
+import { uiTag } from '@/lib/ui'
+import type { Chrome } from '@/lib/chrome'
+import type { Stamp } from '@/lib/stamps'
+
+interface Props {
+  chrome: Chrome
+  stamp: Stamp
+}
+const { chrome, stamp: $c } = Astro.props
+const site = chrome.site
+const FormEmbed = (blockComponents as any)['emdash-form']
+const formId = String(site.subscribe_form_id ?? '').trim()
+---
+
+{formId ? (
+	<div class="vg-subscribe-form"><FormWords tag={uiTag(chrome.locale)}><FormEmbed node={{ formId }} /></FormWords></div>
+) : (
+	<form class="vg-subscribe-form is-disabled" aria-disabled="true" onsubmit="return false">
+		<fieldset disabled>
+			<label class="sr-only" for="vg-subscribe-email" {...$c('subscribe_label')}>{site.subscribe_label}</label>
+			<input id="vg-subscribe-email" type="email" name="email" placeholder={site.subscribe_placeholder} autocomplete="email" />
+			<button type="submit" class="vg-btn is-primary" {...$c('subscribe_button')}>{site.subscribe_button}</button>
+		</fieldset>
+		<p class="vg-subscribe-note" {...$c('subscribe_unbound_text')}>{site.subscribe_unbound_text}</p>
+	</form>
+)}

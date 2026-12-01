@@ -1,0 +1,56 @@
+---
+/** One card of a list: a project (picture, category pill, title, a line, and the Client, Date and Type rows) or a news article (picture, byline, title, a line). */
+import type { Chrome } from '@/lib/chrome'
+import type { PostRow } from '@/lib/posts'
+import { isProject, postPath } from '@/lib/posts'
+import { href } from '@/lib/i18n'
+import { stampFor } from '@/lib/stamps'
+import { mediaUrl } from '@/lib/media'
+import { uiTag } from '@/lib/ui'
+import { clip, formatDay, introOf } from '@/components/site/vega-posts'
+
+interface Props {
+  chrome: Chrome
+  post: PostRow
+  /** The first card of a list is drawn large, on a pale band. */
+  lead?: boolean
+}
+const { chrome, post, lead = false } = Astro.props
+const { site, locale } = chrome
+const $p = stampFor(Astro.request, 'posts', { id: post.id, slug: post.slug })
+const to = href(locale, postPath(post))
+const project = isProject(post)
+const intro = clip(introOf(post), lead ? 260 : 600)
+const tag = uiTag(locale)
+---
+
+<article class:list={['vg-post-card', lead && 'is-lead', project ? 'is-project' : 'is-news']} {...$p()}>
+	{mediaUrl(post.cover) && (
+		<a class="vg-post-pic" href={to} tabindex="-1" aria-hidden="true"><img src={mediaUrl(post.cover) ?? ''} alt="" width="640" height="420" loading={lead ? 'eager' : 'lazy'} decoding="async" /></a>
+	)}
+	<div class="vg-post-body">
+		{project ? (
+			post.category && <p class="vg-post-cat">{post.category.label}</p>
+		) : (
+			<p class="vg-post-by">
+				{mediaUrl(post.authorAvatar) && <img src={mediaUrl(post.authorAvatar) ?? ''} alt="" width="24" height="24" loading="lazy" />}
+				<span class="vg-post-by-author">{site.by_author_label} {post.author}</span>
+				{post.category ? (
+					<span class="vg-nowrap vg-post-by-sep"><span class="vg-post-by-cat">{post.category.label}</span></span>
+				) : (
+					<span class="vg-post-by-sep" aria-hidden="true"></span>
+				)}
+				<time datetime={post.created.slice(0, 10)}>{formatDay(post.created, tag)}</time>
+			</p>
+		)}
+		<h3 class="vg-post-title"><a href={to} {...$p('title')}>{post.title}</a></h3>
+		{intro && <p class="vg-post-intro">{intro}</p>}
+		{project && (
+			<dl class="vg-post-facts">
+				{post.project.client && <div><dt>{site.client_label}:</dt><dd {...$p('project_client')}>{post.project.client}</dd></div>}
+				{post.project.day && <div><dt>{site.date_label}:</dt><dd {...$p('project_day')}>{post.project.day}</dd></div>}
+				{post.project.type && <div><dt>{site.type_label}:</dt><dd {...$p('project_type')}>{post.project.type}</dd></div>}
+			</dl>
+		)}
+	</div>
+</article>

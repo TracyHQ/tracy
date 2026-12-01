@@ -1,0 +1,126 @@
+---
+/**
+ * Hero (acm `hero`). style-1: the first band of the Home: a dark ground, the title, the line, two buttons, the avatar row, and a
+ * photo carousel with dots. style-2 (About): the video thumbnail with its play button and the floating figure chips.
+ */
+import type { Chrome } from '@/lib/chrome'
+import { href } from '@/lib/i18n'
+import { stampFor } from '@/lib/stamps'
+import { dataHref } from '@/lib/data-links'
+import { headingHtml } from '@/lib/heading-html'
+import { mediaUrl } from '@/lib/media'
+import { sectionWrap } from '@/lib/section-style'
+import Arrow from '@/components/site/Arrow.astro'
+import Icon from '@/components/site/Icon.astro'
+import SectionHead from '@/components/blocks/SectionHead.astro'
+
+interface Props {
+  chrome: Chrome
+  row: Record<string, any>
+  style?: string
+  info?: { spacing?: { top?: string | null; bottom?: string | null } } | null
+}
+const { chrome, row, style = 'style-1', info } = Astro.props
+const $s = stampFor(Astro.request, 'hero', { id: row.id, slug: row.slug })
+const url = (l?: string) =>
+  l && l.trim() && l.trim() !== '#' ? (dataHref(l.trim(), (p) => href(chrome.locale, p)) ?? '') : ''
+const items: Record<string, any>[] = Array.isArray(row.items) ? row.items : []
+const first = items[0] ?? {}
+const slides = items.filter((i) => mediaUrl(i.image_decor))
+const bg = mediaUrl(first.hero_bg)
+// the source names its chip icons as Font Awesome classes (`fas fa-sitemap`); the glyph is the template's own
+const FA: Record<string, string> = {
+  sitemap: 'sitemap',
+  'street-view': 'streetview',
+  'chart-bar': 'chart',
+  globe: 'globe'
+}
+const faName = (c: unknown) =>
+  FA[
+    String(c ?? '')
+      .split('fa-')
+      .pop()
+      ?.trim() ?? ''
+  ] ?? 'check'
+const words = (h: string) => headingHtml(String(h ?? ''))
+---
+
+{style === 'style-1' ? (
+	<section class:list={[sectionWrap(row.slug, info), 'vg-hero']} style={bg ? `--vg-hero-bg:url('${bg}')` : undefined} {...$s()}>
+		<div class="vg-container vg-hero-in">
+			<div class="vg-hero-text">
+				{first.title && <h1 class="vg-hero-title" set:html={words(first.title)} {...$s.block('items')} />}
+				{first.desc && <p class="vg-hero-desc" {...$s.block('items')}>{first.desc}</p>}
+				<div class="vg-hero-actions">
+					{first.button && url(first.btn_link) && <a class="vg-btn is-primary" href={url(first.btn_link)} {...$s.block('items')}>{first.button}<Arrow /></a>}
+					{first.button_2 && url(first.btn_link_2) && <a class="vg-btn is-glass" href={url(first.btn_link_2)} {...$s.block('items')}>{first.button_2}<Arrow /></a>}
+				</div>
+				{(mediaUrl(first.avatar) || first.avatar_title) && (
+					<div class="vg-hero-avatars">
+						{mediaUrl(first.avatar) && <img src={mediaUrl(first.avatar) ?? ''} alt="" width="176" height="48" loading="eager" decoding="async" />}
+						{first.avatar_title && <p set:html={words(first.avatar_title)} {...$s.block('items')} />}
+					</div>
+				)}
+			</div>
+			{slides.length > 0 && (
+				<div class="vg-hero-media" data-hero-slides>
+					<div class="vg-hero-slides">
+						{slides.map((s, i) => (
+							<img class:list={['vg-hero-slide', i === 0 && 'is-active']} src={mediaUrl(s.image_decor) ?? ''} alt="" width="700" height="480" loading="eager" decoding="async" />
+						))}
+					</div>
+					{slides.length > 1 && (
+						<div class="vg-hero-dots" role="group" aria-label={chrome.site.slider_dots_label}>
+							{slides.map((_, i) => <button type="button" class:list={['vg-dot', i === 0 && 'is-active']} aria-label={`${chrome.site.slide_label} ${i + 1}`} aria-current={i === 0 ? 'true' : undefined}></button>)}
+						</div>
+					)}
+				</div>
+			)}
+		</div>
+	</section>
+) : (
+	<section class:list={[sectionWrap(row.slug, info), 'vg-why']} {...$s()}>
+		<div class="vg-container">
+			<SectionHead eyebrow={row.main_title ? row.title : ''} title={row.main_title} stamp={$s} />
+			<div class="vg-why-box">
+				{mediaUrl(row.image) && (
+					<div class="vg-why-video">
+						<img src={mediaUrl(row.image) ?? ''} alt="" width="900" height="500" loading="lazy" decoding="async" />
+						<span class="vg-play" role="img" aria-label={chrome.site.play_video_label}>
+							<svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5v14l11-7z" /></svg>
+						</span>
+					</div>
+				)}
+				<ul class="vg-chips">
+					{items.filter((i) => i.title).map((i, n) => (
+						<li class="vg-chip" {...$s.block('items')}>
+							{i.intro && <span class="vg-chip-ico"><Icon name={faName(i.intro)} size={32} weight="fill" /></span>}
+							<span class="vg-chip-text"><strong>{String(i.title).trim()}</strong><span>{i.desc}</span></span>
+						</li>
+					))}
+				</ul>
+			</div>
+			{row.bottom_desc && <p class="vg-why-desc" {...$s('bottom_desc')}>{row.bottom_desc}</p>}
+			{row.bottom_btn_title && url(row.bottom_btn_link) && <div class="vg-bottom"><a class="vg-btn is-primary" href={url(row.bottom_btn_link)} {...$s('bottom_btn_title')}>{row.bottom_btn_title}<Arrow /></a></div>}
+		</div>
+	</section>
+)}
+
+<script>
+	for (const box of document.querySelectorAll<HTMLElement>('[data-hero-slides]')) {
+		const slides = Array.from(box.querySelectorAll<HTMLElement>('.vg-hero-slide'))
+		const dots = Array.from(box.querySelectorAll<HTMLElement>('.vg-dot'))
+		let at = 0
+		const show = (n: number) => {
+			at = (n + slides.length) % slides.length
+			slides.forEach((s, i) => s.classList.toggle('is-active', i === at))
+			dots.forEach((d, i) => {
+				d.classList.toggle('is-active', i === at)
+				if (i === at) d.setAttribute('aria-current', 'true')
+				else d.removeAttribute('aria-current')
+			})
+		}
+		dots.forEach((d, i) => d.addEventListener('click', () => show(i)))
+		if (slides.length > 1 && !matchMedia('(prefers-reduced-motion: reduce)').matches) setInterval(() => show(at + 1), 5000)
+	}
+</script>

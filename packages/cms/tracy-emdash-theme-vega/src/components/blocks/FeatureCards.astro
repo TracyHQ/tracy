@@ -1,0 +1,45 @@
+---
+/** Feature cards (acm `features-intro` style-1): a grid of cards with an icon, a title, a line and an optional link. */
+import type { Chrome } from '@/lib/chrome'
+import { href } from '@/lib/i18n'
+import { stampFor } from '@/lib/stamps'
+import { dataHref } from '@/lib/data-links'
+import { mediaUrl } from '@/lib/media'
+import { sectionWrap } from '@/lib/section-style'
+import SectionHead from '@/components/blocks/SectionHead.astro'
+import Arrow from '@/components/site/Arrow.astro'
+
+interface Props {
+  chrome: Chrome
+  row: Record<string, any>
+  style?: string
+  info?: { spacing?: { top?: string | null; bottom?: string | null } } | null
+}
+const { chrome, row, info } = Astro.props
+const $s = stampFor(Astro.request, 'features_intro', { id: row.id, slug: row.slug })
+const url = (l?: string) =>
+  l && l.trim() && l.trim() !== '#' ? (dataHref(l.trim(), (p) => href(chrome.locale, p)) ?? '') : ''
+const items: Record<string, any>[] = Array.isArray(row.items)
+  ? row.items.filter((i: any) => i && i.title)
+  : []
+const cols = ['2', '3', '4'].includes(String(row.columns)) ? String(row.columns) : '3'
+---
+
+<section class:list={[sectionWrap(row.slug, info), 'vg-cards', `vg-sec-${row.slug}`]} {...$s()}>
+	<div class="vg-container">
+		<SectionHead eyebrow={row.main_title ? row.title : ''} title={row.main_title} stamp={$s} />
+		<ul class={`vg-cards-grid cols-${cols}`}>
+			{items.map((i) => (
+				<li class:list={['vg-card', url(i.link) && 'is-link']} {...$s.block('items')}>
+					{mediaUrl(i.img_icon) && <img class="vg-card-icon" src={mediaUrl(i.img_icon) ?? ''} alt="" width="48" height="48" loading="lazy" decoding="async" />}
+					<h3 class="vg-card-title">{i.title}</h3>
+					{i.description && <p class="vg-card-desc">{i.description}</p>}
+					{i.more_text && url(i.link) && <a class="vg-card-link" href={url(i.link)}>{i.more_text}<Arrow /></a>}
+				</li>
+			))}
+		</ul>
+		{row.bottom_btn_title && url(row.bottom_btn_link) && (
+			<div class="vg-bottom"><a class="vg-btn is-primary" href={url(row.bottom_btn_link)} {...$s('bottom_btn_title')}>{row.bottom_btn_title}<Arrow /></a></div>
+		)}
+	</div>
+</section>

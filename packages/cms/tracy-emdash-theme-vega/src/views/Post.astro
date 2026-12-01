@@ -1,0 +1,128 @@
+---
+/** One post: a news article (centred head, share row, wide picture, the text) or a portfolio project (title band with figures, picture, text and fact card, gallery, contact line, more projects). */
+import Base from '@/layouts/Base.astro'
+import PageOwner from '@/components/site/PageOwner.astro'
+import Masthead from '@/components/site/Masthead.astro'
+import ShareRow from '@/components/site/ShareRow.astro'
+import ArticleBody from '@/components/site/ArticleBody.astro'
+import PostCard from '@/components/site/PostCard.astro'
+import Icon from '@/components/site/Icon.astro'
+import Arrow from '@/components/site/Arrow.astro'
+import NotFound from '@/views/NotFound.astro'
+import { stampFor } from '@/lib/stamps'
+import { href } from '@/lib/i18n'
+import { formatDay } from '@/components/site/vega-posts'
+import { mediaUrl } from '@/lib/media'
+import { liveBlocks, livePosts } from '@/lib/link-gate'
+import { isProject, loadPosts, postPath } from '@/lib/posts'
+import { publicOrigin } from '@/lib/public-origin'
+import { uiTag } from '@/lib/ui'
+import { dataHref } from '@/lib/data-links'
+
+const { chrome, locale, path, slug } = Astro.props
+const site = chrome.site
+const posts = await loadPosts(locale)
+const post = posts.find((p) => p.slug === slug)
+const $p = stampFor(Astro.request, 'posts', post ? { id: post.id, slug } : null)
+// The category link prints the name of a taxonomy term: stamped as the term (`emdash:taxonomy:<term id>:category field:<term slug>`), the format the kit tool reads.
+const $term = stampFor(
+  Astro.request,
+  'taxonomy',
+  post?.category ? { id: post.category.id, slug: 'category' } : null
+)
+const project = post ? isProject(post) : false
+const body = (post ? await liveBlocks(Astro.request, locale, post.body) : []) as any[]
+const more =
+  post && project
+    ? (
+        await livePosts(
+          Astro.request,
+          locale,
+          posts.filter((p) => isProject(p) && p.category?.slug === post.category?.slug && p.slug !== slug)
+        )
+      ).slice(0, 3)
+    : []
+const url = `${publicOrigin(Astro.url)}${Astro.url.pathname}`
+const tag = uiTag(locale)
+const link = post?.project.link
+  ? (dataHref(
+      /^[a-z]+:/i.test(post.project.link) ? post.project.link : `https://${post.project.link}`,
+      (x) => x
+    ) ?? '')
+  : ''
+const rating = Math.max(0, Math.min(5, Math.round(Number(post?.project.rating ?? 0) / 20)))
+---
+
+{!post || path !== postPath(post) ? <NotFound chrome={chrome} locale={locale} path={path} /> : (
+	<Base chrome={chrome} bodyClass={project ? 'vg-overlap' : undefined} title={post.title} description={post.project.lead || null} currentPath={path} type="article" content={{ collection: 'posts', id: post.id, slug, toPath: (s: string) => path.replace(/[^/]+$/, s) }}>
+		<main id="main" class:list={['vg-pg', project ? 'vg-pg--project' : 'vg-pg--article']}>
+			<PageOwner stamp={$p} />
+			{project ? (
+				<>
+					<Masthead title={post.title} desc={post.project.lead} stamp={$p} descField="project_lead">
+						{post.project.tasks.length > 0 && (
+							<ul class="vg-tasks">
+								{post.project.tasks.map((t) => <li {...$p.block('tasks')}><strong>{t.title}</strong><span>{t.label}</span></li>)}
+							</ul>
+						)}
+					</Masthead>
+					<div class="vg-container vg-proj">
+						{mediaUrl(post.banner) && <div class="vg-proj-banner"><img src={mediaUrl(post.banner) ?? ''} alt="" width="1288" height="440" loading="eager" decoding="async" {...$p('banner')} /></div>}
+						<div class="vg-proj-cols">
+							<div class="vg-proj-text">
+								<h2 class="vg-proj-h" {...stampFor(Astro.request, 'chrome', chrome.entry)('about_project')}>{site.about_project}</h2>
+								<ArticleBody value={body} />
+							</div>
+							<aside class="vg-proj-card">
+								{mediaUrl(post.project.logo) && <img class="vg-proj-logo" src={mediaUrl(post.project.logo) ?? ''} alt="" width="121" height="31" loading="lazy" {...$p('project_logo')} />}
+								{post.project.client && <p class="vg-proj-client" {...$p('project_client')}>{post.project.client}</p>}
+								<dl>
+									{post.category && <div><dt>{site.category_label}:</dt><dd><a href={href(locale, `/portfolio/${post.category.slug}`)}>{post.category.label}</a></dd></div>}
+									{post.project.day && <div><dt>{site.date_label}:</dt><dd {...$p('project_day')}>{post.project.day}</dd></div>}
+									{post.project.type && <div><dt>{site.type_label}:</dt><dd {...$p('project_type')}>{post.project.type}</dd></div>}
+									{link && <div><dt>{site.link_label}:</dt><dd><a href={link} rel="noopener noreferrer" target="_blank" {...$p('project_link')}>{post.project.link.replace(/^[a-z]+:\/\//i, '')}</a></dd></div>}
+									{post.project.rating && (
+										<div><dt>{site.rating_label}:</dt><dd class="vg-stars" role="img" aria-label={site.rating_text.replace('{n}', String(rating))}>{[1, 2, 3, 4, 5].map((n) => <Icon name="star" size={14} weight={n <= rating ? 'fill' : 'regular'} />)}</dd></div>
+									)}
+								</dl>
+							</aside>
+						</div>
+						{post.project.gallery.length > 0 && (
+							<ul class="vg-gallery">
+								{post.project.gallery.map((g) => mediaUrl(g.img) && <li {...$p.block('gallery')}><img src={mediaUrl(g.img) ?? ''} alt={g.alt || ''} width="700" height="700" loading="lazy" decoding="async" /></li>)}
+							</ul>
+						)}
+						{post.project.ctaTitle && (
+							<div class="vg-proj-cta">
+								<h3 {...$p('project_cta_title')}>{post.project.ctaTitle}</h3>
+								<p {...$p('project_cta_desc')}>{post.project.ctaDesc}</p>
+								{post.project.ctaLabel && post.project.ctaLink && <a class="vg-btn is-primary" href={href(locale, post.project.ctaLink)} {...$p('project_cta_label')}>{post.project.ctaLabel}<Arrow /></a>}
+							</div>
+						)}
+					</div>
+					{more.length > 0 && (
+						<section class="vg-mod vg-top-large vg-bottom-large vg-bg-wash">
+							<div class="vg-container">
+								<div class="vg-head">
+									<p class="vg-eyebrow" {...stampFor(Astro.request, 'chrome', chrome.entry)('portfolio_label')}><span class="vg-eyebrow-dot" aria-hidden="true"></span>{site.portfolio_label}</p>
+									<h2 class="vg-main-title" {...stampFor(Astro.request, 'chrome', chrome.entry)('more_projects_title')}>{site.more_projects_title}</h2>
+								</div>
+								<div class="vg-post-grid is-three">{more.map((p) => <PostCard chrome={chrome} post={p} />)}</div>
+							</div>
+						</section>
+					)}
+				</>
+			) : (
+				<div class="vg-container vg-art">
+					<div class="vg-art-head">
+						<p class="vg-art-meta">{post.category && <a href={href(locale, '/category-blog')} {...$term(post.category.slug)}>{post.category.label}</a>}<span aria-hidden="true"> – </span><time datetime={post.created.slice(0, 10)}>{formatDay(post.created, tag)}</time></p>
+						<h1 {...$p('title')}>{post.title}</h1>
+						<ShareRow chrome={chrome} url={url} title={post.title} />
+					</div>
+					{mediaUrl(post.banner) && <div class="vg-art-banner"><img src={mediaUrl(post.banner) ?? ''} alt="" width="1288" height="560" loading="eager" decoding="async" {...$p('banner')} /></div>}
+					<div class="vg-art-body"><ArticleBody value={body} /></div>
+				</div>
+			)}
+		</main>
+	</Base>
+)}

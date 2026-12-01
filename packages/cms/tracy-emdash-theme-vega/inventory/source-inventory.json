@@ -1,0 +1,3359 @@
+{
+  "source": "/home/agent/out/vega/snapshot",
+  "generatedAt": "2026-11-25T13:55:05.682Z",
+  "files": [
+    {
+      "path": "about-us/index.html",
+      "bytes": 48027,
+      "sha256": "d58d5b6ba9f6851e823973dcf0abb80f1bd19bef44876b87e942f40b0a0da254",
+      "ext": ".html"
+    },
+    {
+      "path": "author-listing/author/Becky%20Newton/index.html",
+      "bytes": 41738,
+      "sha256": "ae9d80d154b5769e6af1f19fa2b2acbd31a1d3409758749489ca5079604b4dd6",
+      "ext": ".html"
+    },
+    {
+      "path": "author-listing/author/Becky%20Newton/index~start=0.html",
+      "bytes": 41738,
+      "sha256": "6deb0f4e8f2c745721d08dbff7e54efe8de68cc738067bb4fdb28bd6048c1c87",
+      "ext": ".html"
+    },
+    {
+      "path": "author-listing/author/Becky%20Newton/index~start=3.html",
+      "bytes": 41801,
+      "sha256": "3496e10b8f10cd4fea60784829af255c6aa0dc95cac35359bbab5cadd42d91e9",
+      "ext": ".html"
+    },
+    {
+      "path": "author-listing/author/Becky%20Newton/index~start=6.html",
+      "bytes": 38914,
+      "sha256": "325f73203c6d5c9180b388802d66a2f2d7aae65229714b9f870d7c3d580e49c9",
+      "ext": ".html"
+    },
+    {
+      "path": "author-listing/author/Elsa%20Anderson/index.html",
+      "bytes": 41670,
+      "sha256": "2f340efb01f2a30d82a46f2f30d463d007f9bcc15e1f846bef476dfb2e984bd1",
+      "ext": ".html"
+    },
+    {
+      "path": "author-listing/author/Elsa%20Anderson/index~start=0.html",
+      "bytes": 41670,
+      "sha256": "5698c3fa97c3a0e4822d6a00696f80b2bf98cc7c91b600d0333553b94f8840ae",
+      "ext": ".html"
+    },
+    {
+      "path": "author-listing/author/Elsa%20Anderson/index~start=12.html",
+      "bytes": 40619,
+      "sha256": "36b21acac0c33132d13bd798608914aa661d1cb3ffbd2c090e4b2e2819d2d612",
+      "ext": ".html"
+    },
+    {
+      "path": "author-listing/author/Elsa%20Anderson/index~start=3.html",
+      "bytes": 41607,
+      "sha256": "f3491268c087da505a68813414e681788188090ae24f6085990c8a3037b01b7d",
+      "ext": ".html"
+    },
+    {
+      "path": "author-listing/author/Elsa%20Anderson/index~start=6.html",
+      "bytes": 41732,
+      "sha256": "830e45aeddaca5e7c46a18d7ef603b7c63647ba9a34dd2ace0c16ed76d03e523",
+      "ext": ".html"
+    },
+    {
+      "path": "author-listing/author/Elsa%20Anderson/index~start=9.html",
+      "bytes": 42209,
+      "sha256": "b34c0241377319396e5db4581cfad33eaed8912eafd5610a2523751a1eea5ee3",
+      "ext": ".html"
+    },
+    {
+      "path": "author-listing/author/Ignacio%20Cook/index.html",
+      "bytes": 41449,
+      "sha256": "dac287debc52ea9a915d8d6f7d58c74feb747fa6da0bc5c0a51a93d408447338",
+      "ext": ".html"
+    },
+    {
+      "path": "author-listing/author/Ignacio%20Cook/index~start=0.html",
+      "bytes": 41449,
+      "sha256": "6cfb63207e3277590defddec4c9e66ab7066a4657f7b72135aa37e285caa13e2",
+      "ext": ".html"
+    },
+    {
+      "path": "author-listing/author/Ignacio%20Cook/index~start=3.html",
+      "bytes": 38692,
+      "sha256": "10807902ad2ab268d1cabbf869a35060125ddf13cda2b111aa96395834e12cb0",
+      "ext": ".html"
+    },
+    {
+      "path": "author-listing/author/Kari%20Mitchell/index.html",
+      "bytes": 41559,
+      "sha256": "734117f0c9a6e9f92875ba11c9b3372d036d11b5685abe4390941813e3db4a35",
+      "ext": ".html"
+    },
+    {
+      "path": "author-listing/author/Kari%20Mitchell/index~start=0.html",
+      "bytes": 41559,
+      "sha256": "abe02e20de8473cbdb957df9a90da3c73c7c2897ffb39cab6af5702b9e05f642",
+      "ext": ".html"
+    },
+    {
+      "path": "author-listing/author/Kari%20Mitchell/index~start=3.html",
+      "bytes": 41528,
+      "sha256": "19ad616b713151dd1641bb2ccf17f2f7ff0081eccf53b9230e7a246ec2162aae",
+      "ext": ".html"
+    },
+    {
+      "path": "author-listing/author/Nelson%20Knight/index.html",
+      "bytes": 41518,
+      "sha256": "915a5ae57ed85b8c521f4285770a9d461ba1093461c82fee9d54b255b8961c4e",
+      "ext": ".html"
+    },
+    {
+      "path": "author-listing/author/Nelson%20Knight/index~start=0.html",
+      "bytes": 41518,
+      "sha256": "15abb697f76cfefdfae3173df19026c14d21ebbbadb003761ff9e308582bcfa0",
+      "ext": ".html"
+    },
+    {
+      "path": "author-listing/author/Nelson%20Knight/index~start=3.html",
+      "bytes": 40186,
+      "sha256": "75c8e2fd674b5efea719fb4eeca8a6b2983624a24ebf62427e5ad1968766ae0b",
+      "ext": ".html"
+    },
+    {
+      "path": "author-listing/author/Perry%20Fitzgerald/index.html",
+      "bytes": 41583,
+      "sha256": "9f5df7a88c1f6006ef3d46d3d5d65f52ae58a12814c1fa0fb7d7730104adda64",
+      "ext": ".html"
+    },
+    {
+      "path": "author-listing/author/Perry%20Fitzgerald/index~start=0.html",
+      "bytes": 41583,
+      "sha256": "9eb894fd647aca69628d73177f298cdc9ea490532c09aee71f07b464df815e9e",
+      "ext": ".html"
+    },
+    {
+      "path": "author-listing/author/Perry%20Fitzgerald/index~start=3.html",
+      "bytes": 40147,
+      "sha256": "609e8e2307bc573276f6d9217efc5ca79ee433cd2137f38b4a534ac05ff36ee6",
+      "ext": ".html"
+    },
+    {
+      "path": "author-listing/author/Ron%20Hudson/index.html",
+      "bytes": 41502,
+      "sha256": "399c1188b01f21cec25ccfbdb1ebae88b261d3779d13019eced9fe6545140bb7",
+      "ext": ".html"
+    },
+    {
+      "path": "author-listing/author/Ron%20Hudson/index~start=0.html",
+      "bytes": 41502,
+      "sha256": "142aa6b6f4bd8863dc98982060d82aabef9d92f4baa60282de91422d45d96922",
+      "ext": ".html"
+    },
+    {
+      "path": "author-listing/author/Ron%20Hudson/index~start=3.html",
+      "bytes": 38711,
+      "sha256": "8bbdf6b20f5cb6f5b57436dd4e6b1cdcba1ea2debc4342a9c5e1442f4c9c23e3",
+      "ext": ".html"
+    },
+    {
+      "path": "author-listing/author/Tabitha%20Murphy/index.html",
+      "bytes": 41567,
+      "sha256": "398d12b617f2a7e05cd131d33e43860e508c3b039a34c60832152270f9db0dd4",
+      "ext": ".html"
+    },
+    {
+      "path": "author-listing/author/Tabitha%20Murphy/index~start=0.html",
+      "bytes": 41567,
+      "sha256": "6f1489829232bafb680d4dea77a5bb5147d42a28c280cc5c7ce11b292f0e6b95",
+      "ext": ".html"
+    },
+    {
+      "path": "author-listing/author/Tabitha%20Murphy/index~start=3.html",
+      "bytes": 41548,
+      "sha256": "99b487d151febae46a97dc1da665942ee482a1f88151c439d95be400f3ee5da3",
+      "ext": ".html"
+    },
+    {
+      "path": "author-listing/author/admin/index.html",
+      "bytes": 41003,
+      "sha256": "f732bba38b9653e1895b883dc1054af78f97ea30575ea2e7e963a3f0f4731c3d",
+      "ext": ".html"
+    },
+    {
+      "path": "author-listing/author/admin/index~start=0.html",
+      "bytes": 41003,
+      "sha256": "8ac6865870cced42c4206360cc752ba94639658680d1ca487b561757dc57f1a7",
+      "ext": ".html"
+    },
+    {
+      "path": "author-listing/author/admin/index~start=12.html",
+      "bytes": 40518,
+      "sha256": "b0023c0ce8b812deef1f506e1daa26c0a262078ef0ff922879bd8b287ea4f0fc",
+      "ext": ".html"
+    },
+    {
+      "path": "author-listing/author/admin/index~start=3.html",
+      "bytes": 42032,
+      "sha256": "3ea9d4368bc47b49de83953e0f129ef047e5062dfccf881d3bb480f7082a1e04",
+      "ext": ".html"
+    },
+    {
+      "path": "author-listing/author/admin/index~start=6.html",
+      "bytes": 42111,
+      "sha256": "a5b85de627cb366d1b0a976026538a84a69ce04e0db796235b60131b68eceb0a",
+      "ext": ".html"
+    },
+    {
+      "path": "author-listing/author/admin/index~start=9.html",
+      "bytes": 42154,
+      "sha256": "c348ea91fc1fbeee30e3fe4a1b8230388cb872272c99c582684288e442658b3c",
+      "ext": ".html"
+    },
+    {
+      "path": "author-listing/index.html",
+      "bytes": 54606,
+      "sha256": "7013456290ed352a86397d18e0a0e54ecbf723a7046120d925c39b2f392c6646",
+      "ext": ".html"
+    },
+    {
+      "path": "author-listing/index~view=category&amp%3Bid=2.html",
+      "bytes": 55942,
+      "sha256": "a99c8c999e52c9336dcabf685398093a8548eabce6210bada02bdf00e0c64424",
+      "ext": ".html"
+    },
+    {
+      "path": "blog-detail/index.html",
+      "bytes": 47499,
+      "sha256": "d3f41ae7ec07df15eb14c2647e41d50b0ef87424b2fcf4f1f4f47caa9c8f323d",
+      "ext": ".html"
+    },
+    {
+      "path": "category-blog/cybersecurity-takeaways-from-china-s-largest-data-breach/index.html",
+      "bytes": 39650,
+      "sha256": "c6644590ac76af0e9a75eb1abeb3dd60b050993abc45d6f4a7102a7325174566",
+      "ext": ".html"
+    },
+    {
+      "path": "category-blog/cybersecurity-takeaways-from-china-s-largest-data-breach/index~tmpl=component.html",
+      "bytes": 10186,
+      "sha256": "33f9979bf1abeddca66697f140266b6a56d8d40f8f602293fc6af5225b2e8cf2",
+      "ext": ".html"
+    },
+    {
+      "path": "category-blog/decoding-the-impact-of-blockchain-on-financial-services/index.html",
+      "bytes": 39629,
+      "sha256": "e20763771115e99ac544651944c3114feb6266155615adde2275ad838993d90c",
+      "ext": ".html"
+    },
+    {
+      "path": "category-blog/index.html",
+      "bytes": 50556,
+      "sha256": "3fe7d80e933c9beb1b9c4bfe2ca6fadf119f9a0c7155ca8dd51a121a68d3820c",
+      "ext": ".html"
+    },
+    {
+      "path": "category-blog/index~start=7.html",
+      "bytes": 39425,
+      "sha256": "7ebeb450eb3c2fa33999d762aadc7fa9021845b25d8bb9a1d405f3b62570e2c9",
+      "ext": ".html"
+    },
+    {
+      "path": "category-blog/navigating-the-risks-of-ai-in-autonomous-vehicle-development/index.html",
+      "bytes": 39703,
+      "sha256": "6a19a6bb57c07c1fc86e6b5e69b5b0d3a29ced7fa9e60c98b4033218aab3bbc9",
+      "ext": ".html"
+    },
+    {
+      "path": "category-blog/the-digital-divide-bridging-the-gap-in-internet-access-worldwide/index.html",
+      "bytes": 39748,
+      "sha256": "4400efe8821a7991da392e8195f80fc7c61290f5445bea1686c3ce718781aa72",
+      "ext": ".html"
+    },
+    {
+      "path": "category-blog/the-future-of-work-how-robotics-is-shaping-industries/index.html",
+      "bytes": 39698,
+      "sha256": "c10effc65aa25d591877f11cd7e53d0b4d709f7d206c6e901a96001e1baecf30",
+      "ext": ".html"
+    },
+    {
+      "path": "category-blog/the-impact-of-cloud-computing-on-small-business-efficiency/index.html",
+      "bytes": 39715,
+      "sha256": "c803361af6c262051aad0f6e131f2d5bb4db4d24f744f167604402e404915391",
+      "ext": ".html"
+    },
+    {
+      "path": "category-blog/the-rise-of-smart-cities-technology-and-sustainability/index.html",
+      "bytes": 39696,
+      "sha256": "3303d4f335fa42226a18dad311699b4221faf21a14f433fcc6c7ecf777293a2c",
+      "ext": ".html"
+    },
+    {
+      "path": "category-blog/the-role-of-machine-learning-in-personalizing-consumer-experiences/index.html",
+      "bytes": 39695,
+      "sha256": "5f94dd046a6ff121670eccee1c3f7b100299670ab95d0659b9e6d378339649ff",
+      "ext": ".html"
+    },
+    {
+      "path": "contact/index.html",
+      "bytes": 41227,
+      "sha256": "25e4eed6a043baf63f029dc554c565fe6b6ef80eb99a6ab9d5b520e81340ee17",
+      "ext": ".html"
+    },
+    {
+      "path": "crawl.json",
+      "bytes": 83723,
+      "sha256": "ce1d12fac63c3f9b4956e7f46fc2a02c51257cc5039f13d25eeedd47ffa926c7",
+      "ext": ".json"
+    },
+    {
+      "path": "error-page/index.html",
+      "bytes": 35699,
+      "sha256": "dcb7e13c8e0ac7f18e91c3cc534631c20896bdfadb05b17a60e3e3007d5bec9c",
+      "ext": ".html"
+    },
+    {
+      "path": "featured-articles/index.html",
+      "bytes": 49765,
+      "sha256": "c2313e0480a8c91ba3ac01afb846e83ae5de6b5e6bbffbe606ff3f2579b46667",
+      "ext": ".html"
+    },
+    {
+      "path": "featured-articles/index~start=4.html",
+      "bytes": 49382,
+      "sha256": "168d2b3e9c499f0fadd3550cf6617c50020a3bcb8d07af89fce79b3c4a368a0e",
+      "ext": ".html"
+    },
+    {
+      "path": "featured-articles/index~start=8.html",
+      "bytes": 43085,
+      "sha256": "a9352b4b47fd598591d92bcde87170cbbb7b0bb7541b7b9b70e9a6f59f36b9bd",
+      "ext": ".html"
+    },
+    {
+      "path": "images/joomlart/authors/item-1.jpg",
+      "bytes": 93456,
+      "sha256": "124016508661264aa36476e650ec6b1830f47ed036e4b8075bad311968058267",
+      "ext": ".jpg"
+    },
+    {
+      "path": "images/joomlart/authors/item-2.jpg",
+      "bytes": 152809,
+      "sha256": "60219e8baa974d3e2a055cb9db74a5d139565e9a07044aaebb16dc1fc55a4884",
+      "ext": ".jpg"
+    },
+    {
+      "path": "images/joomlart/authors/item-3.jpg",
+      "bytes": 167535,
+      "sha256": "b94aba1b842623d072c056a47a379b75f309c5c7a72088efb7c578f995acc807",
+      "ext": ".jpg"
+    },
+    {
+      "path": "images/joomlart/authors/item-4.jpg",
+      "bytes": 158355,
+      "sha256": "8403282c013cf265cb09e16c543e1fa6b6da7d8e59f82f335c035fb528873cde",
+      "ext": ".jpg"
+    },
+    {
+      "path": "images/joomlart/authors/item-5.jpg",
+      "bytes": 133838,
+      "sha256": "fa8f8871fbd3c6fa92069b5e30c904f5850b84f46bd2365f9754ec29f5a12afb",
+      "ext": ".jpg"
+    },
+    {
+      "path": "images/joomlart/authors/item-6.jpg",
+      "bytes": 128314,
+      "sha256": "f1e1df2ca23362d3c38afa112e7363a3dc9c13e7d2cfbe5778c691389f8c6242",
+      "ext": ".jpg"
+    },
+    {
+      "path": "images/joomlart/authors/item-7.jpg",
+      "bytes": 87886,
+      "sha256": "6af1471eb75e7664f18ceb47cc4216900329b4a7a13d50a93b1440464e4ca162",
+      "ext": ".jpg"
+    },
+    {
+      "path": "images/joomlart/authors/item-8.jpg",
+      "bytes": 149602,
+      "sha256": "336bbd43a7f450a49d097ebec490c3f963d5993dc61b933c681e68fc2b1333ba",
+      "ext": ".jpg"
+    },
+    {
+      "path": "images/joomlart/authors/item-9.jpg",
+      "bytes": 120315,
+      "sha256": "7fe66e452a123d909e3f44db68b8b0fbbd897bb05ba1f5d0683b4d9176db1046",
+      "ext": ".jpg"
+    },
+    {
+      "path": "images/joomlart/blogs/detail/item-1.jpg",
+      "bytes": 169755,
+      "sha256": "e88d76820e92547628d671df85be4957f9be47e391844723875764c487356a76",
+      "ext": ".jpg"
+    },
+    {
+      "path": "images/joomlart/blogs/intro/item-1.jpg",
+      "bytes": 91018,
+      "sha256": "7370ec904ea1e07c943b57e6865089dcb047e25d1c8fa5fd7973929cd3626025",
+      "ext": ".jpg"
+    },
+    {
+      "path": "images/joomlart/blogs/intro/item-2.jpg",
+      "bytes": 175972,
+      "sha256": "801e419003e93fd50f45d778769ee00a142f3032f60d06b872855dafc784a0d6",
+      "ext": ".jpg"
+    },
+    {
+      "path": "images/joomlart/blogs/intro/item-3.jpg",
+      "bytes": 116784,
+      "sha256": "5d151db9aaa1831bdb834afaaf46e27d68ff78e340dda9a7b007206bcb3a49ff",
+      "ext": ".jpg"
+    },
+    {
+      "path": "images/joomlart/blogs/intro/item-4.jpg",
+      "bytes": 75260,
+      "sha256": "1210cc83a5a4d0f2e4bc249c11373bc03207503351867fa0e14f95307e6c8bc2",
+      "ext": ".jpg"
+    },
+    {
+      "path": "images/joomlart/blogs/intro/item-5.jpg",
+      "bytes": 100133,
+      "sha256": "d4b9308724e87eea303cfc876f066e0421088b3b90f2b8633777cf58dfc220c8",
+      "ext": ".jpg"
+    },
+    {
+      "path": "images/joomlart/blogs/intro/item-6.jpg",
+      "bytes": 91124,
+      "sha256": "fef18e828492613972f867d057cdb58caad949add4c3972dd6e3ee4a49a9c13f",
+      "ext": ".jpg"
+    },
+    {
+      "path": "images/joomlart/blogs/intro/item-7.jpg",
+      "bytes": 99255,
+      "sha256": "97136a6bd74fc5f5d6131987bfdb21305d594a236d67a8c9b1e91c8bf787ceda",
+      "ext": ".jpg"
+    },
+    {
+      "path": "images/joomlart/blogs/intro/item-8.jpg",
+      "bytes": 151990,
+      "sha256": "4884f1afadaab367a53dbe9f011a92f634dd6abc855a3caa387270118217179e",
+      "ext": ".jpg"
+    },
+    {
+      "path": "images/joomlart/blogs/intro/item-9.jpg",
+      "bytes": 122792,
+      "sha256": "18a165a918c58e43d02a82f6f087fb4166a84ee5150048920dfb6ab5ddb35866",
+      "ext": ".jpg"
+    },
+    {
+      "path": "images/joomlart/clients/item-1.png",
+      "bytes": 5426,
+      "sha256": "033bbc37de080abe18b916b27ca6634735d0c3f337d5f4c9010f84957434c63f",
+      "ext": ".png"
+    },
+    {
+      "path": "images/joomlart/clients/item-2.png",
+      "bytes": 3270,
+      "sha256": "dc46482ff85b4bf9c8a40f2d2d4f72ab27ca09442cff74db47ae70c07a67b8fb",
+      "ext": ".png"
+    },
+    {
+      "path": "images/joomlart/clients/item-3.png",
+      "bytes": 6274,
+      "sha256": "a09ef1f221c277ddd2087a9db6311f8a6858ab37393f2f770576af681580c03a",
+      "ext": ".png"
+    },
+    {
+      "path": "images/joomlart/clients/item-4.png",
+      "bytes": 4332,
+      "sha256": "d1d72761594d59c654d9699a1341b5071d6e68d5ca735a266aa15df510e3319d",
+      "ext": ".png"
+    },
+    {
+      "path": "images/joomlart/clients/item-5.png",
+      "bytes": 4089,
+      "sha256": "539daf3160ef6b79cfffb90f70b92d9a25e65101b88a4e673a79de4d872fb751",
+      "ext": ".png"
+    },
+    {
+      "path": "images/joomlart/clients/item-6.png",
+      "bytes": 2401,
+      "sha256": "185078aa4c760ea849c3b2f3814e8a2a10ccd349522646e9fc1b49daf31ab719",
+      "ext": ".png"
+    },
+    {
+      "path": "images/joomlart/clients/vote.png",
+      "bytes": 6596,
+      "sha256": "1630e905b1e6507a8bf2c856f783a11f92008d8b6b619dcfa29a0139eb2cb230",
+      "ext": ".png"
+    },
+    {
+      "path": "images/joomlart/features/item-1.svg",
+      "bytes": 3243,
+      "sha256": "8958e39107daf736f1b32ff37cea8dea3a2c9774ddb55c90cba1cb1f5e7c8dff",
+      "ext": ".svg"
+    },
+    {
+      "path": "images/joomlart/features/item-2.svg",
+      "bytes": 3568,
+      "sha256": "76c657bfc0ca6cd9893a06931b2af1aff392e794440b7c8939b5ad5e4cf4dea6",
+      "ext": ".svg"
+    },
+    {
+      "path": "images/joomlart/features/item-3.svg",
+      "bytes": 4244,
+      "sha256": "b9bc3d1085be8f6ba5509abc04e679c73b1e9583eb9430ce91092a4b5a246cf1",
+      "ext": ".svg"
+    },
+    {
+      "path": "images/joomlart/features/item-4.svg",
+      "bytes": 4445,
+      "sha256": "dbfecf942329cfd85dc961c1d1dcb957109a58ce11aaef9f53400c5321e5593b",
+      "ext": ".svg"
+    },
+    {
+      "path": "images/joomlart/features/item-5.jpg",
+      "bytes": 32636,
+      "sha256": "66df2a1fefb10be43ddaee400940dd4560ef61b24b083d2550b0d7a9b3f6afc7",
+      "ext": ".jpg"
+    },
+    {
+      "path": "images/joomlart/features/item-5.svg",
+      "bytes": 3492,
+      "sha256": "912bb293b2710b4c11cfe5e501fd044ad01fb3d760395891294d40efa2dc0cc4",
+      "ext": ".svg"
+    },
+    {
+      "path": "images/joomlart/features/item-6.jpg",
+      "bytes": 53093,
+      "sha256": "dcf99bdd73def223e6c7123adc3caed481686c1e9bbd07784e2d97f91a62c237",
+      "ext": ".jpg"
+    },
+    {
+      "path": "images/joomlart/features/item-6.svg",
+      "bytes": 3090,
+      "sha256": "afcf60870bf84aecdb52ee037686756da26bf2450e87747bac90ae3f5b6122aa",
+      "ext": ".svg"
+    },
+    {
+      "path": "images/joomlart/features/item-7.jpg",
+      "bytes": 54116,
+      "sha256": "d4843963b7b41a6d19fd1ede7681f134b505613a528d26f6ee9c68b4fc0a838c",
+      "ext": ".jpg"
+    },
+    {
+      "path": "images/joomlart/hero/bg-1.jpg",
+      "bytes": 14904,
+      "sha256": "37d8f262acc72114ca945cc7e560ba91667ca1597a7036ff637b76a632b3ddc8",
+      "ext": ".jpg"
+    },
+    {
+      "path": "images/joomlart/hero/item-1.jpg",
+      "bytes": 83374,
+      "sha256": "982dcc694078ec56e538b04af43f27fa86eb4be072d1230ed5726de2cb2a4a53",
+      "ext": ".jpg"
+    },
+    {
+      "path": "images/joomlart/hero/item-2.jpg",
+      "bytes": 93151,
+      "sha256": "2294bf8d2b4fcc0cb4ab3b93f3923dc20479ba203b3b72b89fc3b1ef393227ca",
+      "ext": ".jpg"
+    },
+    {
+      "path": "images/joomlart/hero/item-3.jpg",
+      "bytes": 94581,
+      "sha256": "5cce1adf6889d97e539b4c2c427b3a709c3cf0ab4e48fc0737b5f6c69f883692",
+      "ext": ".jpg"
+    },
+    {
+      "path": "images/joomlart/hero/item-4.jpg",
+      "bytes": 345667,
+      "sha256": "3254cd4da8f999cab0def95e867ff28c0451eede009c64f1f10a7f87513eccba",
+      "ext": ".jpg"
+    },
+    {
+      "path": "images/joomlart/hero/item-5.jpg",
+      "bytes": 19550,
+      "sha256": "3568dd2373df536206621a32875496c48c4bdba2172f1c1bb913b7ec8c8c2f88",
+      "ext": ".jpg"
+    },
+    {
+      "path": "images/joomlart/logo/item-1.png",
+      "bytes": 2311,
+      "sha256": "19fa40f2736966d2928c594cc7eb6ef1d80bd381d29e5aaf235a5a26a8bc7680",
+      "ext": ".png"
+    },
+    {
+      "path": "images/joomlart/others/404.jpg",
+      "bytes": 30732,
+      "sha256": "a9f61dfa374e04e27287252f3a171963d95b4568942be73ecd2b426bcde7adb5",
+      "ext": ".jpg"
+    },
+    {
+      "path": "images/joomlart/others/Client.png",
+      "bytes": 1734,
+      "sha256": "818aac48a975012c6576cf17891b4c4192e5eed4175698c27189bb9c137507a0",
+      "ext": ".png"
+    },
+    {
+      "path": "images/joomlart/others/bg-contact.jpg",
+      "bytes": 175959,
+      "sha256": "dcae106d8af3cb76deaff51410b52ba2857a6b2c9de43f6ad64a64859664237b",
+      "ext": ".jpg"
+    },
+    {
+      "path": "images/joomlart/others/bg-cta.jpg",
+      "bytes": 10174,
+      "sha256": "78e9a16021e7327a37f5a98c335c1d4463f6e9772119f8d21b41bcc705a1443a",
+      "ext": ".jpg"
+    },
+    {
+      "path": "images/joomlart/others/bg-wave-1.jpg",
+      "bytes": 15683,
+      "sha256": "63de5d2295044d9de7a673874731479f02118a1533d0427c13d57e3743e217bd",
+      "ext": ".jpg"
+    },
+    {
+      "path": "images/joomlart/others/item-1.jpg",
+      "bytes": 122006,
+      "sha256": "ae762eb2ce51a4283eea9f642062f1398a87cdab58302ab1e9c951c7978bdceb",
+      "ext": ".jpg"
+    },
+    {
+      "path": "images/joomlart/others/offline.jpg",
+      "bytes": 29653,
+      "sha256": "1870c5b3a77e04549c6ab5ed213ababa16c91758ed5b3a39d722fc20939a9639",
+      "ext": ".jpg"
+    },
+    {
+      "path": "images/joomlart/others/pic-1.jpg",
+      "bytes": 62200,
+      "sha256": "af436f8b67f03e119b76872c19c49d46757e64d43bc4ce0aa9b188b860b8c774",
+      "ext": ".jpg"
+    },
+    {
+      "path": "images/joomlart/others/pic-2.jpg",
+      "bytes": 70418,
+      "sha256": "49f67958ea47435b9d1998eae9969409b2e3be816a66a16f788d1bd76225f5dc",
+      "ext": ".jpg"
+    },
+    {
+      "path": "images/joomlart/others/pic-3.jpg",
+      "bytes": 64694,
+      "sha256": "ff74e49b2b06b52e0b6ca716c35bcc86c2542aa23730e445b66c0e1417b7d55a",
+      "ext": ".jpg"
+    },
+    {
+      "path": "images/joomlart/others/pic-4.jpg",
+      "bytes": 66576,
+      "sha256": "219c9c70e3327a9d44fc07fc6ac5853b0b9907495eb6ec3e3bc7709a4addad09",
+      "ext": ".jpg"
+    },
+    {
+      "path": "images/joomlart/portfolio/app/detail/item--1.jpg",
+      "bytes": 181801,
+      "sha256": "8ef6e4ff3b5af5614c83d2939490ee524688b2ddfe2be7a1635f81a952e20f58",
+      "ext": ".jpg"
+    },
+    {
+      "path": "images/joomlart/portfolio/app/detail/item--3.jpg",
+      "bytes": 168230,
+      "sha256": "8f96dfcae4ef04f09bdb4fc688ef4d9ddfc3dec6ef2dfbb157ac1af333e6e24e",
+      "ext": ".jpg"
+    },
+    {
+      "path": "images/joomlart/portfolio/app/detail/item--4.jpg",
+      "bytes": 183202,
+      "sha256": "5e781f5f684ffdd3acac1f77c24a1e32d89cbebe0605f938aeb2223cc9f60329",
+      "ext": ".jpg"
+    },
+    {
+      "path": "images/joomlart/portfolio/app/detail/item--5.jpg",
+      "bytes": 171727,
+      "sha256": "cb1d9670c8b2f649c3387c4bda35457fc17c1ca375e123df4e635b9e428287d5",
+      "ext": ".jpg"
+    },
+    {
+      "path": "images/joomlart/portfolio/app/intro/item-1.jpg",
+      "bytes": 90755,
+      "sha256": "ee6de0b2084e0317d14eff84f34394ed64844a900ca2ea5f299c4a1dd1843d35",
+      "ext": ".jpg"
+    },
+    {
+      "path": "images/joomlart/portfolio/app/intro/item-2.jpg",
+      "bytes": 94668,
+      "sha256": "e0c9ae28560dc0d49709869435678582d15bf9fa7788ca0ff2a4a9b14b44c49b",
+      "ext": ".jpg"
+    },
+    {
+      "path": "images/joomlart/portfolio/app/intro/item-3.jpg",
+      "bytes": 110377,
+      "sha256": "a04159494c1c549040d6a1a6cb6d7b508ef9a51948715dd0f2e28cbe8ee331f0",
+      "ext": ".jpg"
+    },
+    {
+      "path": "images/joomlart/portfolio/app/intro/item-4.jpg",
+      "bytes": 111840,
+      "sha256": "505223eac149c11c379e24385e2d2495d29a2246f550602eaf6d997a7d3edc0c",
+      "ext": ".jpg"
+    },
+    {
+      "path": "images/joomlart/portfolio/app/intro/item-5.jpg",
+      "bytes": 69780,
+      "sha256": "03ce59d95ddd6b3c89ec086325e206555a206c2170e9aea72e6012e6f022a30e",
+      "ext": ".jpg"
+    },
+    {
+      "path": "images/joomlart/portfolio/app/intro/item-6.jpg",
+      "bytes": 85048,
+      "sha256": "0ddc828d136b2b2e96e4f7723c42502a98fc6d5bf5fdb1e5137a2f85b52ce417",
+      "ext": ".jpg"
+    },
+    {
+      "path": "images/joomlart/portfolio/app/intro/item-7.jpg",
+      "bytes": 68191,
+      "sha256": "1d084bccbfce4a99780ae79a1c261466ad0d4f8ef057aaec6b00d9cf9168a4ba",
+      "ext": ".jpg"
+    },
+    {
+      "path": "images/joomlart/portfolio/app/intro/item-8.jpg",
+      "bytes": 87242,
+      "sha256": "7896a258cbb7f27e0382e5ed784e0c159024375397395e6cd1cb6477b5a3983a",
+      "ext": ".jpg"
+    },
+    {
+      "path": "images/joomlart/portfolio/cloud/detail/item--1.jpg",
+      "bytes": 181801,
+      "sha256": "8ef6e4ff3b5af5614c83d2939490ee524688b2ddfe2be7a1635f81a952e20f58",
+      "ext": ".jpg"
+    },
+    {
+      "path": "images/joomlart/portfolio/cloud/detail/item--2.jpg",
+      "bytes": 270764,
+      "sha256": "3efe6a39c1e8689f5b4b9750ac5f1b2e3f97f6f10cab0ee5a6e20c0f94a96b66",
+      "ext": ".jpg"
+    },
+    {
+      "path": "images/joomlart/portfolio/cloud/detail/item--3.jpg",
+      "bytes": 168230,
+      "sha256": "8f96dfcae4ef04f09bdb4fc688ef4d9ddfc3dec6ef2dfbb157ac1af333e6e24e",
+      "ext": ".jpg"
+    },
+    {
+      "path": "images/joomlart/portfolio/cloud/detail/item--4.jpg",
+      "bytes": 183202,
+      "sha256": "5e781f5f684ffdd3acac1f77c24a1e32d89cbebe0605f938aeb2223cc9f60329",
+      "ext": ".jpg"
+    },
+    {
+      "path": "images/joomlart/portfolio/cloud/detail/item--5.jpg",
+      "bytes": 171727,
+      "sha256": "cb1d9670c8b2f649c3387c4bda35457fc17c1ca375e123df4e635b9e428287d5",
+      "ext": ".jpg"
+    },
+    {
+      "path": "images/joomlart/portfolio/cloud/intro/item-1.jpg",
+      "bytes": 128778,
+      "sha256": "0b19e1cd578f0abce92c6eddf2d32b0e7b91d014a8a4bb334fe5b70c34f9460d",
+      "ext": ".jpg"
+    },
+    {
+      "path": "images/joomlart/portfolio/cloud/intro/item-2.jpg",
+      "bytes": 85384,
+      "sha256": "6cfa43b0d0dcb618e627883ab5c5d032c359cd3cc81d9caffa141ae1997a407c",
+      "ext": ".jpg"
+    },
+    {
+      "path": "images/joomlart/portfolio/cloud/intro/item-3.jpg",
+      "bytes": 87343,
+      "sha256": "b66ef105e7c358181c420ca58299b4b80479e1946791a703239f408bbc4cb061",
+      "ext": ".jpg"
+    },
+    {
+      "path": "images/joomlart/portfolio/cloud/intro/item-4.jpg",
+      "bytes": 101749,
+      "sha256": "4ff6ddbd8c8426baaf9ed9321b65404362f8779401600b73dd31b0aa35d66a28",
+      "ext": ".jpg"
+    },
+    {
+      "path": "images/joomlart/portfolio/cloud/intro/item-5.jpg",
+      "bytes": 90707,
+      "sha256": "9b40b0b0cc190b5e292e66074a3addf34f4a82650bbb7eca578421d460f5a781",
+      "ext": ".jpg"
+    },
+    {
+      "path": "images/joomlart/portfolio/cloud/intro/item-6.jpg",
+      "bytes": 72161,
+      "sha256": "e910ae716d1feb6e1ee1938f78ad8b374b2640f4bc3c00c71b2fc608100ad820",
+      "ext": ".jpg"
+    },
+    {
+      "path": "images/joomlart/portfolio/cloud/intro/item-7.jpg",
+      "bytes": 96743,
+      "sha256": "3b16296bac7ea65580e191baed965593664efac97f48088646bd8274ad9de66d",
+      "ext": ".jpg"
+    },
+    {
+      "path": "images/joomlart/portfolio/cloud/intro/item-8.jpg",
+      "bytes": 95189,
+      "sha256": "0ba18b14d6f9fe10f2dfbffb9d0f5e52a261e5e8d0b65191cac5b1a373143cf2",
+      "ext": ".jpg"
+    },
+    {
+      "path": "images/joomlart/portfolio/database/detail/item--1.jpg",
+      "bytes": 181801,
+      "sha256": "8ef6e4ff3b5af5614c83d2939490ee524688b2ddfe2be7a1635f81a952e20f58",
+      "ext": ".jpg"
+    },
+    {
+      "path": "images/joomlart/portfolio/database/detail/item--2.jpg",
+      "bytes": 270764,
+      "sha256": "3efe6a39c1e8689f5b4b9750ac5f1b2e3f97f6f10cab0ee5a6e20c0f94a96b66",
+      "ext": ".jpg"
+    },
+    {
+      "path": "images/joomlart/portfolio/database/detail/item--3.jpg",
+      "bytes": 168230,
+      "sha256": "8f96dfcae4ef04f09bdb4fc688ef4d9ddfc3dec6ef2dfbb157ac1af333e6e24e",
+      "ext": ".jpg"
+    },
+    {
+      "path": "images/joomlart/portfolio/database/detail/item--4.jpg",
+      "bytes": 183202,
+      "sha256": "5e781f5f684ffdd3acac1f77c24a1e32d89cbebe0605f938aeb2223cc9f60329",
+      "ext": ".jpg"
+    },
+    {
+      "path": "images/joomlart/portfolio/database/detail/item--5.jpg",
+      "bytes": 171727,
+      "sha256": "cb1d9670c8b2f649c3387c4bda35457fc17c1ca375e123df4e635b9e428287d5",
+      "ext": ".jpg"
+    },
+    {
+      "path": "images/joomlart/portfolio/database/intro/item-1.jpg",
+      "bytes": 107324,
+      "sha256": "3c349c81f6edf5dc26fa7fc17df6cb6d919b4cb6dc9ccbd0bdc7c2565fa5773e",
+      "ext": ".jpg"
+    },
+    {
+      "path": "images/joomlart/portfolio/database/intro/item-2.jpg",
+      "bytes": 87669,
+      "sha256": "4b8a22d4ed8d560171304667a1a5573d9b8b57658e1e3f6b3ed722da88db2185",
+      "ext": ".jpg"
+    },
+    {
+      "path": "images/joomlart/portfolio/database/intro/item-3.jpg",
+      "bytes": 49929,
+      "sha256": "70594c53723c024324cd1c443b247d1f42acfcf43a1cb4cda93e98df1db8a997",
+      "ext": ".jpg"
+    },
+    {
+      "path": "images/joomlart/portfolio/database/intro/item-4.jpg",
+      "bytes": 97343,
+      "sha256": "509094005b5ee5b8baded14989b96e84bfd94dd87ff847f6c3f127ba5607ddeb",
+      "ext": ".jpg"
+    },
+    {
+      "path": "images/joomlart/portfolio/database/intro/item-5.jpg",
+      "bytes": 101969,
+      "sha256": "70c593a15d28eaee8bd7cd63b4ff084bb7c514eaa9de20e2fa9f0c73b281c6bb",
+      "ext": ".jpg"
+    },
+    {
+      "path": "images/joomlart/portfolio/database/intro/item-6.jpg",
+      "bytes": 59276,
+      "sha256": "a017481d96dc8c83c71695db056d968136adee2773a94aed5f2f8d3535d6718d",
+      "ext": ".jpg"
+    },
+    {
+      "path": "images/joomlart/portfolio/database/intro/item-7.jpg",
+      "bytes": 93351,
+      "sha256": "1bf141eb6976dac93be2b6453adf3cb173c5e99a0b00859a94b88bb61ca8cf2d",
+      "ext": ".jpg"
+    },
+    {
+      "path": "images/joomlart/portfolio/database/intro/item-8.jpg",
+      "bytes": 79356,
+      "sha256": "0aa7e38e69092b07e97cdacc0c10fa97f4d06e5facc89b010785d593baed00e4",
+      "ext": ".jpg"
+    },
+    {
+      "path": "images/joomlart/portfolio/it/detail/item--1.jpg",
+      "bytes": 181801,
+      "sha256": "8ef6e4ff3b5af5614c83d2939490ee524688b2ddfe2be7a1635f81a952e20f58",
+      "ext": ".jpg"
+    },
+    {
+      "path": "images/joomlart/portfolio/it/detail/item--2.jpg",
+      "bytes": 270764,
+      "sha256": "3efe6a39c1e8689f5b4b9750ac5f1b2e3f97f6f10cab0ee5a6e20c0f94a96b66",
+      "ext": ".jpg"
+    },
+    {
+      "path": "images/joomlart/portfolio/it/detail/item--3.jpg",
+      "bytes": 168230,
+      "sha256": "8f96dfcae4ef04f09bdb4fc688ef4d9ddfc3dec6ef2dfbb157ac1af333e6e24e",
+      "ext": ".jpg"
+    },
+    {
+      "path": "images/joomlart/portfolio/it/detail/item--4.jpg",
+      "bytes": 183202,
+      "sha256": "5e781f5f684ffdd3acac1f77c24a1e32d89cbebe0605f938aeb2223cc9f60329",
+      "ext": ".jpg"
+    },
+    {
+      "path": "images/joomlart/portfolio/it/detail/item--5.jpg",
+      "bytes": 171727,
+      "sha256": "cb1d9670c8b2f649c3387c4bda35457fc17c1ca375e123df4e635b9e428287d5",
+      "ext": ".jpg"
+    },
+    {
+      "path": "images/joomlart/portfolio/it/intro/item-1.jpg",
+      "bytes": 78365,
+      "sha256": "ed3b8eb5d040071963ccf94ac4b020c7e66c3403bb57735d7ba374645384b9fe",
+      "ext": ".jpg"
+    },
+    {
+      "path": "images/joomlart/portfolio/it/intro/item-2.jpg",
+      "bytes": 65954,
+      "sha256": "f698a8e2146d33f1f77f3a8c3a9e65412efaabadfe55a94e8bec1a7b5b0d6ee1",
+      "ext": ".jpg"
+    },
+    {
+      "path": "images/joomlart/portfolio/it/intro/item-3.jpg",
+      "bytes": 110678,
+      "sha256": "1970ec9d84e2975949e6014814bf23ade7bf76b613ac21b758b4da9b065aecb1",
+      "ext": ".jpg"
+    },
+    {
+      "path": "images/joomlart/portfolio/it/intro/item-4.jpg",
+      "bytes": 60098,
+      "sha256": "37bf01090cf156654b73e344ca918fdccf6cf287367ef8d894dd026bbc5ed2d0",
+      "ext": ".jpg"
+    },
+    {
+      "path": "images/joomlart/portfolio/it/intro/item-5.jpg",
+      "bytes": 117508,
+      "sha256": "8a994d5c385f60f53b96c82e831c6f50adedb8ad9a8dc8495dcc6991b218bea4",
+      "ext": ".jpg"
+    },
+    {
+      "path": "images/joomlart/portfolio/it/intro/item-6.jpg",
+      "bytes": 90056,
+      "sha256": "6e5aa759666bff9dffb429dd9152471ab62afde0e06c6bb2428c6f452bb8a491",
+      "ext": ".jpg"
+    },
+    {
+      "path": "images/joomlart/portfolio/it/intro/item-7.jpg",
+      "bytes": 63658,
+      "sha256": "c094c7ec99e656954de0d82ebd6d06e8b0c3808d71152bcb450ef04bad649d4d",
+      "ext": ".jpg"
+    },
+    {
+      "path": "images/joomlart/portfolio/it/intro/item-8.jpg",
+      "bytes": 81676,
+      "sha256": "5ddb8e00406e495c2425f3f0a561961841b7d409ade259d7333d1926a1eb0e87",
+      "ext": ".jpg"
+    },
+    {
+      "path": "images/joomlart/portfolio/services/detail/item--1.jpg",
+      "bytes": 181801,
+      "sha256": "8ef6e4ff3b5af5614c83d2939490ee524688b2ddfe2be7a1635f81a952e20f58",
+      "ext": ".jpg"
+    },
+    {
+      "path": "images/joomlart/portfolio/services/detail/item--2.jpg",
+      "bytes": 270764,
+      "sha256": "3efe6a39c1e8689f5b4b9750ac5f1b2e3f97f6f10cab0ee5a6e20c0f94a96b66",
+      "ext": ".jpg"
+    },
+    {
+      "path": "images/joomlart/portfolio/services/detail/item--3.jpg",
+      "bytes": 168230,
+      "sha256": "8f96dfcae4ef04f09bdb4fc688ef4d9ddfc3dec6ef2dfbb157ac1af333e6e24e",
+      "ext": ".jpg"
+    },
+    {
+      "path": "images/joomlart/portfolio/services/detail/item--4.jpg",
+      "bytes": 183202,
+      "sha256": "5e781f5f684ffdd3acac1f77c24a1e32d89cbebe0605f938aeb2223cc9f60329",
+      "ext": ".jpg"
+    },
+    {
+      "path": "images/joomlart/portfolio/services/detail/item--5.jpg",
+      "bytes": 171727,
+      "sha256": "cb1d9670c8b2f649c3387c4bda35457fc17c1ca375e123df4e635b9e428287d5",
+      "ext": ".jpg"
+    },
+    {
+      "path": "images/joomlart/portfolio/services/intro/item-1.jpg",
+      "bytes": 115256,
+      "sha256": "30604012efd42a038952488721c7e2c53e2f1024a15e5614634fd581b4dacf28",
+      "ext": ".jpg"
+    },
+    {
+      "path": "images/joomlart/portfolio/services/intro/item-2.jpg",
+      "bytes": 108294,
+      "sha256": "f41f8f3743122a457f1f48aa3b479695f7626a999554b3f9adec3ed81db05f34",
+      "ext": ".jpg"
+    },
+    {
+      "path": "images/joomlart/portfolio/services/intro/item-3.jpg",
+      "bytes": 99808,
+      "sha256": "06828d931eb1595262f7917cfb8eddd6db4c47869f72d0b6958ac8dfea8530e6",
+      "ext": ".jpg"
+    },
+    {
+      "path": "images/joomlart/portfolio/services/intro/item-4.jpg",
+      "bytes": 80356,
+      "sha256": "ed93ceedc2b51293ed46551e620e1cd7aa855e1e3f888e3512700cd8f5b9e02c",
+      "ext": ".jpg"
+    },
+    {
+      "path": "images/joomlart/portfolio/services/intro/item-5.jpg",
+      "bytes": 95526,
+      "sha256": "485bdd938af6f44752edd6d6647cd5515034641bd39401e293f0bd43a965c97f",
+      "ext": ".jpg"
+    },
+    {
+      "path": "images/joomlart/portfolio/services/intro/item-6.jpg",
+      "bytes": 98201,
+      "sha256": "ef61ff540e9b04378cd926c2cb7f7c572a7b6875a4af0d3901985e4dd2c15b1f",
+      "ext": ".jpg"
+    },
+    {
+      "path": "images/joomlart/portfolio/services/intro/item-7.jpg",
+      "bytes": 87158,
+      "sha256": "a82549d9e7c039268a8a8f12f311082cd33b90f58608c90f26940c1a8636361f",
+      "ext": ".jpg"
+    },
+    {
+      "path": "images/joomlart/portfolio/services/intro/item-8.jpg",
+      "bytes": 96529,
+      "sha256": "33d4dd4a5f4df67dc8ade6980f31258b82e077ffb417655f4b6b0955209c3311",
+      "ext": ".jpg"
+    },
+    {
+      "path": "images/joomlart/portfolio/software/detail/item--1.jpg",
+      "bytes": 181801,
+      "sha256": "8ef6e4ff3b5af5614c83d2939490ee524688b2ddfe2be7a1635f81a952e20f58",
+      "ext": ".jpg"
+    },
+    {
+      "path": "images/joomlart/portfolio/software/detail/item--2.jpg",
+      "bytes": 270764,
+      "sha256": "3efe6a39c1e8689f5b4b9750ac5f1b2e3f97f6f10cab0ee5a6e20c0f94a96b66",
+      "ext": ".jpg"
+    },
+    {
+      "path": "images/joomlart/portfolio/software/detail/item--3.jpg",
+      "bytes": 168230,
+      "sha256": "8f96dfcae4ef04f09bdb4fc688ef4d9ddfc3dec6ef2dfbb157ac1af333e6e24e",
+      "ext": ".jpg"
+    },
+    {
+      "path": "images/joomlart/portfolio/software/detail/item--4.jpg",
+      "bytes": 183202,
+      "sha256": "5e781f5f684ffdd3acac1f77c24a1e32d89cbebe0605f938aeb2223cc9f60329",
+      "ext": ".jpg"
+    },
+    {
+      "path": "images/joomlart/portfolio/software/detail/item--5.jpg",
+      "bytes": 171727,
+      "sha256": "cb1d9670c8b2f649c3387c4bda35457fc17c1ca375e123df4e635b9e428287d5",
+      "ext": ".jpg"
+    },
+    {
+      "path": "images/joomlart/portfolio/software/intro/item-1.jpg",
+      "bytes": 82537,
+      "sha256": "172646898f1376f0468c98e5189c15b013c18bf77510821aafdd3cb44272d769",
+      "ext": ".jpg"
+    },
+    {
+      "path": "images/joomlart/portfolio/software/intro/item-3.jpg",
+      "bytes": 68510,
+      "sha256": "eeec5128b549aba831ac8664366c4d65e7a70924fe17b16f43274b26cfdfee31",
+      "ext": ".jpg"
+    },
+    {
+      "path": "images/joomlart/portfolio/software/intro/item-4.jpg",
+      "bytes": 83663,
+      "sha256": "21a17909eb333511e64974a5141a158aff536f10c9a021394832f2449709dea9",
+      "ext": ".jpg"
+    },
+    {
+      "path": "images/joomlart/portfolio/software/intro/item-5.jpg",
+      "bytes": 107900,
+      "sha256": "1472a27add7dabf9075c6b56f67ecc61181578829894c8ba650cedbe53fe5a30",
+      "ext": ".jpg"
+    },
+    {
+      "path": "images/joomlart/portfolio/software/intro/item-6.jpg",
+      "bytes": 90794,
+      "sha256": "833a9284dabcdb96ecbc6925032420c2ee8cd9e207c396538e94c21d9bf3976b",
+      "ext": ".jpg"
+    },
+    {
+      "path": "images/joomlart/portfolio/software/intro/item-7.jpg",
+      "bytes": 121913,
+      "sha256": "f56b2bab05ec44530c56253967565db3a89c0a0826aee41a176ce0b235f19a65",
+      "ext": ".jpg"
+    },
+    {
+      "path": "images/joomlart/portfolio/software/intro/item-8.jpg",
+      "bytes": 97942,
+      "sha256": "0d33bc4620e95db42129e57f6e443b58c4d924ea912b4b08425a88be624d3c91",
+      "ext": ".jpg"
+    },
+    {
+      "path": "images/joomlart/services/detail/item-1.jpg",
+      "bytes": 146932,
+      "sha256": "d5d50935f84101678159129da75c6fc2e6bd25d9e69f018b56d28137a561c83a",
+      "ext": ".jpg"
+    },
+    {
+      "path": "images/joomlart/services/detail/item-2.jpg",
+      "bytes": 205758,
+      "sha256": "99f189f86cf70ed84ed7c9f165775a1280e98427a7bdb00fe76a5f1bbebc13d5",
+      "ext": ".jpg"
+    },
+    {
+      "path": "images/joomlart/services/detail/item-3.jpg",
+      "bytes": 175033,
+      "sha256": "7c6f4bd1a78137185989a6d33496abf382da4765ae8025a6cb6af7e398cb3ab7",
+      "ext": ".jpg"
+    },
+    {
+      "path": "images/joomlart/services/detail/item-4.jpg",
+      "bytes": 165904,
+      "sha256": "dcc6e065a7c92f6ea3eed5b3e09647f228d072272c4c7b318a61f281df812a49",
+      "ext": ".jpg"
+    },
+    {
+      "path": "images/joomlart/services/detail/item-5.jpg",
+      "bytes": 174485,
+      "sha256": "ba6f8abb0de9c098674444b7c048b75e1020cd143fc1dcfa38622896efb98aee",
+      "ext": ".jpg"
+    },
+    {
+      "path": "images/joomlart/services/detail/item-6.jpg",
+      "bytes": 146882,
+      "sha256": "9a69e4b4cdc0bc65ae1bf18df0e559e6a9f5703bb7faeba2c59cbb9ba4222ac1",
+      "ext": ".jpg"
+    },
+    {
+      "path": "images/joomlart/services/icons/apps-add.png",
+      "bytes": 614,
+      "sha256": "741ad8b2f1305d86e43defce5592436fa8f6f4ee14433324ad4b0a1a16366c27",
+      "ext": ".png"
+    },
+    {
+      "path": "images/joomlart/services/icons/fi.png",
+      "bytes": 460,
+      "sha256": "5c4d4bea06ce72467a22ec5cc7ed35d142f3f04604f53bd12d36ef3bf80909f8",
+      "ext": ".png"
+    },
+    {
+      "path": "images/joomlart/services/icons/globe.png",
+      "bytes": 693,
+      "sha256": "a9ee3fb86bebe249f61ae9b2ea282152308c2f4242a5789448ccd8e6690df8d5",
+      "ext": ".png"
+    },
+    {
+      "path": "images/joomlart/services/icons/layers.png",
+      "bytes": 374,
+      "sha256": "798fc9fc67ba30d8150372397c4bde90c244984d9c8c7f3c0f34bda75c88b1cb",
+      "ext": ".png"
+    },
+    {
+      "path": "images/joomlart/services/icons/paint%20bucket.png",
+      "bytes": 440,
+      "sha256": "74363c0be59093f3aa96670cad3fccf0e6d791f4bca61b84f80feb8b1587daeb",
+      "ext": ".png"
+    },
+    {
+      "path": "images/joomlart/team/item-1.jpg",
+      "bytes": 33197,
+      "sha256": "dc09496a9c30e41c464670855adf6d201ebee5ceacd060edded7e220578059ef",
+      "ext": ".jpg"
+    },
+    {
+      "path": "images/joomlart/team/item-10.jpg",
+      "bytes": 46769,
+      "sha256": "1b753bf651d54852a895bf5f8fca5f1d7cfbc55dc1d09ea3b6ad9003db6247c2",
+      "ext": ".jpg"
+    },
+    {
+      "path": "images/joomlart/team/item-11.jpg",
+      "bytes": 30723,
+      "sha256": "b6dfda8c9f7a0a7f66f3c9510b732d0bc410dabc507cfe4562010ca287e73d28",
+      "ext": ".jpg"
+    },
+    {
+      "path": "images/joomlart/team/item-12.jpg",
+      "bytes": 26678,
+      "sha256": "8f11e98f50042ce2e17f704b8800ac000d781b38548dc5b9a73f7f743b415799",
+      "ext": ".jpg"
+    },
+    {
+      "path": "images/joomlart/team/item-13.jpg",
+      "bytes": 42863,
+      "sha256": "dbed5f5b0376b5100fd3afad1f2c1f1f9ae6a9c0da9e7b6efdcfb66b1a023fed",
+      "ext": ".jpg"
+    },
+    {
+      "path": "images/joomlart/team/item-14.jpg",
+      "bytes": 37662,
+      "sha256": "8b39438e02fa72f0e661ebdf5bfa3907c7b8cc96c098ab323886594094463b07",
+      "ext": ".jpg"
+    },
+    {
+      "path": "images/joomlart/team/item-15.jpg",
+      "bytes": 37435,
+      "sha256": "5bfb3ce1f5d8cca2ce896291ebd9b793695be3174897f6bcdb6b6bfdf5084649",
+      "ext": ".jpg"
+    },
+    {
+      "path": "images/joomlart/team/item-2.jpg",
+      "bytes": 25272,
+      "sha256": "72fd77a4e84d6c1c4379ac61f017860ed5ab7a6611cbbc5d424a7e304e7b20a1",
+      "ext": ".jpg"
+    },
+    {
+      "path": "images/joomlart/team/item-3.jpg",
+      "bytes": 38175,
+      "sha256": "8d05d48fa33211dcbbefcc790b188742ff3c4270baeca67d45185e0b73ff2677",
+      "ext": ".jpg"
+    },
+    {
+      "path": "images/joomlart/team/item-4.jpg",
+      "bytes": 40209,
+      "sha256": "4214ecb659e181848f643c80732301abec1a23b628180ac6be8a1982e06a9175",
+      "ext": ".jpg"
+    },
+    {
+      "path": "images/joomlart/team/item-6.jpg",
+      "bytes": 37483,
+      "sha256": "fa0ca7ac2aee4b92a7d9ef7bed45897bd06871d4f4f5152c339735039044e223",
+      "ext": ".jpg"
+    },
+    {
+      "path": "images/joomlart/team/item-7.jpg",
+      "bytes": 22403,
+      "sha256": "4fb4dbcc940da050b50c6eafacd3b904b7d3a0bea219bc56a446cd0cde92c9d9",
+      "ext": ".jpg"
+    },
+    {
+      "path": "images/joomlart/team/item-8.jpg",
+      "bytes": 36885,
+      "sha256": "5272530e74d0414b840f0d5035586b1b26858895d1d95f8cc9f5c91931cf80d8",
+      "ext": ".jpg"
+    },
+    {
+      "path": "images/joomlart/team/item-9.jpg",
+      "bytes": 21979,
+      "sha256": "22e4f3d4d1f10e62d4d349eeb37e885f64189330916fc00f9a7d4f13c9825840",
+      "ext": ".jpg"
+    },
+    {
+      "path": "images/joomlart/testimonials/item-1.jpg",
+      "bytes": 88772,
+      "sha256": "224996d61c04ffa092f3650fe33febea5ee44a23c3cb4f4097fe4f63b123edb0",
+      "ext": ".jpg"
+    },
+    {
+      "path": "images/joomlart/testimonials/item-2.jpg",
+      "bytes": 99864,
+      "sha256": "be1368c06650597ef38bc8946d8d5ed05b9a4c6e8f8585e41963e36409da492b",
+      "ext": ".jpg"
+    },
+    {
+      "path": "images/joomlart/testimonials/item-3.jpg",
+      "bytes": 51123,
+      "sha256": "4c7cfe64a3499b184147c64bd405f6d1ebf37be7da2263898a03777bfb097a4b",
+      "ext": ".jpg"
+    },
+    {
+      "path": "index.html",
+      "bytes": 101443,
+      "sha256": "88d9591a667c187039c5d782b76a100e5c3821e9d6b583a395b84c58e9e0f705",
+      "ext": ".html"
+    },
+    {
+      "path": "index.php/contact/index.html",
+      "bytes": 41237,
+      "sha256": "ae88a874cfd1db68872c0d9b7a462f53db1f7f304bf49c80fcaa5b5eea980d81",
+      "ext": ".html"
+    },
+    {
+      "path": "index.php/services/index.html",
+      "bytes": 40373,
+      "sha256": "9e6658fdea527ed507c8c252f5e07def04ad7369dd7a0fdce4f4e73d3ca1f447",
+      "ext": ".html"
+    },
+    {
+      "path": "login-form/index.html",
+      "bytes": 36777,
+      "sha256": "683eb29ee5cdbdd3f996f653d44f744ae944a89d90894b3431265a5cab473d2d",
+      "ext": ".html"
+    },
+    {
+      "path": "login-form/index~view=remind.html",
+      "bytes": 34389,
+      "sha256": "6a88d644176e1d13ec1f55c2fbe981276b5cd05bedf2f320cdd6a987b0a30cf1",
+      "ext": ".html"
+    },
+    {
+      "path": "login-form/index~view=reset.html",
+      "bytes": 34250,
+      "sha256": "ca7fe72af4cc5974c84e2bd925d320be4fe3596f4ea5698f77612394ba5f7859",
+      "ext": ".html"
+    },
+    {
+      "path": "media/com_acym/css/fonts/acymicon.svg",
+      "bytes": 97010,
+      "sha256": "c1517345b7347aedb7b09c247bf8af65bd699a433e47afb633af12f185007c64",
+      "ext": ".svg"
+    },
+    {
+      "path": "media/com_acym/css/fonts/acymicon.ttf",
+      "bytes": 29100,
+      "sha256": "5704bb91a1565963c2e6db60bec527f88ea3bcb89a35b27eaa5b6a2c701e3f7c",
+      "ext": ".ttf"
+    },
+    {
+      "path": "media/com_acym/css/fonts/acymicon.woff",
+      "bytes": 29176,
+      "sha256": "13fe9ac8ec7ac204d630d4e827af4a4dd5a92f73eb00191156071d048dae3055",
+      "ext": ".woff"
+    },
+    {
+      "path": "media/com_finder/css/finder.min.css",
+      "bytes": 1765,
+      "sha256": "0376f10fb61436bda3ba56b432ee050ba691a3483118ab57aa7dc07eb42ea4cd",
+      "ext": ".css"
+    },
+    {
+      "path": "media/com_finder/js/finder.min.js",
+      "bytes": 1381,
+      "sha256": "a3ccb2cd02bb4362be9d0b1f737aec5f7304af71730a1e4017ba003854fce5d6",
+      "ext": ".js"
+    },
+    {
+      "path": "media/com_tags/js/tag-default.min.js",
+      "bytes": 486,
+      "sha256": "7c97dc019c350c50f44a79b631a853a7c9dc409c2d252394eaab8201dcd25d27",
+      "ext": ".js"
+    },
+    {
+      "path": "media/plg_editors_tinymce/js/plugins/joomla-highlighter/plugin.min.js",
+      "bytes": 1924,
+      "sha256": "631729f889453e849c397c10929e10e106dc227d89f7fe6752caacbc8fe685bf",
+      "ext": ".js"
+    },
+    {
+      "path": "media/plg_editors_tinymce/js/plugins/jxtdbuttons/plugin.min.js",
+      "bytes": 2491,
+      "sha256": "00a7ccd0daeb6541f56646ea0970ff6a66214d872f5b0a4eb8849afc1eb2a9ff",
+      "ext": ".js"
+    },
+    {
+      "path": "media/plg_editors_tinymce/js/tinymce.min.js",
+      "bytes": 2876,
+      "sha256": "ef409c4c9dc67757247718c4eb3d99cf2059b36feb5ac0c3db4eb8a40a47391e",
+      "ext": ".js"
+    },
+    {
+      "path": "media/plg_system_schedulerunner/js/run-schedule.min.js",
+      "bytes": 664,
+      "sha256": "26ff971c169218fd254d5826a1c82d1fcf01340d35d09ef6f0f07eacde818a1e",
+      "ext": ".js"
+    },
+    {
+      "path": "media/system/css/fields/calendar.min.css",
+      "bytes": 4317,
+      "sha256": "e130941535508f3dbd044224def5004648c3f25644ea9f16c5cf2c22da79b958",
+      "ext": ".css"
+    },
+    {
+      "path": "media/system/images/select-bg.svg",
+      "bytes": 504,
+      "sha256": "0aca0d7b534234c0f5c680504d4f37784c71c4733e272d9da6e4521b185cad6b",
+      "ext": ".svg"
+    },
+    {
+      "path": "media/system/js/core.min.js",
+      "bytes": 7786,
+      "sha256": "045181e3f5ea2f3afd09831dd18ea871b8a98fcb8cb3233af395fe123bdd3934",
+      "ext": ".js"
+    },
+    {
+      "path": "media/system/js/editors/editors.min.js",
+      "bytes": 1909,
+      "sha256": "6895b9c38fda5f672974528b15be34fe9af9af667f12f831eb02629596ccb416",
+      "ext": ".js"
+    },
+    {
+      "path": "media/system/js/fields/calendar-locales/date/gregorian/date-helper.min.js",
+      "bytes": 5065,
+      "sha256": "0b38b69c2d3cde558c1850edfa64674f7142b60e3d5a3e2502bbfd14e5e7731a",
+      "ext": ".js"
+    },
+    {
+      "path": "media/system/js/fields/calendar.min.js",
+      "bytes": 25195,
+      "sha256": "b4d8c60e15ad1dc5c7df10c7801571340052b80f34de7c8d6533fbe8c1888d06",
+      "ext": ".js"
+    },
+    {
+      "path": "media/system/js/fields/passwordstrength.min.js",
+      "bytes": 2750,
+      "sha256": "ba9b9bf4d2a0ccb718ad407262d5d25b5312860e038bdadf490c28a6a3c89026",
+      "ext": ".js"
+    },
+    {
+      "path": "media/system/js/fields/passwordview.min.js",
+      "bytes": 1237,
+      "sha256": "1ba2fcc7648c62b2c7cf2d539092cec381ee03631114f3e5a851b398a2c8ff25",
+      "ext": ".js"
+    },
+    {
+      "path": "media/system/js/fields/validate.min.js",
+      "bytes": 8574,
+      "sha256": "2eb3c772ac894af82059fcf115b2ee545599cacf490eae2826c6e71a069c1f37",
+      "ext": ".js"
+    },
+    {
+      "path": "media/system/js/joomla-hidden-mail.min.js",
+      "bytes": 1569,
+      "sha256": "1aacba2d5d0e5f070a52691efbf51b7183bba1fe42c6569ed5f2025c6e409f19",
+      "ext": ".js"
+    },
+    {
+      "path": "media/system/js/keepalive.min.js",
+      "bytes": 741,
+      "sha256": "983c4e677c121da92edce183d530881200e0ce545ddca1174bdb3eedb7588619",
+      "ext": ".js"
+    },
+    {
+      "path": "media/system/js/messages.min.js",
+      "bytes": 5542,
+      "sha256": "09426cb3251a9408374f3f37bb5ec75a921c2e71d8717a83e7ab0acf16addf0a",
+      "ext": ".js"
+    },
+    {
+      "path": "media/t4/optimize/css/062d09ec01d2e66499b980d4b47ee4d4.css",
+      "bytes": 610984,
+      "sha256": "b31546abc4f08196eecd40cd1bb7b6e9a317c7d5880204c95fb58d610d66a547",
+      "ext": ".css"
+    },
+    {
+      "path": "media/t4/optimize/css/107dd370bdfb986aca1f3c38965cfb0d.css",
+      "bytes": 610625,
+      "sha256": "b13752284cebbec11db55ca81346b74fb459a05517644c40d21bf6e7501f56ae",
+      "ext": ".css"
+    },
+    {
+      "path": "media/t4/optimize/css/371b573cb97dbde3b9fd1600f1bb53ab.css",
+      "bytes": 610984,
+      "sha256": "b31546abc4f08196eecd40cd1bb7b6e9a317c7d5880204c95fb58d610d66a547",
+      "ext": ".css"
+    },
+    {
+      "path": "media/t4/optimize/css/60c2eb4eb64a71eb9451dc0ced4b32c4.css",
+      "bytes": 611429,
+      "sha256": "328af4684d46c21f1bce02c07b9baae7abe53eff0c53e34534b034986bca4113",
+      "ext": ".css"
+    },
+    {
+      "path": "media/t4/optimize/css/79cf15ed559d0ae3e97af6a281fa93fd.css",
+      "bytes": 596614,
+      "sha256": "9c354a054ee886b7723c56c6c2e18d3bda65e28f63c079c0ac4d611bd08b8ace",
+      "ext": ".css"
+    },
+    {
+      "path": "media/t4/optimize/css/9760463ece938ffbdb6f3c4984fb1d52.css",
+      "bytes": 611710,
+      "sha256": "0e24c968778595e7aed579bf05587fdfd3ff70c04857fea919feee07ae6ff921",
+      "ext": ".css"
+    },
+    {
+      "path": "media/t4/optimize/css/9a09c30464b296bb23324b186c1d6e27.css",
+      "bytes": 610882,
+      "sha256": "adcb38cc5422ef8fe94560d3581c21dfa136111a519ae6253d8adf6247c658ed",
+      "ext": ".css"
+    },
+    {
+      "path": "media/t4/optimize/css/b2f72823da55c6e315e5bef1f1d1da96.css",
+      "bytes": 611429,
+      "sha256": "328af4684d46c21f1bce02c07b9baae7abe53eff0c53e34534b034986bca4113",
+      "ext": ".css"
+    },
+    {
+      "path": "media/t4/optimize/css/db9b7631f51cb517a1c93edd8a383e63.css",
+      "bytes": 612434,
+      "sha256": "80cd62095b48f0345e898281e183c2582f90fe6518c2b351d3424640562b2715",
+      "ext": ".css"
+    },
+    {
+      "path": "media/t4/optimize/css/f9c43af953f1761bf14cd5496e753f0c.css",
+      "bytes": 611429,
+      "sha256": "328af4684d46c21f1bce02c07b9baae7abe53eff0c53e34534b034986bca4113",
+      "ext": ".css"
+    },
+    {
+      "path": "media/t4/optimize/js/31ede679e1156f7005428b9778a72b2f.js",
+      "bytes": 7431,
+      "sha256": "b3aa4e1d8314cc3ffd9af1d8297b9e43779aea406c4e2ccaaa1714cb617021ac",
+      "ext": ".js"
+    },
+    {
+      "path": "media/t4/optimize/js/fdffb6a096c8c591dad372d6f4ba1526.js",
+      "bytes": 49325,
+      "sha256": "a95c9c7978e45b13fed758545d8865f58aa9fb519dc2f935f489615ecbd6ded0",
+      "ext": ".js"
+    },
+    {
+      "path": "media/vendor/awesomplete/css/awesomplete.css",
+      "bytes": 1755,
+      "sha256": "8570c166966479f18cd0be77bb56947a3abc05b914257698134e652274b5ffa8",
+      "ext": ".css"
+    },
+    {
+      "path": "media/vendor/awesomplete/js/awesomplete.min.js",
+      "bytes": 8003,
+      "sha256": "b88cd20ce7955245180991050108b764c14a17986e7eae2daee92273eb7f75df",
+      "ext": ".js"
+    },
+    {
+      "path": "media/vendor/bootstrap/js/collapse.min.js",
+      "bytes": 3994,
+      "sha256": "cf9de80f69ca7fb0965323fb377b2424b59d4ab961f5a7802e537c7effb98320",
+      "ext": ".js"
+    },
+    {
+      "path": "media/vendor/bootstrap/js/dropdown.min.js",
+      "bytes": 6229,
+      "sha256": "c5d8353d52ebbf41bba3c66d69981ca111fee195d1ef3ec50054d79c2abde84d",
+      "ext": ".js"
+    },
+    {
+      "path": "media/vendor/bootstrap/js/modal.min.js",
+      "bytes": 7319,
+      "sha256": "1a9326b0065dc08763f2323553814ef6f716c5948055f8d177d976eae684b9c1",
+      "ext": ".js"
+    },
+    {
+      "path": "media/vendor/joomla-custom-elements/css/joomla-alert.min.css",
+      "bytes": 3654,
+      "sha256": "df8eb5ad4051778586df18f3e6a7d3368820b8e8134751fa5ac845cead9318cb",
+      "ext": ".css"
+    },
+    {
+      "path": "media/vendor/jquery-migrate/js/jquery-migrate.min.js",
+      "bytes": 19389,
+      "sha256": "6fa409c2c72c30d7e21c407339c5a4802c3334660d9b1dc5e3ea2752bb6a4b62",
+      "ext": ".js"
+    },
+    {
+      "path": "media/vendor/jquery/js/jquery-noconflict.min.js",
+      "bytes": 30,
+      "sha256": "b7bbe381cf509577690654422e09b73e9fdbb0b70d47028146147da7a7a0c5fa",
+      "ext": ".js"
+    },
+    {
+      "path": "media/vendor/jquery/js/jquery.min.js",
+      "bytes": 87533,
+      "sha256": "fc9a93dd241f6b045cbff0481cf4e1901becd0e12fb45166a8f17f95823f0b1a",
+      "ext": ".js"
+    },
+    {
+      "path": "media/vendor/tinymce/tinymce.min.js",
+      "bytes": 477303,
+      "sha256": "ecc2bcdfc5c4b91c6c8dffa42e5c9219c5fa14bdd7f1478025ea10a48cb4b277",
+      "ext": ".js"
+    },
+    {
+      "path": "offline-pages/index.html",
+      "bytes": 35749,
+      "sha256": "5311f33f127f4ba4d322d59fcf9d5a25fde47cb5ac9425a11a1dda3a9b08947a",
+      "ext": ".html"
+    },
+    {
+      "path": "plugins/system/t4/themes/base/vendors/font-awesome/css/font-awesome.min.css",
+      "bytes": 31000,
+      "sha256": "799aeb25cc0373fdee0e1b1db7ad6c2f6a0e058dfadaa3379689f583213190bd",
+      "ext": ".css"
+    },
+    {
+      "path": "plugins/system/t4/themes/base/vendors/font-awesome/fonts/fontawesome-webfont.svg",
+      "bytes": 444379,
+      "sha256": "ad6157926c1622ba4e1d03d478f1541368524bfc46f51e42fe0d945f7ef323e4",
+      "ext": ".svg"
+    },
+    {
+      "path": "plugins/system/t4/themes/base/vendors/font-awesome/fonts/fontawesome-webfont.ttf",
+      "bytes": 165548,
+      "sha256": "aa58f33f239a0fb02f5c7a6c45c043d7a9ac9a093335806694ecd6d4edc0d6a8",
+      "ext": ".ttf"
+    },
+    {
+      "path": "plugins/system/t4/themes/base/vendors/font-awesome/fonts/fontawesome-webfont.woff",
+      "bytes": 98024,
+      "sha256": "ba0c59deb5450f5cb41b3f93609ee2d0d995415877ddfa223e8a8a7533474f07",
+      "ext": ".woff"
+    },
+    {
+      "path": "plugins/system/t4/themes/base/vendors/font-awesome/fonts/fontawesome-webfont.woff2",
+      "bytes": 77160,
+      "sha256": "2adefcbc041e7d18fcf2d417879dc5a09997aa64d675b7a3c4b6ce33da13f3fe",
+      "ext": ".woff2"
+    },
+    {
+      "path": "plugins/system/t4/themes/base/vendors/font-awesome5/css/all.min.css",
+      "bytes": 98364,
+      "sha256": "3b961e8e82f12168fd8e04ab46f9b596aae9c7fa0ac8066112176957f336114b",
+      "ext": ".css"
+    },
+    {
+      "path": "plugins/system/t4/themes/base/vendors/font-awesome5/webfonts/fa-brands-400.ttf",
+      "bytes": 133988,
+      "sha256": "cda59d6efffa685830fd95b55f64ae9cb51279cd34b2410b69f84c7ec30157d9",
+      "ext": ".ttf"
+    },
+    {
+      "path": "plugins/system/t4/themes/base/vendors/font-awesome5/webfonts/fa-brands-400.woff",
+      "bytes": 89988,
+      "sha256": "f9217f66874b0c01cd8c10b6a295dbc4f609acb6f5adc41c37da46641b57eb02",
+      "ext": ".woff"
+    },
+    {
+      "path": "plugins/system/t4/themes/base/vendors/font-awesome5/webfonts/fa-brands-400.woff2",
+      "bytes": 76736,
+      "sha256": "8ea8791754915a898a3100e63e32978a6d1763be6df8e73a39d3a90d691cdeef",
+      "ext": ".woff2"
+    },
+    {
+      "path": "plugins/system/t4/themes/base/vendors/font-awesome5/webfonts/fa-regular-400.ttf",
+      "bytes": 33736,
+      "sha256": "e8711bbb871afd8e9dea60e16d30f00c7e4837bbc9807065017475b849fa2313",
+      "ext": ".ttf"
+    },
+    {
+      "path": "plugins/system/t4/themes/base/vendors/font-awesome5/webfonts/fa-regular-400.woff",
+      "bytes": 16276,
+      "sha256": "cb9e9e693192413cde2b1f21c1dc1d44b6fe7b27cc2b458e8b359d18f9ff8f4e",
+      "ext": ".woff"
+    },
+    {
+      "path": "plugins/system/t4/themes/base/vendors/font-awesome5/webfonts/fa-regular-400.woff2",
+      "bytes": 13224,
+      "sha256": "e42a88444448ac3d60549cc7c1ff2c8a9cac721034c073d80a14a44e79730cca",
+      "ext": ".woff2"
+    },
+    {
+      "path": "plugins/system/t4/themes/base/vendors/font-awesome5/webfonts/fa-solid-900.ttf",
+      "bytes": 202744,
+      "sha256": "af6397503fcefbd613976c21ad5c1e37298c18bbe07d096db03ccd3af6e05ba8",
+      "ext": ".ttf"
+    },
+    {
+      "path": "plugins/system/t4/themes/base/vendors/font-awesome5/webfonts/fa-solid-900.woff",
+      "bytes": 101648,
+      "sha256": "3f6d3488cf65374f6f676c315340b0ac2be832bd55240c809448e36ef9b96326",
+      "ext": ".woff"
+    },
+    {
+      "path": "plugins/system/t4/themes/base/vendors/font-awesome5/webfonts/fa-solid-900.woff2",
+      "bytes": 78268,
+      "sha256": "9834b82ad26e2a37583d22676a12dd2eb0fe7c80356a2114d0db1aa8b3899537",
+      "ext": ".woff2"
+    },
+    {
+      "path": "portfolio/app-development/advancements-in-space-exploration-technologies/index.html",
+      "bytes": 44386,
+      "sha256": "3ae00df4d5443499dc2534b112e830bc96cd52fa904c43cf23353d79e8ec6363",
+      "ext": ".html"
+    },
+    {
+      "path": "portfolio/app-development/exploring-the-capabilities-of-crispr-technology/index.html",
+      "bytes": 44418,
+      "sha256": "65703013b4928d7837831e38a06e2a485441ece86b88021801f75de005e5e8eb",
+      "ext": ".html"
+    },
+    {
+      "path": "portfolio/app-development/index.html",
+      "bytes": 46395,
+      "sha256": "22884a80c11c5f2ca7a77eff53320902e75ab9b9cfb6443b6d39224313627b72",
+      "ext": ".html"
+    },
+    {
+      "path": "portfolio/app-development/index~start=7.html",
+      "bytes": 36630,
+      "sha256": "36492eeb135ce85f5495c3ec4218122ee8a7c3488e8f3cde12507de5602543ed",
+      "ext": ".html"
+    },
+    {
+      "path": "portfolio/app-development/revolutionizing-agriculture-with-agritech-innovations/index.html",
+      "bytes": 44424,
+      "sha256": "d2ef853468395220683807317fa3ad904cd89fb0f8a9b65e7f08cd6d8cfc253e",
+      "ext": ".html"
+    },
+    {
+      "path": "portfolio/app-development/smart-home-technologies-convenience-and-security/index.html",
+      "bytes": 44414,
+      "sha256": "91d3a8bba0150057359c84ecfc0c24cb1ea2011dfc99c78786c036921efe9f5d",
+      "ext": ".html"
+    },
+    {
+      "path": "portfolio/app-development/the-impact-of-technology-on-healthcare-delivery/index.html",
+      "bytes": 44395,
+      "sha256": "483d83ead9c5a09a67c9e2f1d5a00d479b2ad7e5d7e60e5f61c439550d3a01a0",
+      "ext": ".html"
+    },
+    {
+      "path": "portfolio/app-development/the-power-of-digital-twins-in-manufacturing/index.html",
+      "bytes": 44374,
+      "sha256": "58e78b947e4c89f95b33891dc78592f393d78e6624c60d970f47815e14f224a8",
+      "ext": ".html"
+    },
+    {
+      "path": "portfolio/app-development/the-rise-of-telemedicine-a-new-era-in-healthcare/index.html",
+      "bytes": 44423,
+      "sha256": "b1e4403cb44d4e758636a720e771b49e80bb515b94ce123bea757e98908616e3",
+      "ext": ".html"
+    },
+    {
+      "path": "portfolio/app-development/the-role-of-technology-in-environmental-sustainability/index.html",
+      "bytes": 44438,
+      "sha256": "24bd9cb752421c2a80016a29dc8be39ca449759e720b65e511f00e960629e115",
+      "ext": ".html"
+    },
+    {
+      "path": "portfolio/cloud-services/advancing-personalized-medicine-with-genomics/index.html",
+      "bytes": 44383,
+      "sha256": "f711fbc9bf635b00d21e98d48ea42d69f671c2ceceb40488da5704d012345284",
+      "ext": ".html"
+    },
+    {
+      "path": "portfolio/cloud-services/breakthroughs-in-nanotechnology-applications/index.html",
+      "bytes": 44390,
+      "sha256": "4c1097e857d7876ab642599bd8b04769301d5cceb8d86082cc2a34e3ef63f886",
+      "ext": ".html"
+    },
+    {
+      "path": "portfolio/cloud-services/enhancing-customer-experience-with-ai-chatbots/index.html",
+      "bytes": 44393,
+      "sha256": "02bbb498e3401f31ee199d54e16bf3648ad62ce0c3b048cb5e7499eda6cf0a58",
+      "ext": ".html"
+    },
+    {
+      "path": "portfolio/cloud-services/index.html",
+      "bytes": 46329,
+      "sha256": "6099e5d58cf2cadff20cb9a4f25719c04fe6ebc0c179520e600cdb5d5f151a6a",
+      "ext": ".html"
+    },
+    {
+      "path": "portfolio/cloud-services/index~start=7.html",
+      "bytes": 36628,
+      "sha256": "267860445316a262f4dc5530e7da9d354287fa37b039c624c249c0b67ef430a7",
+      "ext": ".html"
+    },
+    {
+      "path": "portfolio/cloud-services/the-evolution-of-smart-assistants-in-daily-life/index.html",
+      "bytes": 44419,
+      "sha256": "a734ffe8ea198d2545aec0c5091eebc7c6e8b36c445592664725ca5e3ed1173e",
+      "ext": ".html"
+    },
+    {
+      "path": "portfolio/cloud-services/the-future-of-electric-and-autonomous-drones/index.html",
+      "bytes": 44388,
+      "sha256": "d36cf205368780658a3770b53ff726debbdf3180980f54c8cc61019196d2fc08",
+      "ext": ".html"
+    },
+    {
+      "path": "portfolio/cloud-services/the-future-of-renewable-energy-storage-solutions/index.html",
+      "bytes": 44414,
+      "sha256": "9595034b7218d6b48df47cf74a865f2faeb76cda5f9ddf7ea701a91c8f8a6191",
+      "ext": ".html"
+    },
+    {
+      "path": "portfolio/cloud-services/the-intersection-of-technology-and-privacy/index.html",
+      "bytes": 44367,
+      "sha256": "642cf8f0fd82c13eca077403c3265d3f5c40ba8be439a30b95bd898ef7342017",
+      "ext": ".html"
+    },
+    {
+      "path": "portfolio/cloud-services/wearable-health-tech-monitoring-and-wellness/index.html",
+      "bytes": 44383,
+      "sha256": "3af61f7d208c8359df12cb83f10273226037a3a7192dc998cdd43cc274190c0d",
+      "ext": ".html"
+    },
+    {
+      "path": "portfolio/database-security/augmented-reality-enhancing-real-world-experiences/index.html",
+      "bytes": 44455,
+      "sha256": "4720876ca3c7c260d4b2c62b9ceefc82e9ca3cef903349a90cfbc3a419321697",
+      "ext": ".html"
+    },
+    {
+      "path": "portfolio/database-security/blockchain-revolution-applications-beyond-cryptocurrency/index.html",
+      "bytes": 44480,
+      "sha256": "cd588d025ddb52e72feb29b2547745eaa37a8218636c5c07919142bdd3854366",
+      "ext": ".html"
+    },
+    {
+      "path": "portfolio/database-security/cybersecurity-in-the-digital-age-protecting-your-data/index.html",
+      "bytes": 44461,
+      "sha256": "351f4fcc5d72883956bcc742f1ce097e0dfc7d0552df649edd74cd7d388016a8",
+      "ext": ".html"
+    },
+    {
+      "path": "portfolio/database-security/exploring-quantum-computing-beyond-classical-limits/index.html",
+      "bytes": 44458,
+      "sha256": "8f0eae9a7227e35f92b21cff387543a3486f1a95cb5b27b9095e3de9df4694f6",
+      "ext": ".html"
+    },
+    {
+      "path": "portfolio/database-security/index.html",
+      "bytes": 46555,
+      "sha256": "867472557dad03d1fb25115b7ab7c85dc4081cf2fd78a1e898abadb90ebf22f2",
+      "ext": ".html"
+    },
+    {
+      "path": "portfolio/database-security/index~start=7.html",
+      "bytes": 36680,
+      "sha256": "171d4f7431bc2ba12bda8ae75e06ae92336f257c200f198e1c26c511bfda05a2",
+      "ext": ".html"
+    },
+    {
+      "path": "portfolio/database-security/project-sentinel-advanced-database-encryption/index.html",
+      "bytes": 44414,
+      "sha256": "5918e3fb89f3c8db4ddf7cdcb410d62d80897095689c3649ff8be07f418088ac",
+      "ext": ".html"
+    },
+    {
+      "path": "portfolio/database-security/renewable-energy-technologies-powering-the-future/index.html",
+      "bytes": 44447,
+      "sha256": "f78d4d94933724438e804984600bc581e79ed621789609522df2b6960e9ac63f",
+      "ext": ".html"
+    },
+    {
+      "path": "portfolio/database-security/the-evolution-of-cloud-computing-benefits-and-challenges/index.html",
+      "bytes": 44474,
+      "sha256": "569ef48b08af8171759af36ac70561d62bbd947ab88349a9bfd57f8e218de7ea",
+      "ext": ".html"
+    },
+    {
+      "path": "portfolio/database-security/the-future-of-artificial-intelligence-trends-and-innovations/index.html",
+      "bytes": 44510,
+      "sha256": "3bcdf578991f8f9ca8a12d9862f173a2846f22af1c6fe42ee8a067ea1a12c131",
+      "ext": ".html"
+    },
+    {
+      "path": "portfolio/index.html",
+      "bytes": 54766,
+      "sha256": "bc367c15557876997e1e0fa624efa6506412741a9b26a8b4363cad377de6128c",
+      "ext": ".html"
+    },
+    {
+      "path": "portfolio/index~start=10.html",
+      "bytes": 54608,
+      "sha256": "8370c03b2fe06e13792fb7b26c835d215bd72f4cf439e18e7998767df9791140",
+      "ext": ".html"
+    },
+    {
+      "path": "portfolio/index~start=20.html",
+      "bytes": 54598,
+      "sha256": "5bf0ca6486678779318f70b042e00534d513bb82298b47963859c8f5eec510a8",
+      "ext": ".html"
+    },
+    {
+      "path": "portfolio/index~start=30.html",
+      "bytes": 54761,
+      "sha256": "1ff9a7ce95a1e9d0f160e2b746a3a05ac4fac5b6e492d923598c4f000519cb05",
+      "ext": ".html"
+    },
+    {
+      "path": "portfolio/index~start=40.html",
+      "bytes": 50010,
+      "sha256": "f456bc9b91fef209881c6b34f5171270f8b5ce6ed57545ff4fcf794c61d55d4b",
+      "ext": ".html"
+    },
+    {
+      "path": "portfolio/it-consultancy/digital-transformation-adapting-to-the-new-normal/index.html",
+      "bytes": 44414,
+      "sha256": "ccd522ca06a4c86c44342660d6a96644363a8ae72cf917a82f38255fb62e1426",
+      "ext": ".html"
+    },
+    {
+      "path": "portfolio/it-consultancy/ethical-considerations-in-artificial-intelligence/index.html",
+      "bytes": 44410,
+      "sha256": "52953f9fd26409719c01076edfe8dd0c76fe0da0c2f32084486a9c338ac7c94d",
+      "ext": ".html"
+    },
+    {
+      "path": "portfolio/it-consultancy/index.html",
+      "bytes": 46356,
+      "sha256": "03ab3d1c60ccc3cceecda0d107a1d3a4fb69773100b077e14c4ad57e35adf514",
+      "ext": ".html"
+    },
+    {
+      "path": "portfolio/it-consultancy/index~start=7.html",
+      "bytes": 36616,
+      "sha256": "2bb1921381c64fb3b5e28d12092b19dc6ee9b39d098b61c1f7e36a3bb30d9870",
+      "ext": ".html"
+    },
+    {
+      "path": "portfolio/it-consultancy/smart-cities-integrating-technology-for-urban-growth/index.html",
+      "bytes": 44431,
+      "sha256": "2131ff0d95ceff80e914afd1b9e0c8f5cdf99a7ff6d769818ab01706a5e7dc42",
+      "ext": ".html"
+    },
+    {
+      "path": "portfolio/it-consultancy/the-advancements-in-renewable-energy-technologies/index.html",
+      "bytes": 44393,
+      "sha256": "d8fe19a61035c1b1d418de7ea22f779ad9e731aec2f514d0c282e90d87361779",
+      "ext": ".html"
+    },
+    {
+      "path": "portfolio/it-consultancy/the-future-of-work-remote-and-hybrid-models/index.html",
+      "bytes": 44368,
+      "sha256": "f0f2cde53c225cbfd5e2c7fd1900aed11e1594de5c7e472efaf5d45c123c423b",
+      "ext": ".html"
+    },
+    {
+      "path": "portfolio/it-consultancy/the-potential-of-genetic-engineering-in-medicine/index.html",
+      "bytes": 44386,
+      "sha256": "6078f0e8df220a9984be7032052669959e2803c6d9a6f8a655ac8451ac73ee6d",
+      "ext": ".html"
+    },
+    {
+      "path": "portfolio/it-consultancy/the-role-of-machine-learning-in-business-intelligence/index.html",
+      "bytes": 44421,
+      "sha256": "3318f77c62a316294f5b4f1d094a2ec482f897523f594d55725eecf5d71ba6e0",
+      "ext": ".html"
+    },
+    {
+      "path": "portfolio/it-consultancy/virtual-reality-immersive-experiences-for-everyone/index.html",
+      "bytes": 44418,
+      "sha256": "6e098d9a4a1cd2cb102893de62ed4d665942eed426c3c8efab1c191064c46eb6",
+      "ext": ".html"
+    },
+    {
+      "path": "portfolio/managed-services/advancements-in-human-computer-interaction/index.html",
+      "bytes": 44397,
+      "sha256": "d00cf517044765a34e692d87f2b35b02452ed34f3a1ea522788b3edc4196bdf7",
+      "ext": ".html"
+    },
+    {
+      "path": "portfolio/managed-services/enhancing-public-safety-with-surveillance-technologies/index.html",
+      "bytes": 44454,
+      "sha256": "4620481e40aad294be6b1b21668cc657172612279d755d682ac5b53eb0dedf96",
+      "ext": ".html"
+    },
+    {
+      "path": "portfolio/managed-services/exploring-the-capabilities-of-ai-in-content-creation/index.html",
+      "bytes": 44445,
+      "sha256": "3d0cfb5847943116e3156551572f71698017e0012c5dc7b5b3361abad12a3b43",
+      "ext": ".html"
+    },
+    {
+      "path": "portfolio/managed-services/index.html",
+      "bytes": 46426,
+      "sha256": "ed0fabb37bbde257dfd99d9e75b8c970f82cf162e604d0bac424b73fd8822529",
+      "ext": ".html"
+    },
+    {
+      "path": "portfolio/managed-services/index~start=7.html",
+      "bytes": 36647,
+      "sha256": "b6144b321fd0737c47a2120d031d53e81dc7c62ca5f5b72841a22f6ffcd1d7ca",
+      "ext": ".html"
+    },
+    {
+      "path": "portfolio/managed-services/the-impact-of-ai-on-supply-chain-management/index.html",
+      "bytes": 44387,
+      "sha256": "fbbd1a4cf060c91b73ec3e78bd9a23ccc8a94fd3e29a633e003c15c21f642d7c",
+      "ext": ".html"
+    },
+    {
+      "path": "portfolio/managed-services/the-impact-of-quantum-computing-on-cryptography/index.html",
+      "bytes": 44405,
+      "sha256": "7967d9a0fa7fef6c82cefe361f432cf3b9b8ef31f8161bd57a02330ff5f037e0",
+      "ext": ".html"
+    },
+    {
+      "path": "portfolio/managed-services/the-role-of-ai-in-environmental-monitoring/index.html",
+      "bytes": 44389,
+      "sha256": "37f119d5ef93927603601e339694183fe591d358da11d88f3cc2298b32c633f6",
+      "ext": ".html"
+    },
+    {
+      "path": "portfolio/managed-services/the-role-of-big-data-in-market-research-2024/index.html",
+      "bytes": 44411,
+      "sha256": "81871ab10f13c97141187433d1d8f02bf717e61ae398d6dce09a673304ea0e7b",
+      "ext": ".html"
+    },
+    {
+      "path": "portfolio/managed-services/the-role-of-technology-in-enhancing-accessibility/index.html",
+      "bytes": 44419,
+      "sha256": "5f12ea62ee889a7b870e4d761913eee77d4b9ad130b1f6b1eecb590b2beae3af",
+      "ext": ".html"
+    },
+    {
+      "path": "portfolio/software-development/emerging-trends-in-mobile-app-development/index.html",
+      "bytes": 44392,
+      "sha256": "bd5b95451918a9826a7e64c8b28fe1e85282ec5c3e43358caa6358d465caa30d",
+      "ext": ".html"
+    },
+    {
+      "path": "portfolio/software-development/exploring-the-future-of-augmented-reality-in-retail/index.html",
+      "bytes": 44467,
+      "sha256": "6297a5d78ca7c7b8069ec2aa233d4b6e54d9217d097bae587ded2aac2cba7fda",
+      "ext": ".html"
+    },
+    {
+      "path": "portfolio/software-development/index.html",
+      "bytes": 44957,
+      "sha256": "c5e474f1c30cb480f30eb10af618249c5585428ffb1b3f21fcff1be92f2b44c0",
+      "ext": ".html"
+    },
+    {
+      "path": "portfolio/software-development/the-future-of-workspaces-smart-office-technologies/index.html",
+      "bytes": 44451,
+      "sha256": "535cd094adde31b1321f8b278536eaf6a0ba7bebb71427f508cb6518946cb3b8",
+      "ext": ".html"
+    },
+    {
+      "path": "portfolio/software-development/the-impact-of-3d-printing-on-manufacturing/index.html",
+      "bytes": 44388,
+      "sha256": "30544544c9dee59f560ea45bd3c306fa48fc94cd74e44edce1107d1e0ad76527",
+      "ext": ".html"
+    },
+    {
+      "path": "portfolio/software-development/the-potential-of-smart-contracts-in-blockchain/index.html",
+      "bytes": 44426,
+      "sha256": "dc16d2b476dfadfcdad664f571c31dd421d081080d94ee7f940fea003ab60340",
+      "ext": ".html"
+    },
+    {
+      "path": "portfolio/software-development/the-role-of-ai-in-financial-forecasting-2024/index.html",
+      "bytes": 44408,
+      "sha256": "d953713a5221e8a0e4647539781d34ced12c7ba0d54c25346af76d3feff43c9f",
+      "ext": ".html"
+    },
+    {
+      "path": "portfolio/software-development/the-role-of-technology-in-climate-change-mitigation/index.html",
+      "bytes": 44461,
+      "sha256": "ffb7b1b7352fa349964959c8bf975b3403147f3100d6ba39fba9fe9b156baeac",
+      "ext": ".html"
+    },
+    {
+      "path": "registration-form/index.html",
+      "bytes": 55451,
+      "sha256": "c5482dd5c926c7dfb153a90352870259ba38ada12e7faf6fdba7b70e021f43b2",
+      "ext": ".html"
+    },
+    {
+      "path": "services/app-development/index.html",
+      "bytes": 46573,
+      "sha256": "c1b4a2b8cee693490161ddaa3a6ce6fda3b7876effc677c2453ffa2dcca6d835",
+      "ext": ".html"
+    },
+    {
+      "path": "services/cloud-services-2/index.html",
+      "bytes": 46568,
+      "sha256": "f96de208ea7c6b3d2df1a785a06b0ed15b2739a0b1faefe64e240c2745eca462",
+      "ext": ".html"
+    },
+    {
+      "path": "services/database-security/index.html",
+      "bytes": 46575,
+      "sha256": "6ab4c0bd8872c5754e761464da5cacbe5851e081a8be984bae745c02b4967d38",
+      "ext": ".html"
+    },
+    {
+      "path": "services/index.html",
+      "bytes": 40373,
+      "sha256": "5a96d769aac35e65f3dcef244e74546bb65e684d6f08b6a2f5683b72af55969a",
+      "ext": ".html"
+    },
+    {
+      "path": "services/it-consultancy/index.html",
+      "bytes": 46572,
+      "sha256": "448a108b149028b4e460193a2bfb5a86ca015ef3e951b10c9917ca969958495f",
+      "ext": ".html"
+    },
+    {
+      "path": "services/managed-services/index.html",
+      "bytes": 46578,
+      "sha256": "902290c09d8939b6acdfcbda9356e771cc012b90acc726d5711d256d38e2608a",
+      "ext": ".html"
+    },
+    {
+      "path": "services/software-development/index.html",
+      "bytes": 46602,
+      "sha256": "2762255f47ea2856f800cfa5aa0fff9cd6070efa62b7ef956386729157261c68",
+      "ext": ".html"
+    },
+    {
+      "path": "smart-search/index.html",
+      "bytes": 36627,
+      "sha256": "88471df115e8be272f2833565cdd4bbeb84ba62f61e619e5b0be24f464271e59",
+      "ext": ".html"
+    },
+    {
+      "path": "tag-business/index.html",
+      "bytes": 41563,
+      "sha256": "b2f21af94c59adeb8a730712a2dc2d068cb08af8c945e51691e60f668afce0e0",
+      "ext": ".html"
+    },
+    {
+      "path": "tag-marketing/index.html",
+      "bytes": 38216,
+      "sha256": "a3549af5ccca9eaec33995f5aa6447054805bf82a33bfc66b2d02b3b12f79928",
+      "ext": ".html"
+    },
+    {
+      "path": "tag-security/index.html",
+      "bytes": 36186,
+      "sha256": "cf31c3f80d720053f28a75f5977312f6137c965d8e1a248e645e1bd3d654f803",
+      "ext": ".html"
+    },
+    {
+      "path": "tag-services/index.html",
+      "bytes": 41563,
+      "sha256": "93f7eb0cd49b5d1c6cdcc5e684ef02dfcb424c93c1882f0fbf69320b13865920",
+      "ext": ".html"
+    },
+    {
+      "path": "tag-technology/index.html",
+      "bytes": 41575,
+      "sha256": "eb4470cd1f9de5e88dbd32f921a65fced1bba5c226dd34315e5952d2ab7c1771",
+      "ext": ".html"
+    },
+    {
+      "path": "templates/ja_vega/css/darkmode.css",
+      "bytes": 23644,
+      "sha256": "ab19353d611ea6e7549fbdca063030a9eb83a068740590f512b151096bc9a054",
+      "ext": ".css"
+    },
+    {
+      "path": "templates/ja_vega/css/logo-pair.css",
+      "bytes": 703,
+      "sha256": "bc3bb45dc91a045e46b418e7e73fd9895285dc770a54fee2ce1dd5300d3937e3",
+      "ext": ".css"
+    },
+    {
+      "path": "templates/ja_vega/favicon.ico",
+      "bytes": 2019,
+      "sha256": "7bd9b59d14b126e8c5abcb1c89b60c79e2b2e17c15745fe8d385204d87c40765",
+      "ext": ".ico"
+    },
+    {
+      "path": "templates/ja_vega/images/bg-masthead.jpg",
+      "bytes": 129344,
+      "sha256": "2b674a9561764fecfce47cc920c9b1b42450bada7c7d53bdfe348805b918b3e7",
+      "ext": ".jpg"
+    },
+    {
+      "path": "templates/ja_vega/images/ellipse_01.png",
+      "bytes": 36406,
+      "sha256": "d1fa06073714f2f26710cd0e6d79c82903e38d21275f44e7d9a3544154375e69",
+      "ext": ".png"
+    },
+    {
+      "path": "templates/ja_vega/images/ellipse_02.png",
+      "bytes": 26422,
+      "sha256": "8d9e1bdd7b72ddf77df36057639e74b55eeeea363c2c18718eb37660ea2b4031",
+      "ext": ".png"
+    },
+    {
+      "path": "templates/ja_vega/images/ellipse_03.png",
+      "bytes": 32250,
+      "sha256": "bf3a399c25d895b809a8dc2c0390a44159f8ba2dfc3020deacd807af6062a354",
+      "ext": ".png"
+    },
+    {
+      "path": "templates/ja_vega/images/icons/twitter.png",
+      "bytes": 14632,
+      "sha256": "0401a798c4233d3e27e1b24a0320d650bb760595f61c5243d8ab6a01465a2a89",
+      "ext": ".png"
+    },
+    {
+      "path": "templates/ja_vega/js/aos/script.js",
+      "bytes": 13991,
+      "sha256": "653087f9634348e25de16e82e19466cbc98dc27c7018ff1ea3c60650101d4564",
+      "ext": ".js"
+    },
+    {
+      "path": "templates/ja_vega/js/aos/style.css",
+      "bytes": 28765,
+      "sha256": "8695f5fc64d65593f9763a5b28d14bc34e3cf802317e1ffad2125a7c8fedfafe",
+      "ext": ".css"
+    },
+    {
+      "path": "templates/ja_vega/js/darkmode.js",
+      "bytes": 1875,
+      "sha256": "76b7a45d04ca73058c24285af172ee52088be3d096186ba2697c08bace323104",
+      "ext": ".js"
+    },
+    {
+      "path": "templates/ja_vega/js/owl-carousel/owl.carousel.min.css",
+      "bytes": 3351,
+      "sha256": "521410e1fc44780061e09adc980275fb5ea277fd5d9e538454214ec4379ff4bc",
+      "ext": ".css"
+    },
+    {
+      "path": "templates/ja_vega/js/owl-carousel/owl.carousel.min.js",
+      "bytes": 44342,
+      "sha256": "a53c43f834b32309b084ea9314df8307e9c78cee2202c6e07f216ae4ae5b704d",
+      "ext": ".js"
+    },
+    {
+      "path": "templates/ja_vega/js/owl-carousel/owl.video.play.png",
+      "bytes": 4976,
+      "sha256": "0436045686fddf10ccbbe2568e0cbffb457e7de7d43d1115c0056e81e97149ff",
+      "ext": ".png"
+    },
+    {
+      "path": "typography/index.html",
+      "bytes": 51860,
+      "sha256": "a690f7c982a2df4eda3f0ae98d1958f5a17a5935ad397888a004573a905fad09",
+      "ext": ".html"
+    }
+  ],
+  "pages": [
+    {
+      "file": "about-us/index.html",
+      "sha256": "d58d5b6ba9f6851e823973dcf0abb80f1bd19bef44876b87e942f40b0a0da254",
+      "kind": "html",
+      "locale": "en-gb",
+      "page": "index",
+      "title": "About Us"
+    },
+    {
+      "file": "author-listing/author/Becky%20Newton/index.html",
+      "sha256": "ae9d80d154b5769e6af1f19fa2b2acbd31a1d3409758749489ca5079604b4dd6",
+      "kind": "html",
+      "locale": "en-gb",
+      "page": "index",
+      "title": "Becky Newton - Marketing Manager"
+    },
+    {
+      "file": "author-listing/author/Becky%20Newton/index~start=0.html",
+      "sha256": "6deb0f4e8f2c745721d08dbff7e54efe8de68cc738067bb4fdb28bd6048c1c87",
+      "kind": "html",
+      "locale": "en-gb",
+      "page": "index~start=0",
+      "title": "Becky Newton - Marketing Manager"
+    },
+    {
+      "file": "author-listing/author/Becky%20Newton/index~start=3.html",
+      "sha256": "3496e10b8f10cd4fea60784829af255c6aa0dc95cac35359bbab5cadd42d91e9",
+      "kind": "html",
+      "locale": "en-gb",
+      "page": "index~start=3",
+      "title": "Becky Newton - Marketing Manager"
+    },
+    {
+      "file": "author-listing/author/Becky%20Newton/index~start=6.html",
+      "sha256": "325f73203c6d5c9180b388802d66a2f2d7aae65229714b9f870d7c3d580e49c9",
+      "kind": "html",
+      "locale": "en-gb",
+      "page": "index~start=6",
+      "title": "Becky Newton - Marketing Manager"
+    },
+    {
+      "file": "author-listing/author/Elsa%20Anderson/index.html",
+      "sha256": "2f340efb01f2a30d82a46f2f30d463d007f9bcc15e1f846bef476dfb2e984bd1",
+      "kind": "html",
+      "locale": "en-gb",
+      "page": "index",
+      "title": "Elsa Anderson - Marketing Manager"
+    },
+    {
+      "file": "author-listing/author/Elsa%20Anderson/index~start=0.html",
+      "sha256": "5698c3fa97c3a0e4822d6a00696f80b2bf98cc7c91b600d0333553b94f8840ae",
+      "kind": "html",
+      "locale": "en-gb",
+      "page": "index~start=0",
+      "title": "Elsa Anderson - Marketing Manager"
+    },
+    {
+      "file": "author-listing/author/Elsa%20Anderson/index~start=12.html",
+      "sha256": "36b21acac0c33132d13bd798608914aa661d1cb3ffbd2c090e4b2e2819d2d612",
+      "kind": "html",
+      "locale": "en-gb",
+      "page": "index~start=12",
+      "title": "Elsa Anderson - Marketing Manager"
+    },
+    {
+      "file": "author-listing/author/Elsa%20Anderson/index~start=3.html",
+      "sha256": "f3491268c087da505a68813414e681788188090ae24f6085990c8a3037b01b7d",
+      "kind": "html",
+      "locale": "en-gb",
+      "page": "index~start=3",
+      "title": "Elsa Anderson - Marketing Manager"
+    },
+    {
+      "file": "author-listing/author/Elsa%20Anderson/index~start=6.html",
+      "sha256": "830e45aeddaca5e7c46a18d7ef603b7c63647ba9a34dd2ace0c16ed76d03e523",
+      "kind": "html",
+      "locale": "en-gb",
+      "page": "index~start=6",
+      "title": "Elsa Anderson - Marketing Manager"
+    },
+    {
+      "file": "author-listing/author/Elsa%20Anderson/index~start=9.html",
+      "sha256": "b34c0241377319396e5db4581cfad33eaed8912eafd5610a2523751a1eea5ee3",
+      "kind": "html",
+      "locale": "en-gb",
+      "page": "index~start=9",
+      "title": "Elsa Anderson - Marketing Manager"
+    },
+    {
+      "file": "author-listing/author/Ignacio%20Cook/index.html",
+      "sha256": "dac287debc52ea9a915d8d6f7d58c74feb747fa6da0bc5c0a51a93d408447338",
+      "kind": "html",
+      "locale": "en-gb",
+      "page": "index",
+      "title": "Ignacio Cook - Programmer"
+    },
+    {
+      "file": "author-listing/author/Ignacio%20Cook/index~start=0.html",
+      "sha256": "6cfb63207e3277590defddec4c9e66ab7066a4657f7b72135aa37e285caa13e2",
+      "kind": "html",
+      "locale": "en-gb",
+      "page": "index~start=0",
+      "title": "Ignacio Cook - Programmer"
+    },
+    {
+      "file": "author-listing/author/Ignacio%20Cook/index~start=3.html",
+      "sha256": "10807902ad2ab268d1cabbf869a35060125ddf13cda2b111aa96395834e12cb0",
+      "kind": "html",
+      "locale": "en-gb",
+      "page": "index~start=3",
+      "title": "Ignacio Cook - Programmer"
+    },
+    {
+      "file": "author-listing/author/Kari%20Mitchell/index.html",
+      "sha256": "734117f0c9a6e9f92875ba11c9b3372d036d11b5685abe4390941813e3db4a35",
+      "kind": "html",
+      "locale": "en-gb",
+      "page": "index",
+      "title": "Kari Mitchell - Software Engineer"
+    },
+    {
+      "file": "author-listing/author/Kari%20Mitchell/index~start=0.html",
+      "sha256": "abe02e20de8473cbdb957df9a90da3c73c7c2897ffb39cab6af5702b9e05f642",
+      "kind": "html",
+      "locale": "en-gb",
+      "page": "index~start=0",
+      "title": "Kari Mitchell - Software Engineer"
+    },
+    {
+      "file": "author-listing/author/Kari%20Mitchell/index~start=3.html",
+      "sha256": "19ad616b713151dd1641bb2ccf17f2f7ff0081eccf53b9230e7a246ec2162aae",
+      "kind": "html",
+      "locale": "en-gb",
+      "page": "index~start=3",
+      "title": "Kari Mitchell - Software Engineer"
+    },
+    {
+      "file": "author-listing/author/Nelson%20Knight/index.html",
+      "sha256": "915a5ae57ed85b8c521f4285770a9d461ba1093461c82fee9d54b255b8961c4e",
+      "kind": "html",
+      "locale": "en-gb",
+      "page": "index",
+      "title": "Nelson Knight - Customer Support"
+    },
+    {
+      "file": "author-listing/author/Nelson%20Knight/index~start=0.html",
+      "sha256": "15abb697f76cfefdfae3173df19026c14d21ebbbadb003761ff9e308582bcfa0",
+      "kind": "html",
+      "locale": "en-gb",
+      "page": "index~start=0",
+      "title": "Nelson Knight - Customer Support"
+    },
+    {
+      "file": "author-listing/author/Nelson%20Knight/index~start=3.html",
+      "sha256": "75c8e2fd674b5efea719fb4eeca8a6b2983624a24ebf62427e5ad1968766ae0b",
+      "kind": "html",
+      "locale": "en-gb",
+      "page": "index~start=3",
+      "title": "Nelson Knight - Customer Support"
+    },
+    {
+      "file": "author-listing/author/Perry%20Fitzgerald/index.html",
+      "sha256": "9f5df7a88c1f6006ef3d46d3d5d65f52ae58a12814c1fa0fb7d7730104adda64",
+      "kind": "html",
+      "locale": "en-gb",
+      "page": "index",
+      "title": "Perry Fitzgerald - UI/UX Designer"
+    },
+    {
+      "file": "author-listing/author/Perry%20Fitzgerald/index~start=0.html",
+      "sha256": "9eb894fd647aca69628d73177f298cdc9ea490532c09aee71f07b464df815e9e",
+      "kind": "html",
+      "locale": "en-gb",
+      "page": "index~start=0",
+      "title": "Perry Fitzgerald - UI/UX Designer"
+    },
+    {
+      "file": "author-listing/author/Perry%20Fitzgerald/index~start=3.html",
+      "sha256": "609e8e2307bc573276f6d9217efc5ca79ee433cd2137f38b4a534ac05ff36ee6",
+      "kind": "html",
+      "locale": "en-gb",
+      "page": "index~start=3",
+      "title": "Perry Fitzgerald - UI/UX Designer"
+    },
+    {
+      "file": "author-listing/author/Ron%20Hudson/index.html",
+      "sha256": "399c1188b01f21cec25ccfbdb1ebae88b261d3779d13019eced9fe6545140bb7",
+      "kind": "html",
+      "locale": "en-gb",
+      "page": "index",
+      "title": "Ron Hudson - Software Engineer"
+    },
+    {
+      "file": "author-listing/author/Ron%20Hudson/index~start=0.html",
+      "sha256": "142aa6b6f4bd8863dc98982060d82aabef9d92f4baa60282de91422d45d96922",
+      "kind": "html",
+      "locale": "en-gb",
+      "page": "index~start=0",
+      "title": "Ron Hudson - Software Engineer"
+    },
+    {
+      "file": "author-listing/author/Ron%20Hudson/index~start=3.html",
+      "sha256": "8bbdf6b20f5cb6f5b57436dd4e6b1cdcba1ea2debc4342a9c5e1442f4c9c23e3",
+      "kind": "html",
+      "locale": "en-gb",
+      "page": "index~start=3",
+      "title": "Ron Hudson - Software Engineer"
+    },
+    {
+      "file": "author-listing/author/Tabitha%20Murphy/index.html",
+      "sha256": "398d12b617f2a7e05cd131d33e43860e508c3b039a34c60832152270f9db0dd4",
+      "kind": "html",
+      "locale": "en-gb",
+      "page": "index",
+      "title": "Tabitha Murphy - Web Designer"
+    },
+    {
+      "file": "author-listing/author/Tabitha%20Murphy/index~start=0.html",
+      "sha256": "6f1489829232bafb680d4dea77a5bb5147d42a28c280cc5c7ce11b292f0e6b95",
+      "kind": "html",
+      "locale": "en-gb",
+      "page": "index~start=0",
+      "title": "Tabitha Murphy - Web Designer"
+    },
+    {
+      "file": "author-listing/author/Tabitha%20Murphy/index~start=3.html",
+      "sha256": "99b487d151febae46a97dc1da665942ee482a1f88151c439d95be400f3ee5da3",
+      "kind": "html",
+      "locale": "en-gb",
+      "page": "index~start=3",
+      "title": "Tabitha Murphy - Web Designer"
+    },
+    {
+      "file": "author-listing/author/admin/index.html",
+      "sha256": "f732bba38b9653e1895b883dc1054af78f97ea30575ea2e7e963a3f0f4731c3d",
+      "kind": "html",
+      "locale": "en-gb",
+      "page": "index",
+      "title": "Admin - Founder"
+    },
+    {
+      "file": "author-listing/author/admin/index~start=0.html",
+      "sha256": "8ac6865870cced42c4206360cc752ba94639658680d1ca487b561757dc57f1a7",
+      "kind": "html",
+      "locale": "en-gb",
+      "page": "index~start=0",
+      "title": "Admin - Founder"
+    },
+    {
+      "file": "author-listing/author/admin/index~start=12.html",
+      "sha256": "b0023c0ce8b812deef1f506e1daa26c0a262078ef0ff922879bd8b287ea4f0fc",
+      "kind": "html",
+      "locale": "en-gb",
+      "page": "index~start=12",
+      "title": "Admin - Founder"
+    },
+    {
+      "file": "author-listing/author/admin/index~start=3.html",
+      "sha256": "3ea9d4368bc47b49de83953e0f129ef047e5062dfccf881d3bb480f7082a1e04",
+      "kind": "html",
+      "locale": "en-gb",
+      "page": "index~start=3",
+      "title": "Admin - Founder"
+    },
+    {
+      "file": "author-listing/author/admin/index~start=6.html",
+      "sha256": "a5b85de627cb366d1b0a976026538a84a69ce04e0db796235b60131b68eceb0a",
+      "kind": "html",
+      "locale": "en-gb",
+      "page": "index~start=6",
+      "title": "Admin - Founder"
+    },
+    {
+      "file": "author-listing/author/admin/index~start=9.html",
+      "sha256": "c348ea91fc1fbeee30e3fe4a1b8230388cb872272c99c582684288e442658b3c",
+      "kind": "html",
+      "locale": "en-gb",
+      "page": "index~start=9",
+      "title": "Admin - Founder"
+    },
+    {
+      "file": "author-listing/index.html",
+      "sha256": "7013456290ed352a86397d18e0a0e54ecbf723a7046120d925c39b2f392c6646",
+      "kind": "html",
+      "locale": "en-gb",
+      "page": "index",
+      "title": "Author listing"
+    },
+    {
+      "file": "author-listing/index~view=category&amp%3Bid=2.html",
+      "sha256": "a99c8c999e52c9336dcabf685398093a8548eabce6210bada02bdf00e0c64424",
+      "kind": "html",
+      "locale": "en-gb",
+      "page": "index~view=category&amp%3Bid=2",
+      "title": "Uncategorised"
+    },
+    {
+      "file": "blog-detail/index.html",
+      "sha256": "d3f41ae7ec07df15eb14c2647e41d50b0ef87424b2fcf4f1f4f47caa9c8f323d",
+      "kind": "html",
+      "locale": "en-gb",
+      "page": "index",
+      "title": "Biometrics in Security: Trends and Ethical Considerations 2024"
+    },
+    {
+      "file": "category-blog/cybersecurity-takeaways-from-china-s-largest-data-breach/index.html",
+      "sha256": "c6644590ac76af0e9a75eb1abeb3dd60b050993abc45d6f4a7102a7325174566",
+      "kind": "html",
+      "locale": "en-gb",
+      "page": "index",
+      "title": "Cybersecurity Takeaways from China’s Largest Data Breach"
+    },
+    {
+      "file": "category-blog/cybersecurity-takeaways-from-china-s-largest-data-breach/index~tmpl=component.html",
+      "sha256": "33f9979bf1abeddca66697f140266b6a56d8d40f8f602293fc6af5225b2e8cf2",
+      "kind": "html",
+      "locale": "en-gb",
+      "page": "index~tmpl=component",
+      "title": "Cybersecurity Takeaways from China’s Largest Data Breach"
+    },
+    {
+      "file": "category-blog/decoding-the-impact-of-blockchain-on-financial-services/index.html",
+      "sha256": "e20763771115e99ac544651944c3114feb6266155615adde2275ad838993d90c",
+      "kind": "html",
+      "locale": "en-gb",
+      "page": "index",
+      "title": "Decoding the Impact of Blockchain on Financial Services"
+    },
+    {
+      "file": "category-blog/index.html",
+      "sha256": "3fe7d80e933c9beb1b9c4bfe2ca6fadf119f9a0c7155ca8dd51a121a68d3820c",
+      "kind": "html",
+      "locale": "en-gb",
+      "page": "index",
+      "title": "Category Blog"
+    },
+    {
+      "file": "category-blog/index~start=7.html",
+      "sha256": "7ebeb450eb3c2fa33999d762aadc7fa9021845b25d8bb9a1d405f3b62570e2c9",
+      "kind": "html",
+      "locale": "en-gb",
+      "page": "index~start=7",
+      "title": "Category Blog"
+    },
+    {
+      "file": "category-blog/navigating-the-risks-of-ai-in-autonomous-vehicle-development/index.html",
+      "sha256": "6a19a6bb57c07c1fc86e6b5e69b5b0d3a29ced7fa9e60c98b4033218aab3bbc9",
+      "kind": "html",
+      "locale": "en-gb",
+      "page": "index",
+      "title": "Navigating the Risks of AI in Autonomous Vehicle Development"
+    },
+    {
+      "file": "category-blog/the-digital-divide-bridging-the-gap-in-internet-access-worldwide/index.html",
+      "sha256": "4400efe8821a7991da392e8195f80fc7c61290f5445bea1686c3ce718781aa72",
+      "kind": "html",
+      "locale": "en-gb",
+      "page": "index",
+      "title": "The Digital Divide: Bridging the Gap in Internet Access Worldwide"
+    },
+    {
+      "file": "category-blog/the-future-of-work-how-robotics-is-shaping-industries/index.html",
+      "sha256": "c10effc65aa25d591877f11cd7e53d0b4d709f7d206c6e901a96001e1baecf30",
+      "kind": "html",
+      "locale": "en-gb",
+      "page": "index",
+      "title": "The Future of Work: How Robotics is Shaping Industries"
+    },
+    {
+      "file": "category-blog/the-impact-of-cloud-computing-on-small-business-efficiency/index.html",
+      "sha256": "c803361af6c262051aad0f6e131f2d5bb4db4d24f744f167604402e404915391",
+      "kind": "html",
+      "locale": "en-gb",
+      "page": "index",
+      "title": "The Impact of Cloud Computing on Small Business Efficiency"
+    },
+    {
+      "file": "category-blog/the-rise-of-smart-cities-technology-and-sustainability/index.html",
+      "sha256": "3303d4f335fa42226a18dad311699b4221faf21a14f433fcc6c7ecf777293a2c",
+      "kind": "html",
+      "locale": "en-gb",
+      "page": "index",
+      "title": "The Rise of Smart Cities: Technology and Sustainability"
+    },
+    {
+      "file": "category-blog/the-role-of-machine-learning-in-personalizing-consumer-experiences/index.html",
+      "sha256": "5f94dd046a6ff121670eccee1c3f7b100299670ab95d0659b9e6d378339649ff",
+      "kind": "html",
+      "locale": "en-gb",
+      "page": "index",
+      "title": "The Role of Machine Learning in Personalizing Consumer Experiences"
+    },
+    {
+      "file": "contact/index.html",
+      "sha256": "25e4eed6a043baf63f029dc554c565fe6b6ef80eb99a6ab9d5b520e81340ee17",
+      "kind": "html",
+      "locale": "en-gb",
+      "page": "index",
+      "title": "Contact"
+    },
+    {
+      "file": "error-page/index.html",
+      "sha256": "dcb7e13c8e0ac7f18e91c3cc534631c20896bdfadb05b17a60e3e3007d5bec9c",
+      "kind": "html",
+      "locale": "en-gb",
+      "page": "index",
+      "title": "Error Page"
+    },
+    {
+      "file": "featured-articles/index.html",
+      "sha256": "c2313e0480a8c91ba3ac01afb846e83ae5de6b5e6bbffbe606ff3f2579b46667",
+      "kind": "html",
+      "locale": "en-gb",
+      "page": "index",
+      "title": "Featured Articles"
+    },
+    {
+      "file": "featured-articles/index~start=4.html",
+      "sha256": "168d2b3e9c499f0fadd3550cf6617c50020a3bcb8d07af89fce79b3c4a368a0e",
+      "kind": "html",
+      "locale": "en-gb",
+      "page": "index~start=4",
+      "title": "Featured Articles"
+    },
+    {
+      "file": "featured-articles/index~start=8.html",
+      "sha256": "a9352b4b47fd598591d92bcde87170cbbb7b0bb7541b7b9b70e9a6f59f36b9bd",
+      "kind": "html",
+      "locale": "en-gb",
+      "page": "index~start=8",
+      "title": "Featured Articles"
+    },
+    {
+      "file": "index.html",
+      "sha256": "88d9591a667c187039c5d782b76a100e5c3821e9d6b583a395b84c58e9e0f705",
+      "kind": "html",
+      "locale": "en-gb",
+      "page": "index",
+      "title": "JA Vega - Modern Joomla Template for Corporate &amp; Business Sites"
+    },
+    {
+      "file": "index.php/contact/index.html",
+      "sha256": "ae88a874cfd1db68872c0d9b7a462f53db1f7f304bf49c80fcaa5b5eea980d81",
+      "kind": "html",
+      "locale": "en-gb",
+      "page": "index",
+      "title": "Contact"
+    },
+    {
+      "file": "index.php/services/index.html",
+      "sha256": "9e6658fdea527ed507c8c252f5e07def04ad7369dd7a0fdce4f4e73d3ca1f447",
+      "kind": "html",
+      "locale": "en-gb",
+      "page": "index",
+      "title": "Services"
+    },
+    {
+      "file": "login-form/index.html",
+      "sha256": "683eb29ee5cdbdd3f996f653d44f744ae944a89d90894b3431265a5cab473d2d",
+      "kind": "html",
+      "locale": "en-gb",
+      "page": "index",
+      "title": "Login Form"
+    },
+    {
+      "file": "login-form/index~view=remind.html",
+      "sha256": "6a88d644176e1d13ec1f55c2fbe981276b5cd05bedf2f320cdd6a987b0a30cf1",
+      "kind": "html",
+      "locale": "en-gb",
+      "page": "index~view=remind",
+      "title": "Login Form"
+    },
+    {
+      "file": "login-form/index~view=reset.html",
+      "sha256": "ca7fe72af4cc5974c84e2bd925d320be4fe3596f4ea5698f77612394ba5f7859",
+      "kind": "html",
+      "locale": "en-gb",
+      "page": "index~view=reset",
+      "title": "Login Form"
+    },
+    {
+      "file": "offline-pages/index.html",
+      "sha256": "5311f33f127f4ba4d322d59fcf9d5a25fde47cb5ac9425a11a1dda3a9b08947a",
+      "kind": "html",
+      "locale": "en-gb",
+      "page": "index",
+      "title": "Offline Pages"
+    },
+    {
+      "file": "portfolio/app-development/advancements-in-space-exploration-technologies/index.html",
+      "sha256": "3ae00df4d5443499dc2534b112e830bc96cd52fa904c43cf23353d79e8ec6363",
+      "kind": "html",
+      "locale": "en-gb",
+      "page": "index",
+      "title": "Advancements in Space Exploration Technologies"
+    },
+    {
+      "file": "portfolio/app-development/exploring-the-capabilities-of-crispr-technology/index.html",
+      "sha256": "65703013b4928d7837831e38a06e2a485441ece86b88021801f75de005e5e8eb",
+      "kind": "html",
+      "locale": "en-gb",
+      "page": "index",
+      "title": "Exploring the Capabilities of CRISPR Technology"
+    },
+    {
+      "file": "portfolio/app-development/index.html",
+      "sha256": "22884a80c11c5f2ca7a77eff53320902e75ab9b9cfb6443b6d39224313627b72",
+      "kind": "html",
+      "locale": "en-gb",
+      "page": "index",
+      "title": "App Development"
+    },
+    {
+      "file": "portfolio/app-development/index~start=7.html",
+      "sha256": "36492eeb135ce85f5495c3ec4218122ee8a7c3488e8f3cde12507de5602543ed",
+      "kind": "html",
+      "locale": "en-gb",
+      "page": "index~start=7",
+      "title": "App Development"
+    },
+    {
+      "file": "portfolio/app-development/revolutionizing-agriculture-with-agritech-innovations/index.html",
+      "sha256": "d2ef853468395220683807317fa3ad904cd89fb0f8a9b65e7f08cd6d8cfc253e",
+      "kind": "html",
+      "locale": "en-gb",
+      "page": "index",
+      "title": "Revolutionizing Agriculture with AgriTech Innovations"
+    },
+    {
+      "file": "portfolio/app-development/smart-home-technologies-convenience-and-security/index.html",
+      "sha256": "91d3a8bba0150057359c84ecfc0c24cb1ea2011dfc99c78786c036921efe9f5d",
+      "kind": "html",
+      "locale": "en-gb",
+      "page": "index",
+      "title": "Smart Home Technologies: Convenience and Security"
+    },
+    {
+      "file": "portfolio/app-development/the-impact-of-technology-on-healthcare-delivery/index.html",
+      "sha256": "483d83ead9c5a09a67c9e2f1d5a00d479b2ad7e5d7e60e5f61c439550d3a01a0",
+      "kind": "html",
+      "locale": "en-gb",
+      "page": "index",
+      "title": "The Impact of Technology on Healthcare Delivery"
+    },
+    {
+      "file": "portfolio/app-development/the-power-of-digital-twins-in-manufacturing/index.html",
+      "sha256": "58e78b947e4c89f95b33891dc78592f393d78e6624c60d970f47815e14f224a8",
+      "kind": "html",
+      "locale": "en-gb",
+      "page": "index",
+      "title": "The Power of Digital Twins in Manufacturing"
+    },
+    {
+      "file": "portfolio/app-development/the-rise-of-telemedicine-a-new-era-in-healthcare/index.html",
+      "sha256": "b1e4403cb44d4e758636a720e771b49e80bb515b94ce123bea757e98908616e3",
+      "kind": "html",
+      "locale": "en-gb",
+      "page": "index",
+      "title": "The Rise of Telemedicine: A New Era in Healthcare"
+    },
+    {
+      "file": "portfolio/app-development/the-role-of-technology-in-environmental-sustainability/index.html",
+      "sha256": "24bd9cb752421c2a80016a29dc8be39ca449759e720b65e511f00e960629e115",
+      "kind": "html",
+      "locale": "en-gb",
+      "page": "index",
+      "title": "The Role of Technology in Environmental Sustainability"
+    },
+    {
+      "file": "portfolio/cloud-services/advancing-personalized-medicine-with-genomics/index.html",
+      "sha256": "f711fbc9bf635b00d21e98d48ea42d69f671c2ceceb40488da5704d012345284",
+      "kind": "html",
+      "locale": "en-gb",
+      "page": "index",
+      "title": "Advancing Personalized Medicine with Genomics"
+    },
+    {
+      "file": "portfolio/cloud-services/breakthroughs-in-nanotechnology-applications/index.html",
+      "sha256": "4c1097e857d7876ab642599bd8b04769301d5cceb8d86082cc2a34e3ef63f886",
+      "kind": "html",
+      "locale": "en-gb",
+      "page": "index",
+      "title": "Breakthroughs in Nanotechnology Applications"
+    },
+    {
+      "file": "portfolio/cloud-services/enhancing-customer-experience-with-ai-chatbots/index.html",
+      "sha256": "02bbb498e3401f31ee199d54e16bf3648ad62ce0c3b048cb5e7499eda6cf0a58",
+      "kind": "html",
+      "locale": "en-gb",
+      "page": "index",
+      "title": "Enhancing Customer Experience with AI Chatbots"
+    },
+    {
+      "file": "portfolio/cloud-services/index.html",
+      "sha256": "6099e5d58cf2cadff20cb9a4f25719c04fe6ebc0c179520e600cdb5d5f151a6a",
+      "kind": "html",
+      "locale": "en-gb",
+      "page": "index",
+      "title": "Cloud Services"
+    },
+    {
+      "file": "portfolio/cloud-services/index~start=7.html",
+      "sha256": "267860445316a262f4dc5530e7da9d354287fa37b039c624c249c0b67ef430a7",
+      "kind": "html",
+      "locale": "en-gb",
+      "page": "index~start=7",
+      "title": "Cloud Services"
+    },
+    {
+      "file": "portfolio/cloud-services/the-evolution-of-smart-assistants-in-daily-life/index.html",
+      "sha256": "a734ffe8ea198d2545aec0c5091eebc7c6e8b36c445592664725ca5e3ed1173e",
+      "kind": "html",
+      "locale": "en-gb",
+      "page": "index",
+      "title": "The Evolution of Smart Assistants in Daily Life"
+    },
+    {
+      "file": "portfolio/cloud-services/the-future-of-electric-and-autonomous-drones/index.html",
+      "sha256": "d36cf205368780658a3770b53ff726debbdf3180980f54c8cc61019196d2fc08",
+      "kind": "html",
+      "locale": "en-gb",
+      "page": "index",
+      "title": "The Future of Electric and Autonomous Drones"
+    },
+    {
+      "file": "portfolio/cloud-services/the-future-of-renewable-energy-storage-solutions/index.html",
+      "sha256": "9595034b7218d6b48df47cf74a865f2faeb76cda5f9ddf7ea701a91c8f8a6191",
+      "kind": "html",
+      "locale": "en-gb",
+      "page": "index",
+      "title": "The Future of Renewable Energy Storage Solutions"
+    },
+    {
+      "file": "portfolio/cloud-services/the-intersection-of-technology-and-privacy/index.html",
+      "sha256": "642cf8f0fd82c13eca077403c3265d3f5c40ba8be439a30b95bd898ef7342017",
+      "kind": "html",
+      "locale": "en-gb",
+      "page": "index",
+      "title": "The Intersection of Technology and Privacy"
+    },
+    {
+      "file": "portfolio/cloud-services/wearable-health-tech-monitoring-and-wellness/index.html",
+      "sha256": "3af61f7d208c8359df12cb83f10273226037a3a7192dc998cdd43cc274190c0d",
+      "kind": "html",
+      "locale": "en-gb",
+      "page": "index",
+      "title": "Wearable Health Tech: Monitoring and Wellness"
+    },
+    {
+      "file": "portfolio/database-security/augmented-reality-enhancing-real-world-experiences/index.html",
+      "sha256": "4720876ca3c7c260d4b2c62b9ceefc82e9ca3cef903349a90cfbc3a419321697",
+      "kind": "html",
+      "locale": "en-gb",
+      "page": "index",
+      "title": "Augmented Reality: Enhancing Real-World Experiences"
+    },
+    {
+      "file": "portfolio/database-security/blockchain-revolution-applications-beyond-cryptocurrency/index.html",
+      "sha256": "cd588d025ddb52e72feb29b2547745eaa37a8218636c5c07919142bdd3854366",
+      "kind": "html",
+      "locale": "en-gb",
+      "page": "index",
+      "title": "Blockchain Revolution: Applications Beyond Cryptocurrency"
+    },
+    {
+      "file": "portfolio/database-security/cybersecurity-in-the-digital-age-protecting-your-data/index.html",
+      "sha256": "351f4fcc5d72883956bcc742f1ce097e0dfc7d0552df649edd74cd7d388016a8",
+      "kind": "html",
+      "locale": "en-gb",
+      "page": "index",
+      "title": "Cybersecurity in the Digital Age: Protecting Your Data"
+    },
+    {
+      "file": "portfolio/database-security/exploring-quantum-computing-beyond-classical-limits/index.html",
+      "sha256": "8f0eae9a7227e35f92b21cff387543a3486f1a95cb5b27b9095e3de9df4694f6",
+      "kind": "html",
+      "locale": "en-gb",
+      "page": "index",
+      "title": "Exploring Quantum Computing: Beyond Classical Limits"
+    },
+    {
+      "file": "portfolio/database-security/index.html",
+      "sha256": "867472557dad03d1fb25115b7ab7c85dc4081cf2fd78a1e898abadb90ebf22f2",
+      "kind": "html",
+      "locale": "en-gb",
+      "page": "index",
+      "title": "Database Security"
+    },
+    {
+      "file": "portfolio/database-security/index~start=7.html",
+      "sha256": "171d4f7431bc2ba12bda8ae75e06ae92336f257c200f198e1c26c511bfda05a2",
+      "kind": "html",
+      "locale": "en-gb",
+      "page": "index~start=7",
+      "title": "Database Security"
+    },
+    {
+      "file": "portfolio/database-security/project-sentinel-advanced-database-encryption/index.html",
+      "sha256": "5918e3fb89f3c8db4ddf7cdcb410d62d80897095689c3649ff8be07f418088ac",
+      "kind": "html",
+      "locale": "en-gb",
+      "page": "index",
+      "title": "Project Sentinel: Advanced Database Encryption"
+    },
+    {
+      "file": "portfolio/database-security/renewable-energy-technologies-powering-the-future/index.html",
+      "sha256": "f78d4d94933724438e804984600bc581e79ed621789609522df2b6960e9ac63f",
+      "kind": "html",
+      "locale": "en-gb",
+      "page": "index",
+      "title": "Renewable Energy Technologies: Powering the Future"
+    },
+    {
+      "file": "portfolio/database-security/the-evolution-of-cloud-computing-benefits-and-challenges/index.html",
+      "sha256": "569ef48b08af8171759af36ac70561d62bbd947ab88349a9bfd57f8e218de7ea",
+      "kind": "html",
+      "locale": "en-gb",
+      "page": "index",
+      "title": "The Evolution of Cloud Computing: Benefits and Challenges"
+    },
+    {
+      "file": "portfolio/database-security/the-future-of-artificial-intelligence-trends-and-innovations/index.html",
+      "sha256": "3bcdf578991f8f9ca8a12d9862f173a2846f22af1c6fe42ee8a067ea1a12c131",
+      "kind": "html",
+      "locale": "en-gb",
+      "page": "index",
+      "title": "The Future of Artificial Intelligence: Trends and Innovations"
+    },
+    {
+      "file": "portfolio/index.html",
+      "sha256": "bc367c15557876997e1e0fa624efa6506412741a9b26a8b4363cad377de6128c",
+      "kind": "html",
+      "locale": "en-gb",
+      "page": "index",
+      "title": "Portfolio"
+    },
+    {
+      "file": "portfolio/index~start=10.html",
+      "sha256": "8370c03b2fe06e13792fb7b26c835d215bd72f4cf439e18e7998767df9791140",
+      "kind": "html",
+      "locale": "en-gb",
+      "page": "index~start=10",
+      "title": "Portfolio"
+    },
+    {
+      "file": "portfolio/index~start=20.html",
+      "sha256": "5bf0ca6486678779318f70b042e00534d513bb82298b47963859c8f5eec510a8",
+      "kind": "html",
+      "locale": "en-gb",
+      "page": "index~start=20",
+      "title": "Portfolio"
+    },
+    {
+      "file": "portfolio/index~start=30.html",
+      "sha256": "1ff9a7ce95a1e9d0f160e2b746a3a05ac4fac5b6e492d923598c4f000519cb05",
+      "kind": "html",
+      "locale": "en-gb",
+      "page": "index~start=30",
+      "title": "Portfolio"
+    },
+    {
+      "file": "portfolio/index~start=40.html",
+      "sha256": "f456bc9b91fef209881c6b34f5171270f8b5ce6ed57545ff4fcf794c61d55d4b",
+      "kind": "html",
+      "locale": "en-gb",
+      "page": "index~start=40",
+      "title": "Portfolio"
+    },
+    {
+      "file": "portfolio/it-consultancy/digital-transformation-adapting-to-the-new-normal/index.html",
+      "sha256": "ccd522ca06a4c86c44342660d6a96644363a8ae72cf917a82f38255fb62e1426",
+      "kind": "html",
+      "locale": "en-gb",
+      "page": "index",
+      "title": "Digital Transformation: Adapting to the New Normal"
+    },
+    {
+      "file": "portfolio/it-consultancy/ethical-considerations-in-artificial-intelligence/index.html",
+      "sha256": "52953f9fd26409719c01076edfe8dd0c76fe0da0c2f32084486a9c338ac7c94d",
+      "kind": "html",
+      "locale": "en-gb",
+      "page": "index",
+      "title": "Ethical Considerations in Artificial Intelligence"
+    },
+    {
+      "file": "portfolio/it-consultancy/index.html",
+      "sha256": "03ab3d1c60ccc3cceecda0d107a1d3a4fb69773100b077e14c4ad57e35adf514",
+      "kind": "html",
+      "locale": "en-gb",
+      "page": "index",
+      "title": "IT Consultancy"
+    },
+    {
+      "file": "portfolio/it-consultancy/index~start=7.html",
+      "sha256": "2bb1921381c64fb3b5e28d12092b19dc6ee9b39d098b61c1f7e36a3bb30d9870",
+      "kind": "html",
+      "locale": "en-gb",
+      "page": "index~start=7",
+      "title": "IT Consultancy"
+    },
+    {
+      "file": "portfolio/it-consultancy/smart-cities-integrating-technology-for-urban-growth/index.html",
+      "sha256": "2131ff0d95ceff80e914afd1b9e0c8f5cdf99a7ff6d769818ab01706a5e7dc42",
+      "kind": "html",
+      "locale": "en-gb",
+      "page": "index",
+      "title": "Smart Cities: Integrating Technology for Urban Growth"
+    },
+    {
+      "file": "portfolio/it-consultancy/the-advancements-in-renewable-energy-technologies/index.html",
+      "sha256": "d8fe19a61035c1b1d418de7ea22f779ad9e731aec2f514d0c282e90d87361779",
+      "kind": "html",
+      "locale": "en-gb",
+      "page": "index",
+      "title": "The Advancements in Renewable Energy Technologies"
+    },
+    {
+      "file": "portfolio/it-consultancy/the-future-of-work-remote-and-hybrid-models/index.html",
+      "sha256": "f0f2cde53c225cbfd5e2c7fd1900aed11e1594de5c7e472efaf5d45c123c423b",
+      "kind": "html",
+      "locale": "en-gb",
+      "page": "index",
+      "title": "The Future of Work: Remote and Hybrid Models"
+    },
+    {
+      "file": "portfolio/it-consultancy/the-potential-of-genetic-engineering-in-medicine/index.html",
+      "sha256": "6078f0e8df220a9984be7032052669959e2803c6d9a6f8a655ac8451ac73ee6d",
+      "kind": "html",
+      "locale": "en-gb",
+      "page": "index",
+      "title": "The Potential of Genetic Engineering in Medicine"
+    },
+    {
+      "file": "portfolio/it-consultancy/the-role-of-machine-learning-in-business-intelligence/index.html",
+      "sha256": "3318f77c62a316294f5b4f1d094a2ec482f897523f594d55725eecf5d71ba6e0",
+      "kind": "html",
+      "locale": "en-gb",
+      "page": "index",
+      "title": "The Role of Machine Learning in Business Intelligence"
+    },
+    {
+      "file": "portfolio/it-consultancy/virtual-reality-immersive-experiences-for-everyone/index.html",
+      "sha256": "6e098d9a4a1cd2cb102893de62ed4d665942eed426c3c8efab1c191064c46eb6",
+      "kind": "html",
+      "locale": "en-gb",
+      "page": "index",
+      "title": "Virtual Reality: Immersive Experiences for Everyone"
+    },
+    {
+      "file": "portfolio/managed-services/advancements-in-human-computer-interaction/index.html",
+      "sha256": "d00cf517044765a34e692d87f2b35b02452ed34f3a1ea522788b3edc4196bdf7",
+      "kind": "html",
+      "locale": "en-gb",
+      "page": "index",
+      "title": "Advancements in Human-Computer Interaction"
+    },
+    {
+      "file": "portfolio/managed-services/enhancing-public-safety-with-surveillance-technologies/index.html",
+      "sha256": "4620481e40aad294be6b1b21668cc657172612279d755d682ac5b53eb0dedf96",
+      "kind": "html",
+      "locale": "en-gb",
+      "page": "index",
+      "title": "Enhancing Public Safety with Surveillance Technologies"
+    },
+    {
+      "file": "portfolio/managed-services/exploring-the-capabilities-of-ai-in-content-creation/index.html",
+      "sha256": "3d0cfb5847943116e3156551572f71698017e0012c5dc7b5b3361abad12a3b43",
+      "kind": "html",
+      "locale": "en-gb",
+      "page": "index",
+      "title": "Exploring the Capabilities of AI in Content Creation"
+    },
+    {
+      "file": "portfolio/managed-services/index.html",
+      "sha256": "ed0fabb37bbde257dfd99d9e75b8c970f82cf162e604d0bac424b73fd8822529",
+      "kind": "html",
+      "locale": "en-gb",
+      "page": "index",
+      "title": "Managed Services"
+    },
+    {
+      "file": "portfolio/managed-services/index~start=7.html",
+      "sha256": "b6144b321fd0737c47a2120d031d53e81dc7c62ca5f5b72841a22f6ffcd1d7ca",
+      "kind": "html",
+      "locale": "en-gb",
+      "page": "index~start=7",
+      "title": "Managed Services"
+    },
+    {
+      "file": "portfolio/managed-services/the-impact-of-ai-on-supply-chain-management/index.html",
+      "sha256": "fbbd1a4cf060c91b73ec3e78bd9a23ccc8a94fd3e29a633e003c15c21f642d7c",
+      "kind": "html",
+      "locale": "en-gb",
+      "page": "index",
+      "title": "The Impact of AI on Supply Chain Management"
+    },
+    {
+      "file": "portfolio/managed-services/the-impact-of-quantum-computing-on-cryptography/index.html",
+      "sha256": "7967d9a0fa7fef6c82cefe361f432cf3b9b8ef31f8161bd57a02330ff5f037e0",
+      "kind": "html",
+      "locale": "en-gb",
+      "page": "index",
+      "title": "The Impact of Quantum Computing on Cryptography"
+    },
+    {
+      "file": "portfolio/managed-services/the-role-of-ai-in-environmental-monitoring/index.html",
+      "sha256": "37f119d5ef93927603601e339694183fe591d358da11d88f3cc2298b32c633f6",
+      "kind": "html",
+      "locale": "en-gb",
+      "page": "index",
+      "title": "The Role of AI in Environmental Monitoring"
+    },
+    {
+      "file": "portfolio/managed-services/the-role-of-big-data-in-market-research-2024/index.html",
+      "sha256": "81871ab10f13c97141187433d1d8f02bf717e61ae398d6dce09a673304ea0e7b",
+      "kind": "html",
+      "locale": "en-gb",
+      "page": "index",
+      "title": "The Role of Big Data in Market Research 2024"
+    },
+    {
+      "file": "portfolio/managed-services/the-role-of-technology-in-enhancing-accessibility/index.html",
+      "sha256": "5f12ea62ee889a7b870e4d761913eee77d4b9ad130b1f6b1eecb590b2beae3af",
+      "kind": "html",
+      "locale": "en-gb",
+      "page": "index",
+      "title": "The Role of Technology in Enhancing Accessibility"
+    },
+    {
+      "file": "portfolio/software-development/emerging-trends-in-mobile-app-development/index.html",
+      "sha256": "bd5b95451918a9826a7e64c8b28fe1e85282ec5c3e43358caa6358d465caa30d",
+      "kind": "html",
+      "locale": "en-gb",
+      "page": "index",
+      "title": "Emerging Trends in Mobile App Development"
+    },
+    {
+      "file": "portfolio/software-development/exploring-the-future-of-augmented-reality-in-retail/index.html",
+      "sha256": "6297a5d78ca7c7b8069ec2aa233d4b6e54d9217d097bae587ded2aac2cba7fda",
+      "kind": "html",
+      "locale": "en-gb",
+      "page": "index",
+      "title": "Exploring the Future of Augmented Reality in Retail"
+    },
+    {
+      "file": "portfolio/software-development/index.html",
+      "sha256": "c5e474f1c30cb480f30eb10af618249c5585428ffb1b3f21fcff1be92f2b44c0",
+      "kind": "html",
+      "locale": "en-gb",
+      "page": "index",
+      "title": "Software Development"
+    },
+    {
+      "file": "portfolio/software-development/the-future-of-workspaces-smart-office-technologies/index.html",
+      "sha256": "535cd094adde31b1321f8b278536eaf6a0ba7bebb71427f508cb6518946cb3b8",
+      "kind": "html",
+      "locale": "en-gb",
+      "page": "index",
+      "title": "The Future of Workspaces: Smart Office Technologies"
+    },
+    {
+      "file": "portfolio/software-development/the-impact-of-3d-printing-on-manufacturing/index.html",
+      "sha256": "30544544c9dee59f560ea45bd3c306fa48fc94cd74e44edce1107d1e0ad76527",
+      "kind": "html",
+      "locale": "en-gb",
+      "page": "index",
+      "title": "The Impact of 3D Printing on Manufacturing"
+    },
+    {
+      "file": "portfolio/software-development/the-potential-of-smart-contracts-in-blockchain/index.html",
+      "sha256": "dc16d2b476dfadfcdad664f571c31dd421d081080d94ee7f940fea003ab60340",
+      "kind": "html",
+      "locale": "en-gb",
+      "page": "index",
+      "title": "The Potential of Smart Contracts in Blockchain"
+    },
+    {
+      "file": "portfolio/software-development/the-role-of-ai-in-financial-forecasting-2024/index.html",
+      "sha256": "d953713a5221e8a0e4647539781d34ced12c7ba0d54c25346af76d3feff43c9f",
+      "kind": "html",
+      "locale": "en-gb",
+      "page": "index",
+      "title": "The Role of AI in Financial Forecasting 2024"
+    },
+    {
+      "file": "portfolio/software-development/the-role-of-technology-in-climate-change-mitigation/index.html",
+      "sha256": "ffb7b1b7352fa349964959c8bf975b3403147f3100d6ba39fba9fe9b156baeac",
+      "kind": "html",
+      "locale": "en-gb",
+      "page": "index",
+      "title": "The Role of Technology in Climate Change Mitigation"
+    },
+    {
+      "file": "registration-form/index.html",
+      "sha256": "c5482dd5c926c7dfb153a90352870259ba38ada12e7faf6fdba7b70e021f43b2",
+      "kind": "html",
+      "locale": "en-gb",
+      "page": "index",
+      "title": "Registration Form"
+    },
+    {
+      "file": "services/app-development/index.html",
+      "sha256": "c1b4a2b8cee693490161ddaa3a6ce6fda3b7876effc677c2453ffa2dcca6d835",
+      "kind": "html",
+      "locale": "en-gb",
+      "page": "index",
+      "title": "App Development"
+    },
+    {
+      "file": "services/cloud-services-2/index.html",
+      "sha256": "f96de208ea7c6b3d2df1a785a06b0ed15b2739a0b1faefe64e240c2745eca462",
+      "kind": "html",
+      "locale": "en-gb",
+      "page": "index",
+      "title": "Cloud Services"
+    },
+    {
+      "file": "services/database-security/index.html",
+      "sha256": "6ab4c0bd8872c5754e761464da5cacbe5851e081a8be984bae745c02b4967d38",
+      "kind": "html",
+      "locale": "en-gb",
+      "page": "index",
+      "title": "Database Security"
+    },
+    {
+      "file": "services/index.html",
+      "sha256": "5a96d769aac35e65f3dcef244e74546bb65e684d6f08b6a2f5683b72af55969a",
+      "kind": "html",
+      "locale": "en-gb",
+      "page": "index",
+      "title": "Services"
+    },
+    {
+      "file": "services/it-consultancy/index.html",
+      "sha256": "448a108b149028b4e460193a2bfb5a86ca015ef3e951b10c9917ca969958495f",
+      "kind": "html",
+      "locale": "en-gb",
+      "page": "index",
+      "title": "IT Consultancy"
+    },
+    {
+      "file": "services/managed-services/index.html",
+      "sha256": "902290c09d8939b6acdfcbda9356e771cc012b90acc726d5711d256d38e2608a",
+      "kind": "html",
+      "locale": "en-gb",
+      "page": "index",
+      "title": "Managed Services"
+    },
+    {
+      "file": "services/software-development/index.html",
+      "sha256": "2762255f47ea2856f800cfa5aa0fff9cd6070efa62b7ef956386729157261c68",
+      "kind": "html",
+      "locale": "en-gb",
+      "page": "index",
+      "title": "Software Development"
+    },
+    {
+      "file": "smart-search/index.html",
+      "sha256": "88471df115e8be272f2833565cdd4bbeb84ba62f61e619e5b0be24f464271e59",
+      "kind": "html",
+      "locale": "en-gb",
+      "page": "index",
+      "title": "Smart Search"
+    },
+    {
+      "file": "tag-business/index.html",
+      "sha256": "b2f21af94c59adeb8a730712a2dc2d068cb08af8c945e51691e60f668afce0e0",
+      "kind": "html",
+      "locale": "en-gb",
+      "page": "index",
+      "title": "business"
+    },
+    {
+      "file": "tag-marketing/index.html",
+      "sha256": "a3549af5ccca9eaec33995f5aa6447054805bf82a33bfc66b2d02b3b12f79928",
+      "kind": "html",
+      "locale": "en-gb",
+      "page": "index",
+      "title": "marketing"
+    },
+    {
+      "file": "tag-security/index.html",
+      "sha256": "cf31c3f80d720053f28a75f5977312f6137c965d8e1a248e645e1bd3d654f803",
+      "kind": "html",
+      "locale": "en-gb",
+      "page": "index",
+      "title": "security"
+    },
+    {
+      "file": "tag-services/index.html",
+      "sha256": "93f7eb0cd49b5d1c6cdcc5e684ef02dfcb424c93c1882f0fbf69320b13865920",
+      "kind": "html",
+      "locale": "en-gb",
+      "page": "index",
+      "title": "services"
+    },
+    {
+      "file": "tag-technology/index.html",
+      "sha256": "eb4470cd1f9de5e88dbd32f921a65fced1bba5c226dd34315e5952d2ab7c1771",
+      "kind": "html",
+      "locale": "en-gb",
+      "page": "index",
+      "title": "technology"
+    },
+    {
+      "file": "typography/index.html",
+      "sha256": "a690f7c982a2df4eda3f0ae98d1958f5a17a5935ad397888a004573a905fad09",
+      "kind": "html",
+      "locale": "en-gb",
+      "page": "index",
+      "title": "Typography"
+    }
+  ],
+  "totals": {
+    "files": 370,
+    "bytes": 30615478,
+    "html": 139,
+    "byExt": {
+      ".html": 139,
+      ".json": 1,
+      ".jpg": 138,
+      ".png": 19,
+      ".svg": 9,
+      ".ttf": 5,
+      ".woff": 5,
+      ".css": 20,
+      ".js": 29,
+      ".woff2": 4,
+      ".ico": 1
+    },
+    "dataScripts": 0
+  }
+}
