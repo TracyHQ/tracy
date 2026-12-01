@@ -11,7 +11,8 @@
 //   sort-control    a link opening the same listing in another order (`?orderby=`, `/by,name/dirdesc`): its words
 //                   name a column the CMS sorts by;
 //   taxonomy-term   a link to a category or tag archive (`/category/news`, `/tag/rye`): its words are the term's
-//                   name, kept in the CMS taxonomy and printed by no content slot;
+//                   name, kept in the CMS taxonomy and printed by no content slot; a link of any address whose
+//                   template stamp names the term that prints its words (`stamp.term`, link-stamps.mjs) is one too;
 //   page-control    a link that acts inside the page and opens nothing (no address): the words belong to a control
 //                   of the template (a tab, a badge, a list item), which no content slot prints.
 // `linkLabelChecks` counts a link with words and neither, or with a `labelId` that is not a slot of its block.
@@ -182,7 +183,7 @@ export function fixedLinkLabels(kit) {
               ? 'icon-name'
               : texts.length && fixedWords(l.label, texts)
                 ? 'template-words'
-                : taxonomyLink(l)
+                : taxonomyLink(l) || l.stamp?.term
                   ? 'taxonomy-term'
                   : pageControl(l)
                     ? 'page-control'
