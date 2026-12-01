@@ -491,3 +491,41 @@ test('a build with a site reads a stale sections file again, with the pick heade
     rmSync(out, { recursive: true, force: true })
   }
 })
+
+test('a picture the theme paints unstamped goes with the one part that stamps its entry, when the site serves its file', () => {
+  // JA Diner 0.1.4 (dev arabian-tea-em11, 30/11/2026): a masthead stamps its title and description and paints its
+  // background by CSS, unstamped; no masthead picture was a frame a build could replace.
+  const map = {
+    ...MAP,
+    entities: [
+      ...MAP.entities,
+      { key: 'masthead.home', kind: 'entry', identity: { collection: 'masthead', slug: 'home' } }
+    ],
+    slots: [
+      ...MAP.slots,
+      text('masthead.home.title', 'Our story', 'editorial.heading'),
+      slotOf('masthead.home.background', 'image', 'banner.jpg', 'editorial.background'),
+      slotOf('masthead.home.unserved', 'image', 'other.jpg', 'editorial.background')
+    ]
+  }
+  const sections = structuredClone(SECTIONS)
+  sections['/'].main.push(
+    part('body > div > main#main > div.cf-masthead', ['cf-masthead'], [stamp('masthead', 'home', 'title')])
+  )
+  const media = { 'masthead.home.background': '_emdash/api/media/file/01ABC.jpg' }
+  const out = withEmdashPages(map, sections, media)
+  const owner = (key) => out.slots.find((s) => s.key === key)?.entity
+  const masthead = owner('masthead.home.title')
+  assert.notEqual(masthead, 'masthead.home', 'the title went to its part')
+  assert.equal(
+    owner('masthead.home.background'),
+    masthead,
+    'the unstamped picture goes with the part of its entry'
+  )
+  assert.equal(
+    out.slots.find((s) => s.key === 'masthead.home.background').sample,
+    media['masthead.home.background']
+  )
+  // A picture the site does not serve stays where it was.
+  assert.equal(owner('masthead.home.unserved'), 'masthead.home')
+})

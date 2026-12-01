@@ -242,6 +242,24 @@ export function withEmdashPages(map, sections = null, media = null) {
         const a = sharedOf(part, where)
         if (a.entity !== 'header') for (const st of part.stamps) claim(st, a.entity)
       }
+  // 6. A picture field the theme does not stamp (a banner's background, painted by CSS) goes with the one part that
+  // stamps its entry's other fields, when the site serves its file (`media`): JA Diner 0.1.4's mastheads stamp their
+  // title and description but paint the background unstamped, so no masthead picture was a frame a build could replace
+  // (dev arabian-tea-em11, 30/11/2026). An entry two parts stamp is left as it is: nothing says which one paints it.
+  const partsOfEntity = new Map()
+  for (const [key, owner] of claims) {
+    const entity = (map.slots ?? []).find((x) => x.key === key)?.entity
+    if (entity) partsOfEntity.set(entity, new Set([...(partsOfEntity.get(entity) ?? []), owner]))
+  }
+  for (const s of map.slots ?? []) {
+    if (s.type !== 'image' || claims.has(s.key) || !media?.[s.key]) continue
+    const owners = partsOfEntity.get(s.entity)
+    if (owners?.size !== 1) continue
+    const [owner] = owners
+    if (owner === 'header') continue
+    claims.set(s.key, owner)
+    placedBy.set(s.key, 'entry')
+  }
   const sharedEntities = [...new Map([...shared.values()].map((a) => [a.entity, a])).values()]
     .filter((a) => a.entity !== 'header')
     .map((a) => ({ key: a.entity, kind: 'template-part', identity: { selector: a.selector } }))

@@ -306,3 +306,35 @@ test('literal PRE: unifyLimits compares literal demo size before accepting a fra
   )
   assert.match(kit.blocks[0].slots[0].maxCharactersFrom, /^content map declared/)
 })
+
+test('a slot with no box of its own takes the box of the slot beside it that prints the same words', () => {
+  // Dev arabian-tea-em11 (30/11/2026): an EmDash masthead's own title and the page title it repeats, both stamped on one
+  // heading, were measured once; the masthead title had no limit.
+  const kit = {
+    blocks: [
+      {
+        id: 'block-masthead-about',
+        slots: [
+          { id: 'pages.about.title', type: 'text', role: 'editorial.heading', sample: 'About Us' },
+          { id: 'masthead.about.title', type: 'text', role: 'editorial.heading', sample: 'About Us' },
+          { id: 'masthead.about.note', type: 'text', role: 'editorial.paragraph', sample: 'Our story' }
+        ]
+      }
+    ]
+  }
+  const errors = []
+  unifyLimits(kit, {
+    mapSlots: kit.blocks[0].slots.map((s) => ({ key: s.id, type: 'text', sample: s.sample })),
+    textFit: { 'pages.about.title': { limit: 30, byWidth: { 1440: 40, 390: 30 } } }
+  })
+  slotLimitChecks({ kit, errors })
+  const limit = (id) => kit.blocks[0].slots.find((s) => s.id === id).maxCharacters
+  assert.equal(limit('masthead.about.title'), 30)
+  assert.equal(limit('pages.about.title'), 30)
+  // A slot with other words and no box of its own keeps no number, and the self-check names it.
+  assert.equal(limit('masthead.about.note'), undefined)
+  assert.ok(
+    errors.some((e) => e.slot === 'masthead.about.note'),
+    JSON.stringify(errors)
+  )
+})

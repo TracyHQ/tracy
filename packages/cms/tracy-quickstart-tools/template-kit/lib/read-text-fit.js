@@ -40,7 +40,9 @@ export function readTextFit({ block, texts }) {
     const hits = all.filter((el) => {
       if ([...taken].some((t) => t === el || t.contains(el) || el.contains(t))) return false
       const have = norm(el.innerText ?? el.textContent)
-      return have === want || (want.length >= 40 && have.startsWith(want))
+      // A heading the template closes with its own mark (JA Diner EmDash's footer prints "{title}."): the slot's words.
+      const marked = have.length === want.length + 1 && have.startsWith(want) && /[.:!?]$/.test(have)
+      return have === want || marked || (want.length >= 40 && have.startsWith(want))
     })
     // The innermost element that shows the whole text.
     return hits.find((el) => !hits.some((h) => h !== el && el.contains(h) && shown(h)) && shown(el)) ?? null

@@ -122,6 +122,17 @@ export function withWordPressPages(map, inventory, sectionsByPost = null) {
     const post = posts.find((p) => p.slug === e.identity.slug && p.status === 'publish')
     if (!post) continue
     const path = pathOf(post, published, front)
+    // `home` is the front page's route (kit-paths.mjs `pathOfRoute`): a page that is not the front page but has the slug
+    // `home` would take the front page's place in every lookup by path. JA Diner 1.0.4 has both a front page and an empty
+    // parent page `home` (of its home-red, home-pink… variants), and the kit tied `/` to the empty one, so the front page's
+    // pictures became no frame a planner can write (27/11/2026, dev arabian-tea-wp8).
+    if (path === '/home' && String(post.id) !== String(front)) {
+      sectionGaps.push({
+        field: `pages[${e.key}]`,
+        reason: `the page ${post.slug} (post ${post.id}) is at /home, whose route is the front page's: it is not a page of the kit`
+      })
+      continue
+    }
     let middle = [body]
     const sections = sectionsByPost?.[post.id] ?? sectionsByPost?.[String(post.id)]
     if (sections?.length) {
