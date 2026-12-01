@@ -1,0 +1,49 @@
+{
+  "id": "REG-PR-791-ja-essence-1-0-11-readiness-tools",
+  "kind": "feat",
+  "title": "JA Essence 1.0.11 readiness tools: category pictures become slots, a child category page is never a tag page, a bare-module logo binds to its module, and an accepted demo fault no longer holds the Template kit",
+  "pr": 791,
+  "area": "quickstart/readiness",
+  "cms": ["jo"],
+  "needs": [],
+  "flaky_model": false,
+  "steps": [
+    "S1: From the checkout run: node --test --test-timeout=120000 apps/tracy-web/test/template-readiness-demo-measures.test.mjs packages/cms/tracy-quickstart-tools/test/content-coverage-tag-lists.test.mjs packages/cms/tracy-quickstart-tools/test/template-kit-site-logos.test.mjs packages/cms/tracy-joomla-quickstart/test/capture-contract.test.mjs",
+    "S2: Read the exit code and the fail count."
+  ],
+  "expect": [
+    "The run exits 0 with 0 failures (capture tests that need COWORK_SLOTS_HELPER may report skipped).",
+    "The demo measures test reports ok: a fault accepted with a reason and a person no longer holds the release, an unaccepted one still does, and measuring again keeps the accepted list.",
+    "The tag lists test reports ok: a category page whose alias is a tag alias is not that tag page.",
+    "The site logos test reports ok: a logo found in no block is the frame of the one module whose logo slot holds its file.",
+    "The capture test reports ok: --full-coverage declares a category's params image and image_alt."
+  ],
+  "selectors": {
+    "demo measures": "apps/tracy-web/src/lib/template-readiness/",
+    "tag lists": "packages/cms/tracy-quickstart-tools/",
+    "site logos": "packages/cms/tracy-quickstart-tools/",
+    "capture": "packages/cms/tracy-joomla-quickstart/scripts/"
+  },
+  "evidence": "30/11/2026: on JA Essence 1.0.11 a full-coverage capture left category pictures with no slot, content coverage read the child category page /category/category-style-4/health as the health tag page, the footer logo printed by a bare module had no frame, and ten author pages with a short last row held the Template kit piece with no way to accept them.",
+  "fence": "The demo measures check and command, the tag list reader, the logo binder and the capture script on fixtures. Not exercised: a live capture or a customer site created from the JA Essence 1.0.11 quickstart.",
+  "run": {
+    "cmd": [
+      "node",
+      "--test",
+      "--test-reporter=tap",
+      "--test-timeout=120000",
+      "apps/tracy-web/test/template-readiness-demo-measures.test.mjs",
+      "packages/cms/tracy-quickstart-tools/test/content-coverage-tag-lists.test.mjs",
+      "packages/cms/tracy-quickstart-tools/test/template-kit-site-logos.test.mjs",
+      "packages/cms/tracy-joomla-quickstart/test/capture-contract.test.mjs"
+    ],
+    "tests": [
+      "a fault a person accepted with a reason no longer holds the release; an unaccepted one still does",
+      "the command writes demo-measures.json beside the contract from the kit's pages, and the verdict reads it",
+      "a category page whose alias is a tag alias is not that tag page, whatever its cards",
+      "a logo found in no block is the frame of the one module whose logo slot holds its file, when no setting does",
+      "--full-coverage declares the rest of what a visitor reads, each kept from Customize"
+    ],
+    "needs": []
+  }
+}
