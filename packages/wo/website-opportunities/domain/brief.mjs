@@ -22,7 +22,8 @@ import { briefTradeOf } from './trades.mjs'
 import { decideSubTrade } from './sub-trades.mjs'
 import { cleanSocials } from './social-links.mjs'
 import { brandNamed } from './brand-social.mjs'
-import { brandWithoutName, nameHeldOf, siteNameOf } from './held-name.mjs'
+import { brandWithoutName, heldSharedMarkOf, nameHeldOf, siteNameOf } from './held-name.mjs'
+import { sharedMarkOf } from './name-mark.mjs'
 import { candidateAsRead } from './candidate-as-read.mjs'
 import { heroCandidates, photographsOnly } from './pictures/brief-media.mjs'
 import { findUsp } from './hero-usp.mjs'
@@ -476,9 +477,22 @@ export function buildBrief({
     : null
   const services = reading?.services ?? []
   // 🔒 A name held off the site (`name-differs-from-own-marks`, or the owner's off) is printed in no copy, SEO line or
-  // acceptance line: the copy says "this <kind of business>" until the owner confirms the name.
+  // acceptance line until the owner confirms the name. Held for its own marks, when every other name they give begins
+  // with the held name's mark (`sharedMarkOf`, "Ca-men" of "Ca-men - Com ca bien" and "Ca - Men Local Bistro", product
+  // owner 01/12/2026), the site goes by that mark: it is the business's whichever name the owner confirms. Else, and
+  // when the owner held the name, the copy says "this <kind of business>".
   const nameOn = isOn('name')
-  const about = aboutLineOf(nameOn ? name : `This ${noun}`, reading)
+  // The names the business's own marks give besides the held one (`otherNamesOf`): named to the builder, never printed.
+  const otherNames = otherNamesOf(held)
+  const nameFact = nameOn ? null : factOf(stated, 'name')
+  const nameMark =
+    nameFact &&
+    nameFact.decidedBy !== 'owner' &&
+    (nameFact.reasons ?? []).includes('name-differs-from-own-marks')
+      ? sharedMarkOf(nameFact.value, otherNames)
+      : null
+  const markDisplay = nameMark && branch ? `${nameMark} (${branch})` : nameMark
+  const about = aboutLineOf(nameOn ? name : (nameMark ?? `This ${noun}`), reading)
   // Google's rating shows when its fact is on the site (few reviews or the owner's off keep it off, the owner's on shows it).
   const ratingFact = factOf(stated, 'googleRating', (v) => v?.label === 'rating')
   const ratingDecision = ratingFact
@@ -499,8 +513,6 @@ export function buildBrief({
   }
   // A review the owner hid, or every one with the Reviews band off, is no testimonial (`reviewPicks`).
   if (place) place.reviews = place.reviews.filter(reviewShown)
-  // The names the business's own marks give besides the held one (`otherNamesOf`): named to the builder, never printed.
-  const otherNames = otherNamesOf(held)
   // The Key messages band off: no key message leads the hero or the brief.
   const keyMessages = bands.keyMessages
     ? keyMessagesOf(
@@ -685,7 +697,7 @@ export function buildBrief({
   const home = { slug: 'home', title: 'Home', sections: [] }
   // The hero is key message 1 and the services on the site (`heroOf`); the address has its own location line.
   const hero = heroOf({
-    displayName: nameOn ? displayName : null,
+    displayName: nameOn ? displayName : markDisplay,
     reading,
     keyMessages,
     bio,
@@ -711,7 +723,7 @@ export function buildBrief({
   )
   // What a search result shows of the home page, made of facts on the site only (`seoOf`).
   home.seo = seoOf({
-    name: nameOn ? name : null,
+    name: nameOn ? name : nameMark,
     noun,
     city: cityOf(addressOn),
     services: heroServicesOf(reading, null)
@@ -800,8 +812,8 @@ export function buildBrief({
     copy:
       about ??
       (cuisine.length
-        ? `${nameOn ? displayName : `This ${noun}`} serves ${cuisine.join(', ')} cuisine.`
-        : `About ${nameOn ? displayName : `this ${noun}`}.`),
+        ? `${nameOn ? displayName : (markDisplay ?? `This ${noun}`)} serves ${cuisine.join(', ')} cuisine.`
+        : `About ${nameOn ? displayName : (markDisplay ?? `this ${noun}`)}.`),
     assetIds: [...storyImagesOf('people'), ...storyImagesOf('space')].slice(0, 3)
   }
   const storyEvidence = [
@@ -1043,7 +1055,9 @@ export function buildBrief({
     'Every page renders on a 375 px wide phone without horizontal scrolling.',
     nameOn
       ? 'Business name, address and phone on the site match this brief exactly.'
-      : 'The business name is held off the site until the owner confirms it: no copy, page title or meta description names the business (its logo may show); address and phone on the site match this brief exactly.',
+      : nameMark
+        ? `The business name is held off the site until the owner confirms it: the site names the business only as ${JSON.stringify(nameMark)}, the mark every name it goes by shares, and no copy, page title or meta description writes a longer name of it (its logo may show); address and phone on the site match this brief exactly.`
+        : 'The business name is held off the site until the owner confirms it: no copy, page title or meta description names the business (its logo may show); address and phone on the site match this brief exactly.',
     'Every image and video on the site comes from assets[] of this brief.',
     'No demo or template placeholder content remains.',
     `Every price, ${food ? 'menu item' : 'service'}, opening hour and event this brief holds is shown as held; nothing replaces or contradicts it; a collected review keeps its exact text and author, and a collected rating is never replaced.`,
@@ -1077,10 +1091,10 @@ export function buildBrief({
     )
   }
 
-  // 🔒 While the business name is held, the brief's business is named by its neutral identity, the home page title made
-  // without the name (`siteNameOf`): no reader copies the held name as the business name. The held name stays only in
-  // its fact (off the site) and its Missing entry, where it is marked held.
-  if (!nameOn) business.name = withoutDashes(home.seo.title)
+  // 🔒 While the business name is held, the brief's business is named as the site goes by (`siteNameOf`): the mark every
+  // name shares, else its neutral identity, the home page title made without the name. No reader copies the full held
+  // name as the business name: it stays only in its fact (off the site) and its Missing entry, where it is marked held.
+  if (!nameOn) business.name = nameMark ?? withoutDashes(home.seo.title)
   return {
     schemaVersion: BRIEF_SCHEMA_VERSION,
     ...(opportunity.id ? { opportunityId: opportunity.id } : {}),
@@ -1095,14 +1109,14 @@ export function buildBrief({
     ...(pool ? { content: { items: contentItems, links: pool.links } } : {}),
     ...(reading ? { reading: briefReading(reading, about && withoutDashes(about), assetIdSet) } : {}),
     // The brand's name is the decided business name, never a raw handle (`brandNamed`). 🔒 While that name is held off
-    // the site, the brand names nobody (`name: null`) and points to the held name's Missing entry, whose `otherNames`
-    // the builder reads: no builder prints the brand's name in place of the held one.
+    // the site, the brand names only the mark every name shares (`nameMark`), else nobody (`name: null`), and points to
+    // the held name's Missing entry, whose `otherNames` the builder reads: no builder prints a full name in its place.
     // 🔒 The Brand band off: no brand observation at all (colours, logo, voice, accent), so no build is guided by it.
     brand: !bands.brand
       ? null
       : nameOn
         ? brandWithoutDashes(brandNamed(brand, name))
-        : brandNameHeld(brandWithoutDashes(brand), stated),
+        : brandNameHeld(brandWithoutDashes(brand), stated, nameMark),
     ...(place ? { googlePlace: place } : {}),
     ...(site ? { currentSite: site } : {}),
     integrations,
@@ -1155,11 +1169,14 @@ const sitemapWithoutDashes = (sitemap) =>
       : {})
   }))
 
-/** A brand while the business name is held: no name, and where the held name is described (`held-name.mjs`). */
-function brandNameHeld(brand, stated) {
+/**
+ * A brand while the business name is held: no name but the mark every name shares (`mark`, else null), and where the
+ * held name is described (`held-name.mjs`).
+ */
+function brandNameHeld(brand, stated, mark = null) {
   if (!brand || typeof brand !== 'object') return brand ?? null
   const reasons = (stated ?? []).find((f) => f.field === 'name' && f.onSite === false)?.reasons ?? []
-  return { ...brandWithoutName(brand), name: null, nameHeld: { missing: 'name', reasons } }
+  return { ...brandWithoutName(brand), name: mark, nameHeld: { missing: 'name', reasons } }
 }
 
 /** The brand's voice without a dash: a brief of an older research may hold "informal tone — emoji". */
@@ -2317,10 +2334,12 @@ export function renderBriefMarkdown(
   const out = []
   const line = (s = '') => out.push(s)
 
-  // 🔒 While the business name is held the brief is titled by the neutral identity the site goes by (`siteNameOf`),
-  // a brief stored before with the held name as its business name included: no line an agent copies names it.
+  // 🔒 While the business name is held the brief is titled by the name the site goes by (`siteNameOf`: the mark every
+  // name shares, else the neutral identity), a brief stored before with the held name as its business name included:
+  // no line an agent copies names the full held name.
   const nameHeld = nameHeldOf(brief)
   const siteName = siteNameOf(brief)
+  const nameMark = heldSharedMarkOf(brief)
   line(
     nameHeld
       ? `# Site brief: ${siteName ? `${q(siteName)} ` : ''}(business name withheld)`
@@ -2353,7 +2372,9 @@ export function renderBriefMarkdown(
   line('## Business')
   line(
     nameHeld
-      ? `- Name: withheld until the owner confirms it (see Missing: name); the site goes by ${siteName ? q(siteName) : 'no name'} and writes no business name in the copy, page title or meta description`
+      ? nameMark
+        ? `- Name: withheld until the owner confirms it (see Missing: name); the site goes by ${q(nameMark)}, the mark every name it goes by shares, and writes no longer business name in the copy, page title or meta description`
+        : `- Name: withheld until the owner confirms it (see Missing: name); the site goes by ${siteName ? q(siteName) : 'no name'} and writes no business name in the copy, page title or meta description`
       : `- Name: ${q(b.name)}`
   )
   // The names its own marks give (`otherNamesOf`): the builder and the owner see them; no copy prints them either.
@@ -2484,7 +2505,11 @@ export function renderBriefMarkdown(
   else {
     line(`- Origin: ${br.origin}${br.official === false ? ' (observation, not an official brand)' : ''}`)
     if (br.nameHeld)
-      line('- Name: none while the business name is held (see Missing: name, and the other names it lists)')
+      line(
+        nameMark
+          ? `- Name: ${q(nameMark)} only, the mark every name shares, while the business name is held (see Missing: name, and the other names it lists)`
+          : '- Name: none while the business name is held (see Missing: name, and the other names it lists)'
+      )
     if (includeBrandPalette && br.colors?.length)
       line(`- Colours: ${br.colors.map((c) => `${c.hex} (${c.role})`).join(', ')}`)
     if (includeBrandPalette && br.fonts?.length) line(`- Fonts: ${br.fonts.map(q).join(', ')}`)

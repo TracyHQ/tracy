@@ -184,7 +184,7 @@ export {
   validateDemoRequest
 } from './demo-request.mjs'
 export { siteLabelFor, nextSiteLabel } from './site-label.mjs'
-export { markPartOf } from './name-mark.mjs'
+export { markPartOf, sharedMarkOf } from './name-mark.mjs'
 export { detectStack, STACK_PACK_NAMES } from './site-stack.mjs'
 export {
   GPLACES_DETAIL_FIELDS,

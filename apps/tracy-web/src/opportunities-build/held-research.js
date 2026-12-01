@@ -8,8 +8,9 @@
  * - The business reading loses every quote of a held review (`readingWithoutHeldReviews`), and its team loses the held
  *   people themselves: the bundle names them only in `heldPeople`, where they are marked held.
  * - While the business name is held, a review that prints it is dropped (a review is quoted verbatim or not at all),
- *   and every other text names the business by the neutral identity the brief gives it (`siteNameOf`) instead. Links
- *   are left as they are. The held name then appears only where the bundle marks it held (`nameHeld`, `heldPeople`).
+ *   and every other text names the business by the name the site goes by (`siteNameOf`: the shared mark, else the
+ *   neutral identity). Links are left as they are. The held name then appears only where the bundle marks it held
+ *   (`nameHeld`, `heldPeople`).
  *
  * Pure: the frozen bundle and its hash are not changed; a copy is returned.
  */

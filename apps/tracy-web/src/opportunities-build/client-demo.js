@@ -517,7 +517,7 @@ export function createClientDemoService(deps) {
         throw error(claim.code ?? 'DEMO_SESSION_UNAVAILABLE', response.status >= 500 ? 503 : 409)
       const bundle = checkedResearch(state.revision)
       const ownSite = state.action.selection?.ownSite === true
-      // A business name the brief holds off the site is named nowhere the agent builds from: its neutral identity is.
+      // A business name the brief holds off the site is named nowhere the agent builds from: what the site goes by is.
       const business = nameHeldOf(state.revision.brief)
         ? (siteNameOf(state.revision.brief) ?? 'this business')
         : (bundle.profile?.name ?? state.revision.brief?.business?.name ?? 'this business')

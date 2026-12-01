@@ -12,6 +12,7 @@ import { comparable, labelQuoted } from './business-reading.mjs'
 import { cleanSocialUrl } from './social-links.mjs'
 import { OBSERVED_USE_RULE } from './pictures/observed-facts.mjs'
 import { SOCIAL_NETWORKS } from './owner-site-picks.mjs'
+import { sharedMarkOf } from './name-mark.mjs'
 
 /** A link to one of these networks is a social link (`owner-site-picks.mjs`); WhatsApp is its own fact. */
 const SOCIAL_LINK_KINDS = new Set(
@@ -218,9 +219,12 @@ const WHY = {
     const other = otherNames.length
       ? `the business also calls itself ${otherNames.map(otherNameWords).join(' or ')} on its own logo or social page`
       : 'its own logo or social page calls it by another'
-    return field === 'name'
-      ? `Sources call the business ${typeof held === 'string' ? held : 'by one name'}, but ${other}: write no business name in the copy, neither of them, until the owner confirms which it is; the logo may show.`
-      : null
+    if (field !== 'name') return null
+    // 🔒 Every name begins with the held name's mark (`sharedMarkOf`): the site goes by that mark, neither full name.
+    const mark = sharedMarkOf(held, otherNames)
+    return mark
+      ? `Sources call the business ${held}, but ${other}: every one of them begins with ${JSON.stringify(mark)}, so the site goes by ${JSON.stringify(mark)} and writes neither full name in the copy until the owner confirms which it is; the logo may show.`
+      : `Sources call the business ${typeof held === 'string' ? held : 'by one name'}, but ${other}: write no business name in the copy, neither of them, until the owner confirms which it is; the logo may show.`
   },
   'inferred-not-allowed': (field) =>
     `Tracy inferred this ${field} without a source stating it: leave it off the site until the owner confirms it.`

@@ -40,7 +40,7 @@ const promotional = /\b(discount|promotion|until|tonight|today|this weekend|happ
  */
 export function placeDossier({ revision, accountId, media = [], websitePages = [] }) {
   if (!accountId || revision.account_id !== accountId) throw new Error('EDITORIAL_ACCOUNT_MISMATCH')
-  // The business as the site may show it: a name held off the site gives way to the brief's neutral identity.
+  // The business as the site may show it: a name held off the site gives way to what the site goes by (`siteNameOf`).
   const brief = siteBriefOf(revision.brief)
   if (!brief?.business?.name) throw new Error('EDITORIAL_BRIEF_MISSING')
   const sources = []

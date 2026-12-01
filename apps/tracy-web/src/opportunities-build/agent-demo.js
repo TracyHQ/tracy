@@ -316,7 +316,7 @@ const heldNameOf = (brief) => {
   return typeof fact?.value === 'string' ? fact.value : (brief?.business?.name ?? null)
 }
 
-/** The name the build shows: while the brief holds the business name, its neutral identity (`siteNameOf`), never the name. */
+/** The name the build shows: while the brief holds the business name, what the site goes by (`siteNameOf`), never the name. */
 const shownName = (revision, bundle) =>
   nameHeldOf(revision.brief)
     ? siteNameOf(revision.brief)
