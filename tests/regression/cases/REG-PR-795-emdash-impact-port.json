@@ -1,0 +1,30 @@
+{
+  "id": "REG-PR-795-emdash-impact-port",
+  "kind": "feat",
+  "title": "JA Impact is an EmDash template (tracy-impact 0.1.0) that the Road to live reads clean: the demo image builds, label rules R2 to R9 are 0, the kit has no link without a label, every coverage hole is accepted",
+  "pr": 795,
+  "area": "templates/emdash/impact",
+  "cms": ["em"],
+  "needs": [],
+  "flaky_model": false,
+  "steps": [
+    "S1: From packages/cms/tracy-emdash-theme-impact run `node --test tests/road-guards.test.mjs tests/dockerfile-patches.test.mjs`: every patch pnpm-workspace.yaml names exists and the Dockerfile copies patches/ before `pnpm install`; no scanned file asks fonts.googleapis.com for a family the package does not ship.",
+    "S2: From apps/tracy-web run `node --test test/emdash-impact-road.test.mjs`: the Template kit road step of /ops, run on the committed kit and content map, answers kit-approved; every self-check failure the kit keeps has a reason; the label rules of the committed coverage file fail nothing.",
+    "S3: Read Footer.astro, CtaCard.astro and Pagination.astro of the package for the markup the Road's reading depends on (tap-to-call footer phone, the field stamp of the Get a quote links, the ?start= pager addresses).",
+    "S4: Read contracts/0.1.0/template-kit.json and content-coverage.json: linksWithoutLabel, link-label errors, the approval, holes without an acceptance, and the R8 count."
+  ],
+  "expect": [
+    "Every test of S1 reports ok.",
+    "Every test of S2 reports ok (they need the kit tool that reads the link field stamp).",
+    "The three S3 pins hold.",
+    "The kit has linksWithoutLabel 0, no link-label error and the approval by hano-xbt on the image set it lists, and the coverage file has no hole without an acceptance and R8 count 0."
+  ],
+  "selectors": {
+    "grader": "tests/regression/scripts/REG-PR-795-emdash-impact-port.mjs (one ok line per expect; REPO_ROOT points it at another checkout)"
+  },
+  "run": {
+    "cmd": ["node", "tests/regression/scripts/REG-PR-795-emdash-impact-port.mjs"],
+    "needs": [],
+    "timeout_s": 300
+  }
+}

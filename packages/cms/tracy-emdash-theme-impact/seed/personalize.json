@@ -1,0 +1,805 @@
+{
+  "schemaVersion": "tracy-personalize/v1",
+  "note": "What tools/personalize.mjs changes on a customer's copy of THIS template from their questionnaire answers (seed/questions.json: name, languages, address and hotline, e-mail). `identity` is the customer's own words, written exactly (an answer they did not give keeps the template's value, named in the report under `unanswered`); `replace` rewrites the demo brand everywhere it appears; `copy` and `rewrite` are prose a model writes for a charity with the demo text as the length-and-register reference; `facts` are claims about the demo charity (counts, amounts, hours, history), emptied and never invented; `labels` are the words of the interface the tool writes in the site's language. Values use {name} {phone} {address} {email} {year}.",
+  "settings": {
+    "title": "{name}"
+  },
+  "brand": {
+    "note": "The logo for dark backgrounds: the header and the footer draw it on the navy band.",
+    "logoDark": {
+      "collection": "chrome",
+      "slug": "chrome",
+      "field": "logo_dark",
+      "label": "Logo for dark backgrounds"
+    }
+  },
+  "identity": [
+    {
+      "collection": "chrome",
+      "slug": "chrome",
+      "field": "brand_name",
+      "value": "{name}"
+    },
+    {
+      "collection": "chrome",
+      "slug": "chrome",
+      "field": "copyright",
+      "value": {
+        "en": "Copyright © {year} {name}. All Rights Reserved.",
+        "vi": "Bản quyền © {year} {name}. Bảo lưu mọi quyền.",
+        "de": "Copyright © {year} {name}. Alle Rechte vorbehalten.",
+        "fr": "Copyright © {year} {name}. Tous droits réservés.",
+        "it": "Copyright © {year} {name}. Tutti i diritti riservati.",
+        "nl": "Copyright © {year} {name}. Alle rechten voorbehouden.",
+        "es": "Copyright © {year} {name}. Todos los derechos reservados.",
+        "zh": "版权所有 © {year} {name}。保留所有权利。由 JoomlArt.com 设计。"
+      }
+    },
+    {
+      "collection": "contact_info",
+      "slug": "topbar-contact",
+      "field": "items",
+      "rowKey": "sub_title",
+      "rows": {
+        "Our address:": {
+          "fields": {
+            "title": "{address}"
+          }
+        },
+        "You may send an email": {
+          "fields": {
+            "title": "{email}",
+            "link": "mailto:{email}"
+          }
+        },
+        "  Helpline and support": {
+          "fields": {
+            "title": "{phone}"
+          }
+        }
+      },
+      "unanswered": "keep-demo"
+    },
+    {
+      "collection": "contact_info",
+      "slug": "footer-contact",
+      "field": "items",
+      "rowKey": "sub_title",
+      "rows": {
+        "Email us": {
+          "fields": {
+            "title": "{email}",
+            "link": "mailto:{email}"
+          }
+        },
+        "Our address": {
+          "fields": {
+            "title": "{address}"
+          }
+        },
+        "Support 24/7": {
+          "fields": {
+            "title": "{phone}"
+          }
+        }
+      },
+      "unanswered": "keep-demo"
+    },
+    {
+      "collection": "contact",
+      "slug": "contact",
+      "field": "address",
+      "value": "{address}",
+      "unanswered": "keep-demo"
+    },
+    {
+      "collection": "contact",
+      "slug": "contact",
+      "field": "phone",
+      "value": "{phone}",
+      "unanswered": "keep-demo"
+    },
+    {
+      "collection": "contact",
+      "slug": "contact",
+      "field": "email",
+      "value": "{email}",
+      "unanswered": "keep-demo"
+    },
+    {
+      "collection": "cta",
+      "slug": "home-helpline",
+      "field": "cta_highlight",
+      "value": "{phone}",
+      "unanswered": "keep-demo"
+    },
+    {
+      "collection": "social",
+      "slug": "home-follow",
+      "field": "items",
+      "value": [],
+      "from": "social",
+      "item": {
+        "font_icon": "fa fa-{network}",
+        "title": "{name}",
+        "link": "{url}"
+      }
+    },
+    {
+      "collection": "social",
+      "slug": "footer-follow",
+      "field": "items",
+      "value": [],
+      "from": "social",
+      "item": {
+        "font_icon": "fa fa-{network}",
+        "title": "{name}",
+        "link": "{url}"
+      }
+    }
+  ],
+  "replace": [
+    {
+      "find": "JA Impact",
+      "with": "{name}"
+    },
+    {
+      "find": "Impact",
+      "with": "{name}"
+    }
+  ],
+  "copy": [
+    {
+      "collection": "chrome",
+      "slug": "chrome",
+      "field": "footer_about",
+      "value": "",
+      "brief": "two short sentences about this charity and what it does, no year, address or number",
+      "maxWords": 40
+    },
+    {
+      "collection": "chrome",
+      "slug": "chrome",
+      "field": "newsletter_text",
+      "value": "",
+      "brief": "one sentence inviting people to follow the news of this charity",
+      "maxWords": 22
+    },
+    {
+      "collection": "hero",
+      "slug": "home-hero",
+      "field": "items",
+      "itemFields": [
+        "sub_title",
+        "title",
+        "desc"
+      ],
+      "brief": "one slide of the home page of this charity: a short eyebrow, a headline of about five words and one line under it"
+    },
+    {
+      "collection": "cta",
+      "slug": "home-helpline",
+      "field": "cta_desc",
+      "value": "",
+      "brief": "one short sentence offering help and inviting people to get in touch",
+      "maxWords": 20
+    },
+    {
+      "collection": "features",
+      "slug": "home-donor-base",
+      "field": "feature_title",
+      "value": "",
+      "brief": "a headline of about six words about how this charity grows its supporters",
+      "maxWords": 8
+    },
+    {
+      "collection": "features",
+      "slug": "home-donor-base",
+      "field": "feature_desc",
+      "value": "",
+      "brief": "two sentences about the activities of this charity, no number",
+      "maxWords": 45
+    },
+    {
+      "collection": "features",
+      "slug": "home-donor-base",
+      "field": "items",
+      "itemFields": [
+        "sub_feature_desc"
+      ],
+      "brief": "three sentences about what this charity has done and why it matters, no year and no number"
+    },
+    {
+      "collection": "features",
+      "slug": "about-activities",
+      "field": "feature_title",
+      "value": "",
+      "brief": "a headline of about six words about how this charity grows its supporters",
+      "maxWords": 8
+    },
+    {
+      "collection": "features",
+      "slug": "about-activities",
+      "field": "feature_desc",
+      "value": "",
+      "brief": "three sentences about the activities of this charity, no number",
+      "maxWords": 60
+    },
+    {
+      "collection": "features",
+      "slug": "about-activities",
+      "field": "items",
+      "itemFields": [
+        "sub_feature_desc"
+      ],
+      "brief": "three sentences about what this charity has done and why it matters, no year and no number"
+    },
+    {
+      "collection": "features",
+      "slug": "home-raise-fund",
+      "field": "feature_title",
+      "value": "",
+      "brief": "a headline of about six words about a fundraising campaign of this charity",
+      "maxWords": 8
+    },
+    {
+      "collection": "features",
+      "slug": "home-raise-fund",
+      "field": "feature_desc",
+      "value": "",
+      "brief": "two sentences about the campaign this charity is raising funds for",
+      "maxWords": 30
+    },
+    {
+      "collection": "features",
+      "slug": "home-raise-fund",
+      "field": "items",
+      "itemFields": [
+        "sub_feature_title",
+        "sub_feature_desc"
+      ],
+      "brief": "one pillar of this charity (its mission or its vision): a two-word title and one sentence"
+    },
+    {
+      "collection": "features",
+      "slug": "what-we-do",
+      "field": "section_title",
+      "value": "",
+      "brief": "a headline of about six words about the causes this charity works for",
+      "maxWords": 8
+    },
+    {
+      "collection": "features",
+      "slug": "what-we-do",
+      "field": "items",
+      "itemFields": [
+        "title",
+        "description"
+      ],
+      "brief": "one cause or action of this charity: a short title and one sentence"
+    },
+    {
+      "collection": "features",
+      "slug": "meet-us",
+      "field": "feature_title",
+      "value": "",
+      "brief": "a headline of about eight words about the impact of this charity",
+      "maxWords": 10
+    },
+    {
+      "collection": "features",
+      "slug": "meet-us",
+      "field": "feature_desc",
+      "value": "",
+      "brief": "two sentences about the impact of this charity, with no number",
+      "maxWords": 32
+    },
+    {
+      "collection": "features",
+      "slug": "home-connected",
+      "field": "feature_title",
+      "value": "",
+      "brief": "a short call to stay connected with this charity",
+      "maxWords": 4
+    },
+    {
+      "collection": "features",
+      "slug": "home-connected",
+      "field": "feature_desc",
+      "value": "",
+      "brief": "one sentence inviting people to follow the news of this charity",
+      "maxWords": 22
+    },
+    {
+      "collection": "features",
+      "slug": "about-mission",
+      "field": "section_title",
+      "value": "",
+      "brief": "a headline of about five words asking what makes this charity different",
+      "maxWords": 8
+    },
+    {
+      "collection": "features",
+      "slug": "about-mission",
+      "field": "items",
+      "itemFields": [
+        "sub_feature_title",
+        "sub_feature_desc"
+      ],
+      "brief": "one value of this charity: a short title and two sentences, no number"
+    },
+    {
+      "collection": "features",
+      "slug": "about-give",
+      "field": "items",
+      "itemFields": [
+        "feature_tag",
+        "feature_title",
+        "feature_desc"
+      ],
+      "brief": "one way to give to this charity: a two-word eyebrow, a short headline and two sentences"
+    },
+    {
+      "collection": "accordion",
+      "slug": "faq",
+      "field": "info_desc",
+      "value": "",
+      "brief": "one sentence inviting people to read the questions most often asked of this charity",
+      "maxWords": 18
+    },
+    {
+      "collection": "accordion",
+      "slug": "faq",
+      "field": "items",
+      "itemFields": [
+        "accordion_name",
+        "accordion_desc"
+      ],
+      "brief": "one question that people ask this charity, and its answer in two sentences"
+    },
+    {
+      "collection": "cta",
+      "slug": "join-together",
+      "field": "cta_desc",
+      "value": "",
+      "brief": "one sentence inviting people to join the work of this charity",
+      "maxWords": 22
+    },
+    {
+      "collection": "contact",
+      "slug": "contact",
+      "field": "form_intro",
+      "value": "",
+      "brief": "one sentence inviting people to write to this charity",
+      "maxWords": 16
+    }
+  ],
+  "rewrite": [
+    {
+      "collection": "posts",
+      "slugs": [
+        "tracking-the-trash-are-your-plastic-bags-really-being-recycled",
+        "charity-of-the-month-plan-international-uk",
+        "weve-reached-1-million-indonations-and-counting",
+        "building-empathy-throughremote-user-research",
+        "framingham-the-study-and-the-town-that-changed-the-health-of-a-generation",
+        "im-thankful-for-today-philadelphia-shelter-feeds-homeless-and-hungry-during",
+        "outdoor-behavioral-healthcare-services-to-youth-and-young-adults",
+        "charity-branding-is-yourbrand-digital-ready",
+        "donation-and-cleaning-program-foundation",
+        "charity-of-the-month-plan-international-uk-2",
+        "silly-stories-and-jokes-for-young-readers",
+        "how-many-people-in-africa-don-t-have-food",
+        "exploring-magical-worlds",
+        "legends-and-folktales-from-around-the-world",
+        "a-journey-of-discovery-and-learning",
+        "exploring-the-beauty-of-the-animal-kingdom",
+        "heartwarming-tales-of-kindness-and-togetherness",
+        "a-journey-through-enchanted-lands",
+        "exciting-adventures-to-the-past-and-future"
+      ],
+      "brief": "one news article this charity would publish: a story about its work, a campaign update or an appeal",
+      "fields": [
+        "title",
+        "excerpt",
+        "body",
+        "tags"
+      ],
+      "body": "body",
+      "bodyWords": 160,
+      "batch": 3,
+      "decides": [
+        "title"
+      ]
+    },
+    {
+      "collection": "donations",
+      "slugs": [
+        "water-treatment-projects",
+        "saving-ensdangered-species",
+        "sea-pollution",
+        "community-center",
+        "endangered-species",
+        "oil-pollution",
+        "save-rainforests",
+        "indigenous-people",
+        "saving-animal-preserve",
+        "the-mysteries-of-the-jungle-creatures",
+        "exploring-the-world-of-feline-friends",
+        "surviving-the-harsh-polar-realms",
+        "the-african-wildlife-chronicles"
+      ],
+      "brief": "one cause this charity raises funds for: its name, a short description and the story of the cause",
+      "fields": [
+        "title",
+        "excerpt",
+        "body",
+        "location",
+        "tags"
+      ],
+      "body": "body",
+      "bodyWords": 160,
+      "batch": 3,
+      "decides": [
+        "title"
+      ]
+    },
+    {
+      "collection": "events",
+      "slugs": [
+        "afforestation-program",
+        "natures-hidden-gems",
+        "feed-the-world",
+        "an-adventure-with-animals",
+        "charity-journey-to-africa",
+        "unveiling-natures-best-kept-treasures",
+        "the-day-of-the-african-child",
+        "saving-nature",
+        "a-microscopic-marvel"
+      ],
+      "brief": "one event this charity organizes: its name, a short description and what happens at it",
+      "fields": [
+        "title",
+        "excerpt",
+        "body",
+        "event_location",
+        "event_time",
+        "event_fee",
+        "start_date",
+        "tags"
+      ],
+      "body": "body",
+      "bodyWords": 120,
+      "batch": 3,
+      "decides": [
+        "title"
+      ]
+    }
+  ],
+  "facts": [
+    {
+      "collection": "cta",
+      "slug": "home-helpline",
+      "field": "section_title",
+      "why": "the claim that the helpline is open around the clock"
+    },
+    {
+      "collection": "features",
+      "slug": "what-we-do",
+      "field": "block_description",
+      "why": "the demo charity's claim about the wishes it has granted since 1980"
+    },
+    {
+      "collection": "features",
+      "slug": "meet-us",
+      "field": "items",
+      "why": "counts of litter collected, organizations and volunteers of the demo charity"
+    },
+    {
+      "collection": "features",
+      "slug": "home-raise-fund",
+      "field": "feature_charity",
+      "why": "the progress figure of the demo campaign"
+    },
+    {
+      "collection": "features",
+      "slug": "home-raise-fund",
+      "field": "feature_donation",
+      "why": "the progress figure of the demo campaign"
+    },
+    {
+      "collection": "contact_info",
+      "slug": "footer-contact",
+      "field": "heading",
+      "why": "a sentence about the demo company's qualified plumbers"
+    },
+    {
+      "collection": "contact",
+      "slug": "contact",
+      "field": "hours_1_time",
+      "why": "opening hours of the demo charity"
+    },
+    {
+      "collection": "contact",
+      "slug": "contact",
+      "field": "hours_1_days",
+      "why": "opening days of the demo charity"
+    },
+    {
+      "collection": "contact",
+      "slug": "contact",
+      "field": "hours_2_time",
+      "why": "opening hours of the demo charity"
+    },
+    {
+      "collection": "contact",
+      "slug": "contact",
+      "field": "hours_2_days",
+      "why": "opening days of the demo charity"
+    },
+    {
+      "collection": "donations",
+      "slug": "water-treatment-projects",
+      "field": "raise",
+      "why": "amounts raised and goals of the demo causes"
+    },
+    {
+      "collection": "donations",
+      "slug": "saving-ensdangered-species",
+      "field": "raise",
+      "why": "amounts raised and goals of the demo causes"
+    },
+    {
+      "collection": "donations",
+      "slug": "sea-pollution",
+      "field": "raise",
+      "why": "amounts raised and goals of the demo causes"
+    },
+    {
+      "collection": "donations",
+      "slug": "community-center",
+      "field": "raise",
+      "why": "amounts raised and goals of the demo causes"
+    },
+    {
+      "collection": "donations",
+      "slug": "endangered-species",
+      "field": "raise",
+      "why": "amounts raised and goals of the demo causes"
+    },
+    {
+      "collection": "donations",
+      "slug": "oil-pollution",
+      "field": "raise",
+      "why": "amounts raised and goals of the demo causes"
+    },
+    {
+      "collection": "donations",
+      "slug": "save-rainforests",
+      "field": "raise",
+      "why": "amounts raised and goals of the demo causes"
+    },
+    {
+      "collection": "donations",
+      "slug": "indigenous-people",
+      "field": "raise",
+      "why": "amounts raised and goals of the demo causes"
+    },
+    {
+      "collection": "donations",
+      "slug": "saving-animal-preserve",
+      "field": "raise",
+      "why": "amounts raised and goals of the demo causes"
+    },
+    {
+      "collection": "donations",
+      "slug": "the-mysteries-of-the-jungle-creatures",
+      "field": "raise",
+      "why": "amounts raised and goals of the demo causes"
+    },
+    {
+      "collection": "donations",
+      "slug": "exploring-the-world-of-feline-friends",
+      "field": "raise",
+      "why": "amounts raised and goals of the demo causes"
+    },
+    {
+      "collection": "donations",
+      "slug": "surviving-the-harsh-polar-realms",
+      "field": "raise",
+      "why": "amounts raised and goals of the demo causes"
+    },
+    {
+      "collection": "donations",
+      "slug": "the-african-wildlife-chronicles",
+      "field": "raise",
+      "why": "amounts raised and goals of the demo causes"
+    },
+    {
+      "collection": "donations",
+      "slug": "water-treatment-projects",
+      "field": "goal",
+      "why": "amounts raised and goals of the demo causes"
+    },
+    {
+      "collection": "donations",
+      "slug": "saving-ensdangered-species",
+      "field": "goal",
+      "why": "amounts raised and goals of the demo causes"
+    },
+    {
+      "collection": "donations",
+      "slug": "sea-pollution",
+      "field": "goal",
+      "why": "amounts raised and goals of the demo causes"
+    },
+    {
+      "collection": "donations",
+      "slug": "community-center",
+      "field": "goal",
+      "why": "amounts raised and goals of the demo causes"
+    },
+    {
+      "collection": "donations",
+      "slug": "endangered-species",
+      "field": "goal",
+      "why": "amounts raised and goals of the demo causes"
+    },
+    {
+      "collection": "donations",
+      "slug": "oil-pollution",
+      "field": "goal",
+      "why": "amounts raised and goals of the demo causes"
+    },
+    {
+      "collection": "donations",
+      "slug": "save-rainforests",
+      "field": "goal",
+      "why": "amounts raised and goals of the demo causes"
+    },
+    {
+      "collection": "donations",
+      "slug": "indigenous-people",
+      "field": "goal",
+      "why": "amounts raised and goals of the demo causes"
+    },
+    {
+      "collection": "donations",
+      "slug": "saving-animal-preserve",
+      "field": "goal",
+      "why": "amounts raised and goals of the demo causes"
+    },
+    {
+      "collection": "donations",
+      "slug": "the-mysteries-of-the-jungle-creatures",
+      "field": "goal",
+      "why": "amounts raised and goals of the demo causes"
+    },
+    {
+      "collection": "donations",
+      "slug": "exploring-the-world-of-feline-friends",
+      "field": "goal",
+      "why": "amounts raised and goals of the demo causes"
+    },
+    {
+      "collection": "donations",
+      "slug": "surviving-the-harsh-polar-realms",
+      "field": "goal",
+      "why": "amounts raised and goals of the demo causes"
+    },
+    {
+      "collection": "donations",
+      "slug": "the-african-wildlife-chronicles",
+      "field": "goal",
+      "why": "amounts raised and goals of the demo causes"
+    }
+  ],
+  "hide": [],
+  "demoCompanyNames": [
+    "JA Impact",
+    "Impact"
+  ],
+  "labels": [
+    {
+      "collection": "features",
+      "fields": [
+        "feature_tag",
+        "feature_subtitle",
+        "section_label",
+        "charity_label",
+        "donation_label",
+        "btn_block_label",
+        "btn_label",
+        "label"
+      ]
+    },
+    {
+      "collection": "cta",
+      "fields": [
+        "cta_link_title",
+        "cta_title"
+      ]
+    },
+    {
+      "collection": "hero",
+      "fields": [
+        "title",
+        "button"
+      ]
+    },
+    {
+      "collection": "accordion",
+      "fields": [
+        "info_title",
+        "title"
+      ]
+    },
+    {
+      "collection": "contact_info",
+      "fields": [
+        "sub_title"
+      ]
+    },
+    {
+      "collection": "social",
+      "fields": [
+        "social_title",
+        "section_title",
+        "title"
+      ]
+    },
+    {
+      "collection": "chrome"
+    },
+    {
+      "collection": "contact"
+    },
+    {
+      "collection": "pages",
+      "fields": [
+        "title"
+      ]
+    }
+  ],
+  "trim": [
+    {
+      "collection": "accordion",
+      "slug": "help-faqs",
+      "keep": 10,
+      "list": {
+        "collection": "pages",
+        "slug": "help-faqs"
+      },
+      "why": "the Help & FAQs page is a footer link, no header link (D27); this rule declares it for PAGE-8. The tool trims demo rows only for a customer who described the business, with a model to rewrite what stays; keep 10 keeps all ten demo questions, so it cuts nothing today"
+    }
+  ],
+  "keptText": [
+    "contact/contact.privacy_text",
+    "chrome/chrome.footer_col1_links",
+    "chrome/chrome.footer_col3_links",
+    "chrome/chrome.events_title",
+    "chrome/chrome.home_events_title",
+    "chrome/chrome.not_found_text"
+  ],
+  "forms": [
+    {
+      "slug": "contact",
+      "fields": {},
+      "brief": "the contact form of this charity"
+    },
+    {
+      "slug": "subscribe",
+      "fields": {},
+      "brief": "the newsletter box of this charity"
+    }
+  ],
+  "terms": [
+    {
+      "taxonomy": "category",
+      "collections": [
+        "posts"
+      ],
+      "brief": "a group of news this charity publishes (field stories, campaign updates, volunteer news, appeals)"
+    }
+  ]
+}

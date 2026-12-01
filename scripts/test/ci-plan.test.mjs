@@ -47,7 +47,7 @@ test('PR into develop touching an app runs its related tests and checks', () => 
     allFiles
   })
   assert.deepEqual(groups(p), RELATED)
-  assert.equal(p.skipped.length, 10)
+  assert.equal(p.skipped.length, 11)
 })
 
 test('PR touching an e2e-owning package adds only the e2e row', () => {
@@ -76,6 +76,7 @@ test('PR moving the dsh fork pointer uses every row', () => {
         'tests emdash-restaurant',
         'tests emdash-diner',
         'tests emdash-fresco',
+        'tests emdash-impact',
         'tests emdash-nova',
         'tests emdash-morgan',
         'tests e2e',
@@ -101,6 +102,7 @@ test('an unknown vendor path fails closed to every row', () => {
     'tests emdash-restaurant',
     'tests emdash-diner',
     'tests emdash-fresco',
+    'tests emdash-impact',
     'tests emdash-nova',
     'tests emdash-morgan',
     'tests e2e',
@@ -180,6 +182,7 @@ test('fails closed: every row on staging and main PRs, manual, nightly, unreadab
     'tests emdash-restaurant',
     'tests emdash-diner',
     'tests emdash-fresco',
+    'tests emdash-impact',
     'tests emdash-nova',
     'tests emdash-morgan',
     'tests e2e',
@@ -280,19 +283,19 @@ test('a data file renamed, a missing mapped test, an unmapped vendor path and re
   assert.deepEqual(groups(renamed), ['tests e2e', ...RELATED])
   const missing = planOf([DATA], { allFiles: dataFiles.filter((f) => f !== MAPPED[0]) })
   assert.equal(missing.runsAll, true)
-  assert.equal(groups(missing).length, 13)
-  assert.equal(groups(planOf(['vendor/unmapped/example.md'])).length, 13)
-  assert.equal(groups(planOf([DATA, 'scripts/check-tests.ts'])).length, 13)
+  assert.equal(groups(missing).length, 14)
+  assert.equal(groups(planOf(['vendor/unmapped/example.md'])).length, 14)
+  assert.equal(groups(planOf([DATA, 'scripts/check-tests.ts'])).length, 14)
   for (const extra of [
     { baseRef: 'main' },
     { baseRef: 'staging' },
     { event: 'workflow_dispatch' },
     { event: 'schedule' }
   ]) {
-    assert.equal(groups(planOf([DATA, `${SKILL}SKILL.md`], extra)).length, 13, JSON.stringify(extra))
+    assert.equal(groups(planOf([DATA, `${SKILL}SKILL.md`], extra)).length, 14, JSON.stringify(extra))
   }
-  assert.equal(groups(planOf(null)).length, 13)
-  assert.equal(groups(planOf([])).length, 13)
+  assert.equal(groups(planOf(null)).length, 14)
+  assert.equal(groups(planOf([])).length, 14)
 })
 
 test('a journal entry under changes/ never forces the full suite', () => {
@@ -367,6 +370,7 @@ test('the EmDash CMS and the Bravada theme still run the EmDash suites; a look-a
       'tests emdash-restaurant',
       'tests emdash-diner',
       'tests emdash-fresco',
+      'tests emdash-impact',
       'tests emdash-nova',
       'tests emdash-morgan',
       'checks'
@@ -380,14 +384,14 @@ test('a lost declared reader, a deleted skill reader and release events run ever
     allFiles: dataFiles.filter((f) => !T4.readers.includes(f))
   })
   assert.equal(lost.runsAll, true)
-  assert.equal(groups(lost).length, 13)
+  assert.equal(groups(lost).length, 14)
   for (const extra of [
     { baseRef: 'main' },
     { baseRef: 'staging' },
     { event: 'workflow_dispatch' },
     { event: 'schedule' }
   ]) {
-    assert.equal(groups(planOf([`${T4.prefix}SKILL.md`, `${EMDASH_SKILL}SKILL.md`], extra)).length, 13)
+    assert.equal(groups(planOf([`${T4.prefix}SKILL.md`, `${EMDASH_SKILL}SKILL.md`], extra)).length, 14)
   }
 })
 
@@ -423,6 +427,7 @@ const FULL_ROWS = [
   'tests emdash-restaurant',
   'tests emdash-diner',
   'tests emdash-fresco',
+  'tests emdash-impact',
   'tests emdash-nova',
   'tests emdash-morgan',
   'tests e2e',
@@ -582,6 +587,7 @@ test('the opt-in applies when the planner would have run every row, except for t
       ['tests emdash-restaurant', true],
       ['tests emdash-diner', true],
       ['tests emdash-fresco', true],
+      ['tests emdash-impact', true],
       ['tests emdash-nova', true],
       ['tests emdash-morgan', true],
       ['tests e2e', true]
@@ -682,6 +688,7 @@ test('without ci:e2e a pull request into develop that touches a theme gets no Em
     'tests emdash-coffee',
     'tests emdash-diner',
     'tests emdash-fresco',
+    'tests emdash-impact',
     'tests emdash-morgan',
     'tests emdash-nova',
     'tests emdash-restaurant',
@@ -731,6 +738,7 @@ test('release pull requests, the nightly and manual runs still run every EmDash 
       'tests emdash-restaurant',
       'tests emdash-diner',
       'tests emdash-fresco',
+      'tests emdash-impact',
       'tests emdash-nova',
       'tests emdash-morgan',
       'tests e2e'

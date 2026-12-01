@@ -120,6 +120,7 @@ COPY packages/cms/tracy-emdash-theme-coffee/contracts ./src/contracts/tracy-coff
 COPY packages/cms/tracy-emdash-theme-restaurant/contracts ./src/contracts/tracy-restaurant/emdash-0.x
 COPY packages/cms/tracy-emdash-theme-diner/contracts ./src/contracts/tracy-diner/emdash-0.x
 COPY packages/cms/tracy-emdash-theme-fresco/contracts ./src/contracts/tracy-fresco/emdash-0.x
+COPY packages/cms/tracy-emdash-theme-impact/contracts ./src/contracts/tracy-impact/emdash-0.x
 COPY packages/cms/tracy-emdash-theme-nova/contracts ./src/contracts/tracy-nova/emdash-0.x
 COPY packages/cms/tracy-emdash-theme-morgan/contracts ./src/contracts/tracy-morgan/emdash-0.x
 COPY packages/cms/tracy-emdash-theme-essence/contracts ./src/contracts/tracy-essence/emdash-0.x
@@ -155,11 +156,13 @@ COPY packages/cms/tracy-emdash-theme-coffee/template.config.json ./src/emdash-to
 COPY packages/cms/tracy-emdash-theme-restaurant/seed/seed.json packages/cms/tracy-emdash-theme-restaurant/seed/personalize.json packages/cms/tracy-emdash-theme-restaurant/seed/questions.json packages/cms/tracy-emdash-theme-restaurant/seed/media-map.json packages/cms/tracy-emdash-theme-restaurant/seed/field-map.json ./src/emdash-tool/tracy-restaurant/seed/
 COPY packages/cms/tracy-emdash-theme-diner/seed/seed.json packages/cms/tracy-emdash-theme-diner/seed/personalize.json packages/cms/tracy-emdash-theme-diner/seed/questions.json packages/cms/tracy-emdash-theme-diner/seed/media-map.json packages/cms/tracy-emdash-theme-diner/seed/field-map.json ./src/emdash-tool/tracy-diner/seed/
 COPY packages/cms/tracy-emdash-theme-fresco/seed/seed.json packages/cms/tracy-emdash-theme-fresco/seed/personalize.json packages/cms/tracy-emdash-theme-fresco/seed/questions.json packages/cms/tracy-emdash-theme-fresco/seed/media-map.json packages/cms/tracy-emdash-theme-fresco/seed/field-map.json ./src/emdash-tool/tracy-fresco/seed/
+COPY packages/cms/tracy-emdash-theme-impact/seed/seed.json packages/cms/tracy-emdash-theme-impact/seed/personalize.json packages/cms/tracy-emdash-theme-impact/seed/questions.json packages/cms/tracy-emdash-theme-impact/seed/media-map.json packages/cms/tracy-emdash-theme-impact/seed/field-map.json ./src/emdash-tool/tracy-impact/seed/
 COPY packages/cms/tracy-emdash-theme-nova/seed/seed.json packages/cms/tracy-emdash-theme-nova/seed/personalize.json packages/cms/tracy-emdash-theme-nova/seed/questions.json packages/cms/tracy-emdash-theme-nova/seed/media-map.json packages/cms/tracy-emdash-theme-nova/seed/field-map.json ./src/emdash-tool/tracy-nova/seed/
 COPY packages/cms/tracy-emdash-theme-morgan/seed/seed.json packages/cms/tracy-emdash-theme-morgan/seed/personalize.json packages/cms/tracy-emdash-theme-morgan/seed/questions.json packages/cms/tracy-emdash-theme-morgan/seed/media-map.json packages/cms/tracy-emdash-theme-morgan/seed/field-map.json ./src/emdash-tool/tracy-morgan/seed/
 COPY packages/cms/tracy-emdash-theme-restaurant/template.config.json ./src/emdash-tool/tracy-restaurant/template.config.json
 COPY packages/cms/tracy-emdash-theme-diner/template.config.json ./src/emdash-tool/tracy-diner/template.config.json
 COPY packages/cms/tracy-emdash-theme-fresco/template.config.json ./src/emdash-tool/tracy-fresco/template.config.json
+COPY packages/cms/tracy-emdash-theme-impact/template.config.json ./src/emdash-tool/tracy-impact/template.config.json
 COPY packages/cms/tracy-emdash-theme-nova/template.config.json ./src/emdash-tool/tracy-nova/template.config.json
 COPY packages/cms/tracy-emdash-theme-morgan/template.config.json ./src/emdash-tool/tracy-morgan/template.config.json
 COPY packages/cms/tracy-emdash-theme-essence/seed/seed.json packages/cms/tracy-emdash-theme-essence/seed/personalize.json packages/cms/tracy-emdash-theme-essence/seed/questions.json packages/cms/tracy-emdash-theme-essence/seed/media-map.json packages/cms/tracy-emdash-theme-essence/seed/field-map.json ./src/emdash-tool/tracy-essence/seed/
@@ -177,11 +180,13 @@ COPY packages/cms/tracy-emdash-theme-coffee/seed/content-api-map.json ./src/emda
 COPY packages/cms/tracy-emdash-theme-restaurant/seed/media ./src/emdash-tool/tracy-restaurant/seed/media
 COPY packages/cms/tracy-emdash-theme-diner/seed/media ./src/emdash-tool/tracy-diner/seed/media
 COPY packages/cms/tracy-emdash-theme-fresco/seed/media ./src/emdash-tool/tracy-fresco/seed/media
+COPY packages/cms/tracy-emdash-theme-impact/seed/media ./src/emdash-tool/tracy-impact/seed/media
 COPY packages/cms/tracy-emdash-theme-nova/seed/media ./src/emdash-tool/tracy-nova/seed/media
 COPY packages/cms/tracy-emdash-theme-morgan/seed/media ./src/emdash-tool/tracy-morgan/seed/media
 COPY packages/cms/tracy-emdash-theme-restaurant/seed/content-api-map.json ./src/emdash-tool/tracy-restaurant/seed/content-api-map.json
 COPY packages/cms/tracy-emdash-theme-diner/seed/content-api-map.json ./src/emdash-tool/tracy-diner/seed/content-api-map.json
 COPY packages/cms/tracy-emdash-theme-fresco/seed/content-api-map.json ./src/emdash-tool/tracy-fresco/seed/content-api-map.json
+COPY packages/cms/tracy-emdash-theme-impact/seed/content-api-map.json ./src/emdash-tool/tracy-impact/seed/content-api-map.json
 COPY packages/cms/tracy-emdash-theme-nova/seed/content-api-map.json ./src/emdash-tool/tracy-nova/seed/content-api-map.json
 COPY packages/cms/tracy-emdash-theme-morgan/seed/content-api-map.json ./src/emdash-tool/tracy-morgan/seed/content-api-map.json
 COPY packages/cms/tracy-emdash-theme-essence/seed/media ./src/emdash-tool/tracy-essence/seed/media
@@ -253,16 +258,19 @@ COPY packages/cms/tracy-emdash-theme-coffee/seed/site-model.json ./src/emdash-te
 COPY packages/cms/tracy-emdash-theme-restaurant/artifact.json ./src/emdash-templates/tracy-restaurant/artifact.json
 COPY packages/cms/tracy-emdash-theme-diner/artifact.json ./src/emdash-templates/tracy-diner/artifact.json
 COPY packages/cms/tracy-emdash-theme-fresco/artifact.json ./src/emdash-templates/tracy-fresco/artifact.json
+COPY packages/cms/tracy-emdash-theme-impact/artifact.json ./src/emdash-templates/tracy-impact/artifact.json
 COPY packages/cms/tracy-emdash-theme-nova/artifact.json ./src/emdash-templates/tracy-nova/artifact.json
 COPY packages/cms/tracy-emdash-theme-morgan/artifact.json ./src/emdash-templates/tracy-morgan/artifact.json
 COPY packages/cms/tracy-emdash-theme-restaurant/seed/personalize.json ./src/emdash-templates/tracy-restaurant/seed/personalize.json
 COPY packages/cms/tracy-emdash-theme-diner/seed/personalize.json ./src/emdash-templates/tracy-diner/seed/personalize.json
 COPY packages/cms/tracy-emdash-theme-fresco/seed/personalize.json ./src/emdash-templates/tracy-fresco/seed/personalize.json
+COPY packages/cms/tracy-emdash-theme-impact/seed/personalize.json ./src/emdash-templates/tracy-impact/seed/personalize.json
 COPY packages/cms/tracy-emdash-theme-nova/seed/personalize.json ./src/emdash-templates/tracy-nova/seed/personalize.json
 COPY packages/cms/tracy-emdash-theme-morgan/seed/personalize.json ./src/emdash-templates/tracy-morgan/seed/personalize.json
 COPY packages/cms/tracy-emdash-theme-restaurant/seed/site-model.json ./src/emdash-templates/tracy-restaurant/seed/site-model.json
 COPY packages/cms/tracy-emdash-theme-diner/seed/site-model.json ./src/emdash-templates/tracy-diner/seed/site-model.json
 COPY packages/cms/tracy-emdash-theme-fresco/seed/site-model.json ./src/emdash-templates/tracy-fresco/seed/site-model.json
+COPY packages/cms/tracy-emdash-theme-impact/seed/site-model.json ./src/emdash-templates/tracy-impact/seed/site-model.json
 COPY packages/cms/tracy-emdash-theme-nova/seed/site-model.json ./src/emdash-templates/tracy-nova/seed/site-model.json
 COPY packages/cms/tracy-emdash-theme-morgan/seed/site-model.json ./src/emdash-templates/tracy-morgan/seed/site-model.json
 COPY packages/cms/tracy-emdash-theme-essence/artifact.json ./src/emdash-templates/tracy-essence/artifact.json
