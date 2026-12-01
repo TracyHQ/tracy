@@ -33,6 +33,8 @@ packages:
   - '!packages/cms/tracy-emdash-theme-nova'
   # Same shape, same reason: JA Morgan, the EmDash template built from the JA Morgan Joomla site.
   - '!packages/cms/tracy-emdash-theme-morgan'
+  # Same shape, same reason: JA Impact, the EmDash template built from the JA Impact Joomla site.
+  - '!packages/cms/tracy-emdash-theme-impact'
   # SPIKE: dsh as workspace source instead of registry.
   - vendor/tracy/dsh-better-locale
   - vendor/tracy/dsh-better-sidebar
