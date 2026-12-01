@@ -1,0 +1,43 @@
+{
+  "id": "REG-PR-792-wo-held-name-shared-mark",
+  "kind": "fix",
+  "title": "A business name held for its own marks gives the site the mark every name shares, not the neutral identity",
+  "pr": 792,
+  "area": "wo/website-opportunities/held-name",
+  "cms": ["any"],
+  "needs": [],
+  "flaky_model": false,
+  "steps": [
+    "S1: In the TCH checkout with dependencies installed, run run.cmd.",
+    "S2: Confirm every test named in run.tests reports ok."
+  ],
+  "expect": [
+    "A held name \"Ca-men - Com ca bien\" whose logo reads \"Ca - Men Local Bistro ...\" stays held, and the brief made from it names the business \"Ca-men\" in business.name, brand.name, the home SEO title and description, the acceptance line and the markdown brief, never the full held name; siteNameOf gives \"Ca-men\" and the site label is ca-men.",
+    "No shared mark, a held name with no separator, a name the owner held, and a brief saved before the change all keep the neutral identity (label restaurant-in-nha)."
+  ],
+  "selectors": {},
+  "evidence": "dev 30/11/2026: the demo of Ca-men in Nha Trang was titled \"Restaurant in Nha Trang\" and labelled restaurant-in-nha.",
+  "fence": "held-name.mjs heldSharedMarkOf / siteNameOf and name-mark.mjs sharedMarkOf",
+  "run": {
+    "cmd": [
+      "node",
+      "--test",
+      "--test-reporter=tap",
+      "--test-concurrency=1",
+      "packages/wo/website-opportunities/test/domain-held-name-shared-mark.test.mjs",
+      "apps/tracy-web/test/wo-site-label-brand.test.mjs"
+    ],
+    "needs": [],
+    "tests": [
+      "the mark every other name begins with, as the held name writes it",
+      "no shared mark: another brand, a word that only begins alike, a short mark, no other name",
+      "a held name with no separator has no mark: where its brand ends is unknown",
+      "the real case: the name stays held, and the site goes by the mark every name shares",
+      "the real case in the markdown brief and the agent prompt: the mark, never a full name",
+      "counter-case: names that share no mark keep the neutral identity",
+      "counter-case: a name the owner held stays unnamed, mark or not",
+      "a brief saved before the mark keeps the neutral identity its stored SEO title and brand give",
+      "a held name whose own marks all begin with its mark: the site goes by the mark, labelled by it"
+    ]
+  }
+}
