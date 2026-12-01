@@ -320,6 +320,10 @@ export function withEmdashPages(map, sections = null, media = null) {
     // A page the map does not list (a further result page, an address a link reaches) prints the shared parts around
     // its main body.
     otherPageAreas: frame,
+    // The shown links of each page in order, with their own stamps, by page path (read-emdash-sections.js): link-stamps.mjs.
+    ...(Object.values(read).some((r) => r.links?.some((l) => l.stamps?.length))
+      ? { linkStamps: Object.fromEntries(Object.entries(read).map(([path, r]) => [path, r.links ?? []])) }
+      : {}),
     platformGaps,
     sectionGaps
   }

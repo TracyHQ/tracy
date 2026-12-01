@@ -177,6 +177,16 @@ function labelResolver(map) {
     if (!rest || !hasLetters(rest) || fixed.some((f) => f.includes(rest))) return null
     return resolveWords(b, l, rest, declared, used, true) ?? titleIn(n, opened(l.target))
   }
+  // The slot the template stamped on this very link (`l.stamp.slots`, link-stamps.mjs) when it prints the link's words.
+  // It is asked last: only a link the words and the block leave with no slot (two slots print them, neither nearer) takes
+  // it, whatever entity either belongs to (`listLabelSlots` lists it on the block); a link resolved by the rules above
+  // keeps that slot. A stamp naming a slot with other words proves nothing: the words stay the test.
+  const stamped = (l, n, used) => {
+    const hits = (l.stamp?.slots ?? [])
+      .map((k) => textByKey.get(k))
+      .filter((s) => s && n && normText(s.sample ?? '') === n)
+    return hits.length ? neutralKey(first(hits, used).key) : null
+  }
   return (b, l, declared, used = new Set()) => {
     const n = normText(l.label ?? '')
     const found = shownWords(b, l, declared, used) ?? (n ? ownCard(b, n, declared) : null)
@@ -187,7 +197,7 @@ function labelResolver(map) {
       const named = shownWords(b, { ...l, label: name }, declared, used)
       if (named) return named
     }
-    return addressIn(b, l, n, declared)
+    return addressIn(b, l, n, declared) ?? stamped(l, n, used)
   }
 }
 

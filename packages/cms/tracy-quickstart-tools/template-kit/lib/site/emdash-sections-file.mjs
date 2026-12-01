@@ -76,9 +76,11 @@ export async function mediaPathsOf({ siteUrl, tokenFile, map }) {
 /**
  * The page reader a sections file was written by. Reader 2 names a part without a unique id or class by its place among
  * the siblings of its own tag; an older file (no `reader`) counted every sibling, the page owner element only a stamped
- * page prints included, so its selectors name the next section on the pages the kit captures.
+ * page prints included, so its selectors name the next section on the pages the kit captures. Reader 4 also lists the
+ * shown links of each page in order, each with its own stamps (`links`), which name a link's label slot when two
+ * slots print the same words (reader 3 listed only the stamped ones, matched by words).
  */
-export const EMDASH_SECTIONS_READER = 2
+export const EMDASH_SECTIONS_READER = 4
 
 /** Was this sections file written by an older page reader? */
 export const isStaleSections = (doc) => !!doc && doc.reader !== EMDASH_SECTIONS_READER

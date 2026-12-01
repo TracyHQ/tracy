@@ -17,6 +17,7 @@ import { settleContentPages } from './content-pages.mjs'
 import { neutralKey } from './ids.mjs'
 import { linkLabelSlots, linksWithoutLabelSlot } from './link-label-slots.mjs'
 import { menuLinkChecks, whatElseChanges } from './link-labels.mjs'
+import { stampLinks } from './link-stamps.mjs'
 import { linksWithoutTarget, textsWithoutSlot } from './page-coverage.mjs'
 import { pagesNotForCustomers, pageTitleChecks, settlePageTitles } from './page-titles.mjs'
 import { imagesWithoutFrame, pictureFrames } from './picture-frames.mjs'
@@ -186,6 +187,7 @@ export function applyCoverage(
 ) {
   const mapSlots = map.slots ?? []
   const mapOf = new Map(mapSlots.map((s) => [neutralKey(s.key), s]))
+  stampLinks(kit, map)
   linkLabelSlots(kit, map)
   pictureFrames(kit, map, readings, classes)
   labelSlots(kit, mapOf)
