@@ -228,13 +228,13 @@ test('REL-3: a WordPress dark Site Logo without "darkLogo" on the row fails', as
 })
 
 test('REL-3: a version with only a lower row borrowed fails (no stale answer)', async () => {
-  // 1.0.3 to 1.0.10 have their own rows, so a later version stands in; the answer names the
+  // 1.0.3 to 1.0.11 have their own rows, so a later version stands in; the answer names the
   // newest older row, which moves each time a version gets its own row.
-  const r = await run(rel3LogoLayout, { ...ESSENCE_J6, version: '1.0.11' })
+  const r = await run(rel3LogoLayout, { ...ESSENCE_J6, version: '1.0.12' })
   assert.equal(r.status, 'fail')
   assert.match(
     r.message,
-    /no row of its own for quickstart\/ja-essence\/j6 1\.0\.11, only the older 1\.0\.10 one/
+    /no row of its own for quickstart\/ja-essence\/j6 1\.0\.12, only the older 1\.0\.11 one/
   )
 })
 

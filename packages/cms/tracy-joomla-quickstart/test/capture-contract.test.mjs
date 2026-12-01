@@ -890,7 +890,8 @@ const fullInventory = () => {
     category('8', {
       params: JSON.stringify({
         category_layout: '',
-        image: 'images/category/item-1.jpg#joomlaImage://local-images/category/item-1.jpg?width=341&height=341',
+        image:
+          'images/category/item-1.jpg#joomlaImage://local-images/category/item-1.jpg?width=341&height=341',
         image_alt: 'Health',
         classes: 'cat-purple'
       })
