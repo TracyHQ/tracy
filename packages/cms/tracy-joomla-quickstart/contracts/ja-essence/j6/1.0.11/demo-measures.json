@@ -1239,5 +1239,77 @@
       "checked": 129,
       "failures": []
     }
+  ],
+  "accepted": [
+    {
+      "family": "demo-orphan-row",
+      "page": "/index.php/pages/j-content/author-listting/author/alfonso%20cortez",
+      "width": 1440,
+      "reason": "Essence's listing pages keep a short last row on the left, as its Author listing page does; how many articles an author has is the customer's choice.",
+      "by": "psychomafia-tiger"
+    },
+    {
+      "family": "demo-orphan-row",
+      "page": "/index.php/pages/j-content/author-listting/author/trevor%20patrick",
+      "width": 1440,
+      "reason": "Essence's listing pages keep a short last row on the left, as its Author listing page does; how many articles an author has is the customer's choice.",
+      "by": "psychomafia-tiger"
+    },
+    {
+      "family": "demo-orphan-row",
+      "page": "/index.php/pages/j-content/author-listting/author/eula%20ward",
+      "width": 1440,
+      "reason": "Essence's listing pages keep a short last row on the left, as its Author listing page does; how many articles an author has is the customer's choice.",
+      "by": "psychomafia-tiger"
+    },
+    {
+      "family": "demo-orphan-row",
+      "page": "/index.php/pages/j-content/author-listting/author/laverne%20robbins",
+      "width": 1440,
+      "reason": "Essence's listing pages keep a short last row on the left, as its Author listing page does; how many articles an author has is the customer's choice.",
+      "by": "psychomafia-tiger"
+    },
+    {
+      "family": "demo-orphan-row",
+      "page": "/index.php/pages/j-content/author-listting/author/woodrow%20ortega",
+      "width": 1440,
+      "reason": "Essence's listing pages keep a short last row on the left, as its Author listing page does; how many articles an author has is the customer's choice.",
+      "by": "psychomafia-tiger"
+    },
+    {
+      "family": "demo-orphan-row",
+      "page": "/index.php/pages/j-content/author-listting/author/faith%20singleton",
+      "width": 1440,
+      "reason": "Essence's listing pages keep a short last row on the left, as its Author listing page does; how many articles an author has is the customer's choice.",
+      "by": "psychomafia-tiger"
+    },
+    {
+      "family": "demo-orphan-row",
+      "page": "/index.php/pages/j-content/author-listting/author/adrian%20perez",
+      "width": 1440,
+      "reason": "Essence's listing pages keep a short last row on the left, as its Author listing page does; how many articles an author has is the customer's choice.",
+      "by": "psychomafia-tiger"
+    },
+    {
+      "family": "demo-orphan-row",
+      "page": "/index.php/pages/j-content/author-listting/author/maxine%20palmer",
+      "width": 1440,
+      "reason": "Essence's listing pages keep a short last row on the left, as its Author listing page does; how many articles an author has is the customer's choice.",
+      "by": "psychomafia-tiger"
+    },
+    {
+      "family": "demo-orphan-row",
+      "page": "/index.php/pages/j-content/author-listting/author/laverne%20robbins?start=4",
+      "width": 1440,
+      "reason": "Essence's listing pages keep a short last row on the left, as its Author listing page does; how many articles an author has is the customer's choice.",
+      "by": "psychomafia-tiger"
+    },
+    {
+      "family": "demo-orphan-row",
+      "page": "/index.php/pages/j-content/author-listting/author/shelia%20ortiz",
+      "width": 1440,
+      "reason": "Essence's listing pages keep a short last row on the left, as its Author listing page does; how many articles an author has is the customer's choice.",
+      "by": "psychomafia-tiger"
+    }
   ]
 }
