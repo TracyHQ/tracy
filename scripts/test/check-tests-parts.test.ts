@@ -98,6 +98,7 @@ test('each declared part parses to itself', () => {
     'standalone:diner',
     'standalone:fresco',
     'standalone:morgan',
+    'standalone:impact',
     'vendor',
     'rest'
   ]) {

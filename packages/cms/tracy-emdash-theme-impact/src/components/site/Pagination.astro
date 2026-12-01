@@ -1,0 +1,38 @@
+---
+/** `« 1 2 ›` as the source prints it: the current page filled green, the others on a grey tile; the arrows are links to the first, previous, next and last page. */
+import type { Chrome } from '@/lib/chrome'
+import { ui } from '@/lib/ui'
+import { fillWords } from '@/lib/ui-words'
+
+interface Props {
+  chrome: Chrome
+  /** The page's address without `?start`. */
+  base: string
+  page: number
+  pages: number
+  /** Cards on one page: `?start=N` is the offset of the first card of a page, as the source's. */
+  size: number
+  /** Print the source's "Page 1 of 2" caption above the pager (the Donations list only). */
+  count?: boolean
+}
+const { chrome, base, page, pages, size, count = false } = Astro.props
+const { w } = ui(chrome.locale)
+const at = (n: number) => (n <= 1 ? base : `${base}?start=${(n - 1) * size}`)
+const site = chrome.site
+const nums = Array.from({ length: pages }, (_, i) => i + 1)
+---
+
+{pages > 1 && (
+	<div class:list={[{ 'im-pagination-counted': count }]}>
+	{count && <p class="im-pagination-count">{fillWords(w.pageOf, { page, pages })}</p>}
+	<nav class="im-pagination" aria-label={site.pagination_label}>
+		<ul>
+			{page > 1 && <li><a href={at(1)} aria-label={site.first_label}>«</a></li>}
+			{page > 1 && <li><a href={at(page - 1)} aria-label={site.prev_label} rel="prev">‹</a></li>}
+			{nums.map((n) => <li>{n === page ? <span class="is-current" aria-current="page" aria-label={`${site.page_label} ${n}`}>{n}</span> : <a href={at(n)} aria-label={`${site.page_label} ${n}`}>{n}</a>}</li>)}
+			{page < pages && <li><a href={at(page + 1)} aria-label={site.next_label} rel="next">›</a></li>}
+			{page < pages && <li><a href={at(pages)} aria-label={site.last_label}>»</a></li>}
+		</ul>
+	</nav>
+	</div>
+)}

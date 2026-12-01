@@ -1319,5 +1319,36 @@
         "/blog/student-loan-borrowers-who-say-they-were-defrauded-sue-betsy-devos-for-failing-to-cancel-their-debt"
       ]
     }
+  },
+  "tracy-impact": {
+    "revision": 6,
+    "sourceSha256": "8b1cf4039c264dea727a873b3250d19296356c1c960f34ff3d803fe7edaed479",
+    "collections": {
+      "en:chrome": [
+        "/",
+        "/about",
+        "/donations",
+        "/donations/community-center",
+        "/events",
+        "/events/feed-the-world",
+        "/blog",
+        "/blog/charity-branding-is-yourbrand-digital-ready",
+        "/help-faqs",
+        "/contact",
+        "/404"
+      ],
+      "en:pages": ["/", "/about", "/donations", "/events", "/blog", "/help-faqs", "/contact"],
+      "en:hero": ["/"],
+      "en:features": ["/", "/about"],
+      "en:cta": ["/", "/events/feed-the-world"],
+      "en:social": ["/"],
+      "en:contact_info": ["/"],
+      "en:donations": ["/", "/donations", "/donations/community-center"],
+      "en:events": ["/", "/events", "/events/feed-the-world"],
+      "en:posts": ["/", "/blog", "/blog/charity-branding-is-yourbrand-digital-ready"],
+      "en:masthead": ["/about", "/donations", "/events", "/blog", "/help-faqs", "/contact"],
+      "en:accordion": ["/help-faqs"],
+      "en:contact": ["/contact"]
+    }
   }
 }

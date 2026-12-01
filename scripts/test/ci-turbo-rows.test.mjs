@@ -144,6 +144,7 @@ test('release pull requests, the nightly and manual runs force every Turbo row; 
       'tests emdash-restaurant',
       'tests emdash-diner',
       'tests emdash-fresco',
+      'tests emdash-impact',
       'tests emdash-nova',
       'tests emdash-morgan',
       'tests emdash-saas'
@@ -190,6 +191,7 @@ test('the full row sets: the shards or the forced Turbo rows, each with checks a
     'tests emdash-restaurant',
     'tests emdash-diner',
     'tests emdash-fresco',
+    'tests emdash-impact',
     'tests emdash-nova',
     'tests emdash-morgan',
     'tests emdash-saas'

@@ -1,0 +1,50 @@
+---
+/**
+ * The body of an article (post, donation or event): Portable Text through EmDash's renderer, with the pictures of one run grouped
+ * so two or more sit side by side (Portable Text is flat: a renderer sees one block at a time), links to pages the customer
+ * unticked drawn as plain text, and the provenance stamps of the Content API on a stamped request.
+ */
+import { PortableText } from 'emdash/ui'
+import ArticleImages from '@/components/site/ArticleImages.astro'
+import ProseBlock from '@/components/site/ProseBlock.astro'
+import ProseListItem from '@/components/site/ProseListItem.astro'
+import ProseQuote from '@/components/site/ProseQuote.astro'
+import { stampBlocks, type Stamp } from '@/lib/stamps'
+import { liveBlocks } from '@/lib/link-gate'
+
+interface Props {
+  value: unknown
+  /** The entry's stamp function (`stampFor(Astro.request, <collection>, <entry>)`). */
+  stamp: Stamp
+  locale: string
+  field?: string
+}
+const { value, stamp, locale, field = 'body' } = Astro.props
+const stamped = await liveBlocks(Astro.request, locale, stampBlocks(stamp, field, value as any))
+// an empty paragraph between two pictures (the editor's line break) must not split their row
+const blank = (b: any) =>
+  b?._type === 'block' && (b.children ?? []).every((c: any) => String(c?.text ?? '').trim() === '')
+const flat = stamped as any[]
+const kept = flat.filter((b, i) => {
+  if (!blank(b)) return true
+  let p = i - 1
+  while (p >= 0 && blank(flat[p])) p--
+  let n = i + 1
+  while (n < flat.length && blank(flat[n])) n++
+  return !(flat[p]?._type === 'image' && flat[n]?._type === 'image')
+})
+const blocks: any[] = []
+for (const b of kept) {
+  const last = blocks[blocks.length - 1]
+  if (b?._type === 'image') {
+    if (last?._type === 'imImages') last.images.push(b)
+    else blocks.push({ _type: 'imImages', _key: `img-${b._key}`, images: [b] })
+  } else blocks.push(b)
+}
+const components = {
+  type: { imImages: ArticleImages, ...(stamp.owner ? { blockquoteGroup: ProseQuote } : {}) },
+  ...(stamp.owner ? { block: ProseBlock, listItem: ProseListItem } : {})
+}
+---
+
+<div class="im-prose" {...stamp(field)}><PortableText value={blocks} components={components} /></div>

@@ -120,6 +120,11 @@ const EMDASH = [
     own: String.raw`packages/cms/tracy-emdash-theme-fresco/`
   },
   {
+    group: 'tests emdash-impact',
+    args: '--only tests --tests-part standalone:impact',
+    own: String.raw`packages/cms/tracy-emdash-theme-impact/`
+  },
+  {
     group: 'tests emdash-nova',
     args: '--only tests --tests-part standalone:nova',
     own: String.raw`packages/cms/tracy-emdash-theme-nova/`
