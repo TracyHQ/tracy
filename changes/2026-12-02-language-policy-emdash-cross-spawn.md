@@ -1,0 +1,3 @@
+- **The language policy lists the kit lines of the JA Diner 0.1.5 and JA Restaurant 1.0.5 EmDash patch releases** — Hano (EmDash templates) · #799 · `chore/language-policy-emdash-cross-spawn` · 2026-12-02
+  **Affects:** nobody else. The cross-spawn patch-release PR has a `language-policy` gate that reads the policy from the base branch, so these rows must reach `develop` first.
+  **Why / Measured:** The patch releases carry the 0.1.4 and 1.0.4 template kits byte for byte under `contracts/0.1.5/` and `contracts/1.0.5/`. This adds 19 rows that copy the existing rows of those kits with the new path. On the patch-release commit, develop's policy gives 75 findings; with these rows it gives 0.
