@@ -1,0 +1,1 @@
+{"id":"REG-PR-801-emdash-patch-release-role-scan","verdict":"PASS","commit":"8ffefa76eb2a1c93904e19355649f135466866fb","ran_at":"2026-12-02T07:55:59.024Z","evidence":"tests/regression/.runs/2026-12-02-8ffefa76e/REG-PR-801-emdash-patch-release-role-scan.log"}

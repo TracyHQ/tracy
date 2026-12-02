@@ -1,0 +1,41 @@
+{
+  "id": "REG-PR-801-emdash-patch-release-role-scan",
+  "kind": "fix",
+  "title": "A patch-only EmDash release carries a role scan (design-system-roles.json) made for its own version, so TDSR VARS-1 does not hold it as not scanned",
+  "pr": 801,
+  "area": "release/role-scan",
+  "cms": ["em"],
+  "needs": [],
+  "flaky_model": false,
+  "steps": [
+    "S1: In the TCH checkout after pnpm install, run run.cmd (no database, no network).",
+    "S2: Confirm every test named in run.tests reports ok."
+  ],
+  "expect": [
+    "The cut writes design-system-roles.json for the new version, equal to the published scan in declared and hardcoded.",
+    "A scan that differs from the published one in declared or hardcoded stops the cut and writes nothing.",
+    "The file is listed in SHA256SUMS when the tag lists it or has none, and stays unlisted when the tag carries it unlisted."
+  ],
+  "selectors": {
+    "script": "scripts/emdash-patch-release.mjs scanOwnVersion",
+    "rule": "apps/tracy-web/src/lib/template-design-system-readiness/rules/vars-1-role-variables.js"
+  },
+  "fence": "role-scan path of scripts/emdash-patch-release.mjs; the override path stays covered by REG-PR-800",
+  "run": {
+    "cmd": [
+      "node",
+      "--test",
+      "--test-reporter=tap",
+      "--test-concurrency=1",
+      "scripts/test/emdash-patch-release.test.mjs"
+    ],
+    "needs": [],
+    "tests": [
+      "scanOwnVersion writes the scan of the new version, equal to the published one in everything but version",
+      "scanOwnVersion stops, writing nothing, when the scan finds another declared or hardcoded than the published one",
+      "scanOwnVersion with no published scan writes one for the new version and says what it declares and hardcodes",
+      "cut writes the role scan of the new version: listed when the tag lists one or has none, unlisted when the tag carries it unlisted",
+      "scanOwnVersion with no published scan writes what the scan finds, blockers counted, where a published scan would stop the cut"
+    ]
+  }
+}
