@@ -1,0 +1,123 @@
+---
+/**
+ * A post (Joomla article): a title band showing the post's own picture, title and meta line · the body · previous / next ·
+ * share glyphs and tags · "Related Posts" (three other posts as cards). Route: /blog/<slug>.
+ */
+import Base from '@/layouts/Base.astro'
+import PageOwner from '@/components/site/PageOwner.astro'
+import BlogSidebar from '@/components/site/BlogSidebar.astro'
+import PostMeta from '@/components/site/PostMeta.astro'
+import PostGlyph from '@/components/site/PostGlyph.astro'
+import PostImages from '@/components/site/PostImages.astro'
+import ProseBlock from '@/components/site/ProseBlock.astro'
+import ProseListItem from '@/components/site/ProseListItem.astro'
+import ProseQuote from '@/components/site/ProseQuote.astro'
+import Masthead from '@/components/blocks/Masthead.astro'
+import { PortableText } from 'emdash/ui'
+import { getEmDashEntry } from 'emdash'
+import type { Chrome } from '@/lib/chrome'
+import { href, type Locale } from '@/lib/i18n'
+import { ui } from '@/lib/ui'
+import { section } from '@/lib/content'
+import { mediaUrl } from '@/lib/media'
+import { stampBlocks, stampFor } from '@/lib/stamps'
+import { loadPosts, postPath } from '@/lib/posts'
+import { liveBlocks, livePosts } from '@/lib/link-gate'
+
+interface Props {
+  chrome: Chrome
+  locale: Locale
+  slug: string
+}
+const { chrome, locale, slug } = Astro.props
+const { site } = chrome
+const { tag, w } = ui(locale)
+const { entry } = await getEmDashEntry('posts', slug, { locale })
+if (!entry || (entry.data as any).status === 'draft') {
+  Astro.response.status = 404
+  return Astro.rewrite(href(locale, '/404'))
+}
+const a = entry.data as Record<string, any>
+const [all, masthead] = await Promise.all([loadPosts(locale), section('masthead', 'post', locale)])
+const list = await livePosts(Astro.request, locale, all)
+const me = list.find((p) => p.slug === slug)
+const idx = list.findIndex((p) => p.slug === slug)
+const newer = idx > 0 ? list[idx - 1] : undefined
+const older = idx >= 0 ? list[idx + 1] : undefined
+// one tag per line (a comma list from an older edit still reads)
+const tags = String(a.tags ?? '')
+  .split(/[,\n]/)
+  .map((t) => t.trim())
+  .filter(Boolean)
+const cover = mediaUrl(a.cover)
+
+const $post = stampFor(Astro.request, 'posts', { id: a.id, slug })
+const $c = stampFor(Astro.request, 'chrome', chrome.entry)
+const row = me ?? {
+  id: a.id,
+  slug,
+  title: a.title,
+  excerpt: a.excerpt ?? [],
+  body: a.body ?? [],
+  date: a.date ?? '',
+  created: a.created ?? '',
+  cover: a.cover ?? null,
+  author: a.author ?? '',
+  authorAvatar: a.author_avatar ?? null,
+  tags: a.tags ?? '',
+  category: null
+}
+
+// Portable Text is flat: consecutive pictures become one node, so a run of two or more can sit side by side.
+const stamped = await liveBlocks(Astro.request, locale, stampBlocks($post, 'body', a.body))
+const blocks: any[] = []
+for (const b of stamped as any[]) {
+  const last = blocks[blocks.length - 1]
+  if (b?._type === 'image') {
+    if (last?._type === 'mgImages') last.images.push(b)
+    else blocks.push({ _type: 'mgImages', _key: `img-${b._key}`, images: [b] })
+  } else blocks.push(b)
+}
+const components = {
+  type: { mgImages: PostImages, ...($post.owner ? { blockquoteGroup: ProseQuote } : {}) },
+  ...($post.owner ? { block: ProseBlock, listItem: ProseListItem } : {})
+}
+// the source's title band shows the article's full picture, not its list thumbnail (`img-8-thumb.jpg` is the card's file)
+const fullCover = typeof a.cover === 'string' ? a.cover.replace(/-thumb(\.[a-z]+)$/i, '$1') : null
+const band = {
+  ...(masthead ?? { id: undefined, slug: 'post' }),
+  background: (fullCover && mediaUrl(fullCover) ? fullCover : a.cover) ?? masthead?.background
+}
+---
+
+<Base chrome={chrome} title={a.title} image={cover} currentPath="/blog" type="article" content={{ collection: 'posts', id: a.id, slug, toPath: () => `/blog/${slug}` }}>
+	<main id="main">
+		<PageOwner stamp={$post} />
+		<Masthead entry={band} title={a.title}>
+			{row.category && <span class="mg-chip mg-post-band-chip">{row.category.label}</span>}
+			<PostMeta post={row} tag={tag} by={site.by_label} stamp={$post} byStamp={$c('by_label')} eager />
+		</Masthead>
+		<div class="mg-main-body">
+			<div class="mg-container">
+				<div class="mg-blog">
+				<article class="mg-article mg-blog-main">
+					<div class="mg-prose" {...$post('body')}><PortableText value={blocks} components={components} /></div>
+					<div class="mg-article-foot">
+						{tags.length > 0 && (
+							<div class="mg-tags">
+								<h6 {...$c('tags_label')}>{site.tags_label}</h6>
+								<ul {...$post('tags')}>{tags.map((t) => <li>{t}</li>)}</ul>
+							</div>
+						)}
+					</div>
+					<nav class="mg-post-nav" aria-label={w.adjacentArticles}>
+						{newer && <a class="is-prev" href={href(locale, postPath(newer))} rel="prev" aria-label={`${site.prev_label}: ${newer.title}`}><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M10.6 2.6 12 4 8 8l4 4-1.4 1.4L5.2 8z" /></svg><span {...$c('prev_label')}>{site.prev_label}</span></a>}
+						{older && <a class="is-next" href={href(locale, postPath(older))} rel="next" aria-label={`${site.next_label}: ${older.title}`}><span {...$c('next_label')}>{site.next_label}</span><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M5.4 2.6 4 4l4 4-4 4 1.4 1.4L10.8 8z" /></svg></a>}
+					</nav>
+				</article>
+				<BlogSidebar chrome={chrome} locale={locale} posts={list} tag={tag} />
+				</div>
+			</div>
+		</div>
+	</main>
+</Base>

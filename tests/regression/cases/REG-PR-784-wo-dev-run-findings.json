@@ -1,0 +1,47 @@
+{
+  "id": "REG-PR-784-wo-dev-run-findings",
+  "kind": "fix",
+  "title": "An unattended demo decides alone, Find never lists a city as a business, and a brand with a tail keeps its name",
+  "pr": 784,
+  "area": "website-opportunities/demo",
+  "cms": ["wp", "jo", "em"],
+  "needs": [],
+  "flaky_model": false,
+  "steps": [
+    "S1: In the TCH checkout with dependencies installed, run run.cmd.",
+    "S2: Confirm every test named in run.tests reports ok."
+  ],
+  "expect": [
+    "The build steps tell the agent nobody answers and that it finishes with its check.",
+    "A library picture nothing could see gets a build wording that never says ask.",
+    "A city Google answers with primaryType null is an area by its types and is never listed; an establishment is a business even with a geographic primaryType.",
+    "Search with a picked suggestion still in the box searches the picked area.",
+    "A brand plus a descriptive tail is no other name, a different brand still is, and a shortened label is cut at a word boundary."
+  ],
+  "selectors": {},
+  "evidence": "dev run 29/11: AGENT_DEMO_ENDED_UNCHECKED after the agent asked which hero photo to use; Find listed the city Nha Trang as a business; the site was named 'Restaurant in Nha Trang' at restaurant-in-nha-tran.",
+  "run": {
+    "cmd": [
+      "node",
+      "--test",
+      "--test-reporter=tap",
+      "--test-concurrency=1",
+      "apps/tracy-web/test/wo-agent-demo.test.mjs",
+      "packages/tools/tracy-site-tools/test/look.test.mjs",
+      "packages/wo/website-opportunities/test/domain-discovery-gplaces.test.mjs",
+      "packages/site/tracy-website-opportunities/test/client-find-input.test.mjs",
+      "packages/wo/website-opportunities/test/domain-place-profile-own-marks.test.mjs",
+      "packages/wo/website-opportunities/test/domain-site-label.test.mjs"
+    ],
+    "needs": [],
+    "tests": [
+      "a build is told nobody answers it",
+      "a library picture nothing could see",
+      "a city Google answers with no primaryType is an area",
+      "a place Google types an establishment is a business",
+      "Search with a picked suggestion still in the box",
+      "a name that is the business's own mark plus a descriptive tail",
+      "a label that must be shortened is cut at a word boundary"
+    ]
+  }
+}

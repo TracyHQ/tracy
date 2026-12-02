@@ -1,0 +1,4701 @@
+{
+	"generatedAt": "2026-11-25T15:59:45.827Z",
+	"source": "JA Diner j6 1.0.5 webroot",
+	"items": [
+		{
+			"key": "images/joomlart/services/detail/item-1",
+			"file": "images/joomlart/services/detail/item-1.jpg",
+			"alt": "",
+			"mime": "image/jpeg",
+			"sha256": "d5d50935f84101678159129da75c6fc2e6bd25d9e69f018b56d28137a561c83a",
+			"targets": [
+				{
+					"collection": "pages",
+					"slug": "managed-services",
+					"locale": "en",
+					"path": "banner"
+				}
+			]
+		},
+		{
+			"key": "images/tracy-vega/joomlart-features-item-5",
+			"file": "images/tracy-vega/joomlart-features-item-5.png",
+			"alt": "",
+			"mime": "image/png",
+			"sha256": "1692f50387e6da52ed1e9e1b02fbd086480b825c2ef5203fa32af5fa91637968",
+			"targets": [
+				{
+					"collection": "pages",
+					"slug": "managed-services",
+					"locale": "en",
+					"path": "icon"
+				},
+				{
+					"collection": "features_intro",
+					"slug": "home-services",
+					"locale": "en",
+					"path": "items[4].img_icon"
+				},
+				{
+					"collection": "features_intro",
+					"slug": "about-features",
+					"locale": "en",
+					"path": "items[0].img_icon"
+				},
+				{
+					"collection": "features_intro",
+					"slug": "about-features",
+					"locale": "en",
+					"path": "items[2].img_icon"
+				}
+			]
+		},
+		{
+			"key": "images/joomlart/services/detail/item-2",
+			"file": "images/joomlart/services/detail/item-2.jpg",
+			"alt": "",
+			"mime": "image/jpeg",
+			"sha256": "99f189f86cf70ed84ed7c9f165775a1280e98427a7bdb00fe76a5f1bbebc13d5",
+			"targets": [
+				{
+					"collection": "pages",
+					"slug": "software-development",
+					"locale": "en",
+					"path": "banner"
+				}
+			]
+		},
+		{
+			"key": "images/tracy-vega/joomlart-features-item-4",
+			"file": "images/tracy-vega/joomlart-features-item-4.png",
+			"alt": "",
+			"mime": "image/png",
+			"sha256": "fbbcfbe6b252b46142d63ee6bfbf999ae4eb6326816c63bc6c04b394a600a2d8",
+			"targets": [
+				{
+					"collection": "pages",
+					"slug": "software-development",
+					"locale": "en",
+					"path": "icon"
+				},
+				{
+					"collection": "features_intro",
+					"slug": "home-services",
+					"locale": "en",
+					"path": "items[3].img_icon"
+				},
+				{
+					"collection": "chrome",
+					"slug": "chrome",
+					"locale": "en",
+					"path": "mega_cards[3].img_icon"
+				}
+			]
+		},
+		{
+			"key": "images/joomlart/services/detail/item-3",
+			"file": "images/joomlart/services/detail/item-3.jpg",
+			"alt": "",
+			"mime": "image/jpeg",
+			"sha256": "7c6f4bd1a78137185989a6d33496abf382da4765ae8025a6cb6af7e398cb3ab7",
+			"targets": [
+				{
+					"collection": "pages",
+					"slug": "cloud-services",
+					"locale": "en",
+					"path": "banner"
+				}
+			]
+		},
+		{
+			"key": "images/tracy-vega/joomlart-features-item-2",
+			"file": "images/tracy-vega/joomlart-features-item-2.png",
+			"alt": "",
+			"mime": "image/png",
+			"sha256": "e5fdcbd989154ec20c721eadea9e52b9264179caa8848e675a3d0125a68a4d40",
+			"targets": [
+				{
+					"collection": "pages",
+					"slug": "cloud-services",
+					"locale": "en",
+					"path": "icon"
+				},
+				{
+					"collection": "features_intro",
+					"slug": "home-services",
+					"locale": "en",
+					"path": "items[1].img_icon"
+				},
+				{
+					"collection": "features_intro",
+					"slug": "about-features",
+					"locale": "en",
+					"path": "items[3].img_icon"
+				}
+			]
+		},
+		{
+			"key": "images/joomlart/services/detail/item-4",
+			"file": "images/joomlart/services/detail/item-4.jpg",
+			"alt": "",
+			"mime": "image/jpeg",
+			"sha256": "dcc6e065a7c92f6ea3eed5b3e09647f228d072272c4c7b318a61f281df812a49",
+			"targets": [
+				{
+					"collection": "pages",
+					"slug": "app-development",
+					"locale": "en",
+					"path": "banner"
+				}
+			]
+		},
+		{
+			"key": "images/tracy-vega/joomlart-features-item-3",
+			"file": "images/tracy-vega/joomlart-features-item-3.png",
+			"alt": "",
+			"mime": "image/png",
+			"sha256": "cf64efbae6fb58c71f56a4fd3b27ec6fb550db70950f550e54f866695ff7cd63",
+			"targets": [
+				{
+					"collection": "pages",
+					"slug": "app-development",
+					"locale": "en",
+					"path": "icon"
+				},
+				{
+					"collection": "features_intro",
+					"slug": "home-services",
+					"locale": "en",
+					"path": "items[2].img_icon"
+				},
+				{
+					"collection": "chrome",
+					"slug": "chrome",
+					"locale": "en",
+					"path": "mega_cards[2].img_icon"
+				}
+			]
+		},
+		{
+			"key": "images/joomlart/services/detail/item-5",
+			"file": "images/joomlart/services/detail/item-5.jpg",
+			"alt": "",
+			"mime": "image/jpeg",
+			"sha256": "ba6f8abb0de9c098674444b7c048b75e1020cd143fc1dcfa38622896efb98aee",
+			"targets": [
+				{
+					"collection": "pages",
+					"slug": "it-consultancy",
+					"locale": "en",
+					"path": "banner"
+				}
+			]
+		},
+		{
+			"key": "images/tracy-vega/joomlart-features-item-1",
+			"file": "images/tracy-vega/joomlart-features-item-1.png",
+			"alt": "",
+			"mime": "image/png",
+			"sha256": "4e6c530575be18d40c300645c8b35ba506217113dc37694cb30327f6b6cd7755",
+			"targets": [
+				{
+					"collection": "pages",
+					"slug": "it-consultancy",
+					"locale": "en",
+					"path": "icon"
+				},
+				{
+					"collection": "features_intro",
+					"slug": "home-services",
+					"locale": "en",
+					"path": "items[0].img_icon"
+				},
+				{
+					"collection": "chrome",
+					"slug": "chrome",
+					"locale": "en",
+					"path": "mega_cards[0].img_icon"
+				}
+			]
+		},
+		{
+			"key": "images/joomlart/services/detail/item-6",
+			"file": "images/joomlart/services/detail/item-6.jpg",
+			"alt": "",
+			"mime": "image/jpeg",
+			"sha256": "9a69e4b4cdc0bc65ae1bf18df0e559e6a9f5703bb7faeba2c59cbb9ba4222ac1",
+			"targets": [
+				{
+					"collection": "pages",
+					"slug": "database-security",
+					"locale": "en",
+					"path": "banner"
+				}
+			]
+		},
+		{
+			"key": "images/tracy-vega/joomlart-features-item-6",
+			"file": "images/tracy-vega/joomlart-features-item-6.png",
+			"alt": "",
+			"mime": "image/png",
+			"sha256": "ab513b86ce68f8c441d6d88f37e8d55eb6750a6e2eed341658fa0e38be29ec27",
+			"targets": [
+				{
+					"collection": "pages",
+					"slug": "database-security",
+					"locale": "en",
+					"path": "icon"
+				},
+				{
+					"collection": "features_intro",
+					"slug": "home-services",
+					"locale": "en",
+					"path": "items[5].img_icon"
+				},
+				{
+					"collection": "features_intro",
+					"slug": "about-features",
+					"locale": "en",
+					"path": "items[1].img_icon"
+				},
+				{
+					"collection": "chrome",
+					"slug": "chrome",
+					"locale": "en",
+					"path": "mega_cards[1].img_icon"
+				}
+			]
+		},
+		{
+			"key": "images/joomlart/blogs/intro/item-1",
+			"file": "images/joomlart/blogs/intro/item-1.jpg",
+			"alt": "",
+			"mime": "image/jpeg",
+			"sha256": "7370ec904ea1e07c943b57e6865089dcb047e25d1c8fa5fd7973929cd3626025",
+			"targets": [
+				{
+					"collection": "posts",
+					"slug": "cybersecurity-takeaways-from-china-s-largest-data-breach",
+					"locale": "en",
+					"path": "cover"
+				}
+			]
+		},
+		{
+			"key": "images/joomlart/authors/item-1",
+			"file": "images/joomlart/authors/item-1.jpg",
+			"alt": "",
+			"mime": "image/jpeg",
+			"sha256": "124016508661264aa36476e650ec6b1830f47ed036e4b8075bad311968058267",
+			"targets": [
+				{
+					"collection": "posts",
+					"slug": "cybersecurity-takeaways-from-china-s-largest-data-breach",
+					"locale": "en",
+					"path": "author_avatar"
+				},
+				{
+					"collection": "posts",
+					"slug": "decoding-the-impact-of-blockchain-on-financial-services",
+					"locale": "en",
+					"path": "author_avatar"
+				},
+				{
+					"collection": "posts",
+					"slug": "the-role-of-machine-learning-in-personalizing-consumer-experiences",
+					"locale": "en",
+					"path": "author_avatar"
+				},
+				{
+					"collection": "posts",
+					"slug": "enhancing-customer-experience-with-ai-chatbots",
+					"locale": "en",
+					"path": "author_avatar"
+				},
+				{
+					"collection": "posts",
+					"slug": "the-potential-of-smart-contracts-in-blockchain",
+					"locale": "en",
+					"path": "author_avatar"
+				},
+				{
+					"collection": "posts",
+					"slug": "the-impact-of-3d-printing-on-manufacturing",
+					"locale": "en",
+					"path": "author_avatar"
+				},
+				{
+					"collection": "posts",
+					"slug": "the-future-of-workspaces-smart-office-technologies",
+					"locale": "en",
+					"path": "author_avatar"
+				},
+				{
+					"collection": "posts",
+					"slug": "enhancing-public-safety-with-surveillance-technologies",
+					"locale": "en",
+					"path": "author_avatar"
+				},
+				{
+					"collection": "posts",
+					"slug": "exploring-the-capabilities-of-ai-in-content-creation",
+					"locale": "en",
+					"path": "author_avatar"
+				},
+				{
+					"collection": "posts",
+					"slug": "the-role-of-technology-in-enhancing-accessibility",
+					"locale": "en",
+					"path": "author_avatar"
+				},
+				{
+					"collection": "posts",
+					"slug": "the-role-of-ai-in-environmental-monitoring",
+					"locale": "en",
+					"path": "author_avatar"
+				},
+				{
+					"collection": "authors",
+					"slug": "admin",
+					"locale": "en",
+					"path": "photo"
+				}
+			]
+		},
+		{
+			"key": "images/joomlart/blogs/detail/item-1",
+			"file": "images/joomlart/blogs/detail/item-1.jpg",
+			"alt": "",
+			"mime": "image/jpeg",
+			"sha256": "e88d76820e92547628d671df85be4957f9be47e391844723875764c487356a76",
+			"targets": [
+				{
+					"collection": "posts",
+					"slug": "cybersecurity-takeaways-from-china-s-largest-data-breach",
+					"locale": "en",
+					"path": "banner"
+				},
+				{
+					"collection": "posts",
+					"slug": "navigating-the-risks-of-ai-in-autonomous-vehicle-development",
+					"locale": "en",
+					"path": "banner"
+				},
+				{
+					"collection": "posts",
+					"slug": "decoding-the-impact-of-blockchain-on-financial-services",
+					"locale": "en",
+					"path": "banner"
+				},
+				{
+					"collection": "posts",
+					"slug": "the-future-of-work-how-robotics-is-shaping-industries",
+					"locale": "en",
+					"path": "banner"
+				},
+				{
+					"collection": "posts",
+					"slug": "the-rise-of-smart-cities-technology-and-sustainability",
+					"locale": "en",
+					"path": "banner"
+				},
+				{
+					"collection": "posts",
+					"slug": "the-role-of-machine-learning-in-personalizing-consumer-experiences",
+					"locale": "en",
+					"path": "banner"
+				},
+				{
+					"collection": "posts",
+					"slug": "the-digital-divide-bridging-the-gap-in-internet-access-worldwide",
+					"locale": "en",
+					"path": "banner"
+				},
+				{
+					"collection": "posts",
+					"slug": "the-impact-of-cloud-computing-on-small-business-efficiency",
+					"locale": "en",
+					"path": "banner"
+				},
+				{
+					"collection": "posts",
+					"slug": "biometrics-in-security-trends-and-ethical-considerations-2024",
+					"locale": "en",
+					"path": "banner"
+				}
+			]
+		},
+		{
+			"key": "images/joomlart/blogs/intro/item-2",
+			"file": "images/joomlart/blogs/intro/item-2.jpg",
+			"alt": "",
+			"mime": "image/jpeg",
+			"sha256": "801e419003e93fd50f45d778769ee00a142f3032f60d06b872855dafc784a0d6",
+			"targets": [
+				{
+					"collection": "posts",
+					"slug": "navigating-the-risks-of-ai-in-autonomous-vehicle-development",
+					"locale": "en",
+					"path": "cover"
+				}
+			]
+		},
+		{
+			"key": "images/joomlart/authors/item-5",
+			"file": "images/joomlart/authors/item-5.jpg",
+			"alt": "",
+			"mime": "image/jpeg",
+			"sha256": "fa8f8871fbd3c6fa92069b5e30c904f5850b84f46bd2365f9754ec29f5a12afb",
+			"targets": [
+				{
+					"collection": "posts",
+					"slug": "navigating-the-risks-of-ai-in-autonomous-vehicle-development",
+					"locale": "en",
+					"path": "author_avatar"
+				},
+				{
+					"collection": "posts",
+					"slug": "project-sentinel-advanced-database-encryption",
+					"locale": "en",
+					"path": "author_avatar"
+				},
+				{
+					"collection": "posts",
+					"slug": "ethical-considerations-in-artificial-intelligence",
+					"locale": "en",
+					"path": "author_avatar"
+				},
+				{
+					"collection": "posts",
+					"slug": "the-impact-of-quantum-computing-on-cryptography",
+					"locale": "en",
+					"path": "author_avatar"
+				},
+				{
+					"collection": "authors",
+					"slug": "ron-hudson",
+					"locale": "en",
+					"path": "photo"
+				}
+			]
+		},
+		{
+			"key": "images/joomlart/blogs/intro/item-3",
+			"file": "images/joomlart/blogs/intro/item-3.jpg",
+			"alt": "",
+			"mime": "image/jpeg",
+			"sha256": "5d151db9aaa1831bdb834afaaf46e27d68ff78e340dda9a7b007206bcb3a49ff",
+			"targets": [
+				{
+					"collection": "posts",
+					"slug": "decoding-the-impact-of-blockchain-on-financial-services",
+					"locale": "en",
+					"path": "cover"
+				},
+				{
+					"collection": "posts",
+					"slug": "cybersecurity-takeaways-from-china-s-largest-data-breach",
+					"locale": "en",
+					"path": "body[10].asset"
+				},
+				{
+					"collection": "posts",
+					"slug": "navigating-the-risks-of-ai-in-autonomous-vehicle-development",
+					"locale": "en",
+					"path": "body[10].asset"
+				},
+				{
+					"collection": "posts",
+					"slug": "decoding-the-impact-of-blockchain-on-financial-services",
+					"locale": "en",
+					"path": "body[10].asset"
+				},
+				{
+					"collection": "posts",
+					"slug": "the-future-of-work-how-robotics-is-shaping-industries",
+					"locale": "en",
+					"path": "body[10].asset"
+				},
+				{
+					"collection": "posts",
+					"slug": "the-rise-of-smart-cities-technology-and-sustainability",
+					"locale": "en",
+					"path": "body[10].asset"
+				},
+				{
+					"collection": "posts",
+					"slug": "the-role-of-machine-learning-in-personalizing-consumer-experiences",
+					"locale": "en",
+					"path": "body[10].asset"
+				},
+				{
+					"collection": "posts",
+					"slug": "the-digital-divide-bridging-the-gap-in-internet-access-worldwide",
+					"locale": "en",
+					"path": "body[10].asset"
+				},
+				{
+					"collection": "posts",
+					"slug": "the-impact-of-cloud-computing-on-small-business-efficiency",
+					"locale": "en",
+					"path": "body[10].asset"
+				},
+				{
+					"collection": "posts",
+					"slug": "biometrics-in-security-trends-and-ethical-considerations-2024",
+					"locale": "en",
+					"path": "body[10].asset"
+				}
+			]
+		},
+		{
+			"key": "images/joomlart/blogs/intro/item-4",
+			"file": "images/joomlart/blogs/intro/item-4.jpg",
+			"alt": "",
+			"mime": "image/jpeg",
+			"sha256": "1210cc83a5a4d0f2e4bc249c11373bc03207503351867fa0e14f95307e6c8bc2",
+			"targets": [
+				{
+					"collection": "posts",
+					"slug": "the-future-of-work-how-robotics-is-shaping-industries",
+					"locale": "en",
+					"path": "cover"
+				},
+				{
+					"collection": "posts",
+					"slug": "cybersecurity-takeaways-from-china-s-largest-data-breach",
+					"locale": "en",
+					"path": "body[11].asset"
+				},
+				{
+					"collection": "posts",
+					"slug": "navigating-the-risks-of-ai-in-autonomous-vehicle-development",
+					"locale": "en",
+					"path": "body[11].asset"
+				},
+				{
+					"collection": "posts",
+					"slug": "decoding-the-impact-of-blockchain-on-financial-services",
+					"locale": "en",
+					"path": "body[11].asset"
+				},
+				{
+					"collection": "posts",
+					"slug": "the-future-of-work-how-robotics-is-shaping-industries",
+					"locale": "en",
+					"path": "body[11].asset"
+				},
+				{
+					"collection": "posts",
+					"slug": "the-rise-of-smart-cities-technology-and-sustainability",
+					"locale": "en",
+					"path": "body[11].asset"
+				},
+				{
+					"collection": "posts",
+					"slug": "the-role-of-machine-learning-in-personalizing-consumer-experiences",
+					"locale": "en",
+					"path": "body[11].asset"
+				},
+				{
+					"collection": "posts",
+					"slug": "the-digital-divide-bridging-the-gap-in-internet-access-worldwide",
+					"locale": "en",
+					"path": "body[11].asset"
+				},
+				{
+					"collection": "posts",
+					"slug": "the-impact-of-cloud-computing-on-small-business-efficiency",
+					"locale": "en",
+					"path": "body[11].asset"
+				},
+				{
+					"collection": "posts",
+					"slug": "biometrics-in-security-trends-and-ethical-considerations-2024",
+					"locale": "en",
+					"path": "body[11].asset"
+				}
+			]
+		},
+		{
+			"key": "images/joomlart/authors/item-6",
+			"file": "images/joomlart/authors/item-6.jpg",
+			"alt": "",
+			"mime": "image/jpeg",
+			"sha256": "f1e1df2ca23362d3c38afa112e7363a3dc9c13e7d2cfbe5778c691389f8c6242",
+			"targets": [
+				{
+					"collection": "posts",
+					"slug": "the-future-of-work-how-robotics-is-shaping-industries",
+					"locale": "en",
+					"path": "author_avatar"
+				},
+				{
+					"collection": "posts",
+					"slug": "the-future-of-artificial-intelligence-trends-and-innovations",
+					"locale": "en",
+					"path": "author_avatar"
+				},
+				{
+					"collection": "posts",
+					"slug": "the-evolution-of-cloud-computing-benefits-and-challenges",
+					"locale": "en",
+					"path": "author_avatar"
+				},
+				{
+					"collection": "posts",
+					"slug": "smart-home-technologies-convenience-and-security",
+					"locale": "en",
+					"path": "author_avatar"
+				},
+				{
+					"collection": "posts",
+					"slug": "the-future-of-renewable-energy-storage-solutions",
+					"locale": "en",
+					"path": "author_avatar"
+				},
+				{
+					"collection": "posts",
+					"slug": "emerging-trends-in-mobile-app-development",
+					"locale": "en",
+					"path": "author_avatar"
+				},
+				{
+					"collection": "authors",
+					"slug": "tabitha-murphy",
+					"locale": "en",
+					"path": "photo"
+				}
+			]
+		},
+		{
+			"key": "images/joomlart/blogs/intro/item-5",
+			"file": "images/joomlart/blogs/intro/item-5.jpg",
+			"alt": "",
+			"mime": "image/jpeg",
+			"sha256": "d4b9308724e87eea303cfc876f066e0421088b3b90f2b8633777cf58dfc220c8",
+			"targets": [
+				{
+					"collection": "posts",
+					"slug": "the-rise-of-smart-cities-technology-and-sustainability",
+					"locale": "en",
+					"path": "cover"
+				}
+			]
+		},
+		{
+			"key": "images/joomlart/authors/item-4",
+			"file": "images/joomlart/authors/item-4.jpg",
+			"alt": "",
+			"mime": "image/jpeg",
+			"sha256": "8403282c013cf265cb09e16c543e1fa6b6da7d8e59f82f335c035fb528873cde",
+			"targets": [
+				{
+					"collection": "posts",
+					"slug": "the-rise-of-smart-cities-technology-and-sustainability",
+					"locale": "en",
+					"path": "author_avatar"
+				},
+				{
+					"collection": "posts",
+					"slug": "cybersecurity-in-the-digital-age-protecting-your-data",
+					"locale": "en",
+					"path": "author_avatar"
+				},
+				{
+					"collection": "posts",
+					"slug": "the-power-of-digital-twins-in-manufacturing",
+					"locale": "en",
+					"path": "author_avatar"
+				},
+				{
+					"collection": "posts",
+					"slug": "the-role-of-technology-in-climate-change-mitigation",
+					"locale": "en",
+					"path": "author_avatar"
+				},
+				{
+					"collection": "posts",
+					"slug": "exploring-the-future-of-augmented-reality-in-retail",
+					"locale": "en",
+					"path": "author_avatar"
+				},
+				{
+					"collection": "authors",
+					"slug": "nelson-knight",
+					"locale": "en",
+					"path": "photo"
+				}
+			]
+		},
+		{
+			"key": "images/joomlart/blogs/intro/item-6",
+			"file": "images/joomlart/blogs/intro/item-6.jpg",
+			"alt": "",
+			"mime": "image/jpeg",
+			"sha256": "fef18e828492613972f867d057cdb58caad949add4c3972dd6e3ee4a49a9c13f",
+			"targets": [
+				{
+					"collection": "posts",
+					"slug": "the-role-of-machine-learning-in-personalizing-consumer-experiences",
+					"locale": "en",
+					"path": "cover"
+				}
+			]
+		},
+		{
+			"key": "images/joomlart/blogs/intro/item-8",
+			"file": "images/joomlart/blogs/intro/item-8.jpg",
+			"alt": "",
+			"mime": "image/jpeg",
+			"sha256": "4884f1afadaab367a53dbe9f011a92f634dd6abc855a3caa387270118217179e",
+			"targets": [
+				{
+					"collection": "posts",
+					"slug": "the-digital-divide-bridging-the-gap-in-internet-access-worldwide",
+					"locale": "en",
+					"path": "cover"
+				}
+			]
+		},
+		{
+			"key": "images/joomlart/authors/item-7",
+			"file": "images/joomlart/authors/item-7.jpg",
+			"alt": "",
+			"mime": "image/jpeg",
+			"sha256": "6af1471eb75e7664f18ceb47cc4216900329b4a7a13d50a93b1440464e4ca162",
+			"targets": [
+				{
+					"collection": "posts",
+					"slug": "the-digital-divide-bridging-the-gap-in-internet-access-worldwide",
+					"locale": "en",
+					"path": "author_avatar"
+				},
+				{
+					"collection": "posts",
+					"slug": "blockchain-revolution-applications-beyond-cryptocurrency",
+					"locale": "en",
+					"path": "author_avatar"
+				},
+				{
+					"collection": "posts",
+					"slug": "the-role-of-machine-learning-in-business-intelligence",
+					"locale": "en",
+					"path": "author_avatar"
+				},
+				{
+					"collection": "posts",
+					"slug": "the-potential-of-genetic-engineering-in-medicine",
+					"locale": "en",
+					"path": "author_avatar"
+				},
+				{
+					"collection": "posts",
+					"slug": "the-future-of-work-remote-and-hybrid-models",
+					"locale": "en",
+					"path": "author_avatar"
+				},
+				{
+					"collection": "posts",
+					"slug": "the-future-of-electric-and-autonomous-drones",
+					"locale": "en",
+					"path": "author_avatar"
+				},
+				{
+					"collection": "posts",
+					"slug": "the-role-of-ai-in-financial-forecasting-2024",
+					"locale": "en",
+					"path": "author_avatar"
+				},
+				{
+					"collection": "authors",
+					"slug": "becky-newton",
+					"locale": "en",
+					"path": "photo"
+				}
+			]
+		},
+		{
+			"key": "images/joomlart/blogs/intro/item-9",
+			"file": "images/joomlart/blogs/intro/item-9.jpg",
+			"alt": "",
+			"mime": "image/jpeg",
+			"sha256": "18a165a918c58e43d02a82f6f087fb4166a84ee5150048920dfb6ab5ddb35866",
+			"targets": [
+				{
+					"collection": "posts",
+					"slug": "the-impact-of-cloud-computing-on-small-business-efficiency",
+					"locale": "en",
+					"path": "cover"
+				}
+			]
+		},
+		{
+			"key": "images/joomlart/authors/item-2",
+			"file": "images/joomlart/authors/item-2.jpg",
+			"alt": "",
+			"mime": "image/jpeg",
+			"sha256": "60219e8baa974d3e2a055cb9db74a5d139565e9a07044aaebb16dc1fc55a4884",
+			"targets": [
+				{
+					"collection": "posts",
+					"slug": "the-impact-of-cloud-computing-on-small-business-efficiency",
+					"locale": "en",
+					"path": "author_avatar"
+				},
+				{
+					"collection": "posts",
+					"slug": "the-impact-of-technology-on-healthcare-delivery",
+					"locale": "en",
+					"path": "author_avatar"
+				},
+				{
+					"collection": "posts",
+					"slug": "revolutionizing-agriculture-with-agritech-innovations",
+					"locale": "en",
+					"path": "author_avatar"
+				},
+				{
+					"collection": "posts",
+					"slug": "exploring-the-capabilities-of-crispr-technology",
+					"locale": "en",
+					"path": "author_avatar"
+				},
+				{
+					"collection": "posts",
+					"slug": "advancements-in-space-exploration-technologies",
+					"locale": "en",
+					"path": "author_avatar"
+				},
+				{
+					"collection": "posts",
+					"slug": "wearable-health-tech-monitoring-and-wellness",
+					"locale": "en",
+					"path": "author_avatar"
+				},
+				{
+					"collection": "posts",
+					"slug": "the-evolution-of-smart-assistants-in-daily-life",
+					"locale": "en",
+					"path": "author_avatar"
+				},
+				{
+					"collection": "posts",
+					"slug": "the-impact-of-ai-on-supply-chain-management",
+					"locale": "en",
+					"path": "author_avatar"
+				},
+				{
+					"collection": "authors",
+					"slug": "elsa-anderson",
+					"locale": "en",
+					"path": "photo"
+				}
+			]
+		},
+		{
+			"key": "images/joomlart/portfolio/database/intro/item-1",
+			"file": "images/joomlart/portfolio/database/intro/item-1.jpg",
+			"alt": "",
+			"mime": "image/jpeg",
+			"sha256": "3c349c81f6edf5dc26fa7fc17df6cb6d919b4cb6dc9ccbd0bdc7c2565fa5773e",
+			"targets": [
+				{
+					"collection": "posts",
+					"slug": "project-sentinel-advanced-database-encryption",
+					"locale": "en",
+					"path": "cover"
+				}
+			]
+		},
+		{
+			"key": "images/joomlart/portfolio/database/detail/item--1",
+			"file": "images/joomlart/portfolio/database/detail/item--1.jpg",
+			"alt": "",
+			"mime": "image/jpeg",
+			"sha256": "8ef6e4ff3b5af5614c83d2939490ee524688b2ddfe2be7a1635f81a952e20f58",
+			"targets": [
+				{
+					"collection": "posts",
+					"slug": "project-sentinel-advanced-database-encryption",
+					"locale": "en",
+					"path": "banner"
+				}
+			]
+		},
+		{
+			"key": "images/joomlart/others/Client",
+			"file": "images/joomlart/others/Client.png",
+			"alt": "",
+			"mime": "image/png",
+			"sha256": "818aac48a975012c6576cf17891b4c4192e5eed4175698c27189bb9c137507a0",
+			"targets": [
+				{
+					"collection": "posts",
+					"slug": "project-sentinel-advanced-database-encryption",
+					"locale": "en",
+					"path": "project_logo"
+				},
+				{
+					"collection": "posts",
+					"slug": "the-future-of-artificial-intelligence-trends-and-innovations",
+					"locale": "en",
+					"path": "project_logo"
+				},
+				{
+					"collection": "posts",
+					"slug": "exploring-quantum-computing-beyond-classical-limits",
+					"locale": "en",
+					"path": "project_logo"
+				},
+				{
+					"collection": "posts",
+					"slug": "cybersecurity-in-the-digital-age-protecting-your-data",
+					"locale": "en",
+					"path": "project_logo"
+				},
+				{
+					"collection": "posts",
+					"slug": "renewable-energy-technologies-powering-the-future",
+					"locale": "en",
+					"path": "project_logo"
+				},
+				{
+					"collection": "posts",
+					"slug": "the-evolution-of-cloud-computing-benefits-and-challenges",
+					"locale": "en",
+					"path": "project_logo"
+				},
+				{
+					"collection": "posts",
+					"slug": "augmented-reality-enhancing-real-world-experiences",
+					"locale": "en",
+					"path": "project_logo"
+				},
+				{
+					"collection": "posts",
+					"slug": "blockchain-revolution-applications-beyond-cryptocurrency",
+					"locale": "en",
+					"path": "project_logo"
+				},
+				{
+					"collection": "posts",
+					"slug": "the-role-of-machine-learning-in-business-intelligence",
+					"locale": "en",
+					"path": "project_logo"
+				},
+				{
+					"collection": "posts",
+					"slug": "smart-cities-integrating-technology-for-urban-growth",
+					"locale": "en",
+					"path": "project_logo"
+				},
+				{
+					"collection": "posts",
+					"slug": "virtual-reality-immersive-experiences-for-everyone",
+					"locale": "en",
+					"path": "project_logo"
+				},
+				{
+					"collection": "posts",
+					"slug": "the-potential-of-genetic-engineering-in-medicine",
+					"locale": "en",
+					"path": "project_logo"
+				},
+				{
+					"collection": "posts",
+					"slug": "the-advancements-in-renewable-energy-technologies",
+					"locale": "en",
+					"path": "project_logo"
+				},
+				{
+					"collection": "posts",
+					"slug": "digital-transformation-adapting-to-the-new-normal",
+					"locale": "en",
+					"path": "project_logo"
+				},
+				{
+					"collection": "posts",
+					"slug": "ethical-considerations-in-artificial-intelligence",
+					"locale": "en",
+					"path": "project_logo"
+				},
+				{
+					"collection": "posts",
+					"slug": "the-future-of-work-remote-and-hybrid-models",
+					"locale": "en",
+					"path": "project_logo"
+				},
+				{
+					"collection": "posts",
+					"slug": "the-impact-of-technology-on-healthcare-delivery",
+					"locale": "en",
+					"path": "project_logo"
+				},
+				{
+					"collection": "posts",
+					"slug": "smart-home-technologies-convenience-and-security",
+					"locale": "en",
+					"path": "project_logo"
+				},
+				{
+					"collection": "posts",
+					"slug": "the-role-of-technology-in-environmental-sustainability",
+					"locale": "en",
+					"path": "project_logo"
+				},
+				{
+					"collection": "posts",
+					"slug": "revolutionizing-agriculture-with-agritech-innovations",
+					"locale": "en",
+					"path": "project_logo"
+				},
+				{
+					"collection": "posts",
+					"slug": "the-power-of-digital-twins-in-manufacturing",
+					"locale": "en",
+					"path": "project_logo"
+				},
+				{
+					"collection": "posts",
+					"slug": "the-rise-of-telemedicine-a-new-era-in-healthcare",
+					"locale": "en",
+					"path": "project_logo"
+				},
+				{
+					"collection": "posts",
+					"slug": "exploring-the-capabilities-of-crispr-technology",
+					"locale": "en",
+					"path": "project_logo"
+				},
+				{
+					"collection": "posts",
+					"slug": "advancements-in-space-exploration-technologies",
+					"locale": "en",
+					"path": "project_logo"
+				},
+				{
+					"collection": "posts",
+					"slug": "wearable-health-tech-monitoring-and-wellness",
+					"locale": "en",
+					"path": "project_logo"
+				},
+				{
+					"collection": "posts",
+					"slug": "the-future-of-renewable-energy-storage-solutions",
+					"locale": "en",
+					"path": "project_logo"
+				},
+				{
+					"collection": "posts",
+					"slug": "advancing-personalized-medicine-with-genomics",
+					"locale": "en",
+					"path": "project_logo"
+				},
+				{
+					"collection": "posts",
+					"slug": "the-evolution-of-smart-assistants-in-daily-life",
+					"locale": "en",
+					"path": "project_logo"
+				},
+				{
+					"collection": "posts",
+					"slug": "the-intersection-of-technology-and-privacy",
+					"locale": "en",
+					"path": "project_logo"
+				},
+				{
+					"collection": "posts",
+					"slug": "breakthroughs-in-nanotechnology-applications",
+					"locale": "en",
+					"path": "project_logo"
+				},
+				{
+					"collection": "posts",
+					"slug": "the-future-of-electric-and-autonomous-drones",
+					"locale": "en",
+					"path": "project_logo"
+				},
+				{
+					"collection": "posts",
+					"slug": "enhancing-customer-experience-with-ai-chatbots",
+					"locale": "en",
+					"path": "project_logo"
+				},
+				{
+					"collection": "posts",
+					"slug": "the-potential-of-smart-contracts-in-blockchain",
+					"locale": "en",
+					"path": "project_logo"
+				},
+				{
+					"collection": "posts",
+					"slug": "emerging-trends-in-mobile-app-development",
+					"locale": "en",
+					"path": "project_logo"
+				},
+				{
+					"collection": "posts",
+					"slug": "the-role-of-technology-in-climate-change-mitigation",
+					"locale": "en",
+					"path": "project_logo"
+				},
+				{
+					"collection": "posts",
+					"slug": "the-impact-of-3d-printing-on-manufacturing",
+					"locale": "en",
+					"path": "project_logo"
+				},
+				{
+					"collection": "posts",
+					"slug": "exploring-the-future-of-augmented-reality-in-retail",
+					"locale": "en",
+					"path": "project_logo"
+				},
+				{
+					"collection": "posts",
+					"slug": "the-role-of-ai-in-financial-forecasting-2024",
+					"locale": "en",
+					"path": "project_logo"
+				},
+				{
+					"collection": "posts",
+					"slug": "the-future-of-workspaces-smart-office-technologies",
+					"locale": "en",
+					"path": "project_logo"
+				},
+				{
+					"collection": "posts",
+					"slug": "enhancing-public-safety-with-surveillance-technologies",
+					"locale": "en",
+					"path": "project_logo"
+				},
+				{
+					"collection": "posts",
+					"slug": "the-role-of-big-data-in-market-research-2024",
+					"locale": "en",
+					"path": "project_logo"
+				},
+				{
+					"collection": "posts",
+					"slug": "the-impact-of-ai-on-supply-chain-management",
+					"locale": "en",
+					"path": "project_logo"
+				},
+				{
+					"collection": "posts",
+					"slug": "exploring-the-capabilities-of-ai-in-content-creation",
+					"locale": "en",
+					"path": "project_logo"
+				},
+				{
+					"collection": "posts",
+					"slug": "the-role-of-technology-in-enhancing-accessibility",
+					"locale": "en",
+					"path": "project_logo"
+				},
+				{
+					"collection": "posts",
+					"slug": "the-impact-of-quantum-computing-on-cryptography",
+					"locale": "en",
+					"path": "project_logo"
+				},
+				{
+					"collection": "posts",
+					"slug": "advancements-in-human-computer-interaction",
+					"locale": "en",
+					"path": "project_logo"
+				},
+				{
+					"collection": "posts",
+					"slug": "the-role-of-ai-in-environmental-monitoring",
+					"locale": "en",
+					"path": "project_logo"
+				}
+			]
+		},
+		{
+			"key": "images/joomlart/others/pic-1",
+			"file": "images/joomlart/others/pic-1.jpg",
+			"alt": "",
+			"mime": "image/jpeg",
+			"sha256": "af436f8b67f03e119b76872c19c49d46757e64d43bc4ce0aa9b188b860b8c774",
+			"targets": [
+				{
+					"collection": "posts",
+					"slug": "project-sentinel-advanced-database-encryption",
+					"locale": "en",
+					"path": "gallery[0].img"
+				},
+				{
+					"collection": "posts",
+					"slug": "the-future-of-artificial-intelligence-trends-and-innovations",
+					"locale": "en",
+					"path": "gallery[0].img"
+				},
+				{
+					"collection": "posts",
+					"slug": "exploring-quantum-computing-beyond-classical-limits",
+					"locale": "en",
+					"path": "gallery[0].img"
+				},
+				{
+					"collection": "posts",
+					"slug": "cybersecurity-in-the-digital-age-protecting-your-data",
+					"locale": "en",
+					"path": "gallery[0].img"
+				},
+				{
+					"collection": "posts",
+					"slug": "renewable-energy-technologies-powering-the-future",
+					"locale": "en",
+					"path": "gallery[0].img"
+				},
+				{
+					"collection": "posts",
+					"slug": "the-evolution-of-cloud-computing-benefits-and-challenges",
+					"locale": "en",
+					"path": "gallery[0].img"
+				},
+				{
+					"collection": "posts",
+					"slug": "augmented-reality-enhancing-real-world-experiences",
+					"locale": "en",
+					"path": "gallery[0].img"
+				},
+				{
+					"collection": "posts",
+					"slug": "blockchain-revolution-applications-beyond-cryptocurrency",
+					"locale": "en",
+					"path": "gallery[0].img"
+				},
+				{
+					"collection": "posts",
+					"slug": "the-role-of-machine-learning-in-business-intelligence",
+					"locale": "en",
+					"path": "gallery[0].img"
+				},
+				{
+					"collection": "posts",
+					"slug": "smart-cities-integrating-technology-for-urban-growth",
+					"locale": "en",
+					"path": "gallery[0].img"
+				},
+				{
+					"collection": "posts",
+					"slug": "virtual-reality-immersive-experiences-for-everyone",
+					"locale": "en",
+					"path": "gallery[0].img"
+				},
+				{
+					"collection": "posts",
+					"slug": "the-potential-of-genetic-engineering-in-medicine",
+					"locale": "en",
+					"path": "gallery[0].img"
+				},
+				{
+					"collection": "posts",
+					"slug": "the-advancements-in-renewable-energy-technologies",
+					"locale": "en",
+					"path": "gallery[0].img"
+				},
+				{
+					"collection": "posts",
+					"slug": "digital-transformation-adapting-to-the-new-normal",
+					"locale": "en",
+					"path": "gallery[0].img"
+				},
+				{
+					"collection": "posts",
+					"slug": "ethical-considerations-in-artificial-intelligence",
+					"locale": "en",
+					"path": "gallery[0].img"
+				},
+				{
+					"collection": "posts",
+					"slug": "the-future-of-work-remote-and-hybrid-models",
+					"locale": "en",
+					"path": "gallery[0].img"
+				},
+				{
+					"collection": "posts",
+					"slug": "the-impact-of-technology-on-healthcare-delivery",
+					"locale": "en",
+					"path": "gallery[0].img"
+				},
+				{
+					"collection": "posts",
+					"slug": "smart-home-technologies-convenience-and-security",
+					"locale": "en",
+					"path": "gallery[0].img"
+				},
+				{
+					"collection": "posts",
+					"slug": "the-role-of-technology-in-environmental-sustainability",
+					"locale": "en",
+					"path": "gallery[0].img"
+				},
+				{
+					"collection": "posts",
+					"slug": "revolutionizing-agriculture-with-agritech-innovations",
+					"locale": "en",
+					"path": "gallery[0].img"
+				},
+				{
+					"collection": "posts",
+					"slug": "the-power-of-digital-twins-in-manufacturing",
+					"locale": "en",
+					"path": "gallery[0].img"
+				},
+				{
+					"collection": "posts",
+					"slug": "the-rise-of-telemedicine-a-new-era-in-healthcare",
+					"locale": "en",
+					"path": "gallery[0].img"
+				},
+				{
+					"collection": "posts",
+					"slug": "exploring-the-capabilities-of-crispr-technology",
+					"locale": "en",
+					"path": "gallery[0].img"
+				},
+				{
+					"collection": "posts",
+					"slug": "advancements-in-space-exploration-technologies",
+					"locale": "en",
+					"path": "gallery[0].img"
+				},
+				{
+					"collection": "posts",
+					"slug": "wearable-health-tech-monitoring-and-wellness",
+					"locale": "en",
+					"path": "gallery[0].img"
+				},
+				{
+					"collection": "posts",
+					"slug": "the-future-of-renewable-energy-storage-solutions",
+					"locale": "en",
+					"path": "gallery[0].img"
+				},
+				{
+					"collection": "posts",
+					"slug": "advancing-personalized-medicine-with-genomics",
+					"locale": "en",
+					"path": "gallery[0].img"
+				},
+				{
+					"collection": "posts",
+					"slug": "the-evolution-of-smart-assistants-in-daily-life",
+					"locale": "en",
+					"path": "gallery[0].img"
+				},
+				{
+					"collection": "posts",
+					"slug": "the-intersection-of-technology-and-privacy",
+					"locale": "en",
+					"path": "gallery[0].img"
+				},
+				{
+					"collection": "posts",
+					"slug": "breakthroughs-in-nanotechnology-applications",
+					"locale": "en",
+					"path": "gallery[0].img"
+				},
+				{
+					"collection": "posts",
+					"slug": "the-future-of-electric-and-autonomous-drones",
+					"locale": "en",
+					"path": "gallery[0].img"
+				},
+				{
+					"collection": "posts",
+					"slug": "enhancing-customer-experience-with-ai-chatbots",
+					"locale": "en",
+					"path": "gallery[0].img"
+				},
+				{
+					"collection": "posts",
+					"slug": "the-potential-of-smart-contracts-in-blockchain",
+					"locale": "en",
+					"path": "gallery[0].img"
+				},
+				{
+					"collection": "posts",
+					"slug": "emerging-trends-in-mobile-app-development",
+					"locale": "en",
+					"path": "gallery[0].img"
+				},
+				{
+					"collection": "posts",
+					"slug": "the-role-of-technology-in-climate-change-mitigation",
+					"locale": "en",
+					"path": "gallery[0].img"
+				},
+				{
+					"collection": "posts",
+					"slug": "the-impact-of-3d-printing-on-manufacturing",
+					"locale": "en",
+					"path": "gallery[0].img"
+				},
+				{
+					"collection": "posts",
+					"slug": "exploring-the-future-of-augmented-reality-in-retail",
+					"locale": "en",
+					"path": "gallery[0].img"
+				},
+				{
+					"collection": "posts",
+					"slug": "the-role-of-ai-in-financial-forecasting-2024",
+					"locale": "en",
+					"path": "gallery[0].img"
+				},
+				{
+					"collection": "posts",
+					"slug": "the-future-of-workspaces-smart-office-technologies",
+					"locale": "en",
+					"path": "gallery[0].img"
+				},
+				{
+					"collection": "posts",
+					"slug": "enhancing-public-safety-with-surveillance-technologies",
+					"locale": "en",
+					"path": "gallery[0].img"
+				},
+				{
+					"collection": "posts",
+					"slug": "the-role-of-big-data-in-market-research-2024",
+					"locale": "en",
+					"path": "gallery[0].img"
+				},
+				{
+					"collection": "posts",
+					"slug": "the-impact-of-ai-on-supply-chain-management",
+					"locale": "en",
+					"path": "gallery[0].img"
+				},
+				{
+					"collection": "posts",
+					"slug": "exploring-the-capabilities-of-ai-in-content-creation",
+					"locale": "en",
+					"path": "gallery[0].img"
+				},
+				{
+					"collection": "posts",
+					"slug": "the-role-of-technology-in-enhancing-accessibility",
+					"locale": "en",
+					"path": "gallery[0].img"
+				},
+				{
+					"collection": "posts",
+					"slug": "the-impact-of-quantum-computing-on-cryptography",
+					"locale": "en",
+					"path": "gallery[0].img"
+				},
+				{
+					"collection": "posts",
+					"slug": "advancements-in-human-computer-interaction",
+					"locale": "en",
+					"path": "gallery[0].img"
+				},
+				{
+					"collection": "posts",
+					"slug": "the-role-of-ai-in-environmental-monitoring",
+					"locale": "en",
+					"path": "gallery[0].img"
+				}
+			]
+		},
+		{
+			"key": "images/joomlart/others/pic-2",
+			"file": "images/joomlart/others/pic-2.jpg",
+			"alt": "",
+			"mime": "image/jpeg",
+			"sha256": "49f67958ea47435b9d1998eae9969409b2e3be816a66a16f788d1bd76225f5dc",
+			"targets": [
+				{
+					"collection": "posts",
+					"slug": "project-sentinel-advanced-database-encryption",
+					"locale": "en",
+					"path": "gallery[1].img"
+				},
+				{
+					"collection": "posts",
+					"slug": "the-future-of-artificial-intelligence-trends-and-innovations",
+					"locale": "en",
+					"path": "gallery[1].img"
+				},
+				{
+					"collection": "posts",
+					"slug": "exploring-quantum-computing-beyond-classical-limits",
+					"locale": "en",
+					"path": "gallery[1].img"
+				},
+				{
+					"collection": "posts",
+					"slug": "cybersecurity-in-the-digital-age-protecting-your-data",
+					"locale": "en",
+					"path": "gallery[1].img"
+				},
+				{
+					"collection": "posts",
+					"slug": "renewable-energy-technologies-powering-the-future",
+					"locale": "en",
+					"path": "gallery[1].img"
+				},
+				{
+					"collection": "posts",
+					"slug": "the-evolution-of-cloud-computing-benefits-and-challenges",
+					"locale": "en",
+					"path": "gallery[1].img"
+				},
+				{
+					"collection": "posts",
+					"slug": "augmented-reality-enhancing-real-world-experiences",
+					"locale": "en",
+					"path": "gallery[1].img"
+				},
+				{
+					"collection": "posts",
+					"slug": "blockchain-revolution-applications-beyond-cryptocurrency",
+					"locale": "en",
+					"path": "gallery[1].img"
+				},
+				{
+					"collection": "posts",
+					"slug": "the-role-of-machine-learning-in-business-intelligence",
+					"locale": "en",
+					"path": "gallery[1].img"
+				},
+				{
+					"collection": "posts",
+					"slug": "smart-cities-integrating-technology-for-urban-growth",
+					"locale": "en",
+					"path": "gallery[1].img"
+				},
+				{
+					"collection": "posts",
+					"slug": "virtual-reality-immersive-experiences-for-everyone",
+					"locale": "en",
+					"path": "gallery[1].img"
+				},
+				{
+					"collection": "posts",
+					"slug": "the-potential-of-genetic-engineering-in-medicine",
+					"locale": "en",
+					"path": "gallery[1].img"
+				},
+				{
+					"collection": "posts",
+					"slug": "the-advancements-in-renewable-energy-technologies",
+					"locale": "en",
+					"path": "gallery[1].img"
+				},
+				{
+					"collection": "posts",
+					"slug": "digital-transformation-adapting-to-the-new-normal",
+					"locale": "en",
+					"path": "gallery[1].img"
+				},
+				{
+					"collection": "posts",
+					"slug": "ethical-considerations-in-artificial-intelligence",
+					"locale": "en",
+					"path": "gallery[1].img"
+				},
+				{
+					"collection": "posts",
+					"slug": "the-future-of-work-remote-and-hybrid-models",
+					"locale": "en",
+					"path": "gallery[1].img"
+				},
+				{
+					"collection": "posts",
+					"slug": "the-impact-of-technology-on-healthcare-delivery",
+					"locale": "en",
+					"path": "gallery[1].img"
+				},
+				{
+					"collection": "posts",
+					"slug": "smart-home-technologies-convenience-and-security",
+					"locale": "en",
+					"path": "gallery[1].img"
+				},
+				{
+					"collection": "posts",
+					"slug": "the-role-of-technology-in-environmental-sustainability",
+					"locale": "en",
+					"path": "gallery[1].img"
+				},
+				{
+					"collection": "posts",
+					"slug": "revolutionizing-agriculture-with-agritech-innovations",
+					"locale": "en",
+					"path": "gallery[1].img"
+				},
+				{
+					"collection": "posts",
+					"slug": "the-power-of-digital-twins-in-manufacturing",
+					"locale": "en",
+					"path": "gallery[1].img"
+				},
+				{
+					"collection": "posts",
+					"slug": "the-rise-of-telemedicine-a-new-era-in-healthcare",
+					"locale": "en",
+					"path": "gallery[1].img"
+				},
+				{
+					"collection": "posts",
+					"slug": "exploring-the-capabilities-of-crispr-technology",
+					"locale": "en",
+					"path": "gallery[1].img"
+				},
+				{
+					"collection": "posts",
+					"slug": "advancements-in-space-exploration-technologies",
+					"locale": "en",
+					"path": "gallery[1].img"
+				},
+				{
+					"collection": "posts",
+					"slug": "wearable-health-tech-monitoring-and-wellness",
+					"locale": "en",
+					"path": "gallery[1].img"
+				},
+				{
+					"collection": "posts",
+					"slug": "the-future-of-renewable-energy-storage-solutions",
+					"locale": "en",
+					"path": "gallery[1].img"
+				},
+				{
+					"collection": "posts",
+					"slug": "advancing-personalized-medicine-with-genomics",
+					"locale": "en",
+					"path": "gallery[1].img"
+				},
+				{
+					"collection": "posts",
+					"slug": "the-evolution-of-smart-assistants-in-daily-life",
+					"locale": "en",
+					"path": "gallery[1].img"
+				},
+				{
+					"collection": "posts",
+					"slug": "the-intersection-of-technology-and-privacy",
+					"locale": "en",
+					"path": "gallery[1].img"
+				},
+				{
+					"collection": "posts",
+					"slug": "breakthroughs-in-nanotechnology-applications",
+					"locale": "en",
+					"path": "gallery[1].img"
+				},
+				{
+					"collection": "posts",
+					"slug": "the-future-of-electric-and-autonomous-drones",
+					"locale": "en",
+					"path": "gallery[1].img"
+				},
+				{
+					"collection": "posts",
+					"slug": "enhancing-customer-experience-with-ai-chatbots",
+					"locale": "en",
+					"path": "gallery[1].img"
+				},
+				{
+					"collection": "posts",
+					"slug": "the-potential-of-smart-contracts-in-blockchain",
+					"locale": "en",
+					"path": "gallery[1].img"
+				},
+				{
+					"collection": "posts",
+					"slug": "emerging-trends-in-mobile-app-development",
+					"locale": "en",
+					"path": "gallery[1].img"
+				},
+				{
+					"collection": "posts",
+					"slug": "the-role-of-technology-in-climate-change-mitigation",
+					"locale": "en",
+					"path": "gallery[1].img"
+				},
+				{
+					"collection": "posts",
+					"slug": "the-impact-of-3d-printing-on-manufacturing",
+					"locale": "en",
+					"path": "gallery[1].img"
+				},
+				{
+					"collection": "posts",
+					"slug": "exploring-the-future-of-augmented-reality-in-retail",
+					"locale": "en",
+					"path": "gallery[1].img"
+				},
+				{
+					"collection": "posts",
+					"slug": "the-role-of-ai-in-financial-forecasting-2024",
+					"locale": "en",
+					"path": "gallery[1].img"
+				},
+				{
+					"collection": "posts",
+					"slug": "the-future-of-workspaces-smart-office-technologies",
+					"locale": "en",
+					"path": "gallery[1].img"
+				},
+				{
+					"collection": "posts",
+					"slug": "enhancing-public-safety-with-surveillance-technologies",
+					"locale": "en",
+					"path": "gallery[1].img"
+				},
+				{
+					"collection": "posts",
+					"slug": "the-role-of-big-data-in-market-research-2024",
+					"locale": "en",
+					"path": "gallery[1].img"
+				},
+				{
+					"collection": "posts",
+					"slug": "the-impact-of-ai-on-supply-chain-management",
+					"locale": "en",
+					"path": "gallery[1].img"
+				},
+				{
+					"collection": "posts",
+					"slug": "exploring-the-capabilities-of-ai-in-content-creation",
+					"locale": "en",
+					"path": "gallery[1].img"
+				},
+				{
+					"collection": "posts",
+					"slug": "the-role-of-technology-in-enhancing-accessibility",
+					"locale": "en",
+					"path": "gallery[1].img"
+				},
+				{
+					"collection": "posts",
+					"slug": "the-impact-of-quantum-computing-on-cryptography",
+					"locale": "en",
+					"path": "gallery[1].img"
+				},
+				{
+					"collection": "posts",
+					"slug": "advancements-in-human-computer-interaction",
+					"locale": "en",
+					"path": "gallery[1].img"
+				},
+				{
+					"collection": "posts",
+					"slug": "the-role-of-ai-in-environmental-monitoring",
+					"locale": "en",
+					"path": "gallery[1].img"
+				}
+			]
+		},
+		{
+			"key": "images/joomlart/others/pic-3",
+			"file": "images/joomlart/others/pic-3.jpg",
+			"alt": "",
+			"mime": "image/jpeg",
+			"sha256": "ff74e49b2b06b52e0b6ca716c35bcc86c2542aa23730e445b66c0e1417b7d55a",
+			"targets": [
+				{
+					"collection": "posts",
+					"slug": "project-sentinel-advanced-database-encryption",
+					"locale": "en",
+					"path": "gallery[2].img"
+				},
+				{
+					"collection": "posts",
+					"slug": "the-future-of-artificial-intelligence-trends-and-innovations",
+					"locale": "en",
+					"path": "gallery[2].img"
+				},
+				{
+					"collection": "posts",
+					"slug": "exploring-quantum-computing-beyond-classical-limits",
+					"locale": "en",
+					"path": "gallery[2].img"
+				},
+				{
+					"collection": "posts",
+					"slug": "cybersecurity-in-the-digital-age-protecting-your-data",
+					"locale": "en",
+					"path": "gallery[2].img"
+				},
+				{
+					"collection": "posts",
+					"slug": "renewable-energy-technologies-powering-the-future",
+					"locale": "en",
+					"path": "gallery[2].img"
+				},
+				{
+					"collection": "posts",
+					"slug": "the-evolution-of-cloud-computing-benefits-and-challenges",
+					"locale": "en",
+					"path": "gallery[2].img"
+				},
+				{
+					"collection": "posts",
+					"slug": "augmented-reality-enhancing-real-world-experiences",
+					"locale": "en",
+					"path": "gallery[2].img"
+				},
+				{
+					"collection": "posts",
+					"slug": "blockchain-revolution-applications-beyond-cryptocurrency",
+					"locale": "en",
+					"path": "gallery[2].img"
+				},
+				{
+					"collection": "posts",
+					"slug": "the-role-of-machine-learning-in-business-intelligence",
+					"locale": "en",
+					"path": "gallery[2].img"
+				},
+				{
+					"collection": "posts",
+					"slug": "smart-cities-integrating-technology-for-urban-growth",
+					"locale": "en",
+					"path": "gallery[2].img"
+				},
+				{
+					"collection": "posts",
+					"slug": "virtual-reality-immersive-experiences-for-everyone",
+					"locale": "en",
+					"path": "gallery[2].img"
+				},
+				{
+					"collection": "posts",
+					"slug": "the-potential-of-genetic-engineering-in-medicine",
+					"locale": "en",
+					"path": "gallery[2].img"
+				},
+				{
+					"collection": "posts",
+					"slug": "the-advancements-in-renewable-energy-technologies",
+					"locale": "en",
+					"path": "gallery[2].img"
+				},
+				{
+					"collection": "posts",
+					"slug": "digital-transformation-adapting-to-the-new-normal",
+					"locale": "en",
+					"path": "gallery[2].img"
+				},
+				{
+					"collection": "posts",
+					"slug": "ethical-considerations-in-artificial-intelligence",
+					"locale": "en",
+					"path": "gallery[2].img"
+				},
+				{
+					"collection": "posts",
+					"slug": "the-future-of-work-remote-and-hybrid-models",
+					"locale": "en",
+					"path": "gallery[2].img"
+				},
+				{
+					"collection": "posts",
+					"slug": "the-impact-of-technology-on-healthcare-delivery",
+					"locale": "en",
+					"path": "gallery[2].img"
+				},
+				{
+					"collection": "posts",
+					"slug": "smart-home-technologies-convenience-and-security",
+					"locale": "en",
+					"path": "gallery[2].img"
+				},
+				{
+					"collection": "posts",
+					"slug": "the-role-of-technology-in-environmental-sustainability",
+					"locale": "en",
+					"path": "gallery[2].img"
+				},
+				{
+					"collection": "posts",
+					"slug": "revolutionizing-agriculture-with-agritech-innovations",
+					"locale": "en",
+					"path": "gallery[2].img"
+				},
+				{
+					"collection": "posts",
+					"slug": "the-power-of-digital-twins-in-manufacturing",
+					"locale": "en",
+					"path": "gallery[2].img"
+				},
+				{
+					"collection": "posts",
+					"slug": "the-rise-of-telemedicine-a-new-era-in-healthcare",
+					"locale": "en",
+					"path": "gallery[2].img"
+				},
+				{
+					"collection": "posts",
+					"slug": "exploring-the-capabilities-of-crispr-technology",
+					"locale": "en",
+					"path": "gallery[2].img"
+				},
+				{
+					"collection": "posts",
+					"slug": "advancements-in-space-exploration-technologies",
+					"locale": "en",
+					"path": "gallery[2].img"
+				},
+				{
+					"collection": "posts",
+					"slug": "wearable-health-tech-monitoring-and-wellness",
+					"locale": "en",
+					"path": "gallery[2].img"
+				},
+				{
+					"collection": "posts",
+					"slug": "the-future-of-renewable-energy-storage-solutions",
+					"locale": "en",
+					"path": "gallery[2].img"
+				},
+				{
+					"collection": "posts",
+					"slug": "advancing-personalized-medicine-with-genomics",
+					"locale": "en",
+					"path": "gallery[2].img"
+				},
+				{
+					"collection": "posts",
+					"slug": "the-evolution-of-smart-assistants-in-daily-life",
+					"locale": "en",
+					"path": "gallery[2].img"
+				},
+				{
+					"collection": "posts",
+					"slug": "the-intersection-of-technology-and-privacy",
+					"locale": "en",
+					"path": "gallery[2].img"
+				},
+				{
+					"collection": "posts",
+					"slug": "breakthroughs-in-nanotechnology-applications",
+					"locale": "en",
+					"path": "gallery[2].img"
+				},
+				{
+					"collection": "posts",
+					"slug": "the-future-of-electric-and-autonomous-drones",
+					"locale": "en",
+					"path": "gallery[2].img"
+				},
+				{
+					"collection": "posts",
+					"slug": "enhancing-customer-experience-with-ai-chatbots",
+					"locale": "en",
+					"path": "gallery[2].img"
+				},
+				{
+					"collection": "posts",
+					"slug": "the-potential-of-smart-contracts-in-blockchain",
+					"locale": "en",
+					"path": "gallery[2].img"
+				},
+				{
+					"collection": "posts",
+					"slug": "emerging-trends-in-mobile-app-development",
+					"locale": "en",
+					"path": "gallery[2].img"
+				},
+				{
+					"collection": "posts",
+					"slug": "the-role-of-technology-in-climate-change-mitigation",
+					"locale": "en",
+					"path": "gallery[2].img"
+				},
+				{
+					"collection": "posts",
+					"slug": "the-impact-of-3d-printing-on-manufacturing",
+					"locale": "en",
+					"path": "gallery[2].img"
+				},
+				{
+					"collection": "posts",
+					"slug": "exploring-the-future-of-augmented-reality-in-retail",
+					"locale": "en",
+					"path": "gallery[2].img"
+				},
+				{
+					"collection": "posts",
+					"slug": "the-role-of-ai-in-financial-forecasting-2024",
+					"locale": "en",
+					"path": "gallery[2].img"
+				},
+				{
+					"collection": "posts",
+					"slug": "the-future-of-workspaces-smart-office-technologies",
+					"locale": "en",
+					"path": "gallery[2].img"
+				},
+				{
+					"collection": "posts",
+					"slug": "enhancing-public-safety-with-surveillance-technologies",
+					"locale": "en",
+					"path": "gallery[2].img"
+				},
+				{
+					"collection": "posts",
+					"slug": "the-role-of-big-data-in-market-research-2024",
+					"locale": "en",
+					"path": "gallery[2].img"
+				},
+				{
+					"collection": "posts",
+					"slug": "the-impact-of-ai-on-supply-chain-management",
+					"locale": "en",
+					"path": "gallery[2].img"
+				},
+				{
+					"collection": "posts",
+					"slug": "exploring-the-capabilities-of-ai-in-content-creation",
+					"locale": "en",
+					"path": "gallery[2].img"
+				},
+				{
+					"collection": "posts",
+					"slug": "the-role-of-technology-in-enhancing-accessibility",
+					"locale": "en",
+					"path": "gallery[2].img"
+				},
+				{
+					"collection": "posts",
+					"slug": "the-impact-of-quantum-computing-on-cryptography",
+					"locale": "en",
+					"path": "gallery[2].img"
+				},
+				{
+					"collection": "posts",
+					"slug": "advancements-in-human-computer-interaction",
+					"locale": "en",
+					"path": "gallery[2].img"
+				},
+				{
+					"collection": "posts",
+					"slug": "the-role-of-ai-in-environmental-monitoring",
+					"locale": "en",
+					"path": "gallery[2].img"
+				}
+			]
+		},
+		{
+			"key": "images/joomlart/others/pic-4",
+			"file": "images/joomlart/others/pic-4.jpg",
+			"alt": "",
+			"mime": "image/jpeg",
+			"sha256": "219c9c70e3327a9d44fc07fc6ac5853b0b9907495eb6ec3e3bc7709a4addad09",
+			"targets": [
+				{
+					"collection": "posts",
+					"slug": "project-sentinel-advanced-database-encryption",
+					"locale": "en",
+					"path": "gallery[3].img"
+				},
+				{
+					"collection": "posts",
+					"slug": "the-future-of-artificial-intelligence-trends-and-innovations",
+					"locale": "en",
+					"path": "gallery[3].img"
+				},
+				{
+					"collection": "posts",
+					"slug": "exploring-quantum-computing-beyond-classical-limits",
+					"locale": "en",
+					"path": "gallery[3].img"
+				},
+				{
+					"collection": "posts",
+					"slug": "cybersecurity-in-the-digital-age-protecting-your-data",
+					"locale": "en",
+					"path": "gallery[3].img"
+				},
+				{
+					"collection": "posts",
+					"slug": "renewable-energy-technologies-powering-the-future",
+					"locale": "en",
+					"path": "gallery[3].img"
+				},
+				{
+					"collection": "posts",
+					"slug": "the-evolution-of-cloud-computing-benefits-and-challenges",
+					"locale": "en",
+					"path": "gallery[3].img"
+				},
+				{
+					"collection": "posts",
+					"slug": "augmented-reality-enhancing-real-world-experiences",
+					"locale": "en",
+					"path": "gallery[3].img"
+				},
+				{
+					"collection": "posts",
+					"slug": "blockchain-revolution-applications-beyond-cryptocurrency",
+					"locale": "en",
+					"path": "gallery[3].img"
+				},
+				{
+					"collection": "posts",
+					"slug": "the-role-of-machine-learning-in-business-intelligence",
+					"locale": "en",
+					"path": "gallery[3].img"
+				},
+				{
+					"collection": "posts",
+					"slug": "smart-cities-integrating-technology-for-urban-growth",
+					"locale": "en",
+					"path": "gallery[3].img"
+				},
+				{
+					"collection": "posts",
+					"slug": "virtual-reality-immersive-experiences-for-everyone",
+					"locale": "en",
+					"path": "gallery[3].img"
+				},
+				{
+					"collection": "posts",
+					"slug": "the-potential-of-genetic-engineering-in-medicine",
+					"locale": "en",
+					"path": "gallery[3].img"
+				},
+				{
+					"collection": "posts",
+					"slug": "the-advancements-in-renewable-energy-technologies",
+					"locale": "en",
+					"path": "gallery[3].img"
+				},
+				{
+					"collection": "posts",
+					"slug": "digital-transformation-adapting-to-the-new-normal",
+					"locale": "en",
+					"path": "gallery[3].img"
+				},
+				{
+					"collection": "posts",
+					"slug": "ethical-considerations-in-artificial-intelligence",
+					"locale": "en",
+					"path": "gallery[3].img"
+				},
+				{
+					"collection": "posts",
+					"slug": "the-future-of-work-remote-and-hybrid-models",
+					"locale": "en",
+					"path": "gallery[3].img"
+				},
+				{
+					"collection": "posts",
+					"slug": "the-impact-of-technology-on-healthcare-delivery",
+					"locale": "en",
+					"path": "gallery[3].img"
+				},
+				{
+					"collection": "posts",
+					"slug": "smart-home-technologies-convenience-and-security",
+					"locale": "en",
+					"path": "gallery[3].img"
+				},
+				{
+					"collection": "posts",
+					"slug": "the-role-of-technology-in-environmental-sustainability",
+					"locale": "en",
+					"path": "gallery[3].img"
+				},
+				{
+					"collection": "posts",
+					"slug": "revolutionizing-agriculture-with-agritech-innovations",
+					"locale": "en",
+					"path": "gallery[3].img"
+				},
+				{
+					"collection": "posts",
+					"slug": "the-power-of-digital-twins-in-manufacturing",
+					"locale": "en",
+					"path": "gallery[3].img"
+				},
+				{
+					"collection": "posts",
+					"slug": "the-rise-of-telemedicine-a-new-era-in-healthcare",
+					"locale": "en",
+					"path": "gallery[3].img"
+				},
+				{
+					"collection": "posts",
+					"slug": "exploring-the-capabilities-of-crispr-technology",
+					"locale": "en",
+					"path": "gallery[3].img"
+				},
+				{
+					"collection": "posts",
+					"slug": "advancements-in-space-exploration-technologies",
+					"locale": "en",
+					"path": "gallery[3].img"
+				},
+				{
+					"collection": "posts",
+					"slug": "wearable-health-tech-monitoring-and-wellness",
+					"locale": "en",
+					"path": "gallery[3].img"
+				},
+				{
+					"collection": "posts",
+					"slug": "the-future-of-renewable-energy-storage-solutions",
+					"locale": "en",
+					"path": "gallery[3].img"
+				},
+				{
+					"collection": "posts",
+					"slug": "advancing-personalized-medicine-with-genomics",
+					"locale": "en",
+					"path": "gallery[3].img"
+				},
+				{
+					"collection": "posts",
+					"slug": "the-evolution-of-smart-assistants-in-daily-life",
+					"locale": "en",
+					"path": "gallery[3].img"
+				},
+				{
+					"collection": "posts",
+					"slug": "the-intersection-of-technology-and-privacy",
+					"locale": "en",
+					"path": "gallery[3].img"
+				},
+				{
+					"collection": "posts",
+					"slug": "breakthroughs-in-nanotechnology-applications",
+					"locale": "en",
+					"path": "gallery[3].img"
+				},
+				{
+					"collection": "posts",
+					"slug": "the-future-of-electric-and-autonomous-drones",
+					"locale": "en",
+					"path": "gallery[3].img"
+				},
+				{
+					"collection": "posts",
+					"slug": "enhancing-customer-experience-with-ai-chatbots",
+					"locale": "en",
+					"path": "gallery[3].img"
+				},
+				{
+					"collection": "posts",
+					"slug": "the-potential-of-smart-contracts-in-blockchain",
+					"locale": "en",
+					"path": "gallery[3].img"
+				},
+				{
+					"collection": "posts",
+					"slug": "emerging-trends-in-mobile-app-development",
+					"locale": "en",
+					"path": "gallery[3].img"
+				},
+				{
+					"collection": "posts",
+					"slug": "the-role-of-technology-in-climate-change-mitigation",
+					"locale": "en",
+					"path": "gallery[3].img"
+				},
+				{
+					"collection": "posts",
+					"slug": "the-impact-of-3d-printing-on-manufacturing",
+					"locale": "en",
+					"path": "gallery[3].img"
+				},
+				{
+					"collection": "posts",
+					"slug": "exploring-the-future-of-augmented-reality-in-retail",
+					"locale": "en",
+					"path": "gallery[3].img"
+				},
+				{
+					"collection": "posts",
+					"slug": "the-role-of-ai-in-financial-forecasting-2024",
+					"locale": "en",
+					"path": "gallery[3].img"
+				},
+				{
+					"collection": "posts",
+					"slug": "the-future-of-workspaces-smart-office-technologies",
+					"locale": "en",
+					"path": "gallery[3].img"
+				},
+				{
+					"collection": "posts",
+					"slug": "enhancing-public-safety-with-surveillance-technologies",
+					"locale": "en",
+					"path": "gallery[3].img"
+				},
+				{
+					"collection": "posts",
+					"slug": "the-role-of-big-data-in-market-research-2024",
+					"locale": "en",
+					"path": "gallery[3].img"
+				},
+				{
+					"collection": "posts",
+					"slug": "the-impact-of-ai-on-supply-chain-management",
+					"locale": "en",
+					"path": "gallery[3].img"
+				},
+				{
+					"collection": "posts",
+					"slug": "exploring-the-capabilities-of-ai-in-content-creation",
+					"locale": "en",
+					"path": "gallery[3].img"
+				},
+				{
+					"collection": "posts",
+					"slug": "the-role-of-technology-in-enhancing-accessibility",
+					"locale": "en",
+					"path": "gallery[3].img"
+				},
+				{
+					"collection": "posts",
+					"slug": "the-impact-of-quantum-computing-on-cryptography",
+					"locale": "en",
+					"path": "gallery[3].img"
+				},
+				{
+					"collection": "posts",
+					"slug": "advancements-in-human-computer-interaction",
+					"locale": "en",
+					"path": "gallery[3].img"
+				},
+				{
+					"collection": "posts",
+					"slug": "the-role-of-ai-in-environmental-monitoring",
+					"locale": "en",
+					"path": "gallery[3].img"
+				}
+			]
+		},
+		{
+			"key": "images/joomlart/portfolio/database/intro/item-2",
+			"file": "images/joomlart/portfolio/database/intro/item-2.jpg",
+			"alt": "",
+			"mime": "image/jpeg",
+			"sha256": "4b8a22d4ed8d560171304667a1a5573d9b8b57658e1e3f6b3ed722da88db2185",
+			"targets": [
+				{
+					"collection": "posts",
+					"slug": "the-future-of-artificial-intelligence-trends-and-innovations",
+					"locale": "en",
+					"path": "cover"
+				}
+			]
+		},
+		{
+			"key": "images/joomlart/portfolio/database/detail/item--2",
+			"file": "images/joomlart/portfolio/database/detail/item--2.jpg",
+			"alt": "",
+			"mime": "image/jpeg",
+			"sha256": "3efe6a39c1e8689f5b4b9750ac5f1b2e3f97f6f10cab0ee5a6e20c0f94a96b66",
+			"targets": [
+				{
+					"collection": "posts",
+					"slug": "the-future-of-artificial-intelligence-trends-and-innovations",
+					"locale": "en",
+					"path": "banner"
+				}
+			]
+		},
+		{
+			"key": "images/joomlart/portfolio/database/intro/item-3",
+			"file": "images/joomlart/portfolio/database/intro/item-3.jpg",
+			"alt": "",
+			"mime": "image/jpeg",
+			"sha256": "70594c53723c024324cd1c443b247d1f42acfcf43a1cb4cda93e98df1db8a997",
+			"targets": [
+				{
+					"collection": "posts",
+					"slug": "exploring-quantum-computing-beyond-classical-limits",
+					"locale": "en",
+					"path": "cover"
+				}
+			]
+		},
+		{
+			"key": "images/joomlart/authors/item-3",
+			"file": "images/joomlart/authors/item-3.jpg",
+			"alt": "",
+			"mime": "image/jpeg",
+			"sha256": "b94aba1b842623d072c056a47a379b75f309c5c7a72088efb7c578f995acc807",
+			"targets": [
+				{
+					"collection": "posts",
+					"slug": "exploring-quantum-computing-beyond-classical-limits",
+					"locale": "en",
+					"path": "author_avatar"
+				},
+				{
+					"collection": "posts",
+					"slug": "the-role-of-technology-in-environmental-sustainability",
+					"locale": "en",
+					"path": "author_avatar"
+				},
+				{
+					"collection": "posts",
+					"slug": "the-rise-of-telemedicine-a-new-era-in-healthcare",
+					"locale": "en",
+					"path": "author_avatar"
+				},
+				{
+					"collection": "posts",
+					"slug": "the-role-of-big-data-in-market-research-2024",
+					"locale": "en",
+					"path": "author_avatar"
+				},
+				{
+					"collection": "posts",
+					"slug": "advancements-in-human-computer-interaction",
+					"locale": "en",
+					"path": "author_avatar"
+				},
+				{
+					"collection": "authors",
+					"slug": "perry-fitzgerald",
+					"locale": "en",
+					"path": "photo"
+				}
+			]
+		},
+		{
+			"key": "images/joomlart/portfolio/database/detail/item--3",
+			"file": "images/joomlart/portfolio/database/detail/item--3.jpg",
+			"alt": "",
+			"mime": "image/jpeg",
+			"sha256": "8f96dfcae4ef04f09bdb4fc688ef4d9ddfc3dec6ef2dfbb157ac1af333e6e24e",
+			"targets": [
+				{
+					"collection": "posts",
+					"slug": "exploring-quantum-computing-beyond-classical-limits",
+					"locale": "en",
+					"path": "banner"
+				},
+				{
+					"collection": "posts",
+					"slug": "augmented-reality-enhancing-real-world-experiences",
+					"locale": "en",
+					"path": "banner"
+				}
+			]
+		},
+		{
+			"key": "images/joomlart/portfolio/database/intro/item-4",
+			"file": "images/joomlart/portfolio/database/intro/item-4.jpg",
+			"alt": "",
+			"mime": "image/jpeg",
+			"sha256": "509094005b5ee5b8baded14989b96e84bfd94dd87ff847f6c3f127ba5607ddeb",
+			"targets": [
+				{
+					"collection": "posts",
+					"slug": "cybersecurity-in-the-digital-age-protecting-your-data",
+					"locale": "en",
+					"path": "cover"
+				}
+			]
+		},
+		{
+			"key": "images/joomlart/portfolio/database/detail/item--4",
+			"file": "images/joomlart/portfolio/database/detail/item--4.jpg",
+			"alt": "",
+			"mime": "image/jpeg",
+			"sha256": "5e781f5f684ffdd3acac1f77c24a1e32d89cbebe0605f938aeb2223cc9f60329",
+			"targets": [
+				{
+					"collection": "posts",
+					"slug": "cybersecurity-in-the-digital-age-protecting-your-data",
+					"locale": "en",
+					"path": "banner"
+				},
+				{
+					"collection": "posts",
+					"slug": "renewable-energy-technologies-powering-the-future",
+					"locale": "en",
+					"path": "banner"
+				},
+				{
+					"collection": "posts",
+					"slug": "the-evolution-of-cloud-computing-benefits-and-challenges",
+					"locale": "en",
+					"path": "banner"
+				}
+			]
+		},
+		{
+			"key": "images/joomlart/portfolio/database/intro/item-8",
+			"file": "images/joomlart/portfolio/database/intro/item-8.jpg",
+			"alt": "",
+			"mime": "image/jpeg",
+			"sha256": "0aa7e38e69092b07e97cdacc0c10fa97f4d06e5facc89b010785d593baed00e4",
+			"targets": [
+				{
+					"collection": "posts",
+					"slug": "renewable-energy-technologies-powering-the-future",
+					"locale": "en",
+					"path": "cover"
+				}
+			]
+		},
+		{
+			"key": "images/joomlart/authors/item-9",
+			"file": "images/joomlart/authors/item-9.jpg",
+			"alt": "",
+			"mime": "image/jpeg",
+			"sha256": "7fe66e452a123d909e3f44db68b8b0fbbd897bb05ba1f5d0683b4d9176db1046",
+			"targets": [
+				{
+					"collection": "posts",
+					"slug": "renewable-energy-technologies-powering-the-future",
+					"locale": "en",
+					"path": "author_avatar"
+				},
+				{
+					"collection": "posts",
+					"slug": "the-advancements-in-renewable-energy-technologies",
+					"locale": "en",
+					"path": "author_avatar"
+				},
+				{
+					"collection": "posts",
+					"slug": "the-intersection-of-technology-and-privacy",
+					"locale": "en",
+					"path": "author_avatar"
+				},
+				{
+					"collection": "posts",
+					"slug": "biometrics-in-security-trends-and-ethical-considerations-2024",
+					"locale": "en",
+					"path": "author_avatar"
+				},
+				{
+					"collection": "authors",
+					"slug": "ignacio-cook",
+					"locale": "en",
+					"path": "photo"
+				}
+			]
+		},
+		{
+			"key": "images/joomlart/portfolio/database/intro/item-7",
+			"file": "images/joomlart/portfolio/database/intro/item-7.jpg",
+			"alt": "",
+			"mime": "image/jpeg",
+			"sha256": "1bf141eb6976dac93be2b6453adf3cb173c5e99a0b00859a94b88bb61ca8cf2d",
+			"targets": [
+				{
+					"collection": "posts",
+					"slug": "the-evolution-of-cloud-computing-benefits-and-challenges",
+					"locale": "en",
+					"path": "cover"
+				}
+			]
+		},
+		{
+			"key": "images/joomlart/portfolio/database/intro/item-6",
+			"file": "images/joomlart/portfolio/database/intro/item-6.jpg",
+			"alt": "",
+			"mime": "image/jpeg",
+			"sha256": "a017481d96dc8c83c71695db056d968136adee2773a94aed5f2f8d3535d6718d",
+			"targets": [
+				{
+					"collection": "posts",
+					"slug": "augmented-reality-enhancing-real-world-experiences",
+					"locale": "en",
+					"path": "cover"
+				}
+			]
+		},
+		{
+			"key": "images/joomlart/authors/item-8",
+			"file": "images/joomlart/authors/item-8.jpg",
+			"alt": "",
+			"mime": "image/jpeg",
+			"sha256": "336bbd43a7f450a49d097ebec490c3f963d5993dc61b933c681e68fc2b1333ba",
+			"targets": [
+				{
+					"collection": "posts",
+					"slug": "augmented-reality-enhancing-real-world-experiences",
+					"locale": "en",
+					"path": "author_avatar"
+				},
+				{
+					"collection": "posts",
+					"slug": "smart-cities-integrating-technology-for-urban-growth",
+					"locale": "en",
+					"path": "author_avatar"
+				},
+				{
+					"collection": "posts",
+					"slug": "virtual-reality-immersive-experiences-for-everyone",
+					"locale": "en",
+					"path": "author_avatar"
+				},
+				{
+					"collection": "posts",
+					"slug": "digital-transformation-adapting-to-the-new-normal",
+					"locale": "en",
+					"path": "author_avatar"
+				},
+				{
+					"collection": "posts",
+					"slug": "advancing-personalized-medicine-with-genomics",
+					"locale": "en",
+					"path": "author_avatar"
+				},
+				{
+					"collection": "posts",
+					"slug": "breakthroughs-in-nanotechnology-applications",
+					"locale": "en",
+					"path": "author_avatar"
+				},
+				{
+					"collection": "authors",
+					"slug": "kari-mitchell",
+					"locale": "en",
+					"path": "photo"
+				}
+			]
+		},
+		{
+			"key": "images/joomlart/portfolio/database/intro/item-5",
+			"file": "images/joomlart/portfolio/database/intro/item-5.jpg",
+			"alt": "",
+			"mime": "image/jpeg",
+			"sha256": "70c593a15d28eaee8bd7cd63b4ff084bb7c514eaa9de20e2fa9f0c73b281c6bb",
+			"targets": [
+				{
+					"collection": "posts",
+					"slug": "blockchain-revolution-applications-beyond-cryptocurrency",
+					"locale": "en",
+					"path": "cover"
+				}
+			]
+		},
+		{
+			"key": "images/joomlart/portfolio/database/detail/item--5",
+			"file": "images/joomlart/portfolio/database/detail/item--5.jpg",
+			"alt": "",
+			"mime": "image/jpeg",
+			"sha256": "cb1d9670c8b2f649c3387c4bda35457fc17c1ca375e123df4e635b9e428287d5",
+			"targets": [
+				{
+					"collection": "posts",
+					"slug": "blockchain-revolution-applications-beyond-cryptocurrency",
+					"locale": "en",
+					"path": "banner"
+				}
+			]
+		},
+		{
+			"key": "images/joomlart/portfolio/it/intro/item-1",
+			"file": "images/joomlart/portfolio/it/intro/item-1.jpg",
+			"alt": "",
+			"mime": "image/jpeg",
+			"sha256": "ed3b8eb5d040071963ccf94ac4b020c7e66c3403bb57735d7ba374645384b9fe",
+			"targets": [
+				{
+					"collection": "posts",
+					"slug": "the-role-of-machine-learning-in-business-intelligence",
+					"locale": "en",
+					"path": "cover"
+				}
+			]
+		},
+		{
+			"key": "images/joomlart/portfolio/it/detail/item--1",
+			"file": "images/joomlart/portfolio/it/detail/item--1.jpg",
+			"alt": "",
+			"mime": "image/jpeg",
+			"sha256": "8ef6e4ff3b5af5614c83d2939490ee524688b2ddfe2be7a1635f81a952e20f58",
+			"targets": [
+				{
+					"collection": "posts",
+					"slug": "the-role-of-machine-learning-in-business-intelligence",
+					"locale": "en",
+					"path": "banner"
+				}
+			]
+		},
+		{
+			"key": "images/joomlart/portfolio/it/intro/item-2",
+			"file": "images/joomlart/portfolio/it/intro/item-2.jpg",
+			"alt": "",
+			"mime": "image/jpeg",
+			"sha256": "f698a8e2146d33f1f77f3a8c3a9e65412efaabadfe55a94e8bec1a7b5b0d6ee1",
+			"targets": [
+				{
+					"collection": "posts",
+					"slug": "smart-cities-integrating-technology-for-urban-growth",
+					"locale": "en",
+					"path": "cover"
+				}
+			]
+		},
+		{
+			"key": "images/joomlart/portfolio/it/detail/item--2",
+			"file": "images/joomlart/portfolio/it/detail/item--2.jpg",
+			"alt": "",
+			"mime": "image/jpeg",
+			"sha256": "3efe6a39c1e8689f5b4b9750ac5f1b2e3f97f6f10cab0ee5a6e20c0f94a96b66",
+			"targets": [
+				{
+					"collection": "posts",
+					"slug": "smart-cities-integrating-technology-for-urban-growth",
+					"locale": "en",
+					"path": "banner"
+				}
+			]
+		},
+		{
+			"key": "images/joomlart/portfolio/it/intro/item-4",
+			"file": "images/joomlart/portfolio/it/intro/item-4.jpg",
+			"alt": "",
+			"mime": "image/jpeg",
+			"sha256": "37bf01090cf156654b73e344ca918fdccf6cf287367ef8d894dd026bbc5ed2d0",
+			"targets": [
+				{
+					"collection": "posts",
+					"slug": "virtual-reality-immersive-experiences-for-everyone",
+					"locale": "en",
+					"path": "cover"
+				}
+			]
+		},
+		{
+			"key": "images/joomlart/portfolio/it/detail/item--4",
+			"file": "images/joomlart/portfolio/it/detail/item--4.jpg",
+			"alt": "",
+			"mime": "image/jpeg",
+			"sha256": "5e781f5f684ffdd3acac1f77c24a1e32d89cbebe0605f938aeb2223cc9f60329",
+			"targets": [
+				{
+					"collection": "posts",
+					"slug": "virtual-reality-immersive-experiences-for-everyone",
+					"locale": "en",
+					"path": "banner"
+				},
+				{
+					"collection": "posts",
+					"slug": "digital-transformation-adapting-to-the-new-normal",
+					"locale": "en",
+					"path": "banner"
+				}
+			]
+		},
+		{
+			"key": "images/joomlart/portfolio/it/intro/item-3",
+			"file": "images/joomlart/portfolio/it/intro/item-3.jpg",
+			"alt": "",
+			"mime": "image/jpeg",
+			"sha256": "1970ec9d84e2975949e6014814bf23ade7bf76b613ac21b758b4da9b065aecb1",
+			"targets": [
+				{
+					"collection": "posts",
+					"slug": "the-potential-of-genetic-engineering-in-medicine",
+					"locale": "en",
+					"path": "cover"
+				}
+			]
+		},
+		{
+			"key": "images/joomlart/portfolio/it/detail/item--3",
+			"file": "images/joomlart/portfolio/it/detail/item--3.jpg",
+			"alt": "",
+			"mime": "image/jpeg",
+			"sha256": "8f96dfcae4ef04f09bdb4fc688ef4d9ddfc3dec6ef2dfbb157ac1af333e6e24e",
+			"targets": [
+				{
+					"collection": "posts",
+					"slug": "the-potential-of-genetic-engineering-in-medicine",
+					"locale": "en",
+					"path": "banner"
+				},
+				{
+					"collection": "posts",
+					"slug": "the-future-of-work-remote-and-hybrid-models",
+					"locale": "en",
+					"path": "banner"
+				}
+			]
+		},
+		{
+			"key": "images/joomlart/portfolio/it/intro/item-5",
+			"file": "images/joomlart/portfolio/it/intro/item-5.jpg",
+			"alt": "",
+			"mime": "image/jpeg",
+			"sha256": "8a994d5c385f60f53b96c82e831c6f50adedb8ad9a8dc8495dcc6991b218bea4",
+			"targets": [
+				{
+					"collection": "posts",
+					"slug": "the-advancements-in-renewable-energy-technologies",
+					"locale": "en",
+					"path": "cover"
+				}
+			]
+		},
+		{
+			"key": "images/joomlart/portfolio/it/detail/item--5",
+			"file": "images/joomlart/portfolio/it/detail/item--5.jpg",
+			"alt": "",
+			"mime": "image/jpeg",
+			"sha256": "cb1d9670c8b2f649c3387c4bda35457fc17c1ca375e123df4e635b9e428287d5",
+			"targets": [
+				{
+					"collection": "posts",
+					"slug": "the-advancements-in-renewable-energy-technologies",
+					"locale": "en",
+					"path": "banner"
+				},
+				{
+					"collection": "posts",
+					"slug": "ethical-considerations-in-artificial-intelligence",
+					"locale": "en",
+					"path": "banner"
+				}
+			]
+		},
+		{
+			"key": "images/joomlart/portfolio/it/intro/item-6",
+			"file": "images/joomlart/portfolio/it/intro/item-6.jpg",
+			"alt": "",
+			"mime": "image/jpeg",
+			"sha256": "6e5aa759666bff9dffb429dd9152471ab62afde0e06c6bb2428c6f452bb8a491",
+			"targets": [
+				{
+					"collection": "posts",
+					"slug": "digital-transformation-adapting-to-the-new-normal",
+					"locale": "en",
+					"path": "cover"
+				}
+			]
+		},
+		{
+			"key": "images/joomlart/portfolio/it/intro/item-7",
+			"file": "images/joomlart/portfolio/it/intro/item-7.jpg",
+			"alt": "",
+			"mime": "image/jpeg",
+			"sha256": "c094c7ec99e656954de0d82ebd6d06e8b0c3808d71152bcb450ef04bad649d4d",
+			"targets": [
+				{
+					"collection": "posts",
+					"slug": "ethical-considerations-in-artificial-intelligence",
+					"locale": "en",
+					"path": "cover"
+				}
+			]
+		},
+		{
+			"key": "images/joomlart/portfolio/it/intro/item-8",
+			"file": "images/joomlart/portfolio/it/intro/item-8.jpg",
+			"alt": "",
+			"mime": "image/jpeg",
+			"sha256": "5ddb8e00406e495c2425f3f0a561961841b7d409ade259d7333d1926a1eb0e87",
+			"targets": [
+				{
+					"collection": "posts",
+					"slug": "the-future-of-work-remote-and-hybrid-models",
+					"locale": "en",
+					"path": "cover"
+				}
+			]
+		},
+		{
+			"key": "images/joomlart/portfolio/app/intro/item-1",
+			"file": "images/joomlart/portfolio/app/intro/item-1.jpg",
+			"alt": "",
+			"mime": "image/jpeg",
+			"sha256": "ee6de0b2084e0317d14eff84f34394ed64844a900ca2ea5f299c4a1dd1843d35",
+			"targets": [
+				{
+					"collection": "posts",
+					"slug": "the-impact-of-technology-on-healthcare-delivery",
+					"locale": "en",
+					"path": "cover"
+				}
+			]
+		},
+		{
+			"key": "images/joomlart/portfolio/app/detail/item--1",
+			"file": "images/joomlart/portfolio/app/detail/item--1.jpg",
+			"alt": "",
+			"mime": "image/jpeg",
+			"sha256": "8ef6e4ff3b5af5614c83d2939490ee524688b2ddfe2be7a1635f81a952e20f58",
+			"targets": [
+				{
+					"collection": "posts",
+					"slug": "the-impact-of-technology-on-healthcare-delivery",
+					"locale": "en",
+					"path": "banner"
+				},
+				{
+					"collection": "posts",
+					"slug": "revolutionizing-agriculture-with-agritech-innovations",
+					"locale": "en",
+					"path": "banner"
+				}
+			]
+		},
+		{
+			"key": "images/joomlart/portfolio/app/intro/item-2",
+			"file": "images/joomlart/portfolio/app/intro/item-2.jpg",
+			"alt": "",
+			"mime": "image/jpeg",
+			"sha256": "e0c9ae28560dc0d49709869435678582d15bf9fa7788ca0ff2a4a9b14b44c49b",
+			"targets": [
+				{
+					"collection": "posts",
+					"slug": "smart-home-technologies-convenience-and-security",
+					"locale": "en",
+					"path": "cover"
+				}
+			]
+		},
+		{
+			"key": "images/joomlart/portfolio/app/detail/item--5",
+			"file": "images/joomlart/portfolio/app/detail/item--5.jpg",
+			"alt": "",
+			"mime": "image/jpeg",
+			"sha256": "cb1d9670c8b2f649c3387c4bda35457fc17c1ca375e123df4e635b9e428287d5",
+			"targets": [
+				{
+					"collection": "posts",
+					"slug": "smart-home-technologies-convenience-and-security",
+					"locale": "en",
+					"path": "banner"
+				},
+				{
+					"collection": "posts",
+					"slug": "the-rise-of-telemedicine-a-new-era-in-healthcare",
+					"locale": "en",
+					"path": "banner"
+				},
+				{
+					"collection": "posts",
+					"slug": "exploring-the-capabilities-of-crispr-technology",
+					"locale": "en",
+					"path": "banner"
+				}
+			]
+		},
+		{
+			"key": "images/joomlart/portfolio/app/intro/item-3",
+			"file": "images/joomlart/portfolio/app/intro/item-3.jpg",
+			"alt": "",
+			"mime": "image/jpeg",
+			"sha256": "a04159494c1c549040d6a1a6cb6d7b508ef9a51948715dd0f2e28cbe8ee331f0",
+			"targets": [
+				{
+					"collection": "posts",
+					"slug": "the-role-of-technology-in-environmental-sustainability",
+					"locale": "en",
+					"path": "cover"
+				}
+			]
+		},
+		{
+			"key": "images/joomlart/portfolio/app/detail/item--3",
+			"file": "images/joomlart/portfolio/app/detail/item--3.jpg",
+			"alt": "",
+			"mime": "image/jpeg",
+			"sha256": "8f96dfcae4ef04f09bdb4fc688ef4d9ddfc3dec6ef2dfbb157ac1af333e6e24e",
+			"targets": [
+				{
+					"collection": "posts",
+					"slug": "the-role-of-technology-in-environmental-sustainability",
+					"locale": "en",
+					"path": "banner"
+				}
+			]
+		},
+		{
+			"key": "images/joomlart/portfolio/app/intro/item-4",
+			"file": "images/joomlart/portfolio/app/intro/item-4.jpg",
+			"alt": "",
+			"mime": "image/jpeg",
+			"sha256": "505223eac149c11c379e24385e2d2495d29a2246f550602eaf6d997a7d3edc0c",
+			"targets": [
+				{
+					"collection": "posts",
+					"slug": "revolutionizing-agriculture-with-agritech-innovations",
+					"locale": "en",
+					"path": "cover"
+				}
+			]
+		},
+		{
+			"key": "images/joomlart/portfolio/app/intro/item-5",
+			"file": "images/joomlart/portfolio/app/intro/item-5.jpg",
+			"alt": "",
+			"mime": "image/jpeg",
+			"sha256": "03ce59d95ddd6b3c89ec086325e206555a206c2170e9aea72e6012e6f022a30e",
+			"targets": [
+				{
+					"collection": "posts",
+					"slug": "the-power-of-digital-twins-in-manufacturing",
+					"locale": "en",
+					"path": "cover"
+				}
+			]
+		},
+		{
+			"key": "images/joomlart/portfolio/app/detail/item--4",
+			"file": "images/joomlart/portfolio/app/detail/item--4.jpg",
+			"alt": "",
+			"mime": "image/jpeg",
+			"sha256": "5e781f5f684ffdd3acac1f77c24a1e32d89cbebe0605f938aeb2223cc9f60329",
+			"targets": [
+				{
+					"collection": "posts",
+					"slug": "the-power-of-digital-twins-in-manufacturing",
+					"locale": "en",
+					"path": "banner"
+				},
+				{
+					"collection": "posts",
+					"slug": "advancements-in-space-exploration-technologies",
+					"locale": "en",
+					"path": "banner"
+				}
+			]
+		},
+		{
+			"key": "images/joomlart/portfolio/app/intro/item-6",
+			"file": "images/joomlart/portfolio/app/intro/item-6.jpg",
+			"alt": "",
+			"mime": "image/jpeg",
+			"sha256": "0ddc828d136b2b2e96e4f7723c42502a98fc6d5bf5fdb1e5137a2f85b52ce417",
+			"targets": [
+				{
+					"collection": "posts",
+					"slug": "the-rise-of-telemedicine-a-new-era-in-healthcare",
+					"locale": "en",
+					"path": "cover"
+				}
+			]
+		},
+		{
+			"key": "images/joomlart/portfolio/app/intro/item-7",
+			"file": "images/joomlart/portfolio/app/intro/item-7.jpg",
+			"alt": "",
+			"mime": "image/jpeg",
+			"sha256": "1d084bccbfce4a99780ae79a1c261466ad0d4f8ef057aaec6b00d9cf9168a4ba",
+			"targets": [
+				{
+					"collection": "posts",
+					"slug": "exploring-the-capabilities-of-crispr-technology",
+					"locale": "en",
+					"path": "cover"
+				}
+			]
+		},
+		{
+			"key": "images/joomlart/portfolio/app/intro/item-8",
+			"file": "images/joomlart/portfolio/app/intro/item-8.jpg",
+			"alt": "",
+			"mime": "image/jpeg",
+			"sha256": "7896a258cbb7f27e0382e5ed784e0c159024375397395e6cd1cb6477b5a3983a",
+			"targets": [
+				{
+					"collection": "posts",
+					"slug": "advancements-in-space-exploration-technologies",
+					"locale": "en",
+					"path": "cover"
+				}
+			]
+		},
+		{
+			"key": "images/joomlart/portfolio/cloud/intro/item-1",
+			"file": "images/joomlart/portfolio/cloud/intro/item-1.jpg",
+			"alt": "",
+			"mime": "image/jpeg",
+			"sha256": "0b19e1cd578f0abce92c6eddf2d32b0e7b91d014a8a4bb334fe5b70c34f9460d",
+			"targets": [
+				{
+					"collection": "posts",
+					"slug": "wearable-health-tech-monitoring-and-wellness",
+					"locale": "en",
+					"path": "cover"
+				}
+			]
+		},
+		{
+			"key": "images/joomlart/portfolio/cloud/detail/item--1",
+			"file": "images/joomlart/portfolio/cloud/detail/item--1.jpg",
+			"alt": "",
+			"mime": "image/jpeg",
+			"sha256": "8ef6e4ff3b5af5614c83d2939490ee524688b2ddfe2be7a1635f81a952e20f58",
+			"targets": [
+				{
+					"collection": "posts",
+					"slug": "wearable-health-tech-monitoring-and-wellness",
+					"locale": "en",
+					"path": "banner"
+				},
+				{
+					"collection": "posts",
+					"slug": "the-future-of-electric-and-autonomous-drones",
+					"locale": "en",
+					"path": "banner"
+				}
+			]
+		},
+		{
+			"key": "images/joomlart/portfolio/cloud/intro/item-2",
+			"file": "images/joomlart/portfolio/cloud/intro/item-2.jpg",
+			"alt": "",
+			"mime": "image/jpeg",
+			"sha256": "6cfa43b0d0dcb618e627883ab5c5d032c359cd3cc81d9caffa141ae1997a407c",
+			"targets": [
+				{
+					"collection": "posts",
+					"slug": "the-future-of-renewable-energy-storage-solutions",
+					"locale": "en",
+					"path": "cover"
+				}
+			]
+		},
+		{
+			"key": "images/joomlart/portfolio/cloud/detail/item--2",
+			"file": "images/joomlart/portfolio/cloud/detail/item--2.jpg",
+			"alt": "",
+			"mime": "image/jpeg",
+			"sha256": "3efe6a39c1e8689f5b4b9750ac5f1b2e3f97f6f10cab0ee5a6e20c0f94a96b66",
+			"targets": [
+				{
+					"collection": "posts",
+					"slug": "the-future-of-renewable-energy-storage-solutions",
+					"locale": "en",
+					"path": "banner"
+				}
+			]
+		},
+		{
+			"key": "images/joomlart/portfolio/cloud/intro/item-3",
+			"file": "images/joomlart/portfolio/cloud/intro/item-3.jpg",
+			"alt": "",
+			"mime": "image/jpeg",
+			"sha256": "b66ef105e7c358181c420ca58299b4b80479e1946791a703239f408bbc4cb061",
+			"targets": [
+				{
+					"collection": "posts",
+					"slug": "advancing-personalized-medicine-with-genomics",
+					"locale": "en",
+					"path": "cover"
+				}
+			]
+		},
+		{
+			"key": "images/joomlart/portfolio/cloud/detail/item--3",
+			"file": "images/joomlart/portfolio/cloud/detail/item--3.jpg",
+			"alt": "",
+			"mime": "image/jpeg",
+			"sha256": "8f96dfcae4ef04f09bdb4fc688ef4d9ddfc3dec6ef2dfbb157ac1af333e6e24e",
+			"targets": [
+				{
+					"collection": "posts",
+					"slug": "advancing-personalized-medicine-with-genomics",
+					"locale": "en",
+					"path": "banner"
+				}
+			]
+		},
+		{
+			"key": "images/joomlart/portfolio/cloud/intro/item-4",
+			"file": "images/joomlart/portfolio/cloud/intro/item-4.jpg",
+			"alt": "",
+			"mime": "image/jpeg",
+			"sha256": "4ff6ddbd8c8426baaf9ed9321b65404362f8779401600b73dd31b0aa35d66a28",
+			"targets": [
+				{
+					"collection": "posts",
+					"slug": "the-evolution-of-smart-assistants-in-daily-life",
+					"locale": "en",
+					"path": "cover"
+				}
+			]
+		},
+		{
+			"key": "images/joomlart/portfolio/cloud/detail/item--4",
+			"file": "images/joomlart/portfolio/cloud/detail/item--4.jpg",
+			"alt": "",
+			"mime": "image/jpeg",
+			"sha256": "5e781f5f684ffdd3acac1f77c24a1e32d89cbebe0605f938aeb2223cc9f60329",
+			"targets": [
+				{
+					"collection": "posts",
+					"slug": "the-evolution-of-smart-assistants-in-daily-life",
+					"locale": "en",
+					"path": "banner"
+				},
+				{
+					"collection": "posts",
+					"slug": "enhancing-customer-experience-with-ai-chatbots",
+					"locale": "en",
+					"path": "banner"
+				}
+			]
+		},
+		{
+			"key": "images/joomlart/portfolio/cloud/intro/item-5",
+			"file": "images/joomlart/portfolio/cloud/intro/item-5.jpg",
+			"alt": "",
+			"mime": "image/jpeg",
+			"sha256": "9b40b0b0cc190b5e292e66074a3addf34f4a82650bbb7eca578421d460f5a781",
+			"targets": [
+				{
+					"collection": "posts",
+					"slug": "the-intersection-of-technology-and-privacy",
+					"locale": "en",
+					"path": "cover"
+				}
+			]
+		},
+		{
+			"key": "images/joomlart/portfolio/cloud/detail/item--5",
+			"file": "images/joomlart/portfolio/cloud/detail/item--5.jpg",
+			"alt": "",
+			"mime": "image/jpeg",
+			"sha256": "cb1d9670c8b2f649c3387c4bda35457fc17c1ca375e123df4e635b9e428287d5",
+			"targets": [
+				{
+					"collection": "posts",
+					"slug": "the-intersection-of-technology-and-privacy",
+					"locale": "en",
+					"path": "banner"
+				},
+				{
+					"collection": "posts",
+					"slug": "breakthroughs-in-nanotechnology-applications",
+					"locale": "en",
+					"path": "banner"
+				}
+			]
+		},
+		{
+			"key": "images/joomlart/portfolio/cloud/intro/item-6",
+			"file": "images/joomlart/portfolio/cloud/intro/item-6.jpg",
+			"alt": "",
+			"mime": "image/jpeg",
+			"sha256": "e910ae716d1feb6e1ee1938f78ad8b374b2640f4bc3c00c71b2fc608100ad820",
+			"targets": [
+				{
+					"collection": "posts",
+					"slug": "breakthroughs-in-nanotechnology-applications",
+					"locale": "en",
+					"path": "cover"
+				}
+			]
+		},
+		{
+			"key": "images/joomlart/portfolio/cloud/intro/item-7",
+			"file": "images/joomlart/portfolio/cloud/intro/item-7.jpg",
+			"alt": "",
+			"mime": "image/jpeg",
+			"sha256": "3b16296bac7ea65580e191baed965593664efac97f48088646bd8274ad9de66d",
+			"targets": [
+				{
+					"collection": "posts",
+					"slug": "the-future-of-electric-and-autonomous-drones",
+					"locale": "en",
+					"path": "cover"
+				}
+			]
+		},
+		{
+			"key": "images/joomlart/portfolio/cloud/intro/item-8",
+			"file": "images/joomlart/portfolio/cloud/intro/item-8.jpg",
+			"alt": "",
+			"mime": "image/jpeg",
+			"sha256": "0ba18b14d6f9fe10f2dfbffb9d0f5e52a261e5e8d0b65191cac5b1a373143cf2",
+			"targets": [
+				{
+					"collection": "posts",
+					"slug": "enhancing-customer-experience-with-ai-chatbots",
+					"locale": "en",
+					"path": "cover"
+				}
+			]
+		},
+		{
+			"key": "images/joomlart/portfolio/software/intro/item-1",
+			"file": "images/joomlart/portfolio/software/intro/item-1.jpg",
+			"alt": "",
+			"mime": "image/jpeg",
+			"sha256": "172646898f1376f0468c98e5189c15b013c18bf77510821aafdd3cb44272d769",
+			"targets": [
+				{
+					"collection": "posts",
+					"slug": "the-potential-of-smart-contracts-in-blockchain",
+					"locale": "en",
+					"path": "cover"
+				}
+			]
+		},
+		{
+			"key": "images/joomlart/portfolio/software/detail/item--1",
+			"file": "images/joomlart/portfolio/software/detail/item--1.jpg",
+			"alt": "",
+			"mime": "image/jpeg",
+			"sha256": "8ef6e4ff3b5af5614c83d2939490ee524688b2ddfe2be7a1635f81a952e20f58",
+			"targets": [
+				{
+					"collection": "posts",
+					"slug": "the-potential-of-smart-contracts-in-blockchain",
+					"locale": "en",
+					"path": "banner"
+				},
+				{
+					"collection": "posts",
+					"slug": "the-future-of-workspaces-smart-office-technologies",
+					"locale": "en",
+					"path": "banner"
+				}
+			]
+		},
+		{
+			"key": "images/joomlart/portfolio/software/intro/item-3",
+			"file": "images/joomlart/portfolio/software/intro/item-3.jpg",
+			"alt": "",
+			"mime": "image/jpeg",
+			"sha256": "eeec5128b549aba831ac8664366c4d65e7a70924fe17b16f43274b26cfdfee31",
+			"targets": [
+				{
+					"collection": "posts",
+					"slug": "emerging-trends-in-mobile-app-development",
+					"locale": "en",
+					"path": "cover"
+				}
+			]
+		},
+		{
+			"key": "images/joomlart/portfolio/software/detail/item--2",
+			"file": "images/joomlart/portfolio/software/detail/item--2.jpg",
+			"alt": "",
+			"mime": "image/jpeg",
+			"sha256": "3efe6a39c1e8689f5b4b9750ac5f1b2e3f97f6f10cab0ee5a6e20c0f94a96b66",
+			"targets": [
+				{
+					"collection": "posts",
+					"slug": "emerging-trends-in-mobile-app-development",
+					"locale": "en",
+					"path": "banner"
+				},
+				{
+					"collection": "posts",
+					"slug": "the-role-of-technology-in-climate-change-mitigation",
+					"locale": "en",
+					"path": "banner"
+				}
+			]
+		},
+		{
+			"key": "images/joomlart/portfolio/software/intro/item-4",
+			"file": "images/joomlart/portfolio/software/intro/item-4.jpg",
+			"alt": "",
+			"mime": "image/jpeg",
+			"sha256": "21a17909eb333511e64974a5141a158aff536f10c9a021394832f2449709dea9",
+			"targets": [
+				{
+					"collection": "posts",
+					"slug": "the-role-of-technology-in-climate-change-mitigation",
+					"locale": "en",
+					"path": "cover"
+				}
+			]
+		},
+		{
+			"key": "images/joomlart/portfolio/software/intro/item-5",
+			"file": "images/joomlart/portfolio/software/intro/item-5.jpg",
+			"alt": "",
+			"mime": "image/jpeg",
+			"sha256": "1472a27add7dabf9075c6b56f67ecc61181578829894c8ba650cedbe53fe5a30",
+			"targets": [
+				{
+					"collection": "posts",
+					"slug": "the-impact-of-3d-printing-on-manufacturing",
+					"locale": "en",
+					"path": "cover"
+				}
+			]
+		},
+		{
+			"key": "images/joomlart/portfolio/software/detail/item--3",
+			"file": "images/joomlart/portfolio/software/detail/item--3.jpg",
+			"alt": "",
+			"mime": "image/jpeg",
+			"sha256": "8f96dfcae4ef04f09bdb4fc688ef4d9ddfc3dec6ef2dfbb157ac1af333e6e24e",
+			"targets": [
+				{
+					"collection": "posts",
+					"slug": "the-impact-of-3d-printing-on-manufacturing",
+					"locale": "en",
+					"path": "banner"
+				}
+			]
+		},
+		{
+			"key": "images/joomlart/portfolio/software/intro/item-6",
+			"file": "images/joomlart/portfolio/software/intro/item-6.jpg",
+			"alt": "",
+			"mime": "image/jpeg",
+			"sha256": "833a9284dabcdb96ecbc6925032420c2ee8cd9e207c396538e94c21d9bf3976b",
+			"targets": [
+				{
+					"collection": "posts",
+					"slug": "exploring-the-future-of-augmented-reality-in-retail",
+					"locale": "en",
+					"path": "cover"
+				}
+			]
+		},
+		{
+			"key": "images/joomlart/portfolio/software/detail/item--5",
+			"file": "images/joomlart/portfolio/software/detail/item--5.jpg",
+			"alt": "",
+			"mime": "image/jpeg",
+			"sha256": "cb1d9670c8b2f649c3387c4bda35457fc17c1ca375e123df4e635b9e428287d5",
+			"targets": [
+				{
+					"collection": "posts",
+					"slug": "exploring-the-future-of-augmented-reality-in-retail",
+					"locale": "en",
+					"path": "banner"
+				}
+			]
+		},
+		{
+			"key": "images/joomlart/portfolio/software/intro/item-7",
+			"file": "images/joomlart/portfolio/software/intro/item-7.jpg",
+			"alt": "",
+			"mime": "image/jpeg",
+			"sha256": "f56b2bab05ec44530c56253967565db3a89c0a0826aee41a176ce0b235f19a65",
+			"targets": [
+				{
+					"collection": "posts",
+					"slug": "the-role-of-ai-in-financial-forecasting-2024",
+					"locale": "en",
+					"path": "cover"
+				}
+			]
+		},
+		{
+			"key": "images/joomlart/portfolio/software/detail/item--4",
+			"file": "images/joomlart/portfolio/software/detail/item--4.jpg",
+			"alt": "",
+			"mime": "image/jpeg",
+			"sha256": "5e781f5f684ffdd3acac1f77c24a1e32d89cbebe0605f938aeb2223cc9f60329",
+			"targets": [
+				{
+					"collection": "posts",
+					"slug": "the-role-of-ai-in-financial-forecasting-2024",
+					"locale": "en",
+					"path": "banner"
+				}
+			]
+		},
+		{
+			"key": "images/joomlart/portfolio/software/intro/item-8",
+			"file": "images/joomlart/portfolio/software/intro/item-8.jpg",
+			"alt": "",
+			"mime": "image/jpeg",
+			"sha256": "0d33bc4620e95db42129e57f6e443b58c4d924ea912b4b08425a88be624d3c91",
+			"targets": [
+				{
+					"collection": "posts",
+					"slug": "the-future-of-workspaces-smart-office-technologies",
+					"locale": "en",
+					"path": "cover"
+				}
+			]
+		},
+		{
+			"key": "images/joomlart/portfolio/services/intro/item-1",
+			"file": "images/joomlart/portfolio/services/intro/item-1.jpg",
+			"alt": "",
+			"mime": "image/jpeg",
+			"sha256": "30604012efd42a038952488721c7e2c53e2f1024a15e5614634fd581b4dacf28",
+			"targets": [
+				{
+					"collection": "posts",
+					"slug": "enhancing-public-safety-with-surveillance-technologies",
+					"locale": "en",
+					"path": "cover"
+				}
+			]
+		},
+		{
+			"key": "images/joomlart/portfolio/services/detail/item--1",
+			"file": "images/joomlart/portfolio/services/detail/item--1.jpg",
+			"alt": "",
+			"mime": "image/jpeg",
+			"sha256": "8ef6e4ff3b5af5614c83d2939490ee524688b2ddfe2be7a1635f81a952e20f58",
+			"targets": [
+				{
+					"collection": "posts",
+					"slug": "enhancing-public-safety-with-surveillance-technologies",
+					"locale": "en",
+					"path": "banner"
+				}
+			]
+		},
+		{
+			"key": "images/joomlart/portfolio/services/intro/item-2",
+			"file": "images/joomlart/portfolio/services/intro/item-2.jpg",
+			"alt": "",
+			"mime": "image/jpeg",
+			"sha256": "f41f8f3743122a457f1f48aa3b479695f7626a999554b3f9adec3ed81db05f34",
+			"targets": [
+				{
+					"collection": "posts",
+					"slug": "the-role-of-big-data-in-market-research-2024",
+					"locale": "en",
+					"path": "cover"
+				}
+			]
+		},
+		{
+			"key": "images/joomlart/portfolio/services/detail/item--2",
+			"file": "images/joomlart/portfolio/services/detail/item--2.jpg",
+			"alt": "",
+			"mime": "image/jpeg",
+			"sha256": "3efe6a39c1e8689f5b4b9750ac5f1b2e3f97f6f10cab0ee5a6e20c0f94a96b66",
+			"targets": [
+				{
+					"collection": "posts",
+					"slug": "the-role-of-big-data-in-market-research-2024",
+					"locale": "en",
+					"path": "banner"
+				}
+			]
+		},
+		{
+			"key": "images/joomlart/portfolio/services/intro/item-3",
+			"file": "images/joomlart/portfolio/services/intro/item-3.jpg",
+			"alt": "",
+			"mime": "image/jpeg",
+			"sha256": "06828d931eb1595262f7917cfb8eddd6db4c47869f72d0b6958ac8dfea8530e6",
+			"targets": [
+				{
+					"collection": "posts",
+					"slug": "the-impact-of-ai-on-supply-chain-management",
+					"locale": "en",
+					"path": "cover"
+				}
+			]
+		},
+		{
+			"key": "images/joomlart/portfolio/services/detail/item--4",
+			"file": "images/joomlart/portfolio/services/detail/item--4.jpg",
+			"alt": "",
+			"mime": "image/jpeg",
+			"sha256": "5e781f5f684ffdd3acac1f77c24a1e32d89cbebe0605f938aeb2223cc9f60329",
+			"targets": [
+				{
+					"collection": "posts",
+					"slug": "the-impact-of-ai-on-supply-chain-management",
+					"locale": "en",
+					"path": "banner"
+				},
+				{
+					"collection": "posts",
+					"slug": "the-role-of-technology-in-enhancing-accessibility",
+					"locale": "en",
+					"path": "banner"
+				},
+				{
+					"collection": "posts",
+					"slug": "the-impact-of-quantum-computing-on-cryptography",
+					"locale": "en",
+					"path": "banner"
+				}
+			]
+		},
+		{
+			"key": "images/joomlart/portfolio/services/intro/item-4",
+			"file": "images/joomlart/portfolio/services/intro/item-4.jpg",
+			"alt": "",
+			"mime": "image/jpeg",
+			"sha256": "ed93ceedc2b51293ed46551e620e1cd7aa855e1e3f888e3512700cd8f5b9e02c",
+			"targets": [
+				{
+					"collection": "posts",
+					"slug": "exploring-the-capabilities-of-ai-in-content-creation",
+					"locale": "en",
+					"path": "cover"
+				}
+			]
+		},
+		{
+			"key": "images/joomlart/portfolio/services/detail/item--5",
+			"file": "images/joomlart/portfolio/services/detail/item--5.jpg",
+			"alt": "",
+			"mime": "image/jpeg",
+			"sha256": "cb1d9670c8b2f649c3387c4bda35457fc17c1ca375e123df4e635b9e428287d5",
+			"targets": [
+				{
+					"collection": "posts",
+					"slug": "exploring-the-capabilities-of-ai-in-content-creation",
+					"locale": "en",
+					"path": "banner"
+				},
+				{
+					"collection": "posts",
+					"slug": "the-role-of-ai-in-environmental-monitoring",
+					"locale": "en",
+					"path": "banner"
+				}
+			]
+		},
+		{
+			"key": "images/joomlart/portfolio/services/intro/item-5",
+			"file": "images/joomlart/portfolio/services/intro/item-5.jpg",
+			"alt": "",
+			"mime": "image/jpeg",
+			"sha256": "485bdd938af6f44752edd6d6647cd5515034641bd39401e293f0bd43a965c97f",
+			"targets": [
+				{
+					"collection": "posts",
+					"slug": "the-role-of-technology-in-enhancing-accessibility",
+					"locale": "en",
+					"path": "cover"
+				}
+			]
+		},
+		{
+			"key": "images/joomlart/portfolio/services/intro/item-6",
+			"file": "images/joomlart/portfolio/services/intro/item-6.jpg",
+			"alt": "",
+			"mime": "image/jpeg",
+			"sha256": "ef61ff540e9b04378cd926c2cb7f7c572a7b6875a4af0d3901985e4dd2c15b1f",
+			"targets": [
+				{
+					"collection": "posts",
+					"slug": "the-impact-of-quantum-computing-on-cryptography",
+					"locale": "en",
+					"path": "cover"
+				}
+			]
+		},
+		{
+			"key": "images/joomlart/portfolio/services/intro/item-7",
+			"file": "images/joomlart/portfolio/services/intro/item-7.jpg",
+			"alt": "",
+			"mime": "image/jpeg",
+			"sha256": "a82549d9e7c039268a8a8f12f311082cd33b90f58608c90f26940c1a8636361f",
+			"targets": [
+				{
+					"collection": "posts",
+					"slug": "advancements-in-human-computer-interaction",
+					"locale": "en",
+					"path": "cover"
+				}
+			]
+		},
+		{
+			"key": "images/joomlart/portfolio/services/detail/item--3",
+			"file": "images/joomlart/portfolio/services/detail/item--3.jpg",
+			"alt": "",
+			"mime": "image/jpeg",
+			"sha256": "8f96dfcae4ef04f09bdb4fc688ef4d9ddfc3dec6ef2dfbb157ac1af333e6e24e",
+			"targets": [
+				{
+					"collection": "posts",
+					"slug": "advancements-in-human-computer-interaction",
+					"locale": "en",
+					"path": "banner"
+				}
+			]
+		},
+		{
+			"key": "images/joomlart/portfolio/services/intro/item-8",
+			"file": "images/joomlart/portfolio/services/intro/item-8.jpg",
+			"alt": "",
+			"mime": "image/jpeg",
+			"sha256": "33d4dd4a5f4df67dc8ade6980f31258b82e077ffb417655f4b6b0955209c3311",
+			"targets": [
+				{
+					"collection": "posts",
+					"slug": "the-role-of-ai-in-environmental-monitoring",
+					"locale": "en",
+					"path": "cover"
+				}
+			]
+		},
+		{
+			"key": "images/joomlart/blogs/intro/item-7",
+			"file": "images/joomlart/blogs/intro/item-7.jpg",
+			"alt": "",
+			"mime": "image/jpeg",
+			"sha256": "97136a6bd74fc5f5d6131987bfdb21305d594a236d67a8c9b1e91c8bf787ceda",
+			"targets": [
+				{
+					"collection": "posts",
+					"slug": "biometrics-in-security-trends-and-ethical-considerations-2024",
+					"locale": "en",
+					"path": "cover"
+				}
+			]
+		},
+		{
+			"key": "images/joomlart/hero/bg-1",
+			"file": "images/joomlart/hero/bg-1.jpg",
+			"alt": "",
+			"mime": "image/jpeg",
+			"sha256": "37d8f262acc72114ca945cc7e560ba91667ca1597a7036ff637b76a632b3ddc8",
+			"targets": [
+				{
+					"collection": "hero",
+					"slug": "home-hero",
+					"locale": "en",
+					"path": "items[0].hero_bg"
+				}
+			]
+		},
+		{
+			"key": "images/tracy-vega/joomlart-hero-item-5",
+			"file": "images/tracy-vega/joomlart-hero-item-5.png",
+			"alt": "",
+			"mime": "image/png",
+			"sha256": "3568dd2373df536206621a32875496c48c4bdba2172f1c1bb913b7ec8c8c2f88",
+			"targets": [
+				{
+					"collection": "hero",
+					"slug": "home-hero",
+					"locale": "en",
+					"path": "items[0].avatar"
+				}
+			]
+		},
+		{
+			"key": "images/joomlart/hero/item-1",
+			"file": "images/joomlart/hero/item-1.jpg",
+			"alt": "",
+			"mime": "image/jpeg",
+			"sha256": "982dcc694078ec56e538b04af43f27fa86eb4be072d1230ed5726de2cb2a4a53",
+			"targets": [
+				{
+					"collection": "hero",
+					"slug": "home-hero",
+					"locale": "en",
+					"path": "items[0].image_decor"
+				}
+			]
+		},
+		{
+			"key": "images/joomlart/hero/item-2",
+			"file": "images/joomlart/hero/item-2.jpg",
+			"alt": "",
+			"mime": "image/jpeg",
+			"sha256": "2294bf8d2b4fcc0cb4ab3b93f3923dc20479ba203b3b72b89fc3b1ef393227ca",
+			"targets": [
+				{
+					"collection": "hero",
+					"slug": "home-hero",
+					"locale": "en",
+					"path": "items[1].image_decor"
+				}
+			]
+		},
+		{
+			"key": "images/joomlart/hero/item-3",
+			"file": "images/joomlart/hero/item-3.jpg",
+			"alt": "",
+			"mime": "image/jpeg",
+			"sha256": "5cce1adf6889d97e539b4c2c427b3a709c3cf0ab4e48fc0737b5f6c69f883692",
+			"targets": [
+				{
+					"collection": "hero",
+					"slug": "home-hero",
+					"locale": "en",
+					"path": "items[2].image_decor"
+				}
+			]
+		},
+		{
+			"key": "images/joomlart/hero/item-4",
+			"file": "images/joomlart/hero/item-4.jpg",
+			"alt": "",
+			"mime": "image/jpeg",
+			"sha256": "3254cd4da8f999cab0def95e867ff28c0451eede009c64f1f10a7f87513eccba",
+			"targets": [
+				{
+					"collection": "hero",
+					"slug": "about-why",
+					"locale": "en",
+					"path": "image"
+				}
+			]
+		},
+		{
+			"key": "images/joomlart/features/item-5",
+			"file": "images/joomlart/features/item-5.jpg",
+			"alt": "",
+			"mime": "image/jpeg",
+			"sha256": "66df2a1fefb10be43ddaee400940dd4560ef61b24b083d2550b0d7a9b3f6afc7",
+			"targets": [
+				{
+					"collection": "features_intro",
+					"slug": "home-feature-1",
+					"locale": "en",
+					"path": "intro_img"
+				}
+			]
+		},
+		{
+			"key": "images/joomlart/features/item-6",
+			"file": "images/joomlart/features/item-6.jpg",
+			"alt": "",
+			"mime": "image/jpeg",
+			"sha256": "dcf99bdd73def223e6c7123adc3caed481686c1e9bbd07784e2d97f91a62c237",
+			"targets": [
+				{
+					"collection": "features_intro",
+					"slug": "home-feature-2",
+					"locale": "en",
+					"path": "intro_img"
+				}
+			]
+		},
+		{
+			"key": "images/joomlart/features/item-7",
+			"file": "images/joomlart/features/item-7.jpg",
+			"alt": "",
+			"mime": "image/jpeg",
+			"sha256": "d4843963b7b41a6d19fd1ede7681f134b505613a528d26f6ee9c68b4fc0a838c",
+			"targets": [
+				{
+					"collection": "features_intro",
+					"slug": "home-feature-3",
+					"locale": "en",
+					"path": "intro_img"
+				}
+			]
+		},
+		{
+			"key": "images/tracy-vega/tracy-vega-strip-1",
+			"file": "images/tracy-vega/tracy-vega-strip-1.png",
+			"alt": "",
+			"mime": "image/png",
+			"sha256": "6e092c83309c42174a57dadbf8d5c118277976f3b72464d38a1928fdd3ef8047",
+			"targets": [
+				{
+					"collection": "features_intro",
+					"slug": "home-stats",
+					"locale": "en",
+					"path": "items[0].logo"
+				}
+			]
+		},
+		{
+			"key": "images/tracy-vega/tracy-vega-strip-2",
+			"file": "images/tracy-vega/tracy-vega-strip-2.png",
+			"alt": "",
+			"mime": "image/png",
+			"sha256": "0e8a575c2871aa5fb68e0ad31523a5d1a77718cb02746274d93a94b985684734",
+			"targets": [
+				{
+					"collection": "features_intro",
+					"slug": "home-stats",
+					"locale": "en",
+					"path": "items[1].logo"
+				}
+			]
+		},
+		{
+			"key": "images/tracy-vega/tracy-vega-strip-3",
+			"file": "images/tracy-vega/tracy-vega-strip-3.png",
+			"alt": "",
+			"mime": "image/png",
+			"sha256": "eaf458e02685348fd34445a48173f2becca0b666ff0e9896712853cc02d1c103",
+			"targets": [
+				{
+					"collection": "features_intro",
+					"slug": "home-stats",
+					"locale": "en",
+					"path": "items[2].logo"
+				}
+			]
+		},
+		{
+			"key": "images/tracy-vega/tracy-vega-strip-4",
+			"file": "images/tracy-vega/tracy-vega-strip-4.png",
+			"alt": "",
+			"mime": "image/png",
+			"sha256": "0f7c851a37f143765c8ef28ab0f5937e5b7973dfa874b68222e80bd716dca418",
+			"targets": [
+				{
+					"collection": "features_intro",
+					"slug": "home-stats",
+					"locale": "en",
+					"path": "items[3].logo"
+				}
+			]
+		},
+		{
+			"key": "images/tracy-vega/tracy-vega-strip-5",
+			"file": "images/tracy-vega/tracy-vega-strip-5.png",
+			"alt": "",
+			"mime": "image/png",
+			"sha256": "a2f99f3dcfc0e5243cbeda072d431b03a468bf053bdb29819fe0f27d976851aa",
+			"targets": [
+				{
+					"collection": "features_intro",
+					"slug": "home-stats",
+					"locale": "en",
+					"path": "items[4].logo"
+				}
+			]
+		},
+		{
+			"key": "images/joomlart/clients/vote",
+			"file": "images/joomlart/clients/vote.png",
+			"alt": "",
+			"mime": "image/png",
+			"sha256": "1630e905b1e6507a8bf2c856f783a11f92008d8b6b619dcfa29a0139eb2cb230",
+			"targets": [
+				{
+					"collection": "testimonials",
+					"slug": "home-testimonials",
+					"locale": "en",
+					"path": "vote_brand"
+				}
+			]
+		},
+		{
+			"key": "images/joomlart/clients/vote-dark",
+			"file": "images/joomlart/clients/vote-dark.png",
+			"alt": "",
+			"mime": "image/png",
+			"sha256": "670ca2427119351af0b6b62737cca6398a774fac42380efb5a3e76f6000c5e19",
+			"targets": [
+				{
+					"collection": "testimonials",
+					"slug": "home-testimonials",
+					"locale": "en",
+					"path": "vote_brand_dark"
+				}
+			]
+		},
+		{
+			"key": "images/joomlart/testimonials/item-1",
+			"file": "images/joomlart/testimonials/item-1.jpg",
+			"alt": "",
+			"mime": "image/jpeg",
+			"sha256": "224996d61c04ffa092f3650fe33febea5ee44a23c3cb4f4097fe4f63b123edb0",
+			"targets": [
+				{
+					"collection": "testimonials",
+					"slug": "home-testimonials",
+					"locale": "en",
+					"path": "items[0].avatar"
+				},
+				{
+					"collection": "testimonials",
+					"slug": "testimonials-bottom",
+					"locale": "en",
+					"path": "items[0].avatar"
+				}
+			]
+		},
+		{
+			"key": "images/joomlart/testimonials/item-2",
+			"file": "images/joomlart/testimonials/item-2.jpg",
+			"alt": "",
+			"mime": "image/jpeg",
+			"sha256": "be1368c06650597ef38bc8946d8d5ed05b9a4c6e8f8585e41963e36409da492b",
+			"targets": [
+				{
+					"collection": "testimonials",
+					"slug": "home-testimonials",
+					"locale": "en",
+					"path": "items[1].avatar"
+				},
+				{
+					"collection": "testimonials",
+					"slug": "testimonials-bottom",
+					"locale": "en",
+					"path": "items[1].avatar"
+				}
+			]
+		},
+		{
+			"key": "images/joomlart/testimonials/item-3",
+			"file": "images/joomlart/testimonials/item-3.jpg",
+			"alt": "",
+			"mime": "image/jpeg",
+			"sha256": "4c7cfe64a3499b184147c64bd405f6d1ebf37be7da2263898a03777bfb097a4b",
+			"targets": [
+				{
+					"collection": "testimonials",
+					"slug": "home-testimonials",
+					"locale": "en",
+					"path": "items[2].avatar"
+				},
+				{
+					"collection": "testimonials",
+					"slug": "testimonials-bottom",
+					"locale": "en",
+					"path": "items[2].avatar"
+				}
+			]
+		},
+		{
+			"key": "images/joomlart/team/item-1",
+			"file": "images/joomlart/team/item-1.jpg",
+			"alt": "",
+			"mime": "image/jpeg",
+			"sha256": "dc09496a9c30e41c464670855adf6d201ebee5ceacd060edded7e220578059ef",
+			"targets": [
+				{
+					"collection": "teams",
+					"slug": "home-team",
+					"locale": "en",
+					"path": "items[0].img"
+				}
+			]
+		},
+		{
+			"key": "images/joomlart/team/item-2",
+			"file": "images/joomlart/team/item-2.jpg",
+			"alt": "",
+			"mime": "image/jpeg",
+			"sha256": "72fd77a4e84d6c1c4379ac61f017860ed5ab7a6611cbbc5d424a7e304e7b20a1",
+			"targets": [
+				{
+					"collection": "teams",
+					"slug": "home-team",
+					"locale": "en",
+					"path": "items[1].img"
+				}
+			]
+		},
+		{
+			"key": "images/joomlart/team/item-3",
+			"file": "images/joomlart/team/item-3.jpg",
+			"alt": "",
+			"mime": "image/jpeg",
+			"sha256": "8d05d48fa33211dcbbefcc790b188742ff3c4270baeca67d45185e0b73ff2677",
+			"targets": [
+				{
+					"collection": "teams",
+					"slug": "home-team",
+					"locale": "en",
+					"path": "items[2].img"
+				}
+			]
+		},
+		{
+			"key": "images/joomlart/team/item-4",
+			"file": "images/joomlart/team/item-4.jpg",
+			"alt": "",
+			"mime": "image/jpeg",
+			"sha256": "4214ecb659e181848f643c80732301abec1a23b628180ac6be8a1982e06a9175",
+			"targets": [
+				{
+					"collection": "teams",
+					"slug": "home-team",
+					"locale": "en",
+					"path": "items[3].img"
+				}
+			]
+		},
+		{
+			"key": "images/joomlart/team/item-6",
+			"file": "images/joomlart/team/item-6.jpg",
+			"alt": "",
+			"mime": "image/jpeg",
+			"sha256": "fa0ca7ac2aee4b92a7d9ef7bed45897bd06871d4f4f5152c339735039044e223",
+			"targets": [
+				{
+					"collection": "teams",
+					"slug": "home-team",
+					"locale": "en",
+					"path": "items[4].img"
+				}
+			]
+		},
+		{
+			"key": "images/joomlart/team/item-7",
+			"file": "images/joomlart/team/item-7.jpg",
+			"alt": "",
+			"mime": "image/jpeg",
+			"sha256": "4fb4dbcc940da050b50c6eafacd3b904b7d3a0bea219bc56a446cd0cde92c9d9",
+			"targets": [
+				{
+					"collection": "teams",
+					"slug": "home-team",
+					"locale": "en",
+					"path": "items[5].img"
+				}
+			]
+		},
+		{
+			"key": "images/joomlart/team/item-8",
+			"file": "images/joomlart/team/item-8.jpg",
+			"alt": "",
+			"mime": "image/jpeg",
+			"sha256": "5272530e74d0414b840f0d5035586b1b26858895d1d95f8cc9f5c91931cf80d8",
+			"targets": [
+				{
+					"collection": "teams",
+					"slug": "about-team",
+					"locale": "en",
+					"path": "items[0].img"
+				}
+			]
+		},
+		{
+			"key": "images/joomlart/team/item-9",
+			"file": "images/joomlart/team/item-9.jpg",
+			"alt": "",
+			"mime": "image/jpeg",
+			"sha256": "22e4f3d4d1f10e62d4d349eeb37e885f64189330916fc00f9a7d4f13c9825840",
+			"targets": [
+				{
+					"collection": "teams",
+					"slug": "about-team",
+					"locale": "en",
+					"path": "items[1].img"
+				}
+			]
+		},
+		{
+			"key": "images/joomlart/team/item-10",
+			"file": "images/joomlart/team/item-10.jpg",
+			"alt": "",
+			"mime": "image/jpeg",
+			"sha256": "1b753bf651d54852a895bf5f8fca5f1d7cfbc55dc1d09ea3b6ad9003db6247c2",
+			"targets": [
+				{
+					"collection": "teams",
+					"slug": "about-team",
+					"locale": "en",
+					"path": "items[2].img"
+				}
+			]
+		},
+		{
+			"key": "images/joomlart/team/item-11",
+			"file": "images/joomlart/team/item-11.jpg",
+			"alt": "",
+			"mime": "image/jpeg",
+			"sha256": "b6dfda8c9f7a0a7f66f3c9510b732d0bc410dabc507cfe4562010ca287e73d28",
+			"targets": [
+				{
+					"collection": "teams",
+					"slug": "about-team",
+					"locale": "en",
+					"path": "items[3].img"
+				}
+			]
+		},
+		{
+			"key": "images/joomlart/team/item-12",
+			"file": "images/joomlart/team/item-12.jpg",
+			"alt": "",
+			"mime": "image/jpeg",
+			"sha256": "8f11e98f50042ce2e17f704b8800ac000d781b38548dc5b9a73f7f743b415799",
+			"targets": [
+				{
+					"collection": "teams",
+					"slug": "about-team",
+					"locale": "en",
+					"path": "items[4].img"
+				}
+			]
+		},
+		{
+			"key": "images/joomlart/team/item-13",
+			"file": "images/joomlart/team/item-13.jpg",
+			"alt": "",
+			"mime": "image/jpeg",
+			"sha256": "dbed5f5b0376b5100fd3afad1f2c1f1f9ae6a9c0da9e7b6efdcfb66b1a023fed",
+			"targets": [
+				{
+					"collection": "teams",
+					"slug": "about-team",
+					"locale": "en",
+					"path": "items[5].img"
+				}
+			]
+		},
+		{
+			"key": "images/joomlart/team/item-14",
+			"file": "images/joomlart/team/item-14.jpg",
+			"alt": "",
+			"mime": "image/jpeg",
+			"sha256": "8b39438e02fa72f0e661ebdf5bfa3907c7b8cc96c098ab323886594094463b07",
+			"targets": [
+				{
+					"collection": "teams",
+					"slug": "about-team",
+					"locale": "en",
+					"path": "items[6].img"
+				}
+			]
+		},
+		{
+			"key": "images/joomlart/team/item-15",
+			"file": "images/joomlart/team/item-15.jpg",
+			"alt": "",
+			"mime": "image/jpeg",
+			"sha256": "5bfb3ce1f5d8cca2ce896291ebd9b793695be3174897f6bcdb6b6bfdf5084649",
+			"targets": [
+				{
+					"collection": "teams",
+					"slug": "about-team",
+					"locale": "en",
+					"path": "items[7].img"
+				}
+			]
+		},
+		{
+			"key": "images/joomlart/others/bg-cta",
+			"file": "images/joomlart/others/bg-cta.jpg",
+			"alt": "",
+			"mime": "image/jpeg",
+			"sha256": "78e9a16021e7327a37f5a98c335c1d4463f6e9772119f8d21b41bcc705a1443a",
+			"targets": [
+				{
+					"collection": "cta",
+					"slug": "home-cta",
+					"locale": "en",
+					"path": "cta_bg"
+				},
+				{
+					"collection": "cta",
+					"slug": "about-cta",
+					"locale": "en",
+					"path": "cta_bg"
+				},
+				{
+					"collection": "cta",
+					"slug": "service-cta",
+					"locale": "en",
+					"path": "cta_bg"
+				}
+			]
+		},
+		{
+			"key": "images/joomlart/clients/item-1",
+			"file": "images/joomlart/clients/item-1.png",
+			"alt": "",
+			"mime": "image/png",
+			"sha256": "033bbc37de080abe18b916b27ca6634735d0c3f337d5f4c9010f84957434c63f",
+			"targets": [
+				{
+					"collection": "clients",
+					"slug": "about-partners",
+					"locale": "en",
+					"path": "items[0].client_logo"
+				},
+				{
+					"collection": "clients",
+					"slug": "home-partners",
+					"locale": "en",
+					"path": "items[0].client_logo"
+				}
+			]
+		},
+		{
+			"key": "images/joomlart/clients/item-2",
+			"file": "images/joomlart/clients/item-2.png",
+			"alt": "",
+			"mime": "image/png",
+			"sha256": "dc46482ff85b4bf9c8a40f2d2d4f72ab27ca09442cff74db47ae70c07a67b8fb",
+			"targets": [
+				{
+					"collection": "clients",
+					"slug": "about-partners",
+					"locale": "en",
+					"path": "items[1].client_logo"
+				},
+				{
+					"collection": "clients",
+					"slug": "home-partners",
+					"locale": "en",
+					"path": "items[1].client_logo"
+				}
+			]
+		},
+		{
+			"key": "images/joomlart/clients/item-3",
+			"file": "images/joomlart/clients/item-3.png",
+			"alt": "",
+			"mime": "image/png",
+			"sha256": "a09ef1f221c277ddd2087a9db6311f8a6858ab37393f2f770576af681580c03a",
+			"targets": [
+				{
+					"collection": "clients",
+					"slug": "about-partners",
+					"locale": "en",
+					"path": "items[2].client_logo"
+				},
+				{
+					"collection": "clients",
+					"slug": "home-partners",
+					"locale": "en",
+					"path": "items[2].client_logo"
+				}
+			]
+		},
+		{
+			"key": "images/joomlart/clients/item-4",
+			"file": "images/joomlart/clients/item-4.png",
+			"alt": "",
+			"mime": "image/png",
+			"sha256": "d1d72761594d59c654d9699a1341b5071d6e68d5ca735a266aa15df510e3319d",
+			"targets": [
+				{
+					"collection": "clients",
+					"slug": "about-partners",
+					"locale": "en",
+					"path": "items[3].client_logo"
+				},
+				{
+					"collection": "clients",
+					"slug": "home-partners",
+					"locale": "en",
+					"path": "items[3].client_logo"
+				}
+			]
+		},
+		{
+			"key": "images/joomlart/clients/item-5",
+			"file": "images/joomlart/clients/item-5.png",
+			"alt": "",
+			"mime": "image/png",
+			"sha256": "539daf3160ef6b79cfffb90f70b92d9a25e65101b88a4e673a79de4d872fb751",
+			"targets": [
+				{
+					"collection": "clients",
+					"slug": "about-partners",
+					"locale": "en",
+					"path": "items[4].client_logo"
+				},
+				{
+					"collection": "clients",
+					"slug": "home-partners",
+					"locale": "en",
+					"path": "items[4].client_logo"
+				}
+			]
+		},
+		{
+			"key": "images/joomlart/clients/item-6",
+			"file": "images/joomlart/clients/item-6.png",
+			"alt": "",
+			"mime": "image/png",
+			"sha256": "185078aa4c760ea849c3b2f3814e8a2a10ccd349522646e9fc1b49daf31ab719",
+			"targets": [
+				{
+					"collection": "clients",
+					"slug": "about-partners",
+					"locale": "en",
+					"path": "items[5].client_logo"
+				},
+				{
+					"collection": "clients",
+					"slug": "home-partners",
+					"locale": "en",
+					"path": "items[5].client_logo"
+				}
+			]
+		},
+		{
+			"key": "images/joomlart/others/bg-contact",
+			"file": "images/joomlart/others/bg-contact.jpg",
+			"alt": "",
+			"mime": "image/jpeg",
+			"sha256": "dcae106d8af3cb76deaff51410b52ba2857a6b2c9de43f6ad64a64859664237b",
+			"targets": [
+				{
+					"collection": "contact",
+					"slug": "contact-layout",
+					"locale": "en",
+					"path": "banner"
+				}
+			]
+		},
+		{
+			"key": "images/joomlart/services/icons/layers",
+			"file": "images/joomlart/services/icons/layers.png",
+			"alt": "",
+			"mime": "image/png",
+			"sha256": "798fc9fc67ba30d8150372397c4bde90c244984d9c8c7f3c0f34bda75c88b1cb",
+			"targets": [
+				{
+					"collection": "pages",
+					"slug": "managed-services",
+					"locale": "en",
+					"path": "body[5].asset"
+				},
+				{
+					"collection": "pages",
+					"slug": "software-development",
+					"locale": "en",
+					"path": "body[5].asset"
+				},
+				{
+					"collection": "pages",
+					"slug": "cloud-services",
+					"locale": "en",
+					"path": "body[5].asset"
+				},
+				{
+					"collection": "pages",
+					"slug": "app-development",
+					"locale": "en",
+					"path": "body[5].asset"
+				},
+				{
+					"collection": "pages",
+					"slug": "it-consultancy",
+					"locale": "en",
+					"path": "body[5].asset"
+				},
+				{
+					"collection": "pages",
+					"slug": "database-security",
+					"locale": "en",
+					"path": "body[5].asset"
+				}
+			]
+		},
+		{
+			"key": "images/joomlart/services/icons/apps-add",
+			"file": "images/joomlart/services/icons/apps-add.png",
+			"alt": "",
+			"mime": "image/png",
+			"sha256": "741ad8b2f1305d86e43defce5592436fa8f6f4ee14433324ad4b0a1a16366c27",
+			"targets": [
+				{
+					"collection": "pages",
+					"slug": "managed-services",
+					"locale": "en",
+					"path": "body[7].asset"
+				},
+				{
+					"collection": "pages",
+					"slug": "software-development",
+					"locale": "en",
+					"path": "body[7].asset"
+				},
+				{
+					"collection": "pages",
+					"slug": "cloud-services",
+					"locale": "en",
+					"path": "body[7].asset"
+				},
+				{
+					"collection": "pages",
+					"slug": "app-development",
+					"locale": "en",
+					"path": "body[7].asset"
+				},
+				{
+					"collection": "pages",
+					"slug": "it-consultancy",
+					"locale": "en",
+					"path": "body[7].asset"
+				},
+				{
+					"collection": "pages",
+					"slug": "database-security",
+					"locale": "en",
+					"path": "body[7].asset"
+				}
+			]
+		},
+		{
+			"key": "images/joomlart/services/icons/paint bucket",
+			"file": "images/joomlart/services/icons/paint bucket.png",
+			"alt": "",
+			"mime": "image/png",
+			"sha256": "74363c0be59093f3aa96670cad3fccf0e6d791f4bca61b84f80feb8b1587daeb",
+			"targets": [
+				{
+					"collection": "pages",
+					"slug": "managed-services",
+					"locale": "en",
+					"path": "body[9].asset"
+				},
+				{
+					"collection": "pages",
+					"slug": "software-development",
+					"locale": "en",
+					"path": "body[9].asset"
+				},
+				{
+					"collection": "pages",
+					"slug": "cloud-services",
+					"locale": "en",
+					"path": "body[9].asset"
+				},
+				{
+					"collection": "pages",
+					"slug": "app-development",
+					"locale": "en",
+					"path": "body[9].asset"
+				},
+				{
+					"collection": "pages",
+					"slug": "it-consultancy",
+					"locale": "en",
+					"path": "body[9].asset"
+				},
+				{
+					"collection": "pages",
+					"slug": "database-security",
+					"locale": "en",
+					"path": "body[9].asset"
+				}
+			]
+		},
+		{
+			"key": "images/joomlart/services/icons/globe",
+			"file": "images/joomlart/services/icons/globe.png",
+			"alt": "",
+			"mime": "image/png",
+			"sha256": "a9ee3fb86bebe249f61ae9b2ea282152308c2f4242a5789448ccd8e6690df8d5",
+			"targets": [
+				{
+					"collection": "pages",
+					"slug": "managed-services",
+					"locale": "en",
+					"path": "body[11].asset"
+				},
+				{
+					"collection": "pages",
+					"slug": "software-development",
+					"locale": "en",
+					"path": "body[11].asset"
+				},
+				{
+					"collection": "pages",
+					"slug": "cloud-services",
+					"locale": "en",
+					"path": "body[11].asset"
+				},
+				{
+					"collection": "pages",
+					"slug": "app-development",
+					"locale": "en",
+					"path": "body[11].asset"
+				},
+				{
+					"collection": "pages",
+					"slug": "it-consultancy",
+					"locale": "en",
+					"path": "body[11].asset"
+				},
+				{
+					"collection": "pages",
+					"slug": "database-security",
+					"locale": "en",
+					"path": "body[11].asset"
+				}
+			]
+		},
+		{
+			"key": "images/joomlart/services/icons/fi",
+			"file": "images/joomlart/services/icons/fi.png",
+			"alt": "",
+			"mime": "image/png",
+			"sha256": "5c4d4bea06ce72467a22ec5cc7ed35d142f3f04604f53bd12d36ef3bf80909f8",
+			"targets": [
+				{
+					"collection": "pages",
+					"slug": "managed-services",
+					"locale": "en",
+					"path": "body[13].asset"
+				},
+				{
+					"collection": "pages",
+					"slug": "software-development",
+					"locale": "en",
+					"path": "body[13].asset"
+				},
+				{
+					"collection": "pages",
+					"slug": "cloud-services",
+					"locale": "en",
+					"path": "body[13].asset"
+				},
+				{
+					"collection": "pages",
+					"slug": "app-development",
+					"locale": "en",
+					"path": "body[13].asset"
+				},
+				{
+					"collection": "pages",
+					"slug": "it-consultancy",
+					"locale": "en",
+					"path": "body[13].asset"
+				},
+				{
+					"collection": "pages",
+					"slug": "database-security",
+					"locale": "en",
+					"path": "body[13].asset"
+				}
+			]
+		},
+		{
+			"key": "images/joomlart/others/item-1",
+			"file": "images/joomlart/others/item-1.jpg",
+			"alt": "",
+			"mime": "image/jpeg",
+			"sha256": "ae762eb2ce51a4283eea9f642062f1398a87cdab58302ab1e9c951c7978bdceb",
+			"targets": [
+				{
+					"collection": "pages",
+					"slug": "managed-services",
+					"locale": "en",
+					"path": "body[16].asset"
+				},
+				{
+					"collection": "pages",
+					"slug": "software-development",
+					"locale": "en",
+					"path": "body[16].asset"
+				},
+				{
+					"collection": "pages",
+					"slug": "cloud-services",
+					"locale": "en",
+					"path": "body[16].asset"
+				},
+				{
+					"collection": "pages",
+					"slug": "app-development",
+					"locale": "en",
+					"path": "body[16].asset"
+				},
+				{
+					"collection": "pages",
+					"slug": "it-consultancy",
+					"locale": "en",
+					"path": "body[16].asset"
+				},
+				{
+					"collection": "pages",
+					"slug": "database-security",
+					"locale": "en",
+					"path": "body[16].asset"
+				}
+			]
+		}
+	]
+}

@@ -1,0 +1,40 @@
+---
+/** Call to action (acm `cta`): a rounded blue box (or a background picture) with a small label, a large line and buttons. */
+import type { Chrome } from '@/lib/chrome'
+import { href } from '@/lib/i18n'
+import { stampFor } from '@/lib/stamps'
+import { dataHref } from '@/lib/data-links'
+import { headingHtml } from '@/lib/heading-html'
+import { mediaUrl } from '@/lib/media'
+import { sectionWrap } from '@/lib/section-style'
+import Arrow from '@/components/site/Arrow.astro'
+
+interface Props {
+  chrome: Chrome
+  row: Record<string, any>
+  style?: string
+  info?: { spacing?: { top?: string | null; bottom?: string | null } } | null
+}
+const { chrome, row, info } = Astro.props
+const $s = stampFor(Astro.request, 'cta', { id: row.id, slug: row.slug })
+const url = (l?: string) =>
+  l && l.trim() && l.trim() !== '#' ? (dataHref(l.trim(), (p) => href(chrome.locale, p)) ?? '') : ''
+const buttons: { btn_title?: string; btn_link?: string; btn_type?: string }[] = Array.isArray(row.items)
+  ? row.items.filter((b: any) => b && b.btn_title && url(b.btn_link))
+  : []
+const bg = mediaUrl(row.cta_bg)
+---
+
+<section class:list={[sectionWrap(row.slug, info), 'vg-cta']} {...$s()}>
+	<div class="vg-container">
+		<div class="vg-cta-box" style={bg ? `--vg-cta-bg:url('${bg}')` : undefined}>
+			{row.cta_title && <p class="vg-cta-label" {...$s('cta_title')}>{row.cta_title}</p>}
+			{row.cta_desc && <h2 class="vg-cta-title" set:html={headingHtml(row.cta_desc)} {...$s('cta_desc')} />}
+			{buttons.length > 0 && (
+				<div class="vg-cta-actions">
+					{buttons.map((b) => <a class="vg-btn is-glass" href={url(b.btn_link)} {...$s.block('items')}>{b.btn_title}<Arrow /></a>)}
+				</div>
+			)}
+		</div>
+	</div>
+</section>

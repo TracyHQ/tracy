@@ -1,0 +1,42 @@
+{
+  "id": "REG-PR-782-wo-three-cms-sweep",
+  "kind": "fix",
+  "title": "Plan links land on EmDash and WordPress, control labels are not emptied alone, diagnostics keep failed writes",
+  "pr": 782,
+  "area": "website-opportunities/write-step",
+  "cms": ["em", "wp", "jo"],
+  "needs": [],
+  "flaky_model": false,
+  "steps": [
+    "S1: In the TCH checkout with dependencies installed, run run.cmd.",
+    "S2: Confirm every test named in run.tests reports ok."
+  ],
+  "expect": [
+    "On EmDash a page link, a phone link and four social links are written; on WordPress a button's address moves inside its words; a newsletter form keeps its button and field words; diagnostics keep failed and refused lines. An address a plan link decides is the link's, not the copy's."
+  ],
+  "selectors": {},
+  "run": {
+    "cmd": [
+      "node",
+      "--test",
+      "--test-reporter=tap",
+      "--test-concurrency=1",
+      "apps/tracy-web/test/write-step-emdash.test.mjs",
+      "apps/tracy-web/test/write-step-wordpress.test.mjs",
+      "apps/tracy-web/test/write-step-closing-ladder.test.mjs",
+      "apps/tracy-web/test/step-chain-write-diagnostics.test.mjs",
+      "apps/tracy-web/test/write-step-slot-dispute.test.mjs",
+      "apps/tracy-web/test/link-doors-sole-anchor.test.mjs"
+    ],
+    "needs": [],
+    "tests": [
+      "the plan's links land on EmDash: a page by its route, a phone, and each social link in its own row",
+      "the plan's links land on WordPress: a page button is written at the page's own path",
+      "🔒 the only words of a control that stays are never emptied alone: a button label and a form field keep their demo words",
+      "the write lines that did not land are kept with their masked reasons, the others are not",
+      "one anchor around all the words is the link; its address moves and its class and words stay",
+      "an address the plan's own link decides is the link's: the writer's address there is left out and the link is written",
+      "the phone links stage says whether it ran and why not, in counts and a masked reason"
+    ]
+  }
+}

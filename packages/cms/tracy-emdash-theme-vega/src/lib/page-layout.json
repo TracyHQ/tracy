@@ -1,0 +1,463 @@
+{
+  "sections": {
+    "header-contact": {
+      "type": "contact_info",
+      "style": "style-1",
+      "module": "110",
+      "spacing": {
+        "top": "large",
+        "bottom": "large"
+      },
+      "position": "header-cta"
+    },
+    "home-hero": {
+      "type": "hero",
+      "style": "style-1",
+      "module": "111",
+      "spacing": {
+        "top": "large",
+        "bottom": "large"
+      },
+      "position": "hero"
+    },
+    "about-why": {
+      "type": "hero",
+      "style": "style-2",
+      "module": "132",
+      "spacing": {
+        "top": "large",
+        "bottom": "large"
+      },
+      "position": "section-1"
+    },
+    "home-services": {
+      "type": "features_intro",
+      "style": "style-1",
+      "module": "113",
+      "spacing": {
+        "top": "large",
+        "bottom": "large"
+      },
+      "position": "section-2"
+    },
+    "home-feature-1": {
+      "type": "features_intro",
+      "style": "style-2",
+      "module": "115",
+      "spacing": {
+        "top": "large",
+        "bottom": "medium"
+      },
+      "position": "section-4"
+    },
+    "about-features": {
+      "type": "features_intro",
+      "style": "style-1",
+      "module": "134",
+      "spacing": {
+        "top": "blank",
+        "bottom": "large"
+      },
+      "position": "section-2"
+    },
+    "home-feature-2": {
+      "type": "features_intro",
+      "style": "style-2",
+      "module": "153",
+      "spacing": {
+        "top": "blank",
+        "bottom": "blank"
+      },
+      "position": "section-4"
+    },
+    "home-feature-3": {
+      "type": "features_intro",
+      "style": "style-2",
+      "module": "154",
+      "spacing": {
+        "top": "medium",
+        "bottom": "large"
+      },
+      "position": "section-4"
+    },
+    "home-stats": {
+      "type": "features_intro",
+      "style": "style-4",
+      "module": "161",
+      "spacing": {
+        "top": "blank",
+        "bottom": "blank"
+      },
+      "position": "section-1"
+    },
+    "home-testimonials": {
+      "type": "testimonials",
+      "style": "style-1",
+      "module": "114",
+      "spacing": {
+        "top": "large",
+        "bottom": "large"
+      },
+      "position": "section-3"
+    },
+    "testimonials-bottom": {
+      "type": "testimonials",
+      "style": "style-1",
+      "module": "139",
+      "spacing": {
+        "top": "large",
+        "bottom": "large"
+      },
+      "position": "main-bottom-1"
+    },
+    "home-team": {
+      "type": "teams",
+      "style": "style-1",
+      "module": "117",
+      "spacing": {
+        "top": "large",
+        "bottom": "large"
+      },
+      "position": "section-5"
+    },
+    "about-team": {
+      "type": "teams",
+      "style": "style-2",
+      "module": "135",
+      "spacing": {
+        "top": "large",
+        "bottom": "large"
+      },
+      "position": "section-2"
+    },
+    "home-cta": {
+      "type": "cta",
+      "style": "style-1",
+      "module": "123",
+      "spacing": {
+        "top": "blank",
+        "bottom": "blank"
+      },
+      "position": "section-8"
+    },
+    "about-cta": {
+      "type": "cta",
+      "style": "style-1",
+      "module": "133",
+      "spacing": {
+        "top": "blank",
+        "bottom": "normal"
+      },
+      "position": "section-2"
+    },
+    "service-cta": {
+      "type": "cta",
+      "style": "style-1",
+      "module": "163",
+      "spacing": {
+        "top": "blank",
+        "bottom": "blank"
+      },
+      "position": "section-cta"
+    },
+    "social": {
+      "type": "social",
+      "style": "style-1",
+      "module": "125",
+      "spacing": {
+        "top": "large",
+        "bottom": "large"
+      },
+      "position": "footinfo-1"
+    },
+    "about-partners": {
+      "type": "clients",
+      "style": "style-1",
+      "module": "136",
+      "spacing": {
+        "top": "medium",
+        "bottom": "medium"
+      },
+      "position": "section-2"
+    },
+    "home-partners": {
+      "type": "clients",
+      "style": "style-1",
+      "module": "159",
+      "spacing": {
+        "top": "blank",
+        "bottom": "large"
+      },
+      "position": "section-7"
+    }
+  },
+  "pages": {
+    "/": [
+      {
+        "section": "home-hero"
+      },
+      {
+        "section": "home-stats"
+      },
+      {
+        "section": "home-services"
+      },
+      {
+        "section": "home-testimonials"
+      },
+      {
+        "section": "home-feature-1"
+      },
+      {
+        "section": "home-feature-2"
+      },
+      {
+        "section": "home-feature-3"
+      },
+      {
+        "section": "home-team"
+      },
+      {
+        "dynamic": "success-stories"
+      },
+      {
+        "section": "home-partners"
+      },
+      {
+        "section": "home-cta"
+      },
+      {
+        "dynamic": "news-band"
+      }
+    ],
+    "/login-form": [
+      {
+        "section": "social"
+      }
+    ],
+    "/registration-form": [
+      {
+        "section": "social"
+      }
+    ],
+    "/profile": [
+      {
+        "section": "social"
+      }
+    ],
+    "/typography": [
+      {
+        "section": "social"
+      }
+    ],
+    "/smart-search": [
+      {
+        "section": "social"
+      }
+    ],
+    "/error-page": [
+      {
+        "section": "social"
+      }
+    ],
+    "/offline-pages": [
+      {
+        "section": "social"
+      }
+    ],
+    "/category-blog": [
+      {
+        "section": "social"
+      }
+    ],
+    "/featured-articles": [
+      {
+        "section": "social"
+      }
+    ],
+    "/author-listing": [
+      {
+        "section": "social"
+      }
+    ],
+    "/blog-detail": [
+      {
+        "dynamic": "related-posts"
+      },
+      {
+        "section": "social"
+      }
+    ],
+    "/contact": [
+      {
+        "section": "social"
+      }
+    ],
+    "/about-us": [
+      {
+        "section": "about-why"
+      },
+      {
+        "section": "about-cta"
+      },
+      {
+        "section": "about-features"
+      },
+      {
+        "section": "about-team"
+      },
+      {
+        "section": "about-partners"
+      },
+      {
+        "section": "social"
+      }
+    ],
+    "/portfolio": [
+      {
+        "section": "testimonials-bottom"
+      },
+      {
+        "section": "social"
+      }
+    ],
+    "/portfolio/database-security": [
+      {
+        "section": "social"
+      }
+    ],
+    "/portfolio/it-consultancy": [
+      {
+        "section": "social"
+      }
+    ],
+    "/portfolio/app-development": [
+      {
+        "section": "social"
+      }
+    ],
+    "/portfolio/cloud-services": [
+      {
+        "section": "social"
+      }
+    ],
+    "/portfolio/software-development": [
+      {
+        "section": "social"
+      }
+    ],
+    "/portfolio/managed-services": [
+      {
+        "section": "social"
+      }
+    ],
+    "/services": [
+      {
+        "section": "social"
+      }
+    ],
+    "/services/managed-services": [
+      {
+        "dynamic": "other-services"
+      },
+      {
+        "section": "social"
+      },
+      {
+        "section": "service-cta"
+      }
+    ],
+    "/services/software-development": [
+      {
+        "dynamic": "other-services"
+      },
+      {
+        "section": "social"
+      },
+      {
+        "section": "service-cta"
+      }
+    ],
+    "/services/cloud-services": [
+      {
+        "dynamic": "other-services"
+      },
+      {
+        "section": "social"
+      },
+      {
+        "section": "service-cta"
+      }
+    ],
+    "/services/app-development": [
+      {
+        "dynamic": "other-services"
+      },
+      {
+        "section": "social"
+      },
+      {
+        "section": "service-cta"
+      }
+    ],
+    "/services/it-consultancy": [
+      {
+        "dynamic": "other-services"
+      },
+      {
+        "section": "social"
+      },
+      {
+        "section": "service-cta"
+      }
+    ],
+    "/services/database-security": [
+      {
+        "dynamic": "other-services"
+      },
+      {
+        "section": "social"
+      },
+      {
+        "section": "service-cta"
+      }
+    ],
+    "/tagged-items": [
+      {
+        "section": "social"
+      }
+    ],
+    "/tag-business": [
+      {
+        "section": "social"
+      }
+    ],
+    "/tag-technology": [
+      {
+        "section": "social"
+      }
+    ],
+    "/tag-services": [
+      {
+        "section": "social"
+      }
+    ],
+    "/tag-marketing": [
+      {
+        "section": "social"
+      }
+    ],
+    "/tag-security": [
+      {
+        "section": "social"
+      }
+    ],
+    "/tag-app": [
+      {
+        "section": "social"
+      }
+    ],
+    "/category-blog/cybersecurity-takeaways-from-china-s-largest-data-breach": [],
+    "/404": []
+  }
+}

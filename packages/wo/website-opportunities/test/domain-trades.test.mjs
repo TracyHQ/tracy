@@ -75,7 +75,8 @@ test('anyKind keeps every business with its trade, asks for types, and still lea
     ['pho']
   )
   assert.equal(find.candidates[0].trade, undefined)
-  assert.doesNotMatch(new Headers(seen[1].headers).get('x-goog-fieldmask'), /places\.types/)
+  // Types are always asked: they tell a town from a business when Google names no primary type.
+  assert.match(new Headers(seen[1].headers).get('x-goog-fieldmask'), /places\.types/)
 })
 
 test('the schema.org type a website states is its trade; LocalBusiness and the unknown are other', () => {

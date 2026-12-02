@@ -30,7 +30,11 @@ const TEMPLATES = [
   'tracy-emdash-theme-restaurant',
   'tracy-emdash-theme-diner',
   'tracy-emdash-theme-fresco',
-  'tracy-emdash-theme-essence'
+  'tracy-emdash-theme-impact',
+  'tracy-emdash-theme-essence',
+  'tracy-emdash-theme-nova',
+  'tracy-emdash-theme-morgan',
+  'tracy-emdash-theme-vega'
 ]
 
 if (!existsSync(CHECK)) {

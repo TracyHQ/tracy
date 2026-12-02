@@ -222,6 +222,8 @@ export async function writeWordpressMenu({ apply, siteKey, applyId, mainMenu }) 
             status: 'written',
             ordered: i.label,
             readFrom,
+            // The page the item opens: the site check reads a navigation link by the words the menu prints (plan-links.js).
+            menuPath: i.path,
             reason: `the label of ${i.path} in the menu ${slug}`
           }
         : { status: 'failed', reason: done?.reason ?? 'the menu item was not found' }

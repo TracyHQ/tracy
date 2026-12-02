@@ -1,0 +1,1 @@
+{"id":"REG-PR-795-emdash-impact-port","verdict":"PASS","commit":"49b11f99e47a91eefb85fcb28b179d36978566a7","ran_at":"2026-12-01T14:31:10.302Z","evidence":"tests/regression/.runs/2026-12-01-49b11f99e/REG-PR-795-emdash-impact-port.log"}

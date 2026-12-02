@@ -229,3 +229,46 @@ test('a conflicting hidden receipt cannot turn a retry into an unverified succes
   assert.equal(again.report.cause.code, 'NEEDS_NEW_SITE')
   assert.equal(again.site.applies().length, 0)
 })
+
+test('🔒 the only words of a control that stays are never emptied alone: a button label and a form field keep their demo words', async () => {
+  const { closeDemoLeft } = await import('../src/write-step/closing-ladder.js')
+  const kit = {
+    site: { forms: [{ block: 'part-signup', kind: 'newsletter' }] },
+    blocks: [
+      {
+        id: 'part-signup',
+        slots: [
+          { id: 'signup.title', role: 'editorial.heading', type: 'text', sample: 'Join our list' },
+          { id: 'signup.placeholder', role: 'editorial.button_label', type: 'text', sample: 'Email' },
+          { id: 'signup.button', role: 'editorial.button_label', type: 'text', sample: 'Subscribe' }
+        ],
+        links: [
+          { id: 'part-signup.button-1', element: 'button', labelId: 'signup.button', action: 'page-control' }
+        ]
+      }
+    ]
+  }
+  const reading = {
+    slots: ['signup.title', 'signup.placeholder', 'signup.button'].map((key) => ({
+      key,
+      type: 'text',
+      current: 'demo',
+      canHide: true
+    }))
+  }
+  const unowned = ['signup.title', 'signup.placeholder', 'signup.button'].map((slot) => ({
+    slot,
+    type: 'text'
+  }))
+  const out = closeDemoLeft({ kit, reading, unowned, unaddressable: [], changes: {}, emptySlots: [] })
+  // The heading goes; the button's words and the field's name stay, each line saying why.
+  assert.deepEqual(out.emptySlots, ['signup.title'])
+  const rung = (slot) => out.lines.find((l) => l.slot === slot)?.rung
+  assert.equal(rung('signup.title'), 'hidden')
+  assert.equal(rung('signup.button'), 'demo-remains')
+  assert.equal(rung('signup.placeholder'), 'demo-remains')
+  assert.match(
+    out.lines.find((l) => l.slot === 'signup.button').reason,
+    /only label of part-signup\.button-1/
+  )
+})

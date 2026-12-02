@@ -1,0 +1,32 @@
+---
+/** The stat strip under the Home hero (acm `features-intro` style-4): inline icon in a dark box, a figure and a short line, in a wrapping row. */
+import type { Chrome } from '@/lib/chrome'
+import { stampFor } from '@/lib/stamps'
+import { mediaUrl } from '@/lib/media'
+import { sectionWrap } from '@/lib/section-style'
+
+interface Props {
+  chrome: Chrome
+  row: Record<string, any>
+  style?: string
+  info?: { spacing?: { top?: string | null; bottom?: string | null } } | null
+}
+const { row, info } = Astro.props
+const $s = stampFor(Astro.request, 'features_intro', { id: row.id, slug: row.slug })
+const items: Record<string, any>[] = Array.isArray(row.items)
+  ? row.items.filter((i: any) => i && i.title)
+  : []
+---
+
+<section class:list={[sectionWrap(row.slug, info), 'vg-strip']} {...$s()}>
+	<div class="vg-container">
+		<ul class="vg-strip-list">
+			{items.map((i) => (
+				<li class="vg-strip-item" {...$s.block('items')}>
+					{mediaUrl(i.logo) && <span class="vg-strip-icon"><img src={mediaUrl(i.logo) ?? ''} alt="" width="20" height="20" loading="eager" /></span>}
+					<span class="vg-strip-text"><strong>{i.title}</strong>{i.desc && <span class="vg-strip-sep">{i.desc}</span>}</span>
+				</li>
+			))}
+		</ul>
+	</div>
+</section>

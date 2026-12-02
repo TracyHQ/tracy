@@ -613,6 +613,7 @@ export const en = {
   'reason.agent_demo_turn_stopped': 'Tracy stopped before the demo was finished.',
   'reason.agent_demo_turn_lost': 'Tracy lost its connection before the demo was finished.',
   'reason.agent_demo_ended_unchecked': 'The demo was finished but did not pass its final check.',
+  'reason.agent_demo_ended_asking': 'Tracy stopped to ask a question instead of finishing the demo.',
   'reason.demo_check_failed': 'The check of the demo could not finish.',
   'reason.demo_fill_failed': 'Filling the demo with the business’s content did not finish.',
   'reason.provider_payment_required':

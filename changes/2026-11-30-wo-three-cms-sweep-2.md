@@ -1,0 +1,7 @@
+- **EmDash forms keep their button and field words, a spam trap is no visitor control, WordPress navigation links are read by their menu's words** — David (WO) · #785 · `fix/wo-three-cms-sweep-2` · 2026-11-30
+  **Affects:** the write step's control label guard on every CMS (`write-step/hide-control-labels.js`), the page measure of the site check and the demo QA in `tracy-host` (`demo-qa-page-measures.js`), and the site check's plan links on WordPress (`site-check/plan-links.js`, `wordpress-menu.js`, `write-report.js`).
+  - A block the plan hides that the site cannot take off whole (an EmDash part) leaves only as its emptied words; the guard now keeps the only words of its controls, and a form block's button and field labels, as it does for kept blocks (ADR 0044, decision 31).
+  - A form field or button inside `aria-hidden` or `inert`, or wholly off the page (a spam trap at -9999px), is not read as a visitor's control.
+  - A WordPress navigation item's line carries the page it opens (`menuPath`), and plan links accept the menu's words for that page as well as the page title the kit ties the link to.
+  **Why:** dev `arabian-tea-em10` (30/11): 15 empty-controls blocks, the newsletter form on five pages (its button, its email field and its trap field); `arabian-tea-wp8` (27/11): four header links "printed by no page".
+  **Still owed:** Joomla phone links never worked on a site: the Claude Cowork package never shipped `lib/phone-links.json` (TracyHQ/claude-cowork#315); a release after it and a pin bump here.

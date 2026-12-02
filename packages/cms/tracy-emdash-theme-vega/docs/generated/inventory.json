@@ -1,0 +1,1873 @@
+{
+  "format": 1,
+  "scope": "Source baseline only. No live IDs, credentials, entry bodies or runtime verification.",
+  "template": {
+    "id": "tracy-vega",
+    "label": "JA Vega",
+    "version": "0.1.0"
+  },
+  "locales": {
+    "default": "en",
+    "all": [
+      "en"
+    ]
+  },
+  "collections": [
+    {
+      "slug": "pages",
+      "label": "Pages",
+      "routable": false,
+      "fields": [
+        {
+          "slug": "title",
+          "label": "Title",
+          "type": "string",
+          "required": false
+        },
+        {
+          "slug": "body",
+          "label": "Body",
+          "type": "portableText",
+          "required": false
+        },
+        {
+          "slug": "view",
+          "label": "View",
+          "type": "string",
+          "required": false
+        },
+        {
+          "slug": "summary",
+          "label": "Summary",
+          "type": "string",
+          "required": false
+        },
+        {
+          "slug": "faq_title",
+          "label": "Faq title",
+          "type": "string",
+          "required": false
+        },
+        {
+          "slug": "banner",
+          "label": "Banner",
+          "type": "image",
+          "required": false
+        },
+        {
+          "slug": "benefits",
+          "label": "Benefits",
+          "type": "repeater",
+          "required": false
+        },
+        {
+          "slug": "faq",
+          "label": "Faq",
+          "type": "repeater",
+          "required": false
+        },
+        {
+          "slug": "icon",
+          "label": "Icon",
+          "type": "image",
+          "required": false
+        },
+        {
+          "slug": "sort",
+          "label": "Sort",
+          "type": "string",
+          "required": false
+        },
+        {
+          "slug": "path",
+          "label": "Path",
+          "type": "string",
+          "required": false
+        }
+      ],
+      "seedEntries": 15
+    },
+    {
+      "slug": "posts",
+      "label": "Posts",
+      "routable": true,
+      "fields": [
+        {
+          "slug": "title",
+          "label": "Title",
+          "type": "string",
+          "required": false
+        },
+        {
+          "slug": "excerpt",
+          "label": "Excerpt",
+          "type": "portableText",
+          "required": false
+        },
+        {
+          "slug": "body",
+          "label": "Body",
+          "type": "portableText",
+          "required": false
+        },
+        {
+          "slug": "date",
+          "label": "Date",
+          "type": "datetime",
+          "required": false
+        },
+        {
+          "slug": "cover",
+          "label": "Cover",
+          "type": "image",
+          "required": false
+        },
+        {
+          "slug": "created",
+          "label": "Created",
+          "type": "datetime",
+          "required": false
+        },
+        {
+          "slug": "author",
+          "label": "Author",
+          "type": "string",
+          "required": false
+        },
+        {
+          "slug": "author_avatar",
+          "label": "Author avatar",
+          "type": "image",
+          "required": false
+        },
+        {
+          "slug": "tags",
+          "label": "Tags",
+          "type": "string",
+          "required": false
+        },
+        {
+          "slug": "hits",
+          "label": "Hits",
+          "type": "string",
+          "required": false
+        },
+        {
+          "slug": "banner",
+          "label": "Banner",
+          "type": "image",
+          "required": false
+        },
+        {
+          "slug": "project_client",
+          "label": "Project client",
+          "type": "string",
+          "required": false
+        },
+        {
+          "slug": "project_logo",
+          "label": "Project logo",
+          "type": "image",
+          "required": false
+        },
+        {
+          "slug": "project_type",
+          "label": "Project type",
+          "type": "string",
+          "required": false
+        },
+        {
+          "slug": "project_day",
+          "label": "Project day",
+          "type": "string",
+          "required": false
+        },
+        {
+          "slug": "project_link",
+          "label": "Project link",
+          "type": "string",
+          "required": false
+        },
+        {
+          "slug": "project_rating",
+          "label": "Project rating",
+          "type": "string",
+          "required": false
+        },
+        {
+          "slug": "project_lead",
+          "label": "Project lead",
+          "type": "string",
+          "required": false
+        },
+        {
+          "slug": "project_cta_title",
+          "label": "Project cta title",
+          "type": "string",
+          "required": false
+        },
+        {
+          "slug": "project_cta_desc",
+          "label": "Project cta desc",
+          "type": "string",
+          "required": false
+        },
+        {
+          "slug": "project_cta_label",
+          "label": "Project cta label",
+          "type": "string",
+          "required": false
+        },
+        {
+          "slug": "project_cta_link",
+          "label": "Project cta link",
+          "type": "string",
+          "required": false
+        },
+        {
+          "slug": "sort",
+          "label": "Sort",
+          "type": "string",
+          "required": false
+        },
+        {
+          "slug": "featured",
+          "label": "Featured",
+          "type": "string",
+          "required": false
+        },
+        {
+          "slug": "tasks",
+          "label": "Tasks",
+          "type": "repeater",
+          "required": false
+        },
+        {
+          "slug": "gallery",
+          "label": "Gallery",
+          "type": "repeater",
+          "required": false
+        },
+        {
+          "slug": "path",
+          "label": "Path",
+          "type": "string",
+          "required": false
+        }
+      ],
+      "seedEntries": 56
+    },
+    {
+      "slug": "contact_info",
+      "label": "contact info",
+      "routable": false,
+      "fields": [
+        {
+          "slug": "title_number",
+          "label": "Title number",
+          "type": "string",
+          "required": false
+        },
+        {
+          "slug": "number",
+          "label": "Number",
+          "type": "string",
+          "required": false
+        },
+        {
+          "slug": "btn_title",
+          "label": "Btn title",
+          "type": "string",
+          "required": false
+        },
+        {
+          "slug": "btn_link",
+          "label": "Btn link",
+          "type": "string",
+          "required": false
+        },
+        {
+          "slug": "btn_type",
+          "label": "Btn type",
+          "type": "string",
+          "required": false
+        },
+        {
+          "slug": "title",
+          "label": "Title",
+          "type": "string",
+          "required": false
+        }
+      ],
+      "seedEntries": 1
+    },
+    {
+      "slug": "hero",
+      "label": "hero",
+      "routable": false,
+      "fields": [
+        {
+          "slug": "title",
+          "label": "Title",
+          "type": "string",
+          "required": false
+        },
+        {
+          "slug": "id_video",
+          "label": "Id video",
+          "type": "string",
+          "required": false
+        },
+        {
+          "slug": "image",
+          "label": "Image",
+          "type": "image",
+          "required": false
+        },
+        {
+          "slug": "items",
+          "label": "Items",
+          "type": "repeater",
+          "required": false
+        },
+        {
+          "slug": "main_title",
+          "label": "Main title",
+          "type": "string",
+          "required": false
+        },
+        {
+          "slug": "bottom_desc",
+          "label": "Bottom desc",
+          "type": "string",
+          "required": false
+        },
+        {
+          "slug": "bottom_btn_title",
+          "label": "Bottom btn title",
+          "type": "string",
+          "required": false
+        },
+        {
+          "slug": "bottom_btn_link",
+          "label": "Bottom btn link",
+          "type": "string",
+          "required": false
+        },
+        {
+          "slug": "bottom_btn_type",
+          "label": "Bottom btn type",
+          "type": "string",
+          "required": false
+        }
+      ],
+      "seedEntries": 2
+    },
+    {
+      "slug": "features_intro",
+      "label": "features intro",
+      "routable": false,
+      "fields": [
+        {
+          "slug": "columns",
+          "label": "Columns",
+          "type": "string",
+          "required": false
+        },
+        {
+          "slug": "align",
+          "label": "Align",
+          "type": "string",
+          "required": false
+        },
+        {
+          "slug": "border",
+          "label": "Border",
+          "type": "string",
+          "required": false
+        },
+        {
+          "slug": "title",
+          "label": "Title",
+          "type": "string",
+          "required": false
+        },
+        {
+          "slug": "intro_img",
+          "label": "Intro img",
+          "type": "image",
+          "required": false
+        },
+        {
+          "slug": "align_media",
+          "label": "Align media",
+          "type": "string",
+          "required": false
+        },
+        {
+          "slug": "info_sub",
+          "label": "Info sub",
+          "type": "string",
+          "required": false
+        },
+        {
+          "slug": "info_title",
+          "label": "Info title",
+          "type": "string",
+          "required": false
+        },
+        {
+          "slug": "info_desc",
+          "label": "Info desc",
+          "type": "string",
+          "required": false
+        },
+        {
+          "slug": "button",
+          "label": "Button",
+          "type": "string",
+          "required": false
+        },
+        {
+          "slug": "btn_link",
+          "label": "Btn link",
+          "type": "string",
+          "required": false
+        },
+        {
+          "slug": "btn_type",
+          "label": "Btn type",
+          "type": "string",
+          "required": false
+        },
+        {
+          "slug": "list_type",
+          "label": "List type",
+          "type": "string",
+          "required": false
+        },
+        {
+          "slug": "ft_link",
+          "label": "Ft link",
+          "type": "string",
+          "required": false
+        },
+        {
+          "slug": "ft_title",
+          "label": "Ft title",
+          "type": "string",
+          "required": false
+        },
+        {
+          "slug": "slide_bg",
+          "label": "Slide bg",
+          "type": "string",
+          "required": false
+        },
+        {
+          "slug": "items",
+          "label": "Items",
+          "type": "repeater",
+          "required": false
+        },
+        {
+          "slug": "main_title",
+          "label": "Main title",
+          "type": "string",
+          "required": false
+        },
+        {
+          "slug": "bottom_desc",
+          "label": "Bottom desc",
+          "type": "string",
+          "required": false
+        },
+        {
+          "slug": "bottom_btn_title",
+          "label": "Bottom btn title",
+          "type": "string",
+          "required": false
+        },
+        {
+          "slug": "bottom_btn_link",
+          "label": "Bottom btn link",
+          "type": "string",
+          "required": false
+        },
+        {
+          "slug": "bottom_btn_type",
+          "label": "Bottom btn type",
+          "type": "string",
+          "required": false
+        }
+      ],
+      "seedEntries": 6
+    },
+    {
+      "slug": "testimonials",
+      "label": "testimonials",
+      "routable": false,
+      "fields": [
+        {
+          "slug": "columns",
+          "label": "Columns",
+          "type": "string",
+          "required": false
+        },
+        {
+          "slug": "align",
+          "label": "Align",
+          "type": "string",
+          "required": false
+        },
+        {
+          "slug": "vote_brand",
+          "label": "Vote brand",
+          "type": "image",
+          "required": false
+        },
+        {
+          "slug": "vote_brand_dark",
+          "label": "Vote brand dark",
+          "type": "image",
+          "required": false
+        },
+        {
+          "slug": "title",
+          "label": "Title",
+          "type": "string",
+          "required": false
+        },
+        {
+          "slug": "items",
+          "label": "Items",
+          "type": "repeater",
+          "required": false
+        },
+        {
+          "slug": "main_title",
+          "label": "Main title",
+          "type": "string",
+          "required": false
+        },
+        {
+          "slug": "bottom_desc",
+          "label": "Bottom desc",
+          "type": "string",
+          "required": false
+        },
+        {
+          "slug": "bottom_btn_title",
+          "label": "Bottom btn title",
+          "type": "string",
+          "required": false
+        },
+        {
+          "slug": "bottom_btn_link",
+          "label": "Bottom btn link",
+          "type": "string",
+          "required": false
+        },
+        {
+          "slug": "bottom_btn_type",
+          "label": "Bottom btn type",
+          "type": "string",
+          "required": false
+        }
+      ],
+      "seedEntries": 2
+    },
+    {
+      "slug": "teams",
+      "label": "teams",
+      "routable": false,
+      "fields": [
+        {
+          "slug": "team_title",
+          "label": "Team title",
+          "type": "string",
+          "required": false
+        },
+        {
+          "slug": "team_desc",
+          "label": "Team desc",
+          "type": "string",
+          "required": false
+        },
+        {
+          "slug": "columns",
+          "label": "Columns",
+          "type": "string",
+          "required": false
+        },
+        {
+          "slug": "title",
+          "label": "Title",
+          "type": "string",
+          "required": false
+        },
+        {
+          "slug": "items",
+          "label": "Items",
+          "type": "repeater",
+          "required": false
+        },
+        {
+          "slug": "main_title",
+          "label": "Main title",
+          "type": "string",
+          "required": false
+        },
+        {
+          "slug": "bottom_desc",
+          "label": "Bottom desc",
+          "type": "string",
+          "required": false
+        },
+        {
+          "slug": "bottom_btn_title",
+          "label": "Bottom btn title",
+          "type": "string",
+          "required": false
+        },
+        {
+          "slug": "bottom_btn_link",
+          "label": "Bottom btn link",
+          "type": "string",
+          "required": false
+        },
+        {
+          "slug": "bottom_btn_type",
+          "label": "Bottom btn type",
+          "type": "string",
+          "required": false
+        }
+      ],
+      "seedEntries": 2
+    },
+    {
+      "slug": "cta",
+      "label": "cta",
+      "routable": false,
+      "fields": [
+        {
+          "slug": "cta_title",
+          "label": "Cta title",
+          "type": "string",
+          "required": false
+        },
+        {
+          "slug": "cta_desc",
+          "label": "Cta desc",
+          "type": "string",
+          "required": false
+        },
+        {
+          "slug": "cta_bg",
+          "label": "Cta bg",
+          "type": "image",
+          "required": false
+        },
+        {
+          "slug": "title",
+          "label": "Title",
+          "type": "string",
+          "required": false
+        },
+        {
+          "slug": "items",
+          "label": "Items",
+          "type": "repeater",
+          "required": false
+        },
+        {
+          "slug": "main_title",
+          "label": "Main title",
+          "type": "string",
+          "required": false
+        },
+        {
+          "slug": "bottom_desc",
+          "label": "Bottom desc",
+          "type": "string",
+          "required": false
+        },
+        {
+          "slug": "bottom_btn_title",
+          "label": "Bottom btn title",
+          "type": "string",
+          "required": false
+        },
+        {
+          "slug": "bottom_btn_link",
+          "label": "Bottom btn link",
+          "type": "string",
+          "required": false
+        },
+        {
+          "slug": "bottom_btn_type",
+          "label": "Bottom btn type",
+          "type": "string",
+          "required": false
+        }
+      ],
+      "seedEntries": 3
+    },
+    {
+      "slug": "social",
+      "label": "social",
+      "routable": false,
+      "fields": [
+        {
+          "slug": "title",
+          "label": "Title",
+          "type": "string",
+          "required": false
+        },
+        {
+          "slug": "items",
+          "label": "Items",
+          "type": "repeater",
+          "required": false
+        },
+        {
+          "slug": "main_title",
+          "label": "Main title",
+          "type": "string",
+          "required": false
+        },
+        {
+          "slug": "bottom_desc",
+          "label": "Bottom desc",
+          "type": "string",
+          "required": false
+        },
+        {
+          "slug": "bottom_btn_title",
+          "label": "Bottom btn title",
+          "type": "string",
+          "required": false
+        },
+        {
+          "slug": "bottom_btn_link",
+          "label": "Bottom btn link",
+          "type": "string",
+          "required": false
+        },
+        {
+          "slug": "bottom_btn_type",
+          "label": "Bottom btn type",
+          "type": "string",
+          "required": false
+        }
+      ],
+      "seedEntries": 1
+    },
+    {
+      "slug": "clients",
+      "label": "clients",
+      "routable": false,
+      "fields": [
+        {
+          "slug": "short_desc",
+          "label": "Short desc",
+          "type": "string",
+          "required": false
+        },
+        {
+          "slug": "title",
+          "label": "Title",
+          "type": "string",
+          "required": false
+        },
+        {
+          "slug": "items",
+          "label": "Items",
+          "type": "repeater",
+          "required": false
+        },
+        {
+          "slug": "main_title",
+          "label": "Main title",
+          "type": "string",
+          "required": false
+        },
+        {
+          "slug": "bottom_desc",
+          "label": "Bottom desc",
+          "type": "string",
+          "required": false
+        },
+        {
+          "slug": "bottom_btn_title",
+          "label": "Bottom btn title",
+          "type": "string",
+          "required": false
+        },
+        {
+          "slug": "bottom_btn_link",
+          "label": "Bottom btn link",
+          "type": "string",
+          "required": false
+        },
+        {
+          "slug": "bottom_btn_type",
+          "label": "Bottom btn type",
+          "type": "string",
+          "required": false
+        }
+      ],
+      "seedEntries": 2
+    },
+    {
+      "slug": "authors",
+      "label": "Authors",
+      "routable": true,
+      "fields": [
+        {
+          "slug": "name",
+          "label": "Name",
+          "type": "string",
+          "required": false
+        },
+        {
+          "slug": "title",
+          "label": "Title",
+          "type": "string",
+          "required": false
+        },
+        {
+          "slug": "photo",
+          "label": "Photo",
+          "type": "image",
+          "required": false
+        }
+      ],
+      "seedEntries": 9
+    },
+    {
+      "slug": "chrome",
+      "label": "Site chrome",
+      "routable": false,
+      "fields": [
+        {
+          "slug": "title",
+          "label": "Title",
+          "type": "string",
+          "required": false
+        },
+        {
+          "slug": "brand_name",
+          "label": "Brand name",
+          "type": "string",
+          "required": false
+        },
+        {
+          "slug": "company_title",
+          "label": "Company title",
+          "type": "string",
+          "required": false
+        },
+        {
+          "slug": "company_address_label",
+          "label": "Company address label",
+          "type": "string",
+          "required": false
+        },
+        {
+          "slug": "company_address",
+          "label": "Company address",
+          "type": "string",
+          "required": false
+        },
+        {
+          "slug": "company_phone_label",
+          "label": "Company phone label",
+          "type": "string",
+          "required": false
+        },
+        {
+          "slug": "company_phone",
+          "label": "Company phone",
+          "type": "string",
+          "required": false
+        },
+        {
+          "slug": "company_email_label",
+          "label": "Company email label",
+          "type": "string",
+          "required": false
+        },
+        {
+          "slug": "company_email",
+          "label": "Company email",
+          "type": "string",
+          "required": false
+        },
+        {
+          "slug": "footer_solutions_title",
+          "label": "Footer solutions title",
+          "type": "string",
+          "required": false
+        },
+        {
+          "slug": "footer_join_us_title",
+          "label": "Footer join us title",
+          "type": "string",
+          "required": false
+        },
+        {
+          "slug": "footer_explore_title",
+          "label": "Footer explore title",
+          "type": "string",
+          "required": false
+        },
+        {
+          "slug": "footer_resources_title",
+          "label": "Footer resources title",
+          "type": "string",
+          "required": false
+        },
+        {
+          "slug": "subscribe_title",
+          "label": "Subscribe title",
+          "type": "string",
+          "required": false
+        },
+        {
+          "slug": "subscribe_placeholder",
+          "label": "Subscribe placeholder",
+          "type": "string",
+          "required": false
+        },
+        {
+          "slug": "subscribe_button",
+          "label": "Subscribe button",
+          "type": "string",
+          "required": false
+        },
+        {
+          "slug": "subscribe_label",
+          "label": "Subscribe label",
+          "type": "string",
+          "required": false
+        },
+        {
+          "slug": "copyright",
+          "label": "Copyright",
+          "type": "string",
+          "required": false
+        },
+        {
+          "slug": "subscribe_form_id",
+          "label": "Subscribe form id",
+          "type": "string",
+          "required": false
+        },
+        {
+          "slug": "subscribe_unbound_text",
+          "label": "Subscribe unbound text",
+          "type": "string",
+          "required": false
+        },
+        {
+          "slug": "skip_label",
+          "label": "Skip label",
+          "type": "string",
+          "required": false
+        },
+        {
+          "slug": "menu_label",
+          "label": "Menu label",
+          "type": "string",
+          "required": false
+        },
+        {
+          "slug": "close_label",
+          "label": "Close label",
+          "type": "string",
+          "required": false
+        },
+        {
+          "slug": "prev_label",
+          "label": "Prev label",
+          "type": "string",
+          "required": false
+        },
+        {
+          "slug": "next_label",
+          "label": "Next label",
+          "type": "string",
+          "required": false
+        },
+        {
+          "slug": "more_label",
+          "label": "More label",
+          "type": "string",
+          "required": false
+        },
+        {
+          "slug": "read_more",
+          "label": "Read more",
+          "type": "string",
+          "required": false
+        },
+        {
+          "slug": "by_label",
+          "label": "By label",
+          "type": "string",
+          "required": false
+        },
+        {
+          "slug": "share_label",
+          "label": "Share label",
+          "type": "string",
+          "required": false
+        },
+        {
+          "slug": "not_found_code",
+          "label": "Not found code",
+          "type": "string",
+          "required": false
+        },
+        {
+          "slug": "not_found_title",
+          "label": "Not found title",
+          "type": "string",
+          "required": false
+        },
+        {
+          "slug": "not_found_text",
+          "label": "Not found text",
+          "type": "string",
+          "required": false
+        },
+        {
+          "slug": "not_found_back_label",
+          "label": "Not found back label",
+          "type": "string",
+          "required": false
+        },
+        {
+          "slug": "theme_toggle_label",
+          "label": "Theme toggle label",
+          "type": "string",
+          "required": false
+        },
+        {
+          "slug": "breadcrumb_home",
+          "label": "Breadcrumb home",
+          "type": "string",
+          "required": false
+        },
+        {
+          "slug": "page_of",
+          "label": "Page of",
+          "type": "string",
+          "required": false
+        },
+        {
+          "slug": "more_projects_title",
+          "label": "More projects title",
+          "type": "string",
+          "required": false
+        },
+        {
+          "slug": "other_services_title",
+          "label": "Other services title",
+          "type": "string",
+          "required": false
+        },
+        {
+          "slug": "related_title",
+          "label": "Related title",
+          "type": "string",
+          "required": false
+        },
+        {
+          "slug": "about_project",
+          "label": "About project",
+          "type": "string",
+          "required": false
+        },
+        {
+          "slug": "the_results",
+          "label": "The results",
+          "type": "string",
+          "required": false
+        },
+        {
+          "slug": "client_label",
+          "label": "Client label",
+          "type": "string",
+          "required": false
+        },
+        {
+          "slug": "date_label",
+          "label": "Date label",
+          "type": "string",
+          "required": false
+        },
+        {
+          "slug": "type_label",
+          "label": "Type label",
+          "type": "string",
+          "required": false
+        },
+        {
+          "slug": "link_label",
+          "label": "Link label",
+          "type": "string",
+          "required": false
+        },
+        {
+          "slug": "rating_label",
+          "label": "Rating label",
+          "type": "string",
+          "required": false
+        },
+        {
+          "slug": "category_label",
+          "label": "Category label",
+          "type": "string",
+          "required": false
+        },
+        {
+          "slug": "portfolio_label",
+          "label": "Portfolio label",
+          "type": "string",
+          "required": false
+        },
+        {
+          "slug": "services_label",
+          "label": "Services label",
+          "type": "string",
+          "required": false
+        },
+        {
+          "slug": "testimonials_label",
+          "label": "Testimonials label",
+          "type": "string",
+          "required": false
+        },
+        {
+          "slug": "mega_industry_title",
+          "label": "Mega industry title",
+          "type": "string",
+          "required": false
+        },
+        {
+          "slug": "news_title",
+          "label": "News title",
+          "type": "string",
+          "required": false
+        },
+        {
+          "slug": "news_eyebrow",
+          "label": "News eyebrow",
+          "type": "string",
+          "required": false
+        },
+        {
+          "slug": "news_button",
+          "label": "News button",
+          "type": "string",
+          "required": false
+        },
+        {
+          "slug": "success_eyebrow",
+          "label": "Success eyebrow",
+          "type": "string",
+          "required": false
+        },
+        {
+          "slug": "success_title",
+          "label": "Success title",
+          "type": "string",
+          "required": false
+        },
+        {
+          "slug": "success_button",
+          "label": "Success button",
+          "type": "string",
+          "required": false
+        },
+        {
+          "slug": "header_menu_label",
+          "label": "Header menu label",
+          "type": "string",
+          "required": false
+        },
+        {
+          "slug": "logo_dark",
+          "label": "Logo dark",
+          "type": "image",
+          "required": false
+        },
+        {
+          "slug": "industry_items",
+          "label": "Industry items",
+          "type": "repeater",
+          "required": false
+        },
+        {
+          "slug": "mega_cards",
+          "label": "Mega cards",
+          "type": "repeater",
+          "required": false
+        },
+        {
+          "slug": "nav_label",
+          "label": "Nav label",
+          "type": "string",
+          "required": false
+        },
+        {
+          "slug": "breadcrumb_label",
+          "label": "Breadcrumb label",
+          "type": "string",
+          "required": false
+        },
+        {
+          "slug": "open_menu_label",
+          "label": "Open menu label",
+          "type": "string",
+          "required": false
+        },
+        {
+          "slug": "close_menu_label",
+          "label": "Close menu label",
+          "type": "string",
+          "required": false
+        },
+        {
+          "slug": "sub_menu_label",
+          "label": "Sub menu label",
+          "type": "string",
+          "required": false
+        },
+        {
+          "slug": "back_to_top_label",
+          "label": "Back to top label",
+          "type": "string",
+          "required": false
+        },
+        {
+          "slug": "mega_services_title",
+          "label": "Mega services title",
+          "type": "string",
+          "required": false
+        },
+        {
+          "slug": "mega_challenges_title",
+          "label": "Mega challenges title",
+          "type": "string",
+          "required": false
+        },
+        {
+          "slug": "mega_portfolio_title",
+          "label": "Mega portfolio title",
+          "type": "string",
+          "required": false
+        },
+        {
+          "slug": "mega_latest_title",
+          "label": "Mega latest title",
+          "type": "string",
+          "required": false
+        },
+        {
+          "slug": "mega_intro",
+          "label": "Mega intro",
+          "type": "string",
+          "required": false
+        },
+        {
+          "slug": "footer_nav_label",
+          "label": "Footer nav label",
+          "type": "string",
+          "required": false
+        },
+        {
+          "slug": "social_label",
+          "label": "Social label",
+          "type": "string",
+          "required": false
+        },
+        {
+          "slug": "slider_prev_label",
+          "label": "Slider prev label",
+          "type": "string",
+          "required": false
+        },
+        {
+          "slug": "slider_next_label",
+          "label": "Slider next label",
+          "type": "string",
+          "required": false
+        },
+        {
+          "slug": "slider_dots_label",
+          "label": "Slider dots label",
+          "type": "string",
+          "required": false
+        },
+        {
+          "slug": "slide_label",
+          "label": "Slide label",
+          "type": "string",
+          "required": false
+        },
+        {
+          "slug": "share_title",
+          "label": "Share title",
+          "type": "string",
+          "required": false
+        },
+        {
+          "slug": "play_video_label",
+          "label": "Play video label",
+          "type": "string",
+          "required": false
+        },
+        {
+          "slug": "rating_text",
+          "label": "Rating text",
+          "type": "string",
+          "required": false
+        },
+        {
+          "slug": "share_facebook_label",
+          "label": "Share facebook label",
+          "type": "string",
+          "required": false
+        },
+        {
+          "slug": "share_whatsapp_label",
+          "label": "Share whatsapp label",
+          "type": "string",
+          "required": false
+        },
+        {
+          "slug": "share_twitter_label",
+          "label": "Share twitter label",
+          "type": "string",
+          "required": false
+        },
+        {
+          "slug": "share_linkedin_label",
+          "label": "Share linkedin label",
+          "type": "string",
+          "required": false
+        },
+        {
+          "slug": "pager_nav_label",
+          "label": "Pager nav label",
+          "type": "string",
+          "required": false
+        },
+        {
+          "slug": "pager_first_label",
+          "label": "Pager first label",
+          "type": "string",
+          "required": false
+        },
+        {
+          "slug": "pager_prev_label",
+          "label": "Pager prev label",
+          "type": "string",
+          "required": false
+        },
+        {
+          "slug": "pager_next_label",
+          "label": "Pager next label",
+          "type": "string",
+          "required": false
+        },
+        {
+          "slug": "pager_last_label",
+          "label": "Pager last label",
+          "type": "string",
+          "required": false
+        },
+        {
+          "slug": "pager_page_label",
+          "label": "Pager page label",
+          "type": "string",
+          "required": false
+        },
+        {
+          "slug": "pager_goto_label",
+          "label": "Pager goto label",
+          "type": "string",
+          "required": false
+        },
+        {
+          "slug": "page_counter_label",
+          "label": "Page counter label",
+          "type": "string",
+          "required": false
+        },
+        {
+          "slug": "by_author_label",
+          "label": "By author label",
+          "type": "string",
+          "required": false
+        },
+        {
+          "slug": "min_read",
+          "label": "Min read",
+          "type": "string",
+          "required": false
+        },
+        {
+          "slug": "view_project_label",
+          "label": "View project label",
+          "type": "string",
+          "required": false
+        },
+        {
+          "slug": "related_projects_eyebrow",
+          "label": "Related projects eyebrow",
+          "type": "string",
+          "required": false
+        },
+        {
+          "slug": "faq_open_label",
+          "label": "Faq open label",
+          "type": "string",
+          "required": false
+        },
+        {
+          "slug": "author_label",
+          "label": "Author label",
+          "type": "string",
+          "required": false
+        },
+        {
+          "slug": "empty_list_text",
+          "label": "Empty list text",
+          "type": "string",
+          "required": false
+        },
+        {
+          "slug": "learn_more_label",
+          "label": "Learn more label",
+          "type": "string",
+          "required": false
+        }
+      ],
+      "seedEntries": 1
+    },
+    {
+      "slug": "contact",
+      "label": "Contact",
+      "routable": false,
+      "fields": [
+        {
+          "slug": "title",
+          "label": "Title",
+          "type": "string",
+          "required": false
+        },
+        {
+          "slug": "info_title",
+          "label": "Info title",
+          "type": "string",
+          "required": false
+        },
+        {
+          "slug": "info_intro",
+          "label": "Info intro",
+          "type": "string",
+          "required": false
+        },
+        {
+          "slug": "phone_label",
+          "label": "Phone label",
+          "type": "string",
+          "required": false
+        },
+        {
+          "slug": "phone",
+          "label": "Phone",
+          "type": "string",
+          "required": false
+        },
+        {
+          "slug": "email_label",
+          "label": "Email label",
+          "type": "string",
+          "required": false
+        },
+        {
+          "slug": "email",
+          "label": "Email",
+          "type": "string",
+          "required": false
+        },
+        {
+          "slug": "address_label",
+          "label": "Address label",
+          "type": "string",
+          "required": false
+        },
+        {
+          "slug": "address",
+          "label": "Address",
+          "type": "string",
+          "required": false
+        },
+        {
+          "slug": "follow_label",
+          "label": "Follow label",
+          "type": "string",
+          "required": false
+        },
+        {
+          "slug": "heading",
+          "label": "Heading",
+          "type": "string",
+          "required": false
+        },
+        {
+          "slug": "intro",
+          "label": "Intro",
+          "type": "string",
+          "required": false
+        },
+        {
+          "slug": "name_label",
+          "label": "Name label",
+          "type": "string",
+          "required": false
+        },
+        {
+          "slug": "email_field_label",
+          "label": "Email field label",
+          "type": "string",
+          "required": false
+        },
+        {
+          "slug": "subject_label",
+          "label": "Subject label",
+          "type": "string",
+          "required": false
+        },
+        {
+          "slug": "message_label",
+          "label": "Message label",
+          "type": "string",
+          "required": false
+        },
+        {
+          "slug": "submit_label",
+          "label": "Submit label",
+          "type": "string",
+          "required": false
+        },
+        {
+          "slug": "required_note",
+          "label": "Required note",
+          "type": "string",
+          "required": false
+        },
+        {
+          "slug": "form_id",
+          "label": "Form id",
+          "type": "string",
+          "required": false
+        },
+        {
+          "slug": "banner",
+          "label": "Banner",
+          "type": "image",
+          "required": false
+        },
+        {
+          "slug": "socials",
+          "label": "Socials",
+          "type": "repeater",
+          "required": false
+        }
+      ],
+      "seedEntries": 1
+    }
+  ],
+  "menus": [
+    {
+      "name": "primary",
+      "label": "Primary",
+      "locale": "en",
+      "items": 17
+    },
+    {
+      "name": "footer-solutions",
+      "label": "Solutions",
+      "locale": "en",
+      "items": 1
+    },
+    {
+      "name": "footer-join-us",
+      "label": "Join us",
+      "locale": "en",
+      "items": 2
+    },
+    {
+      "name": "footer-explore",
+      "label": "Explore",
+      "locale": "en",
+      "items": 0
+    },
+    {
+      "name": "footer-resources",
+      "label": "Resources",
+      "locale": "en",
+      "items": 3
+    }
+  ],
+  "taxonomies": [
+    {
+      "name": "category",
+      "locale": "en",
+      "collections": [
+        "posts"
+      ],
+      "terms": 10
+    }
+  ],
+  "formBindings": [
+    {
+      "form": "contact-{locale}",
+      "collection": "contact",
+      "slug": "contact-layout",
+      "field": "form_id"
+    },
+    {
+      "form": "subscribe-{locale}",
+      "collection": "chrome",
+      "slug": "chrome",
+      "field": "subscribe_form_id"
+    }
+  ],
+  "dependencies": {
+    "@astrojs/node": "11.1.13",
+    "@astrojs/react": "6.0.0",
+    "@cloudflare/kumo": "2.6.0",
+    "@emdash-cms/auth": "1.1.0",
+    "@emdash-cms/plugin-audit-log": "0.2.3",
+    "@emdash-cms/plugin-forms": "0.2.9",
+    "@phosphor-icons/react": "2.1.10",
+    "@tailwindcss/vite": "4.3.3",
+    "astro": "7.4.12",
+    "better-sqlite3": "12.11.1",
+    "class-variance-authority": "0.7.1",
+    "clsx": "2.1.1",
+    "emdash": "1.1.0",
+    "emdash-smtp": "0.3.3",
+    "highlight.js": "11.11.2",
+    "lowlight": "3.3.0",
+    "lucide-react": "1.45.0",
+    "radix-ui": "1.6.7",
+    "react": "19.2.4",
+    "react-dom": "19.2.4",
+    "sharp": "0.35.5",
+    "tailwind-merge": "3.7.0",
+    "tailwindcss": "4.3.3"
+  },
+  "dependencyNotice": "Declared pins only; enabled plugin registration is owned by astro.config.mjs. Native CMS capabilities need not be separate dependencies.",
+  "routeFiles": [
+    "src/pages/404.astro",
+    "src/pages/[...path].astro"
+  ],
+  "routeNotice": "Route source files only, not expanded URLs. Dynamic/catch-all dispatch and CMS routes require authored guidance and runtime crawl evidence.",
+  "sourceFiles": [
+    "src/components/blocks/Clients.astro",
+    "src/components/blocks/Cta.astro",
+    "src/components/blocks/FeatureCards.astro",
+    "src/components/blocks/FeatureSplit.astro",
+    "src/components/blocks/Hero.astro",
+    "src/components/blocks/NewsBand.astro",
+    "src/components/blocks/SectionHead.astro",
+    "src/components/blocks/Sections.astro",
+    "src/components/blocks/Strip.astro",
+    "src/components/blocks/SuccessStories.astro",
+    "src/components/blocks/Teams.astro",
+    "src/components/blocks/Testimonials.astro",
+    "src/components/site/Arrow.astro",
+    "src/components/site/ArticleBody.astro",
+    "src/components/site/ArticleImageRow.astro",
+    "src/components/site/BrandLogo.astro",
+    "src/components/site/ContactForm.astro",
+    "src/components/site/ContactFormWords.astro",
+    "src/components/site/Footer.astro",
+    "src/components/site/FooterLinks.astro",
+    "src/components/site/FormWords.astro",
+    "src/components/site/Header.astro",
+    "src/components/site/Icon.astro",
+    "src/components/site/Masthead.astro",
+    "src/components/site/PageOwner.astro",
+    "src/components/site/Pager.astro",
+    "src/components/site/PostCard.astro",
+    "src/components/site/ProseBlock.astro",
+    "src/components/site/ProseListItem.astro",
+    "src/components/site/ProseQuote.astro",
+    "src/components/site/ShareRow.astro",
+    "src/components/site/SocialIcon.astro",
+    "src/components/site/SubscribeForm.astro",
+    "src/components/site/ThemeToggle.astro",
+    "src/components/site/vega-posts.ts",
+    "src/fonts.json",
+    "src/layouts/Base.astro",
+    "src/lib/brand.ts",
+    "src/lib/carousel-client.ts",
+    "src/lib/chrome.ts",
+    "src/lib/content.ts",
+    "src/lib/data-links.ts",
+    "src/lib/demo-logo.ts",
+    "src/lib/display-locale.ts",
+    "src/lib/ds-slot.ts",
+    "src/lib/font-subsets.mjs",
+    "src/lib/form-embed-words.ts",
+    "src/lib/heading-html.ts",
+    "src/lib/hreflang-plugin.ts",
+    "src/lib/hreflang.ts",
+    "src/lib/html.ts",
+    "src/lib/i18n.ts",
+    "src/lib/layout.ts",
+    "src/lib/link-gate.ts",
+    "src/lib/listed-children.ts",
+    "src/lib/media.ts",
+    "src/lib/menu-gate.ts",
+    "src/lib/page-layout.json",
+    "src/lib/page-records.ts",
+    "src/lib/page-routes.json",
+    "src/lib/parent-gate.ts",
+    "src/lib/posts.ts",
+    "src/lib/prose-text.ts",
+    "src/lib/public-origin.ts",
+    "src/lib/section-style.ts",
+    "src/lib/stamps.ts",
+    "src/lib/tel.ts",
+    "src/lib/ui-words.ts",
+    "src/lib/ui.ts",
+    "src/lib/utils.ts",
+    "src/live.config.ts",
+    "src/middleware.ts",
+    "src/pages/404.astro",
+    "src/pages/[...path].astro",
+    "src/styles/blocks.css",
+    "src/styles/chrome.css",
+    "src/styles/global.css",
+    "src/styles/pages.css",
+    "src/styles/tokens.css",
+    "src/views/Authors.astro",
+    "src/views/Contact.astro",
+    "src/views/Home.astro",
+    "src/views/List.astro",
+    "src/views/NotFound.astro",
+    "src/views/Page.astro",
+    "src/views/Post.astro",
+    "src/views/Service.astro",
+    "src/views/Tagged.astro"
+  ],
+  "inputs": {
+    "astro.config.mjs": "sha256:22c4ff301f8b375f9652a8f5eb656e3e5fe658f7d85f97bfd5638ac6c81e6863",
+    "package.json": "sha256:69de0f99cb637a0250d544d280c4bf0a58abe424cc507abef195ce93fac92611",
+    "pnpm-lock.yaml": "sha256:6a75a73b400f9a3a8f995425b7f1c0ee1279896b1347db7da1e26a887543b6d0",
+    "seed/field-map.json": "sha256:1dd51d9072e8bb1b97a098acf15a5fe86f66f6722ea4ff5e49ed671c42dfcded",
+    "seed/media-map.json": "sha256:fba10c29a87f59c9d6731ab2eef102d4c57bd624db3c2486ab9ba3645b39bc41",
+    "seed/seed.json": "sha256:18f07ed55a77dc88eac3d414994a833891eaf90875affdbdaeb3ab1942e823f6",
+    "src/components/blocks/Clients.astro": "sha256:74d47c37416822b2c60e12720bf62a71a8c60e0ec62981e1528befbb68393d7f",
+    "src/components/blocks/Cta.astro": "sha256:6d78cda83f270572f5664e558349b2c7cc6bbe24ebb48043d070c540e05d69d1",
+    "src/components/blocks/FeatureCards.astro": "sha256:ba49f1f600fe9382239e14cbf70281ec6887b43e534efb786ce11eac8516eb1e",
+    "src/components/blocks/FeatureSplit.astro": "sha256:bb69a0de0b7be640c8e988563827d7e0a08ca8d8758a0ec9e65b190f84998801",
+    "src/components/blocks/Hero.astro": "sha256:0f3167e7d63a1279b73f5afaf03bb8f2e0b07c8f7fc24b1b60691a1bb9cadd1e",
+    "src/components/blocks/NewsBand.astro": "sha256:941d1a744044b22a2a42ffa231d2455217ef4792548e9cba123350ed3dc81765",
+    "src/components/blocks/SectionHead.astro": "sha256:cd7e75c985f7c522b5d90607318838ffa3d1d54a9e594262067607f79734f2bd",
+    "src/components/blocks/Sections.astro": "sha256:484b239b5009a770e79836e2109ac9c2fe51ea1f681c1cff78ea521475b25264",
+    "src/components/blocks/Strip.astro": "sha256:ae782dd2696d3c63c30348310f8d0c29d39940fe18090214be3df3f3b29ff048",
+    "src/components/blocks/SuccessStories.astro": "sha256:956a47b2acf5f2c0590868ff9becbd953da0bb8d672c3b469ca35cc128610269",
+    "src/components/blocks/Teams.astro": "sha256:eb44f2860219300b3fcf688cee22a6d1c0de55021d46b6cf3db14bde1b3af5ba",
+    "src/components/blocks/Testimonials.astro": "sha256:27c33904c76ab3ed9a1397bd36bf89b92e381fb749dc869a0342a3206e3b4e7e",
+    "src/components/site/Arrow.astro": "sha256:7ba216b9543d1aaed075fdc4373d0badda46e2da24b5df429871bcc0d7acebb7",
+    "src/components/site/ArticleBody.astro": "sha256:beff1020e2fc3cbe1e5ab30bcc0d0f349afd121404eec1e0f27e007c721b16cc",
+    "src/components/site/ArticleImageRow.astro": "sha256:447b62180f8fe562042ae2d836e0193a3aa4d6d2166802d3aa444d9893a30e61",
+    "src/components/site/BrandLogo.astro": "sha256:aebc041719be81813fcf9e040c3da26efadc21a3df296ecdd438cd107b8c4e64",
+    "src/components/site/ContactForm.astro": "sha256:f886b1ba6b8c839f67aab1b8e6d8399f8bd210c5e1727023e0deb59f79173c7e",
+    "src/components/site/ContactFormWords.astro": "sha256:6fcaf78b1c0da0f4d160345adb040c9eb64a233dfec7b91285cefa8909503ccd",
+    "src/components/site/Footer.astro": "sha256:9f85a5234fc33a63c9833f31b2368cea647cea1ac8bccc33d5b94aef0f4f9190",
+    "src/components/site/FooterLinks.astro": "sha256:16db4f0bfa73b4051b6086c706ef2f5a1bb8e3d540e9229607bac823c7bdd517",
+    "src/components/site/FormWords.astro": "sha256:c0788926837498f7e35d50aa48aae89181f80f60b017e2dd1511ecf24f0ae457",
+    "src/components/site/Header.astro": "sha256:dff5b0efce7d5280260431768f7eca547d10a9b8b86fd44e7d6af4e7ec3d2970",
+    "src/components/site/Icon.astro": "sha256:57fb94045c411547f9f24238b9ba9c5c17b4961d0f8c6886b8b1c72514223e29",
+    "src/components/site/Masthead.astro": "sha256:b0fc4d2991ec6e3d5a2f70d57a3c3f15b1fe9ecd9cb5200cd106a81f267a1997",
+    "src/components/site/PageOwner.astro": "sha256:d13983fefe942ab01a3e54089557972eb869be5d0cb39bc721921a774bd143bd",
+    "src/components/site/Pager.astro": "sha256:0e84b854a0080e1e9b87b16fa1708523787a52056f23b80c940cc04a917c0241",
+    "src/components/site/PostCard.astro": "sha256:c381155bef98ad2ced6e38039bb6538fed2edd5ee241d5e1357b4620c5a83a0e",
+    "src/components/site/ProseBlock.astro": "sha256:aae09606433eaaa875e7b16087bc404ed440e95c9fb56cf764ad2ea530364240",
+    "src/components/site/ProseListItem.astro": "sha256:e2c0293803a3cc1337b84ec79f684d76be0819335d31b5d2528abef0661e5404",
+    "src/components/site/ProseQuote.astro": "sha256:2d5ecd7987f911a2b7b2497143ab99c2feb4dc14c3fb417327a7a1ca782bda62",
+    "src/components/site/ShareRow.astro": "sha256:a00c88a352709dd99582496fe0eb0c5bc97455435633697b7d4d7b3f7d9b6f57",
+    "src/components/site/SocialIcon.astro": "sha256:93b4379d71d9e10435c4a2af7c3ae738145b53d7c3dc6f348626293e28dd69c3",
+    "src/components/site/SubscribeForm.astro": "sha256:c307ed1ef80e79b2f5b860e6b3a9af4fe404cc4174b986beb53d6d809cd46ee2",
+    "src/components/site/ThemeToggle.astro": "sha256:77015cb85c9f760a23bd0ad1621a4286f2c58c713fadf747bb223b2cbb4a1957",
+    "src/components/site/vega-posts.ts": "sha256:cdf5cd8d87f66403a494bb6126df048ca14c949ff177c315f855a63e80fe36c9",
+    "src/fonts.json": "sha256:f66958510751a837638b2568fc725b9bd5d62be2658b8496632a80e330f82cb0",
+    "src/layouts/Base.astro": "sha256:6fe70ebb7c0cf08e868b611ad694c4f8e54a13a1b628c0cf308157f3e6b2c6bd",
+    "src/lib/brand.ts": "sha256:38f8c2adeaa1e083f4ef5cabdd8e2ceac7d9243b9481414e41212c6d493e8939",
+    "src/lib/carousel-client.ts": "sha256:e3d98230f8c0ff2343055a8f5fba9260b44db9b0cb47aaa721c1c6584069a2af",
+    "src/lib/chrome.ts": "sha256:a41dc37a9f74627e5f6ae4f9802b6f8f70e4d20aa3632eaf9c94cdb35bfe8f8e",
+    "src/lib/content.ts": "sha256:684f9fba7ecc3ea9332c640791e917a13a2805eb6fe818cd0004a1e06510e31c",
+    "src/lib/data-links.ts": "sha256:fb08660882cf4e99e35cddf7631c84d95405c9e72d0d761f83d1e935ef62910e",
+    "src/lib/demo-logo.ts": "sha256:47718ebae4ea1aab3f406c0a58f4645c4fc046a44491660af0780ebe340cd85e",
+    "src/lib/display-locale.ts": "sha256:a2366fb935787f8d54f7df36e22e5bd3969d4bf50c96155ef02ff8ef516124a6",
+    "src/lib/ds-slot.ts": "sha256:abb05ee8286be80098b7a48902eb18c979de6c2689afa5784460847916ef35f7",
+    "src/lib/font-subsets.mjs": "sha256:01c47a395f56e68deab656f0cb1e43abc75637349f8ac9c21883f0e578845abb",
+    "src/lib/form-embed-words.ts": "sha256:0f341c8e6aea0a904c3a60eb1f5644dc51edf5dbbdc79512a8249fbc82ec3a66",
+    "src/lib/heading-html.ts": "sha256:1f19408c4f5dc60ba8920b426a88b33357614d9611246b13e599cdebec715499",
+    "src/lib/hreflang-plugin.ts": "sha256:fb1993974b6296c4a677f4691b7038313c5eb3b222088f4c9160a52e744fbe0d",
+    "src/lib/hreflang.ts": "sha256:924561614f01c3e11fa8f6f06b17ef04e1212a47dc7d1bedd83bb64cfe0f5f98",
+    "src/lib/html.ts": "sha256:30442b05e2b16f22159c04d2dace659f7f553d40a0c6651e25bcb04078d8c5ef",
+    "src/lib/i18n.ts": "sha256:aaea1f019b9b16abf51a977a1b120e6078fd15280354f57c9f9d9960a7577d03",
+    "src/lib/layout.ts": "sha256:c7e937be965bfa2ed8814fc82192e7921d545b4ae06311ae7d9642a9d2ba7568",
+    "src/lib/link-gate.ts": "sha256:97b81b9af34ea678f522beac0c1aba433d6c2cdfa132707373fe3a6ca2aa050b",
+    "src/lib/listed-children.ts": "sha256:fe0065cd3e76e814e02c6688dbe5ec27dc376c55216a52f179e79f115f1a6285",
+    "src/lib/media.ts": "sha256:94a729dd3795edc39ebfdb9378e160b3be43a68d7394c469f8a17669d685b8d6",
+    "src/lib/menu-gate.ts": "sha256:1884514cd874f6edb1a845332a1da81afb4d85abebd65d287538a6a6a79d1441",
+    "src/lib/page-layout.json": "sha256:d7cffaccc6aacf777f1f46790548506303d0acde523a668e9a6a8637f02c4094",
+    "src/lib/page-records.ts": "sha256:490bbe348ae80ac7e429e0342e2f898768e2c43c1331905b83c71e2f51eca1ea",
+    "src/lib/page-routes.json": "sha256:d4ed462611344fee527c40577722de40e16c6b9c4715b906c091bd260d9a9453",
+    "src/lib/parent-gate.ts": "sha256:299a77bee7cb473c869e6e3b9642c99afddf4097f492217a3d9be150bb9ca6bc",
+    "src/lib/posts.ts": "sha256:770229d49a0b341ce381de57fa5b32b41237790eaba96d5e6dc62a3e7d0ab37b",
+    "src/lib/prose-text.ts": "sha256:56f0adf1e841c5a2196f3fab4135ee9f38ce62a66c1e31924eac4fef9a223bff",
+    "src/lib/public-origin.ts": "sha256:b79178cd485af15bf5454d6c4cdedbd1529bca8bb2ece3f5690f620a9b05d60d",
+    "src/lib/section-style.ts": "sha256:a63b3a3735bd0a6e039230a37d27e5b4a149c7c3e0d19f4b1ecbdbc210359774",
+    "src/lib/stamps.ts": "sha256:c14b0b31ff4658ff33179fb67f05442470c12bc42aeb2ac2d038c0d33e2e04bb",
+    "src/lib/tel.ts": "sha256:e4d78945f79f6e0f18ef5e21efe402133d4556fe3030885ca95907d8144c1077",
+    "src/lib/ui-words.ts": "sha256:e3e5d1dab8b3b981efd7b180c95e7bfa1ad573dc65252198c8c006814e3eecbf",
+    "src/lib/ui.ts": "sha256:f83d530f9d9b2c5107f21e14bb2bac40a9cca39733f2b661003250a2fe1171a9",
+    "src/lib/utils.ts": "sha256:0ca01a948ba414a7c7348bda63bf68803a73dbbb6f10b6e8183280e405d3aa13",
+    "src/live.config.ts": "sha256:52f0c8177d0e327ffdf28af8baf680d539d2aae444ba5ceace98baf095f7bf6c",
+    "src/middleware.ts": "sha256:c0ff3fefec37876df4f95f487c479cbd9fbcc8971affe2a1b69a765f2ef59cb0",
+    "src/pages/[...path].astro": "sha256:2e12decc1f016d17d113c3a8414a5e1e0f3cd5166aab88e5776ed623ff23b6d1",
+    "src/pages/404.astro": "sha256:29234280a3170d62d82536d68e3766c17f5a59cd137bf0ae6b971e24137a488f",
+    "src/styles/blocks.css": "sha256:2c3fe20f2d3d2a114a9800a725e10311da1a6e51e9b407f5b4b58232c5af8fc1",
+    "src/styles/chrome.css": "sha256:e8a068fea1e0860b11a5b8556ddaedb282c60db5c5797fc2505d6ee180c2fd01",
+    "src/styles/global.css": "sha256:6e75e1ecb8de51894067e33c9ccbfba237486658e7bfd4dacfda54f5c93f2953",
+    "src/styles/pages.css": "sha256:6ea3ecab075ecc8bfe774c63c26c27bae4d102aa8d1d3de2db47050ce07973e9",
+    "src/styles/tokens.css": "sha256:3de58a2a2ca27715276798db4f4607f87f02741c43d8420c4c676e08e814f9ed",
+    "src/views/Authors.astro": "sha256:1a510daf74ddd533057fb3bbf8003fde91ed9cefe1e797e13c308357948b71e4",
+    "src/views/Contact.astro": "sha256:1a64db3f32c8e81ca8962130f68f047e9ce7239806c9d7a1d279ff32e87fd0b9",
+    "src/views/Home.astro": "sha256:3f3d711486f9a27783c5a65eec7840a48cb6ec5f155458471c8c3d49ccc3872d",
+    "src/views/List.astro": "sha256:961cc425c802f37197cb2aa9ecc0df0366e61ff7cba8aa05bd798802a38b5cc8",
+    "src/views/NotFound.astro": "sha256:a95d2d685c9541ddeb96a1fe4777837450a83b3a1c1cd9bcea188e47fac57a73",
+    "src/views/Page.astro": "sha256:53499a792ad8f17a8f8a641c3a81fc63e6d2829d5bd971900c56e02af8dfcbad",
+    "src/views/Post.astro": "sha256:7f7c03b8c583676a6f354e3691badaafe53122730b98fc4c8752bb3dce4665f3",
+    "src/views/Service.astro": "sha256:597c027f18e2c2713bc4c664767370b3e7c5e16482b996a2a83da10a0d9a5da5",
+    "src/views/Tagged.astro": "sha256:c0f211dfa7115a105bc1d1acde4afdacfd61e0327a5f7a48ebdbcf9369149278",
+    "template.config.json": "sha256:fc87cf984901c5d1ce6bd9595a0956a1632a42a4541b67b193b06f7ef0f24a60",
+    "tools/forms.json": "sha256:b0d445eeafb8503e225c48b6bf3fecabaff29e534059292df4465fc3467125d1",
+    "tools/generate-docs.mjs": "sha256:71c09e89379bec8f70ebbf9d1adf3dc280df819a16281d1742fcef09ba13c867"
+  }
+}

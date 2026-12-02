@@ -1,0 +1,49 @@
+---
+/** The Author listing page: a title band and a grid of author cards (photo, name, title), as the WordPress port draws it. */
+import Base from '@/layouts/Base.astro'
+import PageOwner from '@/components/site/PageOwner.astro'
+import Masthead from '@/components/site/Masthead.astro'
+import NotFound from '@/views/NotFound.astro'
+import { section, sections } from '@/lib/content'
+import { stampFor } from '@/lib/stamps'
+import { mediaUrl } from '@/lib/media'
+
+const { chrome, locale, path } = Astro.props
+const page = await section('pages', 'author-listing', locale)
+const $p = stampFor(Astro.request, 'pages', page)
+// the source lists the demo team in this order; authors added later follow, oldest first (the database returns the newest first)
+const ORDER = [
+  'admin',
+  'elsa-anderson',
+  'perry-fitzgerald',
+  'nelson-knight',
+  'ron-hudson',
+  'tabitha-murphy',
+  'becky-newton',
+  'kari-mitchell',
+  'ignacio-cook'
+]
+const rank = (slug: string) => (ORDER.includes(slug) ? ORDER.indexOf(slug) : ORDER.length)
+const authors = [...(await sections('authors', locale))]
+  .reverse()
+  .sort((a, b) => rank(String(a.slug)) - rank(String(b.slug)))
+---
+
+{!page ? <NotFound chrome={chrome} locale={locale} path={path} /> : (
+	<Base chrome={chrome} bodyClass="vg-overlap" title={page.title} description={page.summary || null} currentPath={path} content={{ collection: 'pages', id: page.id, slug: 'author-listing', toPath: () => path }}>
+		<main id="main" class="vg-pg vg-pg--authors">
+			<PageOwner stamp={$p} />
+			<Masthead title={page.title} desc={page.summary} stamp={$p} />
+			<div class="vg-container vg-list">
+				<ul class="vg-authors">
+					{authors.map((a) => (
+						<li class="vg-author vg-team-tile" {...stampFor(Astro.request, 'authors', { id: a.id, slug: a.slug })()}>
+							{mediaUrl(a.photo) && <img src={mediaUrl(a.photo) ?? ''} alt="" width="408" height="544" loading="lazy" decoding="async" />}
+							<span class="vg-team-label"><strong>{a.name}</strong><span>{a.title}</span></span>
+						</li>
+					))}
+				</ul>
+			</div>
+		</main>
+	</Base>
+)}

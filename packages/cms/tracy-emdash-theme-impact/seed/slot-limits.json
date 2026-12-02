@@ -1,0 +1,1975 @@
+{
+  "$comment": "Limits of text slots that no visible box measures (read by packages/cms/tracy-quickstart-tools/content-coverage/emdash-content-map.mjs into the content map). A number needs a real source: a box that was measured (how is said in `from`) or a field's schema maxLength (none of these fields declares one). A text no page draws in a box has no number: it is declared `nonVisual` with where it is used, and the kit asks no limit of it.",
+  "limits": [
+    {
+      "slot": "settings.title",
+      "nonVisual": true,
+      "from": "the site title is used only in the document `<title>` and `og:site_name` (Base.astro) and as the logo's alt text when the brand has no name of its own: no page draws it in a box and the setting declares no maxLength, so it has no limit (the business name the footer prints is its own slot, chrome.brand_name, which is measured)"
+    },
+    {
+      "slot": "chrome.chrome.brand_name",
+      "maxCharacters": 12,
+      "from": "the business name is printed as visible words only in the footer copyright line (Footer.astro, `{name}` of `copyright`), so the number is the name's length; filled with Latin running text until it gains a row beyond today's rows or runs past its box (Playwright, Chromium, 1440 / 768 / 390 px, on a clean install of this theme, perf/slot-limits.mjs): 155 at 1440 px, 62 at 768 px, 12 at 390 px"
+    },
+    {
+      "slot": "chrome.chrome.copyright",
+      "maxCharacters": 52,
+      "from": "the whole copyright line is one paragraph in the footer; filled with Latin running text until it gains a row beyond today's rows or runs past its box (Playwright, Chromium, 1440 / 768 / 390 px, on a clean install of this theme, perf/slot-limits.mjs): 195 at 1440 px, 101 at 768 px, 52 at 390 px"
+    },
+    {
+      "slot": "hero.home-hero.items[0].button",
+      "maxCharacters": 36,
+      "from": "the hero button is one line in a button 175 px wide that grows with its words up to the width of the slide; filled with Latin running text until it gains a row beyond today's rows or runs past its box (Playwright, Chromium, 1440 / 768 / 390 px, on a clean install of this theme, perf/slot-limits.mjs): 74 at 1440 px, 74 at 768 px, 36 at 390 px"
+    },
+    {
+      "slot": "features.what-we-do.items[3].title",
+      "maxCharacters": 23,
+      "from": "a cause card heading is one line in the card's column; filled with Latin running text until it gains a row beyond today's rows or runs past its box (Playwright, Chromium, 1440 / 768 / 390 px, on a clean install of this theme, perf/slot-limits.mjs): 32 at 1440 px, 23 at 768 px, 25 at 390 px"
+    },
+    {
+      "slot": "features.what-we-do.items[4].title",
+      "maxCharacters": 23,
+      "from": "a cause card heading is one line in the card's column; filled with Latin running text until it gains a row beyond today's rows or runs past its box (Playwright, Chromium, 1440 / 768 / 390 px, on a clean install of this theme, perf/slot-limits.mjs): 32 at 1440 px, 23 at 768 px, 25 at 390 px"
+    },
+    {
+      "slot": "features.what-we-do.items[5].title",
+      "maxCharacters": 23,
+      "from": "a cause card heading is one line in the card's column; filled with Latin running text until it gains a row beyond today's rows or runs past its box (Playwright, Chromium, 1440 / 768 / 390 px, on a clean install of this theme, perf/slot-limits.mjs): 32 at 1440 px, 23 at 768 px, 25 at 390 px"
+    },
+    {
+      "slot": "features.what-we-do.items[2].label",
+      "maxCharacters": 22,
+      "from": "the card button is one line in a button the width of the card (measured on the first card button that has the same box); filled with Latin running text until it gains a row beyond today's rows or runs past its box (Playwright, Chromium, 1440 / 768 / 390 px, on a clean install of this theme, perf/slot-limits.mjs): 34 at 1440 px, 22 at 768 px, 25 at 390 px"
+    },
+    {
+      "slot": "features.what-we-do.items[3].label",
+      "maxCharacters": 22,
+      "from": "the card button is one line in a button the width of the card (measured on the first card button that has the same box); filled with Latin running text until it gains a row beyond today's rows or runs past its box (Playwright, Chromium, 1440 / 768 / 390 px, on a clean install of this theme, perf/slot-limits.mjs): 34 at 1440 px, 22 at 768 px, 25 at 390 px"
+    },
+    {
+      "slot": "features.what-we-do.items[4].label",
+      "maxCharacters": 22,
+      "from": "the card button is one line in a button the width of the card (measured on the first card button that has the same box); filled with Latin running text until it gains a row beyond today's rows or runs past its box (Playwright, Chromium, 1440 / 768 / 390 px, on a clean install of this theme, perf/slot-limits.mjs): 34 at 1440 px, 22 at 768 px, 25 at 390 px"
+    },
+    {
+      "slot": "chrome.chrome.prev_label",
+      "nonVisual": true,
+      "from": "used only as the accessible name (`aria-label`) of the round previous/next arrows of the cause slider and of the pagination: the arrows draw an icon and no words, so no box limits the words"
+    },
+    {
+      "slot": "chrome.chrome.next_label",
+      "nonVisual": true,
+      "from": "used only as the accessible name (`aria-label`) of the round previous/next arrows of the cause slider and of the pagination: the arrows draw an icon and no words, so no box limits the words"
+    },
+    {
+      "slot": "chrome.chrome.play_label",
+      "nonVisual": true,
+      "from": "used only as the accessible name (`aria-label`) of the round play button of the Stay connected video: the button draws an icon and no words, so no box limits the words"
+    },
+    {
+      "slot": "chrome.chrome.newsletter_name_label",
+      "maxCharacters": 40,
+      "from": "the placeholder of the newsletter Name field (its visible label is read by screen readers only); the number is the width of the field's text area; filled with Latin running text until it gains a row beyond today's rows or runs past its box (Playwright, Chromium, 1440 / 768 / 390 px, on a clean install of this theme, perf/slot-limits.mjs): 50 at 1440 px, 50 at 768 px, 40 at 390 px"
+    },
+    {
+      "slot": "chrome.chrome.newsletter_email_label",
+      "maxCharacters": 40,
+      "from": "the placeholder of the newsletter Email field (its visible label is read by screen readers only); the number is the width of the field's text area; filled with Latin running text until it gains a row beyond today's rows or runs past its box (Playwright, Chromium, 1440 / 768 / 390 px, on a clean install of this theme, perf/slot-limits.mjs): 50 at 1440 px, 50 at 768 px, 40 at 390 px"
+    },
+    {
+      "slot": "contact.contact.first_name_label",
+      "maxCharacters": 39,
+      "from": "the placeholder of the contact form's First name field (also its accessible name); the number is the width of the field's text area (one line); filled with Latin running text until it gains a row beyond today's rows or runs past its box (Playwright, Chromium, 1440 / 768 / 390 px, on a clean install of this theme, perf/slot-limits.mjs): 50 at 1440 px, 39 at 768 px, 40 at 390 px"
+    },
+    {
+      "slot": "contact.contact.email_field_label",
+      "maxCharacters": 39,
+      "from": "the placeholder of the contact form's Email address field (also its accessible name); the number is the width of the field's text area (one line); filled with Latin running text until it gains a row beyond today's rows or runs past its box (Playwright, Chromium, 1440 / 768 / 390 px, on a clean install of this theme, perf/slot-limits.mjs): 50 at 1440 px, 39 at 768 px, 40 at 390 px"
+    },
+    {
+      "slot": "contact.contact.subject_label",
+      "maxCharacters": 40,
+      "from": "the placeholder of the contact form's Subject field (also its accessible name); the number is the width of the field's text area (one line); filled with Latin running text until it gains a row beyond today's rows or runs past its box (Playwright, Chromium, 1440 / 768 / 390 px, on a clean install of this theme, perf/slot-limits.mjs): 109 at 1440 px, 84 at 768 px, 40 at 390 px"
+    },
+    {
+      "slot": "contact.contact.message_label",
+      "maxCharacters": 40,
+      "from": "the placeholder of the contact form's Message field (also its accessible name); the number is the width of the field's text area (one line); filled with Latin running text until it gains a row beyond today's rows or runs past its box (Playwright, Chromium, 1440 / 768 / 390 px, on a clean install of this theme, perf/slot-limits.mjs): 109 at 1440 px, 84 at 768 px, 40 at 390 px"
+    },
+    {
+      "slot": "chrome.chrome.search_placeholder",
+      "maxCharacters": 39,
+      "from": "the placeholder of the search box in the sidebar; the number is the width of the field's text area; filled with Latin running text until it gains a row beyond today's rows or runs past its box (Playwright, Chromium, 1440 / 768 / 390 px, on a clean install of this theme, perf/slot-limits.mjs): 46 at 1440 px, 88 at 768 px, 39 at 390 px"
+    },
+    {
+      "slot": "chrome.chrome.search_label",
+      "maxCharacters": 52,
+      "from": "the label above the search field of the search page (one line, 877 px at 1440 px); filled with Latin running text until it gains a row beyond today's rows or runs past its box (Playwright, Chromium, 1440 / 768 / 390 px, on a clean install of this theme, perf/slot-limits.mjs): 127 at 1440 px, 101 at 768 px, 52 at 390 px"
+    },
+    {
+      "slot": "accordion.faq.items[0].accordion_name",
+      "maxCharacters": 88,
+      "from": "a question of the Help & FAQs list wraps in the bar (as many rows as it needs); the limit is the characters that keep it within one row more than today's; filled with Latin running text until it gains a row beyond today's rows or runs past its box (Playwright, Chromium, 1440 / 768 / 390 px, on a clean install of this theme, perf/slot-limits.mjs): 127 at 1440 px, 143 at 768 px, 88 at 390 px"
+    },
+    {
+      "slot": "accordion.faq.items[1].accordion_name",
+      "maxCharacters": 88,
+      "from": "a question of the Help & FAQs list wraps in the bar (as many rows as it needs); the limit is the characters that keep it within one row more than today's; filled with Latin running text until it gains a row beyond today's rows or runs past its box (Playwright, Chromium, 1440 / 768 / 390 px, on a clean install of this theme, perf/slot-limits.mjs): 127 at 1440 px, 143 at 768 px, 88 at 390 px"
+    },
+    {
+      "slot": "accordion.faq.items[2].accordion_name",
+      "maxCharacters": 88,
+      "from": "a question of the Help & FAQs list wraps in the bar (as many rows as it needs); the limit is the characters that keep it within one row more than today's; filled with Latin running text until it gains a row beyond today's rows or runs past its box (Playwright, Chromium, 1440 / 768 / 390 px, on a clean install of this theme, perf/slot-limits.mjs): 127 at 1440 px, 143 at 768 px, 88 at 390 px"
+    },
+    {
+      "slot": "accordion.faq.items[3].accordion_name",
+      "maxCharacters": 83,
+      "from": "a question of the Help & FAQs list wraps in the bar (as many rows as it needs); the limit is the characters that keep it within one row more than today's; filled with Latin running text until it gains a row beyond today's rows or runs past its box (Playwright, Chromium, 1440 / 768 / 390 px, on a clean install of this theme, perf/slot-limits.mjs): 127 at 1440 px, 143 at 768 px, 83 at 390 px"
+    },
+    {
+      "slot": "accordion.faq.items[4].accordion_name",
+      "maxCharacters": 88,
+      "from": "a question of the Help & FAQs list wraps in the bar (as many rows as it needs); the limit is the characters that keep it within one row more than today's; filled with Latin running text until it gains a row beyond today's rows or runs past its box (Playwright, Chromium, 1440 / 768 / 390 px, on a clean install of this theme, perf/slot-limits.mjs): 127 at 1440 px, 143 at 768 px, 88 at 390 px"
+    },
+    {
+      "slot": "accordion.faq.items[5].accordion_name",
+      "maxCharacters": 88,
+      "from": "a question of the Help & FAQs list wraps in the bar (as many rows as it needs); the limit is the characters that keep it within one row more than today's; filled with Latin running text until it gains a row beyond today's rows or runs past its box (Playwright, Chromium, 1440 / 768 / 390 px, on a clean install of this theme, perf/slot-limits.mjs): 127 at 1440 px, 143 at 768 px, 88 at 390 px"
+    },
+    {
+      "slot": "accordion.faq.items[6].accordion_name",
+      "maxCharacters": 118,
+      "from": "a question of the Help & FAQs list wraps in the bar (as many rows as it needs); the limit is the characters that keep it within one row more than today's; filled with Latin running text until it gains a row beyond today's rows or runs past its box (Playwright, Chromium, 1440 / 768 / 390 px, on a clean install of this theme, perf/slot-limits.mjs): 127 at 1440 px, 143 at 768 px, 118 at 390 px"
+    },
+    {
+      "slot": "accordion.faq.items[7].accordion_name",
+      "maxCharacters": 118,
+      "from": "a question of the Help & FAQs list wraps in the bar (as many rows as it needs); the limit is the characters that keep it within one row more than today's; filled with Latin running text until it gains a row beyond today's rows or runs past its box (Playwright, Chromium, 1440 / 768 / 390 px, on a clean install of this theme, perf/slot-limits.mjs): 127 at 1440 px, 143 at 768 px, 118 at 390 px"
+    },
+    {
+      "slot": "accordion.faq.items[8].accordion_name",
+      "maxCharacters": 88,
+      "from": "a question of the Help & FAQs list wraps in the bar (as many rows as it needs); the limit is the characters that keep it within one row more than today's; filled with Latin running text until it gains a row beyond today's rows or runs past its box (Playwright, Chromium, 1440 / 768 / 390 px, on a clean install of this theme, perf/slot-limits.mjs): 127 at 1440 px, 143 at 768 px, 88 at 390 px"
+    },
+    {
+      "slot": "accordion.faq.items[9].accordion_name",
+      "maxCharacters": 88,
+      "from": "a question of the Help & FAQs list wraps in the bar (as many rows as it needs); the limit is the characters that keep it within one row more than today's; filled with Latin running text until it gains a row beyond today's rows or runs past its box (Playwright, Chromium, 1440 / 768 / 390 px, on a clean install of this theme, perf/slot-limits.mjs): 127 at 1440 px, 143 at 768 px, 88 at 390 px"
+    },
+    {
+      "slot": "chrome.chrome.footer_col1_links",
+      "maxCharacters": 72,
+      "from": "4 plain lines, one list row each in footer column 1; filled with running text until a row gains a line (Playwright, Chromium, 1440 / 768 / 390 px, on a clean install of this theme, perf/slot-limits.mjs): 23 at 1440 px, 15 at 768 px, 19 at 390 px characters per line, so 4 x 15 plus the 3 line breaks plus 9 characters of link addresses (` | /path`) the demo lines carry"
+    },
+    {
+      "slot": "chrome.chrome.footer_col2_links",
+      "maxCharacters": 71,
+      "from": "4 plain lines, one list row each in footer column 2; filled with running text until a row gains a line (Playwright, Chromium, 1440 / 768 / 390 px, on a clean install of this theme, perf/slot-limits.mjs): 23 at 1440 px, 15 at 768 px, 19 at 390 px characters per line, so 4 x 15 plus the 3 line breaks plus 8 characters of link addresses (` | /path`) the demo lines carry"
+    },
+    {
+      "slot": "chrome.chrome.footer_col3_links",
+      "maxCharacters": 85,
+      "from": "4 plain lines, one list row each in footer column 3; filled with running text until a row gains a line (Playwright, Chromium, 1440 / 768 / 390 px, on a clean install of this theme, perf/slot-limits.mjs): 23 at 1440 px, 15 at 768 px, 19 at 390 px characters per line, so 4 x 15 plus the 3 line breaks plus 22 characters of link addresses (` | /path`) the demo lines carry"
+    },
+    {
+      "slot": "posts.charity-of-the-month-plan-international-uk.tags",
+      "maxCharacters": 43,
+      "from": "the tags of a post are chips in the sidebar's Tags widget, wrapping onto further rows; every tag filled with running text until the widget gained two rows beyond today's (Playwright, Chromium, 1440 / 768 / 390 px, on a clean install of this theme, perf/slot-limits.mjs): 12 characters per tag at 1440 px, 29 at 768 px, 10 at 390 px, so 4 tags x 10 plus the 3 line breaks"
+    },
+    {
+      "slot": "hero.home-hero.items[0].btn_icon",
+      "nonVisual": true,
+      "from": "the name of an icon class of the repeater row, read by Hero.astro (a class name or an address), never printed as words in a box"
+    },
+    {
+      "slot": "hero.home-hero.items[1].btn_icon",
+      "nonVisual": true,
+      "from": "the name of an icon class of the repeater row, read by Hero.astro (a class name or an address), never printed as words in a box"
+    },
+    {
+      "slot": "hero.home-hero.items[0].btn_type",
+      "nonVisual": true,
+      "from": "a button style switch of the repeater row, read by the theme (a class name or an address), never printed as words in a box"
+    },
+    {
+      "slot": "hero.home-hero.items[1].btn_type",
+      "nonVisual": true,
+      "from": "a button style switch of the repeater row, read by the theme (a class name or an address), never printed as words in a box"
+    },
+    {
+      "slot": "hero.home-hero.items[0].button_2",
+      "nonVisual": true,
+      "from": "empty in the demo entry: Hero.astro prints this field only when it holds text, so no box of the demo holds it (measure it with the first text a customer writes)"
+    },
+    {
+      "slot": "hero.home-hero.items[1].button_2",
+      "nonVisual": true,
+      "from": "empty in the demo entry: Hero.astro prints this field only when it holds text, so no box of the demo holds it (measure it with the first text a customer writes)"
+    },
+    {
+      "slot": "hero.home-hero.items[0].btn_link_2",
+      "nonVisual": true,
+      "from": "a button address of the repeater row, read by Hero.astro (a class name or an address), never printed as words in a box"
+    },
+    {
+      "slot": "hero.home-hero.items[1].btn_link_2",
+      "nonVisual": true,
+      "from": "a button address of the repeater row, read by Hero.astro (a class name or an address), never printed as words in a box"
+    },
+    {
+      "slot": "hero.home-hero.items[0].btn_icon_2",
+      "nonVisual": true,
+      "from": "the name of an icon class of the repeater row, read by Hero.astro (a class name or an address), never printed as words in a box"
+    },
+    {
+      "slot": "hero.home-hero.items[1].btn_icon_2",
+      "nonVisual": true,
+      "from": "the name of an icon class of the repeater row, read by Hero.astro (a class name or an address), never printed as words in a box"
+    },
+    {
+      "slot": "hero.home-hero.items[0].btn_type_2",
+      "nonVisual": true,
+      "from": "a button style switch of the repeater row, read by the theme (a class name or an address), never printed as words in a box"
+    },
+    {
+      "slot": "hero.home-hero.items[1].btn_type_2",
+      "nonVisual": true,
+      "from": "a button style switch of the repeater row, read by the theme (a class name or an address), never printed as words in a box"
+    },
+    {
+      "slot": "features.home-donor-base.items[0].sub_media_alignment",
+      "nonVisual": true,
+      "from": "a layout switch of the repeater row, read by FeatureMission.astro (a class name or an address), never printed as words in a box"
+    },
+    {
+      "slot": "features.home-donor-base.items[0].feature_highlight",
+      "nonVisual": true,
+      "from": "a colour switch of the repeater row, read by FeatureMission.astro (a class name or an address), never printed as words in a box"
+    },
+    {
+      "slot": "features.home-donor-base.items[0].feature_text_align",
+      "nonVisual": true,
+      "from": "an alignment switch of the repeater row, read by FeatureMission.astro (a class name or an address), never printed as words in a box"
+    },
+    {
+      "slot": "features.home-donor-base.items[0].sub_feature_title",
+      "nonVisual": true,
+      "from": "empty in the demo entry: FeatureFund.astro, FeatureMission.astro, FeatureStats.astro prints this field only when it holds text, so no box of the demo holds it (measure it with the first text a customer writes)"
+    },
+    {
+      "slot": "features.home-donor-base.items[0].feature_item_col_width",
+      "nonVisual": true,
+      "from": "a column-width switch of the repeater row, read by FeatureMission.astro (a class name or an address), never printed as words in a box"
+    },
+    {
+      "slot": "features.home-donor-base.items[0].sub_title_color",
+      "nonVisual": true,
+      "from": "a colour switch of the repeater row, read by FeatureStats.astro (a class name or an address), never printed as words in a box"
+    },
+    {
+      "slot": "features.home-donor-base.items[0].bg_content",
+      "nonVisual": true,
+      "from": "a background switch of the repeater row, read by FeatureCards.astro, FeatureGive.astro (a class name or an address), never printed as words in a box"
+    },
+    {
+      "slot": "features.home-donor-base.items[0].feature_tag",
+      "nonVisual": true,
+      "from": "empty in the demo entry: FeatureGive.astro, FeatureIntro.astro, FeatureStats.astro prints this field only when it holds text, so no box of the demo holds it (measure it with the first text a customer writes)"
+    },
+    {
+      "slot": "features.home-donor-base.items[0].feature_title",
+      "nonVisual": true,
+      "from": "empty in the demo entry: Connected.astro, FeatureFund.astro, FeatureGive.astro, FeatureIntro.astro, FeatureStats.astro prints this field only when it holds text, so no box of the demo holds it (measure it with the first text a customer writes)"
+    },
+    {
+      "slot": "features.home-donor-base.items[0].feature_desc",
+      "nonVisual": true,
+      "from": "empty in the demo entry: Connected.astro, FeatureFund.astro, FeatureGive.astro, FeatureIntro.astro, FeatureStats.astro prints this field only when it holds text, so no box of the demo holds it (measure it with the first text a customer writes)"
+    },
+    {
+      "slot": "features.home-donor-base.items[0].btn_label",
+      "nonVisual": true,
+      "from": "empty in the demo entry: FeatureGive.astro prints this field only when it holds text, so no box of the demo holds it (measure it with the first text a customer writes)"
+    },
+    {
+      "slot": "features.home-donor-base.items[0].btn_icon",
+      "nonVisual": true,
+      "from": "the name of an icon class of the repeater row, read by Hero.astro (a class name or an address), never printed as words in a box"
+    },
+    {
+      "slot": "features.home-donor-base.items[0].btn_bg_content",
+      "nonVisual": true,
+      "from": "a button colour switch of the repeater row, read by FeatureGive.astro (a class name or an address), never printed as words in a box"
+    },
+    {
+      "slot": "features.home-donor-base.items[0].number",
+      "nonVisual": true,
+      "from": "empty in the demo entry: FeatureGive.astro prints this field only when it holds text, so no box of the demo holds it (measure it with the first text a customer writes)"
+    },
+    {
+      "slot": "features.home-donor-base.items[0].bg",
+      "nonVisual": true,
+      "from": "a background switch of the repeater row, read by the theme (a class name or an address), never printed as words in a box"
+    },
+    {
+      "slot": "features.home-donor-base.items[0].title",
+      "nonVisual": true,
+      "from": "empty in the demo entry: BlogGrid.astro, Cta.astro, CtaCard.astro, Donation.astro, DonationCard.astro, Event.astro, EventsHome.astro, FeatureCards.astro, Footer.astro, Header.astro, Hero.astro, Masthead.astro, Post.astro, Search.astro, Social.astro prints this field only when it holds text, so no box of the demo holds it (measure it with the first text a customer writes)"
+    },
+    {
+      "slot": "features.home-donor-base.items[0].description",
+      "nonVisual": true,
+      "from": "empty in the demo entry: FeatureCards.astro prints this field only when it holds text, so no box of the demo holds it (measure it with the first text a customer writes)"
+    },
+    {
+      "slot": "features.home-donor-base.items[0].label",
+      "nonVisual": true,
+      "from": "empty in the demo entry: FeatureCards.astro, Header.astro prints this field only when it holds text, so no box of the demo holds it (measure it with the first text a customer writes)"
+    },
+    {
+      "slot": "features.home-donor-base.items[0].button_type",
+      "nonVisual": true,
+      "from": "a button style switch of the repeater row, read by FeatureCards.astro (a class name or an address), never printed as words in a box"
+    },
+    {
+      "slot": "features.home-raise-fund.items[0].sub_media_alignment",
+      "nonVisual": true,
+      "from": "a layout switch of the repeater row, read by FeatureMission.astro (a class name or an address), never printed as words in a box"
+    },
+    {
+      "slot": "features.home-raise-fund.items[1].sub_media_alignment",
+      "nonVisual": true,
+      "from": "a layout switch of the repeater row, read by FeatureMission.astro (a class name or an address), never printed as words in a box"
+    },
+    {
+      "slot": "features.home-raise-fund.items[0].feature_highlight",
+      "nonVisual": true,
+      "from": "a colour switch of the repeater row, read by FeatureMission.astro (a class name or an address), never printed as words in a box"
+    },
+    {
+      "slot": "features.home-raise-fund.items[1].feature_highlight",
+      "nonVisual": true,
+      "from": "a colour switch of the repeater row, read by FeatureMission.astro (a class name or an address), never printed as words in a box"
+    },
+    {
+      "slot": "features.home-raise-fund.items[0].feature_text_align",
+      "nonVisual": true,
+      "from": "an alignment switch of the repeater row, read by FeatureMission.astro (a class name or an address), never printed as words in a box"
+    },
+    {
+      "slot": "features.home-raise-fund.items[1].feature_text_align",
+      "nonVisual": true,
+      "from": "an alignment switch of the repeater row, read by FeatureMission.astro (a class name or an address), never printed as words in a box"
+    },
+    {
+      "slot": "features.home-raise-fund.items[0].feature_item_col_width",
+      "nonVisual": true,
+      "from": "a column-width switch of the repeater row, read by FeatureMission.astro (a class name or an address), never printed as words in a box"
+    },
+    {
+      "slot": "features.home-raise-fund.items[1].feature_item_col_width",
+      "nonVisual": true,
+      "from": "a column-width switch of the repeater row, read by FeatureMission.astro (a class name or an address), never printed as words in a box"
+    },
+    {
+      "slot": "features.home-raise-fund.items[0].sub_title_color",
+      "nonVisual": true,
+      "from": "a colour switch of the repeater row, read by FeatureStats.astro (a class name or an address), never printed as words in a box"
+    },
+    {
+      "slot": "features.home-raise-fund.items[1].sub_title_color",
+      "nonVisual": true,
+      "from": "a colour switch of the repeater row, read by FeatureStats.astro (a class name or an address), never printed as words in a box"
+    },
+    {
+      "slot": "features.home-raise-fund.items[0].bg_content",
+      "nonVisual": true,
+      "from": "a background switch of the repeater row, read by FeatureCards.astro, FeatureGive.astro (a class name or an address), never printed as words in a box"
+    },
+    {
+      "slot": "features.home-raise-fund.items[1].bg_content",
+      "nonVisual": true,
+      "from": "a background switch of the repeater row, read by FeatureCards.astro, FeatureGive.astro (a class name or an address), never printed as words in a box"
+    },
+    {
+      "slot": "features.home-raise-fund.items[0].feature_tag",
+      "nonVisual": true,
+      "from": "empty in the demo entry: FeatureGive.astro, FeatureIntro.astro, FeatureStats.astro prints this field only when it holds text, so no box of the demo holds it (measure it with the first text a customer writes)"
+    },
+    {
+      "slot": "features.home-raise-fund.items[1].feature_tag",
+      "nonVisual": true,
+      "from": "empty in the demo entry: FeatureGive.astro, FeatureIntro.astro, FeatureStats.astro prints this field only when it holds text, so no box of the demo holds it (measure it with the first text a customer writes)"
+    },
+    {
+      "slot": "features.home-raise-fund.items[0].feature_title",
+      "nonVisual": true,
+      "from": "empty in the demo entry: Connected.astro, FeatureFund.astro, FeatureGive.astro, FeatureIntro.astro, FeatureStats.astro prints this field only when it holds text, so no box of the demo holds it (measure it with the first text a customer writes)"
+    },
+    {
+      "slot": "features.home-raise-fund.items[1].feature_title",
+      "nonVisual": true,
+      "from": "empty in the demo entry: Connected.astro, FeatureFund.astro, FeatureGive.astro, FeatureIntro.astro, FeatureStats.astro prints this field only when it holds text, so no box of the demo holds it (measure it with the first text a customer writes)"
+    },
+    {
+      "slot": "features.home-raise-fund.items[0].feature_desc",
+      "nonVisual": true,
+      "from": "empty in the demo entry: Connected.astro, FeatureFund.astro, FeatureGive.astro, FeatureIntro.astro, FeatureStats.astro prints this field only when it holds text, so no box of the demo holds it (measure it with the first text a customer writes)"
+    },
+    {
+      "slot": "features.home-raise-fund.items[1].feature_desc",
+      "nonVisual": true,
+      "from": "empty in the demo entry: Connected.astro, FeatureFund.astro, FeatureGive.astro, FeatureIntro.astro, FeatureStats.astro prints this field only when it holds text, so no box of the demo holds it (measure it with the first text a customer writes)"
+    },
+    {
+      "slot": "features.home-raise-fund.items[0].btn_label",
+      "nonVisual": true,
+      "from": "empty in the demo entry: FeatureGive.astro prints this field only when it holds text, so no box of the demo holds it (measure it with the first text a customer writes)"
+    },
+    {
+      "slot": "features.home-raise-fund.items[1].btn_label",
+      "nonVisual": true,
+      "from": "empty in the demo entry: FeatureGive.astro prints this field only when it holds text, so no box of the demo holds it (measure it with the first text a customer writes)"
+    },
+    {
+      "slot": "features.home-raise-fund.items[0].btn_icon",
+      "nonVisual": true,
+      "from": "the name of an icon class of the repeater row, read by Hero.astro (a class name or an address), never printed as words in a box"
+    },
+    {
+      "slot": "features.home-raise-fund.items[1].btn_icon",
+      "nonVisual": true,
+      "from": "the name of an icon class of the repeater row, read by Hero.astro (a class name or an address), never printed as words in a box"
+    },
+    {
+      "slot": "features.home-raise-fund.items[0].btn_bg_content",
+      "nonVisual": true,
+      "from": "a button colour switch of the repeater row, read by FeatureGive.astro (a class name or an address), never printed as words in a box"
+    },
+    {
+      "slot": "features.home-raise-fund.items[1].btn_bg_content",
+      "nonVisual": true,
+      "from": "a button colour switch of the repeater row, read by FeatureGive.astro (a class name or an address), never printed as words in a box"
+    },
+    {
+      "slot": "features.home-raise-fund.items[0].number",
+      "nonVisual": true,
+      "from": "empty in the demo entry: FeatureGive.astro prints this field only when it holds text, so no box of the demo holds it (measure it with the first text a customer writes)"
+    },
+    {
+      "slot": "features.home-raise-fund.items[1].number",
+      "nonVisual": true,
+      "from": "empty in the demo entry: FeatureGive.astro prints this field only when it holds text, so no box of the demo holds it (measure it with the first text a customer writes)"
+    },
+    {
+      "slot": "features.home-raise-fund.items[0].bg",
+      "nonVisual": true,
+      "from": "a background switch of the repeater row, read by the theme (a class name or an address), never printed as words in a box"
+    },
+    {
+      "slot": "features.home-raise-fund.items[1].bg",
+      "nonVisual": true,
+      "from": "a background switch of the repeater row, read by the theme (a class name or an address), never printed as words in a box"
+    },
+    {
+      "slot": "features.home-raise-fund.items[0].title",
+      "nonVisual": true,
+      "from": "empty in the demo entry: BlogGrid.astro, Cta.astro, CtaCard.astro, Donation.astro, DonationCard.astro, Event.astro, EventsHome.astro, FeatureCards.astro, Footer.astro, Header.astro, Hero.astro, Masthead.astro, Post.astro, Search.astro, Social.astro prints this field only when it holds text, so no box of the demo holds it (measure it with the first text a customer writes)"
+    },
+    {
+      "slot": "features.home-raise-fund.items[1].title",
+      "nonVisual": true,
+      "from": "empty in the demo entry: BlogGrid.astro, Cta.astro, CtaCard.astro, Donation.astro, DonationCard.astro, Event.astro, EventsHome.astro, FeatureCards.astro, Footer.astro, Header.astro, Hero.astro, Masthead.astro, Post.astro, Search.astro, Social.astro prints this field only when it holds text, so no box of the demo holds it (measure it with the first text a customer writes)"
+    },
+    {
+      "slot": "features.home-raise-fund.items[0].description",
+      "nonVisual": true,
+      "from": "empty in the demo entry: FeatureCards.astro prints this field only when it holds text, so no box of the demo holds it (measure it with the first text a customer writes)"
+    },
+    {
+      "slot": "features.home-raise-fund.items[1].description",
+      "nonVisual": true,
+      "from": "empty in the demo entry: FeatureCards.astro prints this field only when it holds text, so no box of the demo holds it (measure it with the first text a customer writes)"
+    },
+    {
+      "slot": "features.home-raise-fund.items[0].label",
+      "nonVisual": true,
+      "from": "empty in the demo entry: FeatureCards.astro, Header.astro prints this field only when it holds text, so no box of the demo holds it (measure it with the first text a customer writes)"
+    },
+    {
+      "slot": "features.home-raise-fund.items[1].label",
+      "nonVisual": true,
+      "from": "empty in the demo entry: FeatureCards.astro, Header.astro prints this field only when it holds text, so no box of the demo holds it (measure it with the first text a customer writes)"
+    },
+    {
+      "slot": "features.home-raise-fund.items[0].button_type",
+      "nonVisual": true,
+      "from": "a button style switch of the repeater row, read by FeatureCards.astro (a class name or an address), never printed as words in a box"
+    },
+    {
+      "slot": "features.home-raise-fund.items[1].button_type",
+      "nonVisual": true,
+      "from": "a button style switch of the repeater row, read by FeatureCards.astro (a class name or an address), never printed as words in a box"
+    },
+    {
+      "slot": "features.what-we-do.items[0].sub_feature_desc",
+      "nonVisual": true,
+      "from": "empty in the demo entry: FeatureFund.astro, FeatureIntro.astro, FeatureMission.astro, FeatureStats.astro prints this field only when it holds text, so no box of the demo holds it (measure it with the first text a customer writes)"
+    },
+    {
+      "slot": "features.what-we-do.items[1].sub_feature_desc",
+      "nonVisual": true,
+      "from": "empty in the demo entry: FeatureFund.astro, FeatureIntro.astro, FeatureMission.astro, FeatureStats.astro prints this field only when it holds text, so no box of the demo holds it (measure it with the first text a customer writes)"
+    },
+    {
+      "slot": "features.what-we-do.items[2].sub_feature_desc",
+      "nonVisual": true,
+      "from": "empty in the demo entry: FeatureFund.astro, FeatureIntro.astro, FeatureMission.astro, FeatureStats.astro prints this field only when it holds text, so no box of the demo holds it (measure it with the first text a customer writes)"
+    },
+    {
+      "slot": "features.what-we-do.items[3].sub_feature_desc",
+      "nonVisual": true,
+      "from": "empty in the demo entry: FeatureFund.astro, FeatureIntro.astro, FeatureMission.astro, FeatureStats.astro prints this field only when it holds text, so no box of the demo holds it (measure it with the first text a customer writes)"
+    },
+    {
+      "slot": "features.what-we-do.items[4].sub_feature_desc",
+      "nonVisual": true,
+      "from": "empty in the demo entry: FeatureFund.astro, FeatureIntro.astro, FeatureMission.astro, FeatureStats.astro prints this field only when it holds text, so no box of the demo holds it (measure it with the first text a customer writes)"
+    },
+    {
+      "slot": "features.what-we-do.items[5].sub_feature_desc",
+      "nonVisual": true,
+      "from": "empty in the demo entry: FeatureFund.astro, FeatureIntro.astro, FeatureMission.astro, FeatureStats.astro prints this field only when it holds text, so no box of the demo holds it (measure it with the first text a customer writes)"
+    },
+    {
+      "slot": "features.what-we-do.items[0].sub_media_alignment",
+      "nonVisual": true,
+      "from": "a layout switch of the repeater row, read by FeatureMission.astro (a class name or an address), never printed as words in a box"
+    },
+    {
+      "slot": "features.what-we-do.items[1].sub_media_alignment",
+      "nonVisual": true,
+      "from": "a layout switch of the repeater row, read by FeatureMission.astro (a class name or an address), never printed as words in a box"
+    },
+    {
+      "slot": "features.what-we-do.items[2].sub_media_alignment",
+      "nonVisual": true,
+      "from": "a layout switch of the repeater row, read by FeatureMission.astro (a class name or an address), never printed as words in a box"
+    },
+    {
+      "slot": "features.what-we-do.items[3].sub_media_alignment",
+      "nonVisual": true,
+      "from": "a layout switch of the repeater row, read by FeatureMission.astro (a class name or an address), never printed as words in a box"
+    },
+    {
+      "slot": "features.what-we-do.items[4].sub_media_alignment",
+      "nonVisual": true,
+      "from": "a layout switch of the repeater row, read by FeatureMission.astro (a class name or an address), never printed as words in a box"
+    },
+    {
+      "slot": "features.what-we-do.items[5].sub_media_alignment",
+      "nonVisual": true,
+      "from": "a layout switch of the repeater row, read by FeatureMission.astro (a class name or an address), never printed as words in a box"
+    },
+    {
+      "slot": "features.what-we-do.items[0].feature_highlight",
+      "nonVisual": true,
+      "from": "a colour switch of the repeater row, read by FeatureMission.astro (a class name or an address), never printed as words in a box"
+    },
+    {
+      "slot": "features.what-we-do.items[1].feature_highlight",
+      "nonVisual": true,
+      "from": "a colour switch of the repeater row, read by FeatureMission.astro (a class name or an address), never printed as words in a box"
+    },
+    {
+      "slot": "features.what-we-do.items[2].feature_highlight",
+      "nonVisual": true,
+      "from": "a colour switch of the repeater row, read by FeatureMission.astro (a class name or an address), never printed as words in a box"
+    },
+    {
+      "slot": "features.what-we-do.items[3].feature_highlight",
+      "nonVisual": true,
+      "from": "a colour switch of the repeater row, read by FeatureMission.astro (a class name or an address), never printed as words in a box"
+    },
+    {
+      "slot": "features.what-we-do.items[4].feature_highlight",
+      "nonVisual": true,
+      "from": "a colour switch of the repeater row, read by FeatureMission.astro (a class name or an address), never printed as words in a box"
+    },
+    {
+      "slot": "features.what-we-do.items[5].feature_highlight",
+      "nonVisual": true,
+      "from": "a colour switch of the repeater row, read by FeatureMission.astro (a class name or an address), never printed as words in a box"
+    },
+    {
+      "slot": "features.what-we-do.items[0].feature_text_align",
+      "nonVisual": true,
+      "from": "an alignment switch of the repeater row, read by FeatureMission.astro (a class name or an address), never printed as words in a box"
+    },
+    {
+      "slot": "features.what-we-do.items[1].feature_text_align",
+      "nonVisual": true,
+      "from": "an alignment switch of the repeater row, read by FeatureMission.astro (a class name or an address), never printed as words in a box"
+    },
+    {
+      "slot": "features.what-we-do.items[2].feature_text_align",
+      "nonVisual": true,
+      "from": "an alignment switch of the repeater row, read by FeatureMission.astro (a class name or an address), never printed as words in a box"
+    },
+    {
+      "slot": "features.what-we-do.items[3].feature_text_align",
+      "nonVisual": true,
+      "from": "an alignment switch of the repeater row, read by FeatureMission.astro (a class name or an address), never printed as words in a box"
+    },
+    {
+      "slot": "features.what-we-do.items[4].feature_text_align",
+      "nonVisual": true,
+      "from": "an alignment switch of the repeater row, read by FeatureMission.astro (a class name or an address), never printed as words in a box"
+    },
+    {
+      "slot": "features.what-we-do.items[5].feature_text_align",
+      "nonVisual": true,
+      "from": "an alignment switch of the repeater row, read by FeatureMission.astro (a class name or an address), never printed as words in a box"
+    },
+    {
+      "slot": "features.what-we-do.items[0].sub_feature_title",
+      "nonVisual": true,
+      "from": "empty in the demo entry: FeatureFund.astro, FeatureMission.astro, FeatureStats.astro prints this field only when it holds text, so no box of the demo holds it (measure it with the first text a customer writes)"
+    },
+    {
+      "slot": "features.what-we-do.items[1].sub_feature_title",
+      "nonVisual": true,
+      "from": "empty in the demo entry: FeatureFund.astro, FeatureMission.astro, FeatureStats.astro prints this field only when it holds text, so no box of the demo holds it (measure it with the first text a customer writes)"
+    },
+    {
+      "slot": "features.what-we-do.items[2].sub_feature_title",
+      "nonVisual": true,
+      "from": "empty in the demo entry: FeatureFund.astro, FeatureMission.astro, FeatureStats.astro prints this field only when it holds text, so no box of the demo holds it (measure it with the first text a customer writes)"
+    },
+    {
+      "slot": "features.what-we-do.items[3].sub_feature_title",
+      "nonVisual": true,
+      "from": "empty in the demo entry: FeatureFund.astro, FeatureMission.astro, FeatureStats.astro prints this field only when it holds text, so no box of the demo holds it (measure it with the first text a customer writes)"
+    },
+    {
+      "slot": "features.what-we-do.items[4].sub_feature_title",
+      "nonVisual": true,
+      "from": "empty in the demo entry: FeatureFund.astro, FeatureMission.astro, FeatureStats.astro prints this field only when it holds text, so no box of the demo holds it (measure it with the first text a customer writes)"
+    },
+    {
+      "slot": "features.what-we-do.items[5].sub_feature_title",
+      "nonVisual": true,
+      "from": "empty in the demo entry: FeatureFund.astro, FeatureMission.astro, FeatureStats.astro prints this field only when it holds text, so no box of the demo holds it (measure it with the first text a customer writes)"
+    },
+    {
+      "slot": "features.what-we-do.items[0].feature_item_col_width",
+      "nonVisual": true,
+      "from": "a column-width switch of the repeater row, read by FeatureMission.astro (a class name or an address), never printed as words in a box"
+    },
+    {
+      "slot": "features.what-we-do.items[1].feature_item_col_width",
+      "nonVisual": true,
+      "from": "a column-width switch of the repeater row, read by FeatureMission.astro (a class name or an address), never printed as words in a box"
+    },
+    {
+      "slot": "features.what-we-do.items[2].feature_item_col_width",
+      "nonVisual": true,
+      "from": "a column-width switch of the repeater row, read by FeatureMission.astro (a class name or an address), never printed as words in a box"
+    },
+    {
+      "slot": "features.what-we-do.items[3].feature_item_col_width",
+      "nonVisual": true,
+      "from": "a column-width switch of the repeater row, read by FeatureMission.astro (a class name or an address), never printed as words in a box"
+    },
+    {
+      "slot": "features.what-we-do.items[4].feature_item_col_width",
+      "nonVisual": true,
+      "from": "a column-width switch of the repeater row, read by FeatureMission.astro (a class name or an address), never printed as words in a box"
+    },
+    {
+      "slot": "features.what-we-do.items[5].feature_item_col_width",
+      "nonVisual": true,
+      "from": "a column-width switch of the repeater row, read by FeatureMission.astro (a class name or an address), never printed as words in a box"
+    },
+    {
+      "slot": "features.what-we-do.items[0].sub_title_color",
+      "nonVisual": true,
+      "from": "a colour switch of the repeater row, read by FeatureStats.astro (a class name or an address), never printed as words in a box"
+    },
+    {
+      "slot": "features.what-we-do.items[1].sub_title_color",
+      "nonVisual": true,
+      "from": "a colour switch of the repeater row, read by FeatureStats.astro (a class name or an address), never printed as words in a box"
+    },
+    {
+      "slot": "features.what-we-do.items[2].sub_title_color",
+      "nonVisual": true,
+      "from": "a colour switch of the repeater row, read by FeatureStats.astro (a class name or an address), never printed as words in a box"
+    },
+    {
+      "slot": "features.what-we-do.items[3].sub_title_color",
+      "nonVisual": true,
+      "from": "a colour switch of the repeater row, read by FeatureStats.astro (a class name or an address), never printed as words in a box"
+    },
+    {
+      "slot": "features.what-we-do.items[4].sub_title_color",
+      "nonVisual": true,
+      "from": "a colour switch of the repeater row, read by FeatureStats.astro (a class name or an address), never printed as words in a box"
+    },
+    {
+      "slot": "features.what-we-do.items[5].sub_title_color",
+      "nonVisual": true,
+      "from": "a colour switch of the repeater row, read by FeatureStats.astro (a class name or an address), never printed as words in a box"
+    },
+    {
+      "slot": "features.what-we-do.items[0].bg_content",
+      "nonVisual": true,
+      "from": "a background switch of the repeater row, read by FeatureCards.astro, FeatureGive.astro (a class name or an address), never printed as words in a box"
+    },
+    {
+      "slot": "features.what-we-do.items[1].bg_content",
+      "nonVisual": true,
+      "from": "a background switch of the repeater row, read by FeatureCards.astro, FeatureGive.astro (a class name or an address), never printed as words in a box"
+    },
+    {
+      "slot": "features.what-we-do.items[2].bg_content",
+      "nonVisual": true,
+      "from": "a background switch of the repeater row, read by FeatureCards.astro, FeatureGive.astro (a class name or an address), never printed as words in a box"
+    },
+    {
+      "slot": "features.what-we-do.items[3].bg_content",
+      "nonVisual": true,
+      "from": "a background switch of the repeater row, read by FeatureCards.astro, FeatureGive.astro (a class name or an address), never printed as words in a box"
+    },
+    {
+      "slot": "features.what-we-do.items[4].bg_content",
+      "nonVisual": true,
+      "from": "a background switch of the repeater row, read by FeatureCards.astro, FeatureGive.astro (a class name or an address), never printed as words in a box"
+    },
+    {
+      "slot": "features.what-we-do.items[5].bg_content",
+      "nonVisual": true,
+      "from": "a background switch of the repeater row, read by FeatureCards.astro, FeatureGive.astro (a class name or an address), never printed as words in a box"
+    },
+    {
+      "slot": "features.what-we-do.items[0].feature_tag",
+      "nonVisual": true,
+      "from": "empty in the demo entry: FeatureGive.astro, FeatureIntro.astro, FeatureStats.astro prints this field only when it holds text, so no box of the demo holds it (measure it with the first text a customer writes)"
+    },
+    {
+      "slot": "features.what-we-do.items[1].feature_tag",
+      "nonVisual": true,
+      "from": "empty in the demo entry: FeatureGive.astro, FeatureIntro.astro, FeatureStats.astro prints this field only when it holds text, so no box of the demo holds it (measure it with the first text a customer writes)"
+    },
+    {
+      "slot": "features.what-we-do.items[2].feature_tag",
+      "nonVisual": true,
+      "from": "empty in the demo entry: FeatureGive.astro, FeatureIntro.astro, FeatureStats.astro prints this field only when it holds text, so no box of the demo holds it (measure it with the first text a customer writes)"
+    },
+    {
+      "slot": "features.what-we-do.items[3].feature_tag",
+      "nonVisual": true,
+      "from": "empty in the demo entry: FeatureGive.astro, FeatureIntro.astro, FeatureStats.astro prints this field only when it holds text, so no box of the demo holds it (measure it with the first text a customer writes)"
+    },
+    {
+      "slot": "features.what-we-do.items[4].feature_tag",
+      "nonVisual": true,
+      "from": "empty in the demo entry: FeatureGive.astro, FeatureIntro.astro, FeatureStats.astro prints this field only when it holds text, so no box of the demo holds it (measure it with the first text a customer writes)"
+    },
+    {
+      "slot": "features.what-we-do.items[5].feature_tag",
+      "nonVisual": true,
+      "from": "empty in the demo entry: FeatureGive.astro, FeatureIntro.astro, FeatureStats.astro prints this field only when it holds text, so no box of the demo holds it (measure it with the first text a customer writes)"
+    },
+    {
+      "slot": "features.what-we-do.items[0].feature_title",
+      "nonVisual": true,
+      "from": "empty in the demo entry: Connected.astro, FeatureFund.astro, FeatureGive.astro, FeatureIntro.astro, FeatureStats.astro prints this field only when it holds text, so no box of the demo holds it (measure it with the first text a customer writes)"
+    },
+    {
+      "slot": "features.what-we-do.items[1].feature_title",
+      "nonVisual": true,
+      "from": "empty in the demo entry: Connected.astro, FeatureFund.astro, FeatureGive.astro, FeatureIntro.astro, FeatureStats.astro prints this field only when it holds text, so no box of the demo holds it (measure it with the first text a customer writes)"
+    },
+    {
+      "slot": "features.what-we-do.items[2].feature_title",
+      "nonVisual": true,
+      "from": "empty in the demo entry: Connected.astro, FeatureFund.astro, FeatureGive.astro, FeatureIntro.astro, FeatureStats.astro prints this field only when it holds text, so no box of the demo holds it (measure it with the first text a customer writes)"
+    },
+    {
+      "slot": "features.what-we-do.items[3].feature_title",
+      "nonVisual": true,
+      "from": "empty in the demo entry: Connected.astro, FeatureFund.astro, FeatureGive.astro, FeatureIntro.astro, FeatureStats.astro prints this field only when it holds text, so no box of the demo holds it (measure it with the first text a customer writes)"
+    },
+    {
+      "slot": "features.what-we-do.items[4].feature_title",
+      "nonVisual": true,
+      "from": "empty in the demo entry: Connected.astro, FeatureFund.astro, FeatureGive.astro, FeatureIntro.astro, FeatureStats.astro prints this field only when it holds text, so no box of the demo holds it (measure it with the first text a customer writes)"
+    },
+    {
+      "slot": "features.what-we-do.items[5].feature_title",
+      "nonVisual": true,
+      "from": "empty in the demo entry: Connected.astro, FeatureFund.astro, FeatureGive.astro, FeatureIntro.astro, FeatureStats.astro prints this field only when it holds text, so no box of the demo holds it (measure it with the first text a customer writes)"
+    },
+    {
+      "slot": "features.what-we-do.items[0].feature_desc",
+      "nonVisual": true,
+      "from": "empty in the demo entry: Connected.astro, FeatureFund.astro, FeatureGive.astro, FeatureIntro.astro, FeatureStats.astro prints this field only when it holds text, so no box of the demo holds it (measure it with the first text a customer writes)"
+    },
+    {
+      "slot": "features.what-we-do.items[1].feature_desc",
+      "nonVisual": true,
+      "from": "empty in the demo entry: Connected.astro, FeatureFund.astro, FeatureGive.astro, FeatureIntro.astro, FeatureStats.astro prints this field only when it holds text, so no box of the demo holds it (measure it with the first text a customer writes)"
+    },
+    {
+      "slot": "features.what-we-do.items[2].feature_desc",
+      "nonVisual": true,
+      "from": "empty in the demo entry: Connected.astro, FeatureFund.astro, FeatureGive.astro, FeatureIntro.astro, FeatureStats.astro prints this field only when it holds text, so no box of the demo holds it (measure it with the first text a customer writes)"
+    },
+    {
+      "slot": "features.what-we-do.items[3].feature_desc",
+      "nonVisual": true,
+      "from": "empty in the demo entry: Connected.astro, FeatureFund.astro, FeatureGive.astro, FeatureIntro.astro, FeatureStats.astro prints this field only when it holds text, so no box of the demo holds it (measure it with the first text a customer writes)"
+    },
+    {
+      "slot": "features.what-we-do.items[4].feature_desc",
+      "nonVisual": true,
+      "from": "empty in the demo entry: Connected.astro, FeatureFund.astro, FeatureGive.astro, FeatureIntro.astro, FeatureStats.astro prints this field only when it holds text, so no box of the demo holds it (measure it with the first text a customer writes)"
+    },
+    {
+      "slot": "features.what-we-do.items[5].feature_desc",
+      "nonVisual": true,
+      "from": "empty in the demo entry: Connected.astro, FeatureFund.astro, FeatureGive.astro, FeatureIntro.astro, FeatureStats.astro prints this field only when it holds text, so no box of the demo holds it (measure it with the first text a customer writes)"
+    },
+    {
+      "slot": "features.what-we-do.items[0].btn_label",
+      "nonVisual": true,
+      "from": "empty in the demo entry: FeatureGive.astro prints this field only when it holds text, so no box of the demo holds it (measure it with the first text a customer writes)"
+    },
+    {
+      "slot": "features.what-we-do.items[1].btn_label",
+      "nonVisual": true,
+      "from": "empty in the demo entry: FeatureGive.astro prints this field only when it holds text, so no box of the demo holds it (measure it with the first text a customer writes)"
+    },
+    {
+      "slot": "features.what-we-do.items[2].btn_label",
+      "nonVisual": true,
+      "from": "empty in the demo entry: FeatureGive.astro prints this field only when it holds text, so no box of the demo holds it (measure it with the first text a customer writes)"
+    },
+    {
+      "slot": "features.what-we-do.items[3].btn_label",
+      "nonVisual": true,
+      "from": "empty in the demo entry: FeatureGive.astro prints this field only when it holds text, so no box of the demo holds it (measure it with the first text a customer writes)"
+    },
+    {
+      "slot": "features.what-we-do.items[4].btn_label",
+      "nonVisual": true,
+      "from": "empty in the demo entry: FeatureGive.astro prints this field only when it holds text, so no box of the demo holds it (measure it with the first text a customer writes)"
+    },
+    {
+      "slot": "features.what-we-do.items[5].btn_label",
+      "nonVisual": true,
+      "from": "empty in the demo entry: FeatureGive.astro prints this field only when it holds text, so no box of the demo holds it (measure it with the first text a customer writes)"
+    },
+    {
+      "slot": "features.what-we-do.items[0].btn_icon",
+      "nonVisual": true,
+      "from": "the name of an icon class of the repeater row, read by Hero.astro (a class name or an address), never printed as words in a box"
+    },
+    {
+      "slot": "features.what-we-do.items[1].btn_icon",
+      "nonVisual": true,
+      "from": "the name of an icon class of the repeater row, read by Hero.astro (a class name or an address), never printed as words in a box"
+    },
+    {
+      "slot": "features.what-we-do.items[2].btn_icon",
+      "nonVisual": true,
+      "from": "the name of an icon class of the repeater row, read by Hero.astro (a class name or an address), never printed as words in a box"
+    },
+    {
+      "slot": "features.what-we-do.items[3].btn_icon",
+      "nonVisual": true,
+      "from": "the name of an icon class of the repeater row, read by Hero.astro (a class name or an address), never printed as words in a box"
+    },
+    {
+      "slot": "features.what-we-do.items[4].btn_icon",
+      "nonVisual": true,
+      "from": "the name of an icon class of the repeater row, read by Hero.astro (a class name or an address), never printed as words in a box"
+    },
+    {
+      "slot": "features.what-we-do.items[5].btn_icon",
+      "nonVisual": true,
+      "from": "the name of an icon class of the repeater row, read by Hero.astro (a class name or an address), never printed as words in a box"
+    },
+    {
+      "slot": "features.what-we-do.items[0].btn_bg_content",
+      "nonVisual": true,
+      "from": "a button colour switch of the repeater row, read by FeatureGive.astro (a class name or an address), never printed as words in a box"
+    },
+    {
+      "slot": "features.what-we-do.items[1].btn_bg_content",
+      "nonVisual": true,
+      "from": "a button colour switch of the repeater row, read by FeatureGive.astro (a class name or an address), never printed as words in a box"
+    },
+    {
+      "slot": "features.what-we-do.items[2].btn_bg_content",
+      "nonVisual": true,
+      "from": "a button colour switch of the repeater row, read by FeatureGive.astro (a class name or an address), never printed as words in a box"
+    },
+    {
+      "slot": "features.what-we-do.items[3].btn_bg_content",
+      "nonVisual": true,
+      "from": "a button colour switch of the repeater row, read by FeatureGive.astro (a class name or an address), never printed as words in a box"
+    },
+    {
+      "slot": "features.what-we-do.items[4].btn_bg_content",
+      "nonVisual": true,
+      "from": "a button colour switch of the repeater row, read by FeatureGive.astro (a class name or an address), never printed as words in a box"
+    },
+    {
+      "slot": "features.what-we-do.items[5].btn_bg_content",
+      "nonVisual": true,
+      "from": "a button colour switch of the repeater row, read by FeatureGive.astro (a class name or an address), never printed as words in a box"
+    },
+    {
+      "slot": "features.what-we-do.items[0].number",
+      "nonVisual": true,
+      "from": "empty in the demo entry: FeatureGive.astro prints this field only when it holds text, so no box of the demo holds it (measure it with the first text a customer writes)"
+    },
+    {
+      "slot": "features.what-we-do.items[1].number",
+      "nonVisual": true,
+      "from": "empty in the demo entry: FeatureGive.astro prints this field only when it holds text, so no box of the demo holds it (measure it with the first text a customer writes)"
+    },
+    {
+      "slot": "features.what-we-do.items[2].number",
+      "nonVisual": true,
+      "from": "empty in the demo entry: FeatureGive.astro prints this field only when it holds text, so no box of the demo holds it (measure it with the first text a customer writes)"
+    },
+    {
+      "slot": "features.what-we-do.items[3].number",
+      "nonVisual": true,
+      "from": "empty in the demo entry: FeatureGive.astro prints this field only when it holds text, so no box of the demo holds it (measure it with the first text a customer writes)"
+    },
+    {
+      "slot": "features.what-we-do.items[4].number",
+      "nonVisual": true,
+      "from": "empty in the demo entry: FeatureGive.astro prints this field only when it holds text, so no box of the demo holds it (measure it with the first text a customer writes)"
+    },
+    {
+      "slot": "features.what-we-do.items[5].number",
+      "nonVisual": true,
+      "from": "empty in the demo entry: FeatureGive.astro prints this field only when it holds text, so no box of the demo holds it (measure it with the first text a customer writes)"
+    },
+    {
+      "slot": "features.what-we-do.items[0].bg",
+      "nonVisual": true,
+      "from": "a background switch of the repeater row, read by the theme (a class name or an address), never printed as words in a box"
+    },
+    {
+      "slot": "features.what-we-do.items[1].bg",
+      "nonVisual": true,
+      "from": "a background switch of the repeater row, read by the theme (a class name or an address), never printed as words in a box"
+    },
+    {
+      "slot": "features.what-we-do.items[2].bg",
+      "nonVisual": true,
+      "from": "a background switch of the repeater row, read by the theme (a class name or an address), never printed as words in a box"
+    },
+    {
+      "slot": "features.what-we-do.items[3].bg",
+      "nonVisual": true,
+      "from": "a background switch of the repeater row, read by the theme (a class name or an address), never printed as words in a box"
+    },
+    {
+      "slot": "features.what-we-do.items[4].bg",
+      "nonVisual": true,
+      "from": "a background switch of the repeater row, read by the theme (a class name or an address), never printed as words in a box"
+    },
+    {
+      "slot": "features.what-we-do.items[5].bg",
+      "nonVisual": true,
+      "from": "a background switch of the repeater row, read by the theme (a class name or an address), never printed as words in a box"
+    },
+    {
+      "slot": "features.what-we-do.items[0].button_type",
+      "nonVisual": true,
+      "from": "a button style switch of the repeater row, read by FeatureCards.astro (a class name or an address), never printed as words in a box"
+    },
+    {
+      "slot": "features.what-we-do.items[1].button_type",
+      "nonVisual": true,
+      "from": "a button style switch of the repeater row, read by FeatureCards.astro (a class name or an address), never printed as words in a box"
+    },
+    {
+      "slot": "features.what-we-do.items[2].button_type",
+      "nonVisual": true,
+      "from": "a button style switch of the repeater row, read by FeatureCards.astro (a class name or an address), never printed as words in a box"
+    },
+    {
+      "slot": "features.what-we-do.items[3].button_type",
+      "nonVisual": true,
+      "from": "a button style switch of the repeater row, read by FeatureCards.astro (a class name or an address), never printed as words in a box"
+    },
+    {
+      "slot": "features.what-we-do.items[4].button_type",
+      "nonVisual": true,
+      "from": "a button style switch of the repeater row, read by FeatureCards.astro (a class name or an address), never printed as words in a box"
+    },
+    {
+      "slot": "features.what-we-do.items[5].button_type",
+      "nonVisual": true,
+      "from": "a button style switch of the repeater row, read by FeatureCards.astro (a class name or an address), never printed as words in a box"
+    },
+    {
+      "slot": "features.meet-us.items[0].sub_media_alignment",
+      "nonVisual": true,
+      "from": "a layout switch of the repeater row, read by FeatureMission.astro (a class name or an address), never printed as words in a box"
+    },
+    {
+      "slot": "features.meet-us.items[1].sub_media_alignment",
+      "nonVisual": true,
+      "from": "a layout switch of the repeater row, read by FeatureMission.astro (a class name or an address), never printed as words in a box"
+    },
+    {
+      "slot": "features.meet-us.items[2].sub_media_alignment",
+      "nonVisual": true,
+      "from": "a layout switch of the repeater row, read by FeatureMission.astro (a class name or an address), never printed as words in a box"
+    },
+    {
+      "slot": "features.meet-us.items[0].feature_highlight",
+      "nonVisual": true,
+      "from": "a colour switch of the repeater row, read by FeatureMission.astro (a class name or an address), never printed as words in a box"
+    },
+    {
+      "slot": "features.meet-us.items[1].feature_highlight",
+      "nonVisual": true,
+      "from": "a colour switch of the repeater row, read by FeatureMission.astro (a class name or an address), never printed as words in a box"
+    },
+    {
+      "slot": "features.meet-us.items[2].feature_highlight",
+      "nonVisual": true,
+      "from": "a colour switch of the repeater row, read by FeatureMission.astro (a class name or an address), never printed as words in a box"
+    },
+    {
+      "slot": "features.meet-us.items[0].feature_text_align",
+      "nonVisual": true,
+      "from": "an alignment switch of the repeater row, read by FeatureMission.astro (a class name or an address), never printed as words in a box"
+    },
+    {
+      "slot": "features.meet-us.items[1].feature_text_align",
+      "nonVisual": true,
+      "from": "an alignment switch of the repeater row, read by FeatureMission.astro (a class name or an address), never printed as words in a box"
+    },
+    {
+      "slot": "features.meet-us.items[2].feature_text_align",
+      "nonVisual": true,
+      "from": "an alignment switch of the repeater row, read by FeatureMission.astro (a class name or an address), never printed as words in a box"
+    },
+    {
+      "slot": "features.meet-us.items[0].feature_item_col_width",
+      "nonVisual": true,
+      "from": "a column-width switch of the repeater row, read by FeatureMission.astro (a class name or an address), never printed as words in a box"
+    },
+    {
+      "slot": "features.meet-us.items[1].feature_item_col_width",
+      "nonVisual": true,
+      "from": "a column-width switch of the repeater row, read by FeatureMission.astro (a class name or an address), never printed as words in a box"
+    },
+    {
+      "slot": "features.meet-us.items[2].feature_item_col_width",
+      "nonVisual": true,
+      "from": "a column-width switch of the repeater row, read by FeatureMission.astro (a class name or an address), never printed as words in a box"
+    },
+    {
+      "slot": "features.meet-us.items[0].sub_title_color",
+      "nonVisual": true,
+      "from": "a colour switch of the repeater row, read by FeatureStats.astro (a class name or an address), never printed as words in a box"
+    },
+    {
+      "slot": "features.meet-us.items[1].sub_title_color",
+      "nonVisual": true,
+      "from": "a colour switch of the repeater row, read by FeatureStats.astro (a class name or an address), never printed as words in a box"
+    },
+    {
+      "slot": "features.meet-us.items[2].sub_title_color",
+      "nonVisual": true,
+      "from": "a colour switch of the repeater row, read by FeatureStats.astro (a class name or an address), never printed as words in a box"
+    },
+    {
+      "slot": "features.meet-us.items[0].bg_content",
+      "nonVisual": true,
+      "from": "a background switch of the repeater row, read by FeatureCards.astro, FeatureGive.astro (a class name or an address), never printed as words in a box"
+    },
+    {
+      "slot": "features.meet-us.items[1].bg_content",
+      "nonVisual": true,
+      "from": "a background switch of the repeater row, read by FeatureCards.astro, FeatureGive.astro (a class name or an address), never printed as words in a box"
+    },
+    {
+      "slot": "features.meet-us.items[2].bg_content",
+      "nonVisual": true,
+      "from": "a background switch of the repeater row, read by FeatureCards.astro, FeatureGive.astro (a class name or an address), never printed as words in a box"
+    },
+    {
+      "slot": "features.meet-us.items[0].feature_tag",
+      "nonVisual": true,
+      "from": "empty in the demo entry: FeatureGive.astro, FeatureIntro.astro, FeatureStats.astro prints this field only when it holds text, so no box of the demo holds it (measure it with the first text a customer writes)"
+    },
+    {
+      "slot": "features.meet-us.items[1].feature_tag",
+      "nonVisual": true,
+      "from": "empty in the demo entry: FeatureGive.astro, FeatureIntro.astro, FeatureStats.astro prints this field only when it holds text, so no box of the demo holds it (measure it with the first text a customer writes)"
+    },
+    {
+      "slot": "features.meet-us.items[2].feature_tag",
+      "nonVisual": true,
+      "from": "empty in the demo entry: FeatureGive.astro, FeatureIntro.astro, FeatureStats.astro prints this field only when it holds text, so no box of the demo holds it (measure it with the first text a customer writes)"
+    },
+    {
+      "slot": "features.meet-us.items[0].feature_title",
+      "nonVisual": true,
+      "from": "empty in the demo entry: Connected.astro, FeatureFund.astro, FeatureGive.astro, FeatureIntro.astro, FeatureStats.astro prints this field only when it holds text, so no box of the demo holds it (measure it with the first text a customer writes)"
+    },
+    {
+      "slot": "features.meet-us.items[1].feature_title",
+      "nonVisual": true,
+      "from": "empty in the demo entry: Connected.astro, FeatureFund.astro, FeatureGive.astro, FeatureIntro.astro, FeatureStats.astro prints this field only when it holds text, so no box of the demo holds it (measure it with the first text a customer writes)"
+    },
+    {
+      "slot": "features.meet-us.items[2].feature_title",
+      "nonVisual": true,
+      "from": "empty in the demo entry: Connected.astro, FeatureFund.astro, FeatureGive.astro, FeatureIntro.astro, FeatureStats.astro prints this field only when it holds text, so no box of the demo holds it (measure it with the first text a customer writes)"
+    },
+    {
+      "slot": "features.meet-us.items[0].feature_desc",
+      "nonVisual": true,
+      "from": "empty in the demo entry: Connected.astro, FeatureFund.astro, FeatureGive.astro, FeatureIntro.astro, FeatureStats.astro prints this field only when it holds text, so no box of the demo holds it (measure it with the first text a customer writes)"
+    },
+    {
+      "slot": "features.meet-us.items[1].feature_desc",
+      "nonVisual": true,
+      "from": "empty in the demo entry: Connected.astro, FeatureFund.astro, FeatureGive.astro, FeatureIntro.astro, FeatureStats.astro prints this field only when it holds text, so no box of the demo holds it (measure it with the first text a customer writes)"
+    },
+    {
+      "slot": "features.meet-us.items[2].feature_desc",
+      "nonVisual": true,
+      "from": "empty in the demo entry: Connected.astro, FeatureFund.astro, FeatureGive.astro, FeatureIntro.astro, FeatureStats.astro prints this field only when it holds text, so no box of the demo holds it (measure it with the first text a customer writes)"
+    },
+    {
+      "slot": "features.meet-us.items[0].btn_label",
+      "nonVisual": true,
+      "from": "empty in the demo entry: FeatureGive.astro prints this field only when it holds text, so no box of the demo holds it (measure it with the first text a customer writes)"
+    },
+    {
+      "slot": "features.meet-us.items[1].btn_label",
+      "nonVisual": true,
+      "from": "empty in the demo entry: FeatureGive.astro prints this field only when it holds text, so no box of the demo holds it (measure it with the first text a customer writes)"
+    },
+    {
+      "slot": "features.meet-us.items[2].btn_label",
+      "nonVisual": true,
+      "from": "empty in the demo entry: FeatureGive.astro prints this field only when it holds text, so no box of the demo holds it (measure it with the first text a customer writes)"
+    },
+    {
+      "slot": "features.meet-us.items[0].btn_icon",
+      "nonVisual": true,
+      "from": "the name of an icon class of the repeater row, read by Hero.astro (a class name or an address), never printed as words in a box"
+    },
+    {
+      "slot": "features.meet-us.items[1].btn_icon",
+      "nonVisual": true,
+      "from": "the name of an icon class of the repeater row, read by Hero.astro (a class name or an address), never printed as words in a box"
+    },
+    {
+      "slot": "features.meet-us.items[2].btn_icon",
+      "nonVisual": true,
+      "from": "the name of an icon class of the repeater row, read by Hero.astro (a class name or an address), never printed as words in a box"
+    },
+    {
+      "slot": "features.meet-us.items[0].btn_bg_content",
+      "nonVisual": true,
+      "from": "a button colour switch of the repeater row, read by FeatureGive.astro (a class name or an address), never printed as words in a box"
+    },
+    {
+      "slot": "features.meet-us.items[1].btn_bg_content",
+      "nonVisual": true,
+      "from": "a button colour switch of the repeater row, read by FeatureGive.astro (a class name or an address), never printed as words in a box"
+    },
+    {
+      "slot": "features.meet-us.items[2].btn_bg_content",
+      "nonVisual": true,
+      "from": "a button colour switch of the repeater row, read by FeatureGive.astro (a class name or an address), never printed as words in a box"
+    },
+    {
+      "slot": "features.meet-us.items[0].number",
+      "nonVisual": true,
+      "from": "empty in the demo entry: FeatureGive.astro prints this field only when it holds text, so no box of the demo holds it (measure it with the first text a customer writes)"
+    },
+    {
+      "slot": "features.meet-us.items[1].number",
+      "nonVisual": true,
+      "from": "empty in the demo entry: FeatureGive.astro prints this field only when it holds text, so no box of the demo holds it (measure it with the first text a customer writes)"
+    },
+    {
+      "slot": "features.meet-us.items[2].number",
+      "nonVisual": true,
+      "from": "empty in the demo entry: FeatureGive.astro prints this field only when it holds text, so no box of the demo holds it (measure it with the first text a customer writes)"
+    },
+    {
+      "slot": "features.meet-us.items[0].bg",
+      "nonVisual": true,
+      "from": "a background switch of the repeater row, read by the theme (a class name or an address), never printed as words in a box"
+    },
+    {
+      "slot": "features.meet-us.items[1].bg",
+      "nonVisual": true,
+      "from": "a background switch of the repeater row, read by the theme (a class name or an address), never printed as words in a box"
+    },
+    {
+      "slot": "features.meet-us.items[2].bg",
+      "nonVisual": true,
+      "from": "a background switch of the repeater row, read by the theme (a class name or an address), never printed as words in a box"
+    },
+    {
+      "slot": "features.meet-us.items[0].title",
+      "nonVisual": true,
+      "from": "empty in the demo entry: BlogGrid.astro, Cta.astro, CtaCard.astro, Donation.astro, DonationCard.astro, Event.astro, EventsHome.astro, FeatureCards.astro, Footer.astro, Header.astro, Hero.astro, Masthead.astro, Post.astro, Search.astro, Social.astro prints this field only when it holds text, so no box of the demo holds it (measure it with the first text a customer writes)"
+    },
+    {
+      "slot": "features.meet-us.items[1].title",
+      "nonVisual": true,
+      "from": "empty in the demo entry: BlogGrid.astro, Cta.astro, CtaCard.astro, Donation.astro, DonationCard.astro, Event.astro, EventsHome.astro, FeatureCards.astro, Footer.astro, Header.astro, Hero.astro, Masthead.astro, Post.astro, Search.astro, Social.astro prints this field only when it holds text, so no box of the demo holds it (measure it with the first text a customer writes)"
+    },
+    {
+      "slot": "features.meet-us.items[2].title",
+      "nonVisual": true,
+      "from": "empty in the demo entry: BlogGrid.astro, Cta.astro, CtaCard.astro, Donation.astro, DonationCard.astro, Event.astro, EventsHome.astro, FeatureCards.astro, Footer.astro, Header.astro, Hero.astro, Masthead.astro, Post.astro, Search.astro, Social.astro prints this field only when it holds text, so no box of the demo holds it (measure it with the first text a customer writes)"
+    },
+    {
+      "slot": "features.meet-us.items[0].description",
+      "nonVisual": true,
+      "from": "empty in the demo entry: FeatureCards.astro prints this field only when it holds text, so no box of the demo holds it (measure it with the first text a customer writes)"
+    },
+    {
+      "slot": "features.meet-us.items[1].description",
+      "nonVisual": true,
+      "from": "empty in the demo entry: FeatureCards.astro prints this field only when it holds text, so no box of the demo holds it (measure it with the first text a customer writes)"
+    },
+    {
+      "slot": "features.meet-us.items[2].description",
+      "nonVisual": true,
+      "from": "empty in the demo entry: FeatureCards.astro prints this field only when it holds text, so no box of the demo holds it (measure it with the first text a customer writes)"
+    },
+    {
+      "slot": "features.meet-us.items[0].label",
+      "nonVisual": true,
+      "from": "empty in the demo entry: FeatureCards.astro, Header.astro prints this field only when it holds text, so no box of the demo holds it (measure it with the first text a customer writes)"
+    },
+    {
+      "slot": "features.meet-us.items[1].label",
+      "nonVisual": true,
+      "from": "empty in the demo entry: FeatureCards.astro, Header.astro prints this field only when it holds text, so no box of the demo holds it (measure it with the first text a customer writes)"
+    },
+    {
+      "slot": "features.meet-us.items[2].label",
+      "nonVisual": true,
+      "from": "empty in the demo entry: FeatureCards.astro, Header.astro prints this field only when it holds text, so no box of the demo holds it (measure it with the first text a customer writes)"
+    },
+    {
+      "slot": "features.meet-us.items[0].button_type",
+      "nonVisual": true,
+      "from": "a button style switch of the repeater row, read by FeatureCards.astro (a class name or an address), never printed as words in a box"
+    },
+    {
+      "slot": "features.meet-us.items[1].button_type",
+      "nonVisual": true,
+      "from": "a button style switch of the repeater row, read by FeatureCards.astro (a class name or an address), never printed as words in a box"
+    },
+    {
+      "slot": "features.meet-us.items[2].button_type",
+      "nonVisual": true,
+      "from": "a button style switch of the repeater row, read by FeatureCards.astro (a class name or an address), never printed as words in a box"
+    },
+    {
+      "slot": "social.home-follow.items[0].font_icon",
+      "nonVisual": true,
+      "from": "the name of an icon class of the repeater row, read by Header.astro, Social.astro (a class name or an address), never printed as words in a box"
+    },
+    {
+      "slot": "social.home-follow.items[1].font_icon",
+      "nonVisual": true,
+      "from": "the name of an icon class of the repeater row, read by Header.astro, Social.astro (a class name or an address), never printed as words in a box"
+    },
+    {
+      "slot": "social.home-follow.items[2].font_icon",
+      "nonVisual": true,
+      "from": "the name of an icon class of the repeater row, read by Header.astro, Social.astro (a class name or an address), never printed as words in a box"
+    },
+    {
+      "slot": "social.home-follow.items[3].font_icon",
+      "nonVisual": true,
+      "from": "the name of an icon class of the repeater row, read by Header.astro, Social.astro (a class name or an address), never printed as words in a box"
+    },
+    {
+      "slot": "social.home-follow.items[0].title",
+      "nonVisual": true,
+      "from": "empty in the demo entry: BlogGrid.astro, Cta.astro, CtaCard.astro, Donation.astro, DonationCard.astro, Event.astro, EventsHome.astro, FeatureCards.astro, Footer.astro, Header.astro, Hero.astro, Masthead.astro, Post.astro, Search.astro, Social.astro prints this field only when it holds text, so no box of the demo holds it (measure it with the first text a customer writes)"
+    },
+    {
+      "slot": "social.home-follow.items[1].title",
+      "nonVisual": true,
+      "from": "empty in the demo entry: BlogGrid.astro, Cta.astro, CtaCard.astro, Donation.astro, DonationCard.astro, Event.astro, EventsHome.astro, FeatureCards.astro, Footer.astro, Header.astro, Hero.astro, Masthead.astro, Post.astro, Search.astro, Social.astro prints this field only when it holds text, so no box of the demo holds it (measure it with the first text a customer writes)"
+    },
+    {
+      "slot": "social.home-follow.items[2].title",
+      "nonVisual": true,
+      "from": "empty in the demo entry: BlogGrid.astro, Cta.astro, CtaCard.astro, Donation.astro, DonationCard.astro, Event.astro, EventsHome.astro, FeatureCards.astro, Footer.astro, Header.astro, Hero.astro, Masthead.astro, Post.astro, Search.astro, Social.astro prints this field only when it holds text, so no box of the demo holds it (measure it with the first text a customer writes)"
+    },
+    {
+      "slot": "social.home-follow.items[3].title",
+      "nonVisual": true,
+      "from": "empty in the demo entry: BlogGrid.astro, Cta.astro, CtaCard.astro, Donation.astro, DonationCard.astro, Event.astro, EventsHome.astro, FeatureCards.astro, Footer.astro, Header.astro, Hero.astro, Masthead.astro, Post.astro, Search.astro, Social.astro prints this field only when it holds text, so no box of the demo holds it (measure it with the first text a customer writes)"
+    },
+    {
+      "slot": "contact_info.footer-contact.items[0].font_icon",
+      "nonVisual": true,
+      "from": "the name of an icon class of the repeater row, read by Header.astro, Social.astro (a class name or an address), never printed as words in a box"
+    },
+    {
+      "slot": "contact_info.footer-contact.items[1].font_icon",
+      "nonVisual": true,
+      "from": "the name of an icon class of the repeater row, read by Header.astro, Social.astro (a class name or an address), never printed as words in a box"
+    },
+    {
+      "slot": "contact_info.footer-contact.items[2].font_icon",
+      "nonVisual": true,
+      "from": "the name of an icon class of the repeater row, read by Header.astro, Social.astro (a class name or an address), never printed as words in a box"
+    },
+    {
+      "slot": "contact_info.footer-contact.items[0].icon_color",
+      "nonVisual": true,
+      "from": "a colour switch of the repeater row, read by Header.astro (a class name or an address), never printed as words in a box"
+    },
+    {
+      "slot": "contact_info.footer-contact.items[1].icon_color",
+      "nonVisual": true,
+      "from": "a colour switch of the repeater row, read by Header.astro (a class name or an address), never printed as words in a box"
+    },
+    {
+      "slot": "contact_info.footer-contact.items[2].icon_color",
+      "nonVisual": true,
+      "from": "a colour switch of the repeater row, read by Header.astro (a class name or an address), never printed as words in a box"
+    },
+    {
+      "slot": "features.about-activities.items[0].sub_media_alignment",
+      "nonVisual": true,
+      "from": "a layout switch of the repeater row, read by FeatureMission.astro (a class name or an address), never printed as words in a box"
+    },
+    {
+      "slot": "features.about-activities.items[0].feature_highlight",
+      "nonVisual": true,
+      "from": "a colour switch of the repeater row, read by FeatureMission.astro (a class name or an address), never printed as words in a box"
+    },
+    {
+      "slot": "features.about-activities.items[0].feature_text_align",
+      "nonVisual": true,
+      "from": "an alignment switch of the repeater row, read by FeatureMission.astro (a class name or an address), never printed as words in a box"
+    },
+    {
+      "slot": "features.about-activities.items[0].sub_feature_title",
+      "nonVisual": true,
+      "from": "empty in the demo entry: FeatureFund.astro, FeatureMission.astro, FeatureStats.astro prints this field only when it holds text, so no box of the demo holds it (measure it with the first text a customer writes)"
+    },
+    {
+      "slot": "features.about-activities.items[0].feature_item_col_width",
+      "nonVisual": true,
+      "from": "a column-width switch of the repeater row, read by FeatureMission.astro (a class name or an address), never printed as words in a box"
+    },
+    {
+      "slot": "features.about-activities.items[0].sub_title_color",
+      "nonVisual": true,
+      "from": "a colour switch of the repeater row, read by FeatureStats.astro (a class name or an address), never printed as words in a box"
+    },
+    {
+      "slot": "features.about-activities.items[0].bg_content",
+      "nonVisual": true,
+      "from": "a background switch of the repeater row, read by FeatureCards.astro, FeatureGive.astro (a class name or an address), never printed as words in a box"
+    },
+    {
+      "slot": "features.about-activities.items[0].feature_tag",
+      "nonVisual": true,
+      "from": "empty in the demo entry: FeatureGive.astro, FeatureIntro.astro, FeatureStats.astro prints this field only when it holds text, so no box of the demo holds it (measure it with the first text a customer writes)"
+    },
+    {
+      "slot": "features.about-activities.items[0].feature_title",
+      "nonVisual": true,
+      "from": "empty in the demo entry: Connected.astro, FeatureFund.astro, FeatureGive.astro, FeatureIntro.astro, FeatureStats.astro prints this field only when it holds text, so no box of the demo holds it (measure it with the first text a customer writes)"
+    },
+    {
+      "slot": "features.about-activities.items[0].feature_desc",
+      "nonVisual": true,
+      "from": "empty in the demo entry: Connected.astro, FeatureFund.astro, FeatureGive.astro, FeatureIntro.astro, FeatureStats.astro prints this field only when it holds text, so no box of the demo holds it (measure it with the first text a customer writes)"
+    },
+    {
+      "slot": "features.about-activities.items[0].btn_label",
+      "nonVisual": true,
+      "from": "empty in the demo entry: FeatureGive.astro prints this field only when it holds text, so no box of the demo holds it (measure it with the first text a customer writes)"
+    },
+    {
+      "slot": "features.about-activities.items[0].btn_icon",
+      "nonVisual": true,
+      "from": "the name of an icon class of the repeater row, read by Hero.astro (a class name or an address), never printed as words in a box"
+    },
+    {
+      "slot": "features.about-activities.items[0].btn_bg_content",
+      "nonVisual": true,
+      "from": "a button colour switch of the repeater row, read by FeatureGive.astro (a class name or an address), never printed as words in a box"
+    },
+    {
+      "slot": "features.about-activities.items[0].number",
+      "nonVisual": true,
+      "from": "empty in the demo entry: FeatureGive.astro prints this field only when it holds text, so no box of the demo holds it (measure it with the first text a customer writes)"
+    },
+    {
+      "slot": "features.about-activities.items[0].bg",
+      "nonVisual": true,
+      "from": "a background switch of the repeater row, read by the theme (a class name or an address), never printed as words in a box"
+    },
+    {
+      "slot": "features.about-activities.items[0].title",
+      "nonVisual": true,
+      "from": "empty in the demo entry: BlogGrid.astro, Cta.astro, CtaCard.astro, Donation.astro, DonationCard.astro, Event.astro, EventsHome.astro, FeatureCards.astro, Footer.astro, Header.astro, Hero.astro, Masthead.astro, Post.astro, Search.astro, Social.astro prints this field only when it holds text, so no box of the demo holds it (measure it with the first text a customer writes)"
+    },
+    {
+      "slot": "features.about-activities.items[0].description",
+      "nonVisual": true,
+      "from": "empty in the demo entry: FeatureCards.astro prints this field only when it holds text, so no box of the demo holds it (measure it with the first text a customer writes)"
+    },
+    {
+      "slot": "features.about-activities.items[0].label",
+      "nonVisual": true,
+      "from": "empty in the demo entry: FeatureCards.astro, Header.astro prints this field only when it holds text, so no box of the demo holds it (measure it with the first text a customer writes)"
+    },
+    {
+      "slot": "features.about-activities.items[0].button_type",
+      "nonVisual": true,
+      "from": "a button style switch of the repeater row, read by FeatureCards.astro (a class name or an address), never printed as words in a box"
+    },
+    {
+      "slot": "features.about-mission.items[0].sub_media_alignment",
+      "nonVisual": true,
+      "from": "a layout switch of the repeater row, read by FeatureMission.astro (a class name or an address), never printed as words in a box"
+    },
+    {
+      "slot": "features.about-mission.items[1].sub_media_alignment",
+      "nonVisual": true,
+      "from": "a layout switch of the repeater row, read by FeatureMission.astro (a class name or an address), never printed as words in a box"
+    },
+    {
+      "slot": "features.about-mission.items[2].sub_media_alignment",
+      "nonVisual": true,
+      "from": "a layout switch of the repeater row, read by FeatureMission.astro (a class name or an address), never printed as words in a box"
+    },
+    {
+      "slot": "features.about-mission.items[0].feature_highlight",
+      "nonVisual": true,
+      "from": "a colour switch of the repeater row, read by FeatureMission.astro (a class name or an address), never printed as words in a box"
+    },
+    {
+      "slot": "features.about-mission.items[1].feature_highlight",
+      "nonVisual": true,
+      "from": "a colour switch of the repeater row, read by FeatureMission.astro (a class name or an address), never printed as words in a box"
+    },
+    {
+      "slot": "features.about-mission.items[2].feature_highlight",
+      "nonVisual": true,
+      "from": "a colour switch of the repeater row, read by FeatureMission.astro (a class name or an address), never printed as words in a box"
+    },
+    {
+      "slot": "features.about-mission.items[0].feature_text_align",
+      "nonVisual": true,
+      "from": "an alignment switch of the repeater row, read by FeatureMission.astro (a class name or an address), never printed as words in a box"
+    },
+    {
+      "slot": "features.about-mission.items[1].feature_text_align",
+      "nonVisual": true,
+      "from": "an alignment switch of the repeater row, read by FeatureMission.astro (a class name or an address), never printed as words in a box"
+    },
+    {
+      "slot": "features.about-mission.items[2].feature_text_align",
+      "nonVisual": true,
+      "from": "an alignment switch of the repeater row, read by FeatureMission.astro (a class name or an address), never printed as words in a box"
+    },
+    {
+      "slot": "features.about-mission.items[0].feature_item_col_width",
+      "nonVisual": true,
+      "from": "a column-width switch of the repeater row, read by FeatureMission.astro (a class name or an address), never printed as words in a box"
+    },
+    {
+      "slot": "features.about-mission.items[1].feature_item_col_width",
+      "nonVisual": true,
+      "from": "a column-width switch of the repeater row, read by FeatureMission.astro (a class name or an address), never printed as words in a box"
+    },
+    {
+      "slot": "features.about-mission.items[2].feature_item_col_width",
+      "nonVisual": true,
+      "from": "a column-width switch of the repeater row, read by FeatureMission.astro (a class name or an address), never printed as words in a box"
+    },
+    {
+      "slot": "features.about-mission.items[0].sub_title_color",
+      "nonVisual": true,
+      "from": "a colour switch of the repeater row, read by FeatureStats.astro (a class name or an address), never printed as words in a box"
+    },
+    {
+      "slot": "features.about-mission.items[1].sub_title_color",
+      "nonVisual": true,
+      "from": "a colour switch of the repeater row, read by FeatureStats.astro (a class name or an address), never printed as words in a box"
+    },
+    {
+      "slot": "features.about-mission.items[2].sub_title_color",
+      "nonVisual": true,
+      "from": "a colour switch of the repeater row, read by FeatureStats.astro (a class name or an address), never printed as words in a box"
+    },
+    {
+      "slot": "features.about-mission.items[0].bg_content",
+      "nonVisual": true,
+      "from": "a background switch of the repeater row, read by FeatureCards.astro, FeatureGive.astro (a class name or an address), never printed as words in a box"
+    },
+    {
+      "slot": "features.about-mission.items[1].bg_content",
+      "nonVisual": true,
+      "from": "a background switch of the repeater row, read by FeatureCards.astro, FeatureGive.astro (a class name or an address), never printed as words in a box"
+    },
+    {
+      "slot": "features.about-mission.items[2].bg_content",
+      "nonVisual": true,
+      "from": "a background switch of the repeater row, read by FeatureCards.astro, FeatureGive.astro (a class name or an address), never printed as words in a box"
+    },
+    {
+      "slot": "features.about-mission.items[0].feature_tag",
+      "nonVisual": true,
+      "from": "empty in the demo entry: FeatureGive.astro, FeatureIntro.astro, FeatureStats.astro prints this field only when it holds text, so no box of the demo holds it (measure it with the first text a customer writes)"
+    },
+    {
+      "slot": "features.about-mission.items[1].feature_tag",
+      "nonVisual": true,
+      "from": "empty in the demo entry: FeatureGive.astro, FeatureIntro.astro, FeatureStats.astro prints this field only when it holds text, so no box of the demo holds it (measure it with the first text a customer writes)"
+    },
+    {
+      "slot": "features.about-mission.items[2].feature_tag",
+      "nonVisual": true,
+      "from": "empty in the demo entry: FeatureGive.astro, FeatureIntro.astro, FeatureStats.astro prints this field only when it holds text, so no box of the demo holds it (measure it with the first text a customer writes)"
+    },
+    {
+      "slot": "features.about-mission.items[0].feature_title",
+      "nonVisual": true,
+      "from": "empty in the demo entry: Connected.astro, FeatureFund.astro, FeatureGive.astro, FeatureIntro.astro, FeatureStats.astro prints this field only when it holds text, so no box of the demo holds it (measure it with the first text a customer writes)"
+    },
+    {
+      "slot": "features.about-mission.items[1].feature_title",
+      "nonVisual": true,
+      "from": "empty in the demo entry: Connected.astro, FeatureFund.astro, FeatureGive.astro, FeatureIntro.astro, FeatureStats.astro prints this field only when it holds text, so no box of the demo holds it (measure it with the first text a customer writes)"
+    },
+    {
+      "slot": "features.about-mission.items[2].feature_title",
+      "nonVisual": true,
+      "from": "empty in the demo entry: Connected.astro, FeatureFund.astro, FeatureGive.astro, FeatureIntro.astro, FeatureStats.astro prints this field only when it holds text, so no box of the demo holds it (measure it with the first text a customer writes)"
+    },
+    {
+      "slot": "features.about-mission.items[0].feature_desc",
+      "nonVisual": true,
+      "from": "empty in the demo entry: Connected.astro, FeatureFund.astro, FeatureGive.astro, FeatureIntro.astro, FeatureStats.astro prints this field only when it holds text, so no box of the demo holds it (measure it with the first text a customer writes)"
+    },
+    {
+      "slot": "features.about-mission.items[1].feature_desc",
+      "nonVisual": true,
+      "from": "empty in the demo entry: Connected.astro, FeatureFund.astro, FeatureGive.astro, FeatureIntro.astro, FeatureStats.astro prints this field only when it holds text, so no box of the demo holds it (measure it with the first text a customer writes)"
+    },
+    {
+      "slot": "features.about-mission.items[2].feature_desc",
+      "nonVisual": true,
+      "from": "empty in the demo entry: Connected.astro, FeatureFund.astro, FeatureGive.astro, FeatureIntro.astro, FeatureStats.astro prints this field only when it holds text, so no box of the demo holds it (measure it with the first text a customer writes)"
+    },
+    {
+      "slot": "features.about-mission.items[0].btn_label",
+      "nonVisual": true,
+      "from": "empty in the demo entry: FeatureGive.astro prints this field only when it holds text, so no box of the demo holds it (measure it with the first text a customer writes)"
+    },
+    {
+      "slot": "features.about-mission.items[1].btn_label",
+      "nonVisual": true,
+      "from": "empty in the demo entry: FeatureGive.astro prints this field only when it holds text, so no box of the demo holds it (measure it with the first text a customer writes)"
+    },
+    {
+      "slot": "features.about-mission.items[2].btn_label",
+      "nonVisual": true,
+      "from": "empty in the demo entry: FeatureGive.astro prints this field only when it holds text, so no box of the demo holds it (measure it with the first text a customer writes)"
+    },
+    {
+      "slot": "features.about-mission.items[0].btn_icon",
+      "nonVisual": true,
+      "from": "the name of an icon class of the repeater row, read by Hero.astro (a class name or an address), never printed as words in a box"
+    },
+    {
+      "slot": "features.about-mission.items[1].btn_icon",
+      "nonVisual": true,
+      "from": "the name of an icon class of the repeater row, read by Hero.astro (a class name or an address), never printed as words in a box"
+    },
+    {
+      "slot": "features.about-mission.items[2].btn_icon",
+      "nonVisual": true,
+      "from": "the name of an icon class of the repeater row, read by Hero.astro (a class name or an address), never printed as words in a box"
+    },
+    {
+      "slot": "features.about-mission.items[0].btn_bg_content",
+      "nonVisual": true,
+      "from": "a button colour switch of the repeater row, read by FeatureGive.astro (a class name or an address), never printed as words in a box"
+    },
+    {
+      "slot": "features.about-mission.items[1].btn_bg_content",
+      "nonVisual": true,
+      "from": "a button colour switch of the repeater row, read by FeatureGive.astro (a class name or an address), never printed as words in a box"
+    },
+    {
+      "slot": "features.about-mission.items[2].btn_bg_content",
+      "nonVisual": true,
+      "from": "a button colour switch of the repeater row, read by FeatureGive.astro (a class name or an address), never printed as words in a box"
+    },
+    {
+      "slot": "features.about-mission.items[0].number",
+      "nonVisual": true,
+      "from": "empty in the demo entry: FeatureGive.astro prints this field only when it holds text, so no box of the demo holds it (measure it with the first text a customer writes)"
+    },
+    {
+      "slot": "features.about-mission.items[1].number",
+      "nonVisual": true,
+      "from": "empty in the demo entry: FeatureGive.astro prints this field only when it holds text, so no box of the demo holds it (measure it with the first text a customer writes)"
+    },
+    {
+      "slot": "features.about-mission.items[2].number",
+      "nonVisual": true,
+      "from": "empty in the demo entry: FeatureGive.astro prints this field only when it holds text, so no box of the demo holds it (measure it with the first text a customer writes)"
+    },
+    {
+      "slot": "features.about-mission.items[0].bg",
+      "nonVisual": true,
+      "from": "a background switch of the repeater row, read by the theme (a class name or an address), never printed as words in a box"
+    },
+    {
+      "slot": "features.about-mission.items[1].bg",
+      "nonVisual": true,
+      "from": "a background switch of the repeater row, read by the theme (a class name or an address), never printed as words in a box"
+    },
+    {
+      "slot": "features.about-mission.items[2].bg",
+      "nonVisual": true,
+      "from": "a background switch of the repeater row, read by the theme (a class name or an address), never printed as words in a box"
+    },
+    {
+      "slot": "features.about-mission.items[0].title",
+      "nonVisual": true,
+      "from": "empty in the demo entry: BlogGrid.astro, Cta.astro, CtaCard.astro, Donation.astro, DonationCard.astro, Event.astro, EventsHome.astro, FeatureCards.astro, Footer.astro, Header.astro, Hero.astro, Masthead.astro, Post.astro, Search.astro, Social.astro prints this field only when it holds text, so no box of the demo holds it (measure it with the first text a customer writes)"
+    },
+    {
+      "slot": "features.about-mission.items[1].title",
+      "nonVisual": true,
+      "from": "empty in the demo entry: BlogGrid.astro, Cta.astro, CtaCard.astro, Donation.astro, DonationCard.astro, Event.astro, EventsHome.astro, FeatureCards.astro, Footer.astro, Header.astro, Hero.astro, Masthead.astro, Post.astro, Search.astro, Social.astro prints this field only when it holds text, so no box of the demo holds it (measure it with the first text a customer writes)"
+    },
+    {
+      "slot": "features.about-mission.items[2].title",
+      "nonVisual": true,
+      "from": "empty in the demo entry: BlogGrid.astro, Cta.astro, CtaCard.astro, Donation.astro, DonationCard.astro, Event.astro, EventsHome.astro, FeatureCards.astro, Footer.astro, Header.astro, Hero.astro, Masthead.astro, Post.astro, Search.astro, Social.astro prints this field only when it holds text, so no box of the demo holds it (measure it with the first text a customer writes)"
+    },
+    {
+      "slot": "features.about-mission.items[0].description",
+      "nonVisual": true,
+      "from": "empty in the demo entry: FeatureCards.astro prints this field only when it holds text, so no box of the demo holds it (measure it with the first text a customer writes)"
+    },
+    {
+      "slot": "features.about-mission.items[1].description",
+      "nonVisual": true,
+      "from": "empty in the demo entry: FeatureCards.astro prints this field only when it holds text, so no box of the demo holds it (measure it with the first text a customer writes)"
+    },
+    {
+      "slot": "features.about-mission.items[2].description",
+      "nonVisual": true,
+      "from": "empty in the demo entry: FeatureCards.astro prints this field only when it holds text, so no box of the demo holds it (measure it with the first text a customer writes)"
+    },
+    {
+      "slot": "features.about-mission.items[0].label",
+      "nonVisual": true,
+      "from": "empty in the demo entry: FeatureCards.astro, Header.astro prints this field only when it holds text, so no box of the demo holds it (measure it with the first text a customer writes)"
+    },
+    {
+      "slot": "features.about-mission.items[1].label",
+      "nonVisual": true,
+      "from": "empty in the demo entry: FeatureCards.astro, Header.astro prints this field only when it holds text, so no box of the demo holds it (measure it with the first text a customer writes)"
+    },
+    {
+      "slot": "features.about-mission.items[2].label",
+      "nonVisual": true,
+      "from": "empty in the demo entry: FeatureCards.astro, Header.astro prints this field only when it holds text, so no box of the demo holds it (measure it with the first text a customer writes)"
+    },
+    {
+      "slot": "features.about-mission.items[0].button_type",
+      "nonVisual": true,
+      "from": "a button style switch of the repeater row, read by FeatureCards.astro (a class name or an address), never printed as words in a box"
+    },
+    {
+      "slot": "features.about-mission.items[1].button_type",
+      "nonVisual": true,
+      "from": "a button style switch of the repeater row, read by FeatureCards.astro (a class name or an address), never printed as words in a box"
+    },
+    {
+      "slot": "features.about-mission.items[2].button_type",
+      "nonVisual": true,
+      "from": "a button style switch of the repeater row, read by FeatureCards.astro (a class name or an address), never printed as words in a box"
+    },
+    {
+      "slot": "features.about-give.items[0].sub_feature_desc",
+      "nonVisual": true,
+      "from": "empty in the demo entry: FeatureFund.astro, FeatureIntro.astro, FeatureMission.astro, FeatureStats.astro prints this field only when it holds text, so no box of the demo holds it (measure it with the first text a customer writes)"
+    },
+    {
+      "slot": "features.about-give.items[1].sub_feature_desc",
+      "nonVisual": true,
+      "from": "empty in the demo entry: FeatureFund.astro, FeatureIntro.astro, FeatureMission.astro, FeatureStats.astro prints this field only when it holds text, so no box of the demo holds it (measure it with the first text a customer writes)"
+    },
+    {
+      "slot": "features.about-give.items[0].sub_media_alignment",
+      "nonVisual": true,
+      "from": "a layout switch of the repeater row, read by FeatureMission.astro (a class name or an address), never printed as words in a box"
+    },
+    {
+      "slot": "features.about-give.items[1].sub_media_alignment",
+      "nonVisual": true,
+      "from": "a layout switch of the repeater row, read by FeatureMission.astro (a class name or an address), never printed as words in a box"
+    },
+    {
+      "slot": "features.about-give.items[0].feature_highlight",
+      "nonVisual": true,
+      "from": "a colour switch of the repeater row, read by FeatureMission.astro (a class name or an address), never printed as words in a box"
+    },
+    {
+      "slot": "features.about-give.items[1].feature_highlight",
+      "nonVisual": true,
+      "from": "a colour switch of the repeater row, read by FeatureMission.astro (a class name or an address), never printed as words in a box"
+    },
+    {
+      "slot": "features.about-give.items[0].feature_text_align",
+      "nonVisual": true,
+      "from": "an alignment switch of the repeater row, read by FeatureMission.astro (a class name or an address), never printed as words in a box"
+    },
+    {
+      "slot": "features.about-give.items[1].feature_text_align",
+      "nonVisual": true,
+      "from": "an alignment switch of the repeater row, read by FeatureMission.astro (a class name or an address), never printed as words in a box"
+    },
+    {
+      "slot": "features.about-give.items[0].sub_feature_title",
+      "nonVisual": true,
+      "from": "empty in the demo entry: FeatureFund.astro, FeatureMission.astro, FeatureStats.astro prints this field only when it holds text, so no box of the demo holds it (measure it with the first text a customer writes)"
+    },
+    {
+      "slot": "features.about-give.items[1].sub_feature_title",
+      "nonVisual": true,
+      "from": "empty in the demo entry: FeatureFund.astro, FeatureMission.astro, FeatureStats.astro prints this field only when it holds text, so no box of the demo holds it (measure it with the first text a customer writes)"
+    },
+    {
+      "slot": "features.about-give.items[0].feature_item_col_width",
+      "nonVisual": true,
+      "from": "a column-width switch of the repeater row, read by FeatureMission.astro (a class name or an address), never printed as words in a box"
+    },
+    {
+      "slot": "features.about-give.items[1].feature_item_col_width",
+      "nonVisual": true,
+      "from": "a column-width switch of the repeater row, read by FeatureMission.astro (a class name or an address), never printed as words in a box"
+    },
+    {
+      "slot": "features.about-give.items[0].sub_title_color",
+      "nonVisual": true,
+      "from": "a colour switch of the repeater row, read by FeatureStats.astro (a class name or an address), never printed as words in a box"
+    },
+    {
+      "slot": "features.about-give.items[1].sub_title_color",
+      "nonVisual": true,
+      "from": "a colour switch of the repeater row, read by FeatureStats.astro (a class name or an address), never printed as words in a box"
+    },
+    {
+      "slot": "features.about-give.items[0].bg_content",
+      "nonVisual": true,
+      "from": "a background switch of the repeater row, read by FeatureCards.astro, FeatureGive.astro (a class name or an address), never printed as words in a box"
+    },
+    {
+      "slot": "features.about-give.items[1].bg_content",
+      "nonVisual": true,
+      "from": "a background switch of the repeater row, read by FeatureCards.astro, FeatureGive.astro (a class name or an address), never printed as words in a box"
+    },
+    {
+      "slot": "features.about-give.items[0].btn_icon",
+      "nonVisual": true,
+      "from": "the name of an icon class of the repeater row, read by Hero.astro (a class name or an address), never printed as words in a box"
+    },
+    {
+      "slot": "features.about-give.items[1].btn_icon",
+      "nonVisual": true,
+      "from": "the name of an icon class of the repeater row, read by Hero.astro (a class name or an address), never printed as words in a box"
+    },
+    {
+      "slot": "features.about-give.items[0].btn_bg_content",
+      "nonVisual": true,
+      "from": "a button colour switch of the repeater row, read by FeatureGive.astro (a class name or an address), never printed as words in a box"
+    },
+    {
+      "slot": "features.about-give.items[1].btn_bg_content",
+      "nonVisual": true,
+      "from": "a button colour switch of the repeater row, read by FeatureGive.astro (a class name or an address), never printed as words in a box"
+    },
+    {
+      "slot": "features.about-give.items[0].bg",
+      "nonVisual": true,
+      "from": "a background switch of the repeater row, read by the theme (a class name or an address), never printed as words in a box"
+    },
+    {
+      "slot": "features.about-give.items[1].bg",
+      "nonVisual": true,
+      "from": "a background switch of the repeater row, read by the theme (a class name or an address), never printed as words in a box"
+    },
+    {
+      "slot": "features.about-give.items[0].title",
+      "nonVisual": true,
+      "from": "empty in the demo entry: BlogGrid.astro, Cta.astro, CtaCard.astro, Donation.astro, DonationCard.astro, Event.astro, EventsHome.astro, FeatureCards.astro, Footer.astro, Header.astro, Hero.astro, Masthead.astro, Post.astro, Search.astro, Social.astro prints this field only when it holds text, so no box of the demo holds it (measure it with the first text a customer writes)"
+    },
+    {
+      "slot": "features.about-give.items[1].title",
+      "nonVisual": true,
+      "from": "empty in the demo entry: BlogGrid.astro, Cta.astro, CtaCard.astro, Donation.astro, DonationCard.astro, Event.astro, EventsHome.astro, FeatureCards.astro, Footer.astro, Header.astro, Hero.astro, Masthead.astro, Post.astro, Search.astro, Social.astro prints this field only when it holds text, so no box of the demo holds it (measure it with the first text a customer writes)"
+    },
+    {
+      "slot": "features.about-give.items[0].description",
+      "nonVisual": true,
+      "from": "empty in the demo entry: FeatureCards.astro prints this field only when it holds text, so no box of the demo holds it (measure it with the first text a customer writes)"
+    },
+    {
+      "slot": "features.about-give.items[1].description",
+      "nonVisual": true,
+      "from": "empty in the demo entry: FeatureCards.astro prints this field only when it holds text, so no box of the demo holds it (measure it with the first text a customer writes)"
+    },
+    {
+      "slot": "features.about-give.items[0].label",
+      "nonVisual": true,
+      "from": "empty in the demo entry: FeatureCards.astro, Header.astro prints this field only when it holds text, so no box of the demo holds it (measure it with the first text a customer writes)"
+    },
+    {
+      "slot": "features.about-give.items[1].label",
+      "nonVisual": true,
+      "from": "empty in the demo entry: FeatureCards.astro, Header.astro prints this field only when it holds text, so no box of the demo holds it (measure it with the first text a customer writes)"
+    },
+    {
+      "slot": "features.about-give.items[0].button_type",
+      "nonVisual": true,
+      "from": "a button style switch of the repeater row, read by FeatureCards.astro (a class name or an address), never printed as words in a box"
+    },
+    {
+      "slot": "features.about-give.items[1].button_type",
+      "nonVisual": true,
+      "from": "a button style switch of the repeater row, read by FeatureCards.astro (a class name or an address), never printed as words in a box"
+    },
+    {
+      "slot": "social.footer-follow.items[0].font_icon",
+      "nonVisual": true,
+      "from": "the name of an icon class of the repeater row, read by Header.astro, Social.astro (a class name or an address), never printed as words in a box"
+    },
+    {
+      "slot": "social.footer-follow.items[1].font_icon",
+      "nonVisual": true,
+      "from": "the name of an icon class of the repeater row, read by Header.astro, Social.astro (a class name or an address), never printed as words in a box"
+    },
+    {
+      "slot": "social.footer-follow.items[2].font_icon",
+      "nonVisual": true,
+      "from": "the name of an icon class of the repeater row, read by Header.astro, Social.astro (a class name or an address), never printed as words in a box"
+    },
+    {
+      "slot": "social.footer-follow.items[3].font_icon",
+      "nonVisual": true,
+      "from": "the name of an icon class of the repeater row, read by Header.astro, Social.astro (a class name or an address), never printed as words in a box"
+    },
+    {
+      "slot": "social.footer-follow.items[0].title",
+      "nonVisual": true,
+      "from": "empty in the demo entry: BlogGrid.astro, Cta.astro, CtaCard.astro, Donation.astro, DonationCard.astro, Event.astro, EventsHome.astro, FeatureCards.astro, Footer.astro, Header.astro, Hero.astro, Masthead.astro, Post.astro, Search.astro, Social.astro prints this field only when it holds text, so no box of the demo holds it (measure it with the first text a customer writes)"
+    },
+    {
+      "slot": "social.footer-follow.items[1].title",
+      "nonVisual": true,
+      "from": "empty in the demo entry: BlogGrid.astro, Cta.astro, CtaCard.astro, Donation.astro, DonationCard.astro, Event.astro, EventsHome.astro, FeatureCards.astro, Footer.astro, Header.astro, Hero.astro, Masthead.astro, Post.astro, Search.astro, Social.astro prints this field only when it holds text, so no box of the demo holds it (measure it with the first text a customer writes)"
+    },
+    {
+      "slot": "social.footer-follow.items[2].title",
+      "nonVisual": true,
+      "from": "empty in the demo entry: BlogGrid.astro, Cta.astro, CtaCard.astro, Donation.astro, DonationCard.astro, Event.astro, EventsHome.astro, FeatureCards.astro, Footer.astro, Header.astro, Hero.astro, Masthead.astro, Post.astro, Search.astro, Social.astro prints this field only when it holds text, so no box of the demo holds it (measure it with the first text a customer writes)"
+    },
+    {
+      "slot": "social.footer-follow.items[3].title",
+      "nonVisual": true,
+      "from": "empty in the demo entry: BlogGrid.astro, Cta.astro, CtaCard.astro, Donation.astro, DonationCard.astro, Event.astro, EventsHome.astro, FeatureCards.astro, Footer.astro, Header.astro, Hero.astro, Masthead.astro, Post.astro, Search.astro, Social.astro prints this field only when it holds text, so no box of the demo holds it (measure it with the first text a customer writes)"
+    },
+    {
+      "slot": "events.natures-hidden-gems.tags",
+      "maxCharacters": 25,
+      "from": "the event's category row in the information panel (Event.astro, `dd` of the Category row, tags joined with ' , ') is one line in a 149 px box; filled with running text until it gains a row (Playwright, Chromium, 1440 / 768 / 390 px, on a clean install of this theme, perf/slot-limits.mjs): 30 characters at 1440 px, 64 at 768 px, 25 at 390 px"
+    },
+    {
+      "slot": "events.an-adventure-with-animals.tags",
+      "maxCharacters": 25,
+      "from": "the event's category row in the information panel (Event.astro, `dd` of the Category row, tags joined with ' , ') is one line in a 149 px box; filled with running text until it gains a row (Playwright, Chromium, 1440 / 768 / 390 px, on a clean install of this theme, perf/slot-limits.mjs): 30 characters at 1440 px, 64 at 768 px, 25 at 390 px"
+    },
+    {
+      "slot": "events.unveiling-natures-best-kept-treasures.tags",
+      "maxCharacters": 25,
+      "from": "the event's category row in the information panel (Event.astro, `dd` of the Category row, tags joined with ' , ') is one line in a 149 px box; filled with running text until it gains a row (Playwright, Chromium, 1440 / 768 / 390 px, on a clean install of this theme, perf/slot-limits.mjs): 30 characters at 1440 px, 64 at 768 px, 25 at 390 px"
+    },
+    {
+      "slot": "events.afforestation-program.tags",
+      "maxCharacters": 25,
+      "from": "the event's category row in the information panel (Event.astro, `dd` of the Category row, tags joined with ' , ') is one line in a 149 px box; filled with running text until it gains a row (Playwright, Chromium, 1440 / 768 / 390 px, on a clean install of this theme, perf/slot-limits.mjs): 30 characters at 1440 px, 64 at 768 px, 25 at 390 px"
+    },
+    {
+      "slot": "events.feed-the-world.tags",
+      "maxCharacters": 25,
+      "from": "the event's category row in the information panel (Event.astro, `dd` of the Category row, tags joined with ' , ') is one line in a 149 px box; filled with running text until it gains a row (Playwright, Chromium, 1440 / 768 / 390 px, on a clean install of this theme, perf/slot-limits.mjs): 30 characters at 1440 px, 64 at 768 px, 25 at 390 px"
+    },
+    {
+      "slot": "events.a-microscopic-marvel.tags",
+      "maxCharacters": 25,
+      "from": "the event's category row in the information panel (Event.astro, `dd` of the Category row, tags joined with ' , ') is one line in a 149 px box; filled with running text until it gains a row (Playwright, Chromium, 1440 / 768 / 390 px, on a clean install of this theme, perf/slot-limits.mjs): 30 characters at 1440 px, 64 at 768 px, 25 at 390 px"
+    },
+    {
+      "slot": "events.charity-journey-to-africa.tags",
+      "maxCharacters": 25,
+      "from": "the event's category row in the information panel (Event.astro, `dd` of the Category row, tags joined with ' , ') is one line in a 149 px box; filled with running text until it gains a row (Playwright, Chromium, 1440 / 768 / 390 px, on a clean install of this theme, perf/slot-limits.mjs): 30 characters at 1440 px, 64 at 768 px, 25 at 390 px"
+    },
+    {
+      "slot": "events.saving-nature.tags",
+      "maxCharacters": 25,
+      "from": "the event's category row in the information panel (Event.astro, `dd` of the Category row, tags joined with ' , ') is one line in a 149 px box; filled with running text until it gains a row (Playwright, Chromium, 1440 / 768 / 390 px, on a clean install of this theme, perf/slot-limits.mjs): 30 characters at 1440 px, 64 at 768 px, 25 at 390 px"
+    },
+    {
+      "slot": "chrome.chrome.newsletter_done",
+      "maxCharacters": 45,
+      "from": "the thank-you line under the Stay connected form (Connected.astro, `p.im-news-status`, shown after a submit) in a 203 px box; filled with running text until it gains a row, with its hidden attribute removed for the measure (Playwright, Chromium, 1440 / 768 / 390 px, on a clean install of this theme, perf/slot-limits.mjs): 56 characters at 1440 px, 88 at 768 px, 45 at 390 px"
+    },
+    {
+      "slot": "features.about-give.items[0].number",
+      "maxCharacters": 8,
+      "from": "the card numeral (`data-number` of FeatureGive.astro, drawn by `.im-give-item::before` at 72 px only from 992 px up) must fit the card's content width; measured with Chromium canvas text of '0' repeated, 8 digits in the 448 px card at 992 px and 11 in the 656 px card at 1440 px (perf probe of the pseudo-element font and the card box); below 992 px nothing is drawn"
+    },
+    {
+      "slot": "features.about-give.items[1].number",
+      "maxCharacters": 8,
+      "from": "the card numeral (`data-number` of FeatureGive.astro, drawn by `.im-give-item::before` at 72 px only from 992 px up) must fit the card's content width; measured with Chromium canvas text of '0' repeated, 8 digits in the 448 px card at 992 px and 11 in the 656 px card at 1440 px (perf probe of the pseudo-element font and the card box); below 992 px nothing is drawn"
+    }
+  ]
+}

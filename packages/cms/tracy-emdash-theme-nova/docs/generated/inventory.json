@@ -1,0 +1,1811 @@
+{
+  "format": 1,
+  "scope": "Source baseline only. No live IDs, credentials, entry bodies or runtime verification.",
+  "template": {
+    "id": "tracy-nova",
+    "label": "JA Nova",
+    "version": "0.1.0"
+  },
+  "locales": {
+    "default": "en",
+    "all": [
+      "en"
+    ]
+  },
+  "collections": [
+    {
+      "slug": "pages",
+      "label": "Pages",
+      "routable": false,
+      "fields": [
+        {
+          "slug": "title",
+          "label": "Title",
+          "type": "string",
+          "required": false
+        },
+        {
+          "slug": "body",
+          "label": "Body",
+          "type": "portableText",
+          "required": false
+        },
+        {
+          "slug": "view",
+          "label": "View",
+          "type": "string",
+          "required": false
+        },
+        {
+          "slug": "banner",
+          "label": "Banner",
+          "type": "image",
+          "required": false
+        },
+        {
+          "slug": "summary",
+          "label": "Summary",
+          "type": "string",
+          "required": false
+        },
+        {
+          "slug": "sub_title",
+          "label": "Sub title",
+          "type": "string",
+          "required": false
+        },
+        {
+          "slug": "tags",
+          "label": "Tags",
+          "type": "string",
+          "required": false
+        },
+        {
+          "slug": "path",
+          "label": "Path",
+          "type": "string",
+          "required": false
+        }
+      ],
+      "seedEntries": 14
+    },
+    {
+      "slug": "posts",
+      "label": "Posts",
+      "routable": true,
+      "fields": [
+        {
+          "slug": "title",
+          "label": "Title",
+          "type": "string",
+          "required": false
+        },
+        {
+          "slug": "excerpt",
+          "label": "Excerpt",
+          "type": "portableText",
+          "required": false
+        },
+        {
+          "slug": "body",
+          "label": "Body",
+          "type": "portableText",
+          "required": false
+        },
+        {
+          "slug": "date",
+          "label": "Date",
+          "type": "datetime",
+          "required": false
+        },
+        {
+          "slug": "cover",
+          "label": "Cover",
+          "type": "image",
+          "required": false
+        },
+        {
+          "slug": "created",
+          "label": "Created",
+          "type": "datetime",
+          "required": false
+        },
+        {
+          "slug": "author",
+          "label": "Author",
+          "type": "string",
+          "required": false
+        },
+        {
+          "slug": "author_avatar",
+          "label": "Author avatar",
+          "type": "image",
+          "required": false
+        },
+        {
+          "slug": "tags",
+          "label": "Tags",
+          "type": "string",
+          "required": false
+        },
+        {
+          "slug": "hits",
+          "label": "Hits",
+          "type": "string",
+          "required": false
+        },
+        {
+          "slug": "kind",
+          "label": "Kind",
+          "type": "string",
+          "required": false
+        },
+        {
+          "slug": "banner",
+          "label": "Banner",
+          "type": "image",
+          "required": false
+        },
+        {
+          "slug": "project_client",
+          "label": "Project client",
+          "type": "string",
+          "required": false
+        },
+        {
+          "slug": "project_budget",
+          "label": "Project budget",
+          "type": "string",
+          "required": false
+        },
+        {
+          "slug": "project_client_name",
+          "label": "Project client name",
+          "type": "string",
+          "required": false
+        },
+        {
+          "slug": "project_services",
+          "label": "Project services",
+          "type": "string",
+          "required": false
+        },
+        {
+          "slug": "project_date",
+          "label": "Project date",
+          "type": "string",
+          "required": false
+        },
+        {
+          "slug": "project_link",
+          "label": "Project link",
+          "type": "string",
+          "required": false
+        },
+        {
+          "slug": "sort",
+          "label": "Sort",
+          "type": "string",
+          "required": false
+        },
+        {
+          "slug": "path",
+          "label": "Path",
+          "type": "string",
+          "required": false
+        }
+      ],
+      "seedEntries": 45
+    },
+    {
+      "slug": "hero",
+      "label": "hero",
+      "routable": false,
+      "fields": [
+        {
+          "slug": "image_decor",
+          "label": "Image decor",
+          "type": "image",
+          "required": false
+        },
+        {
+          "slug": "title",
+          "label": "Title",
+          "type": "string",
+          "required": false
+        },
+        {
+          "slug": "desc",
+          "label": "Desc",
+          "type": "string",
+          "required": false
+        },
+        {
+          "slug": "button",
+          "label": "Button",
+          "type": "string",
+          "required": false
+        },
+        {
+          "slug": "btn_link",
+          "label": "Btn link",
+          "type": "string",
+          "required": false
+        },
+        {
+          "slug": "btn_type",
+          "label": "Btn type",
+          "type": "string",
+          "required": false
+        },
+        {
+          "slug": "button_2",
+          "label": "Button 2",
+          "type": "string",
+          "required": false
+        },
+        {
+          "slug": "btn_link_2",
+          "label": "Btn link 2",
+          "type": "string",
+          "required": false
+        },
+        {
+          "slug": "btn_type_2",
+          "label": "Btn type 2",
+          "type": "string",
+          "required": false
+        }
+      ],
+      "seedEntries": 1
+    },
+    {
+      "slug": "features_intro",
+      "label": "features intro",
+      "routable": false,
+      "fields": [
+        {
+          "slug": "intro_img",
+          "label": "Intro img",
+          "type": "image",
+          "required": false
+        },
+        {
+          "slug": "align_media",
+          "label": "Align media",
+          "type": "string",
+          "required": false
+        },
+        {
+          "slug": "info_title",
+          "label": "Info title",
+          "type": "string",
+          "required": false
+        },
+        {
+          "slug": "info_desc",
+          "label": "Info desc",
+          "type": "text",
+          "required": false
+        },
+        {
+          "slug": "info_icon",
+          "label": "Info icon",
+          "type": "image",
+          "required": false
+        },
+        {
+          "slug": "info_cta",
+          "label": "Info cta",
+          "type": "string",
+          "required": false
+        },
+        {
+          "slug": "button",
+          "label": "Button",
+          "type": "string",
+          "required": false
+        },
+        {
+          "slug": "btn_link",
+          "label": "Btn link",
+          "type": "string",
+          "required": false
+        },
+        {
+          "slug": "btn_type",
+          "label": "Btn type",
+          "type": "string",
+          "required": false
+        },
+        {
+          "slug": "columns",
+          "label": "Columns",
+          "type": "string",
+          "required": false
+        },
+        {
+          "slug": "title",
+          "label": "Title",
+          "type": "string",
+          "required": false
+        },
+        {
+          "slug": "align",
+          "label": "Align",
+          "type": "string",
+          "required": false
+        },
+        {
+          "slug": "image_type",
+          "label": "Image type",
+          "type": "string",
+          "required": false
+        },
+        {
+          "slug": "ft_title",
+          "label": "Ft title",
+          "type": "string",
+          "required": false
+        },
+        {
+          "slug": "content_featured",
+          "label": "Content featured",
+          "type": "text",
+          "required": false
+        },
+        {
+          "slug": "description",
+          "label": "Description",
+          "type": "string",
+          "required": false
+        },
+        {
+          "slug": "id_video",
+          "label": "Id video",
+          "type": "string",
+          "required": false
+        },
+        {
+          "slug": "image",
+          "label": "Image",
+          "type": "image",
+          "required": false
+        },
+        {
+          "slug": "subtitle",
+          "label": "Subtitle",
+          "type": "string",
+          "required": false
+        },
+        {
+          "slug": "items",
+          "label": "Items",
+          "type": "repeater",
+          "required": false
+        },
+        {
+          "slug": "main_title",
+          "label": "Main title",
+          "type": "string",
+          "required": false
+        },
+        {
+          "slug": "bottom_desc",
+          "label": "Bottom desc",
+          "type": "string",
+          "required": false
+        },
+        {
+          "slug": "bottom_btn_title",
+          "label": "Bottom btn title",
+          "type": "string",
+          "required": false
+        },
+        {
+          "slug": "bottom_btn_link",
+          "label": "Bottom btn link",
+          "type": "string",
+          "required": false
+        },
+        {
+          "slug": "bottom_btn_type",
+          "label": "Bottom btn type",
+          "type": "string",
+          "required": false
+        }
+      ],
+      "seedEntries": 13
+    },
+    {
+      "slug": "text_slider",
+      "label": "text slider",
+      "routable": false,
+      "fields": [
+        {
+          "slug": "slide_direct",
+          "label": "Slide direct",
+          "type": "string",
+          "required": false
+        },
+        {
+          "slug": "autoplay",
+          "label": "Autoplay",
+          "type": "string",
+          "required": false
+        },
+        {
+          "slug": "auto_time",
+          "label": "Auto time",
+          "type": "string",
+          "required": false
+        },
+        {
+          "slug": "title",
+          "label": "Title",
+          "type": "string",
+          "required": false
+        },
+        {
+          "slug": "items",
+          "label": "Items",
+          "type": "repeater",
+          "required": false
+        },
+        {
+          "slug": "main_title",
+          "label": "Main title",
+          "type": "string",
+          "required": false
+        },
+        {
+          "slug": "bottom_desc",
+          "label": "Bottom desc",
+          "type": "string",
+          "required": false
+        },
+        {
+          "slug": "bottom_btn_title",
+          "label": "Bottom btn title",
+          "type": "string",
+          "required": false
+        },
+        {
+          "slug": "bottom_btn_link",
+          "label": "Bottom btn link",
+          "type": "string",
+          "required": false
+        },
+        {
+          "slug": "bottom_btn_type",
+          "label": "Bottom btn type",
+          "type": "string",
+          "required": false
+        }
+      ],
+      "seedEntries": 2
+    },
+    {
+      "slug": "cta",
+      "label": "cta",
+      "routable": false,
+      "fields": [
+        {
+          "slug": "cta_title",
+          "label": "Cta title",
+          "type": "string",
+          "required": false
+        },
+        {
+          "slug": "cta_desc",
+          "label": "Cta desc",
+          "type": "string",
+          "required": false
+        },
+        {
+          "slug": "title",
+          "label": "Title",
+          "type": "string",
+          "required": false
+        },
+        {
+          "slug": "cta_link",
+          "label": "Cta link",
+          "type": "string",
+          "required": false
+        },
+        {
+          "slug": "btn_type",
+          "label": "Btn type",
+          "type": "string",
+          "required": false
+        },
+        {
+          "slug": "items",
+          "label": "Items",
+          "type": "repeater",
+          "required": false
+        },
+        {
+          "slug": "main_title",
+          "label": "Main title",
+          "type": "string",
+          "required": false
+        },
+        {
+          "slug": "bottom_desc",
+          "label": "Bottom desc",
+          "type": "string",
+          "required": false
+        },
+        {
+          "slug": "bottom_btn_title",
+          "label": "Bottom btn title",
+          "type": "string",
+          "required": false
+        },
+        {
+          "slug": "bottom_btn_link",
+          "label": "Bottom btn link",
+          "type": "string",
+          "required": false
+        },
+        {
+          "slug": "bottom_btn_type",
+          "label": "Bottom btn type",
+          "type": "string",
+          "required": false
+        }
+      ],
+      "seedEntries": 2
+    },
+    {
+      "slug": "clients",
+      "label": "clients",
+      "routable": false,
+      "fields": [
+        {
+          "slug": "col_lg",
+          "label": "Col lg",
+          "type": "string",
+          "required": false
+        },
+        {
+          "slug": "col_md",
+          "label": "Col md",
+          "type": "string",
+          "required": false
+        },
+        {
+          "slug": "col_xs",
+          "label": "Col xs",
+          "type": "string",
+          "required": false
+        },
+        {
+          "slug": "slide_direct",
+          "label": "Slide direct",
+          "type": "string",
+          "required": false
+        },
+        {
+          "slug": "autoplay",
+          "label": "Autoplay",
+          "type": "string",
+          "required": false
+        },
+        {
+          "slug": "auto_time",
+          "label": "Auto time",
+          "type": "string",
+          "required": false
+        },
+        {
+          "slug": "title",
+          "label": "Title",
+          "type": "string",
+          "required": false
+        },
+        {
+          "slug": "items",
+          "label": "Items",
+          "type": "repeater",
+          "required": false
+        },
+        {
+          "slug": "main_title",
+          "label": "Main title",
+          "type": "string",
+          "required": false
+        },
+        {
+          "slug": "bottom_desc",
+          "label": "Bottom desc",
+          "type": "string",
+          "required": false
+        },
+        {
+          "slug": "bottom_btn_title",
+          "label": "Bottom btn title",
+          "type": "string",
+          "required": false
+        },
+        {
+          "slug": "bottom_btn_link",
+          "label": "Bottom btn link",
+          "type": "string",
+          "required": false
+        },
+        {
+          "slug": "bottom_btn_type",
+          "label": "Bottom btn type",
+          "type": "string",
+          "required": false
+        }
+      ],
+      "seedEntries": 1
+    },
+    {
+      "slug": "teams",
+      "label": "teams",
+      "routable": false,
+      "fields": [
+        {
+          "slug": "team_desc",
+          "label": "Team desc",
+          "type": "string",
+          "required": false
+        },
+        {
+          "slug": "columns",
+          "label": "Columns",
+          "type": "string",
+          "required": false
+        },
+        {
+          "slug": "title",
+          "label": "Title",
+          "type": "string",
+          "required": false
+        },
+        {
+          "slug": "items",
+          "label": "Items",
+          "type": "repeater",
+          "required": false
+        },
+        {
+          "slug": "main_title",
+          "label": "Main title",
+          "type": "string",
+          "required": false
+        },
+        {
+          "slug": "bottom_desc",
+          "label": "Bottom desc",
+          "type": "string",
+          "required": false
+        },
+        {
+          "slug": "bottom_btn_title",
+          "label": "Bottom btn title",
+          "type": "string",
+          "required": false
+        },
+        {
+          "slug": "bottom_btn_link",
+          "label": "Bottom btn link",
+          "type": "string",
+          "required": false
+        },
+        {
+          "slug": "bottom_btn_type",
+          "label": "Bottom btn type",
+          "type": "string",
+          "required": false
+        }
+      ],
+      "seedEntries": 1
+    },
+    {
+      "slug": "pricing",
+      "label": "pricing",
+      "routable": false,
+      "fields": [
+        {
+          "slug": "title",
+          "label": "Title",
+          "type": "string",
+          "required": false
+        },
+        {
+          "slug": "items",
+          "label": "Items",
+          "type": "repeater",
+          "required": false
+        },
+        {
+          "slug": "main_title",
+          "label": "Main title",
+          "type": "string",
+          "required": false
+        },
+        {
+          "slug": "bottom_desc",
+          "label": "Bottom desc",
+          "type": "string",
+          "required": false
+        },
+        {
+          "slug": "bottom_btn_title",
+          "label": "Bottom btn title",
+          "type": "string",
+          "required": false
+        },
+        {
+          "slug": "bottom_btn_link",
+          "label": "Bottom btn link",
+          "type": "string",
+          "required": false
+        },
+        {
+          "slug": "bottom_btn_type",
+          "label": "Bottom btn type",
+          "type": "string",
+          "required": false
+        }
+      ],
+      "seedEntries": 1
+    },
+    {
+      "slug": "accordion",
+      "label": "accordion",
+      "routable": false,
+      "fields": [
+        {
+          "slug": "info_title",
+          "label": "Info title",
+          "type": "string",
+          "required": false
+        },
+        {
+          "slug": "info_desc",
+          "label": "Info desc",
+          "type": "string",
+          "required": false
+        },
+        {
+          "slug": "button",
+          "label": "Button",
+          "type": "string",
+          "required": false
+        },
+        {
+          "slug": "btn_link",
+          "label": "Btn link",
+          "type": "string",
+          "required": false
+        },
+        {
+          "slug": "btn_type",
+          "label": "Btn type",
+          "type": "string",
+          "required": false
+        },
+        {
+          "slug": "title",
+          "label": "Title",
+          "type": "string",
+          "required": false
+        },
+        {
+          "slug": "items",
+          "label": "Items",
+          "type": "repeater",
+          "required": false
+        },
+        {
+          "slug": "main_title",
+          "label": "Main title",
+          "type": "string",
+          "required": false
+        },
+        {
+          "slug": "bottom_desc",
+          "label": "Bottom desc",
+          "type": "string",
+          "required": false
+        },
+        {
+          "slug": "bottom_btn_title",
+          "label": "Bottom btn title",
+          "type": "string",
+          "required": false
+        },
+        {
+          "slug": "bottom_btn_link",
+          "label": "Bottom btn link",
+          "type": "string",
+          "required": false
+        },
+        {
+          "slug": "bottom_btn_type",
+          "label": "Bottom btn type",
+          "type": "string",
+          "required": false
+        }
+      ],
+      "seedEntries": 1
+    },
+    {
+      "slug": "social",
+      "label": "social",
+      "routable": false,
+      "fields": [
+        {
+          "slug": "social_style",
+          "label": "Social style",
+          "type": "string",
+          "required": false
+        },
+        {
+          "slug": "title",
+          "label": "Title",
+          "type": "string",
+          "required": false
+        },
+        {
+          "slug": "items",
+          "label": "Items",
+          "type": "repeater",
+          "required": false
+        },
+        {
+          "slug": "main_title",
+          "label": "Main title",
+          "type": "string",
+          "required": false
+        },
+        {
+          "slug": "bottom_desc",
+          "label": "Bottom desc",
+          "type": "string",
+          "required": false
+        },
+        {
+          "slug": "bottom_btn_title",
+          "label": "Bottom btn title",
+          "type": "string",
+          "required": false
+        },
+        {
+          "slug": "bottom_btn_link",
+          "label": "Bottom btn link",
+          "type": "string",
+          "required": false
+        },
+        {
+          "slug": "bottom_btn_type",
+          "label": "Bottom btn type",
+          "type": "string",
+          "required": false
+        }
+      ],
+      "seedEntries": 2
+    },
+    {
+      "slug": "chrome",
+      "label": "Site chrome",
+      "routable": false,
+      "fields": [
+        {
+          "slug": "title",
+          "label": "Title",
+          "type": "string",
+          "required": false
+        },
+        {
+          "slug": "brand_name",
+          "label": "Brand name",
+          "type": "string",
+          "required": false
+        },
+        {
+          "slug": "header_phone",
+          "label": "Header phone",
+          "type": "string",
+          "required": false
+        },
+        {
+          "slug": "header_email",
+          "label": "Header email",
+          "type": "string",
+          "required": false
+        },
+        {
+          "slug": "footer_about",
+          "label": "Footer about",
+          "type": "string",
+          "required": false
+        },
+        {
+          "slug": "footer_users_title",
+          "label": "Footer users title",
+          "type": "string",
+          "required": false
+        },
+        {
+          "slug": "footer_pages_title",
+          "label": "Footer pages title",
+          "type": "string",
+          "required": false
+        },
+        {
+          "slug": "footer_content_title",
+          "label": "Footer content title",
+          "type": "string",
+          "required": false
+        },
+        {
+          "slug": "copyright",
+          "label": "Copyright",
+          "type": "string",
+          "required": false
+        },
+        {
+          "slug": "skip_label",
+          "label": "Skip label",
+          "type": "string",
+          "required": false
+        },
+        {
+          "slug": "menu_label",
+          "label": "Menu label",
+          "type": "string",
+          "required": false
+        },
+        {
+          "slug": "close_label",
+          "label": "Close label",
+          "type": "string",
+          "required": false
+        },
+        {
+          "slug": "prev_label",
+          "label": "Prev label",
+          "type": "string",
+          "required": false
+        },
+        {
+          "slug": "next_label",
+          "label": "Next label",
+          "type": "string",
+          "required": false
+        },
+        {
+          "slug": "more_label",
+          "label": "More label",
+          "type": "string",
+          "required": false
+        },
+        {
+          "slug": "read_more",
+          "label": "Read more",
+          "type": "string",
+          "required": false
+        },
+        {
+          "slug": "by_label",
+          "label": "By label",
+          "type": "string",
+          "required": false
+        },
+        {
+          "slug": "tags_label",
+          "label": "Tags label",
+          "type": "string",
+          "required": false
+        },
+        {
+          "slug": "share_label",
+          "label": "Share label",
+          "type": "string",
+          "required": false
+        },
+        {
+          "slug": "not_found_code",
+          "label": "Not found code",
+          "type": "string",
+          "required": false
+        },
+        {
+          "slug": "not_found_title",
+          "label": "Not found title",
+          "type": "string",
+          "required": false
+        },
+        {
+          "slug": "not_found_text",
+          "label": "Not found text",
+          "type": "string",
+          "required": false
+        },
+        {
+          "slug": "not_found_back_label",
+          "label": "Not found back label",
+          "type": "string",
+          "required": false
+        },
+        {
+          "slug": "search_label",
+          "label": "Search label",
+          "type": "string",
+          "required": false
+        },
+        {
+          "slug": "search_placeholder",
+          "label": "Search placeholder",
+          "type": "string",
+          "required": false
+        },
+        {
+          "slug": "search_button",
+          "label": "Search button",
+          "type": "string",
+          "required": false
+        },
+        {
+          "slug": "no_results",
+          "label": "No results",
+          "type": "string",
+          "required": false
+        },
+        {
+          "slug": "theme_toggle_label",
+          "label": "Theme toggle label",
+          "type": "string",
+          "required": false
+        },
+        {
+          "slug": "breadcrumb_home",
+          "label": "Breadcrumb home",
+          "type": "string",
+          "required": false
+        },
+        {
+          "slug": "categories_all_label",
+          "label": "Categories all label",
+          "type": "string",
+          "required": false
+        },
+        {
+          "slug": "client_label",
+          "label": "Client label",
+          "type": "string",
+          "required": false
+        },
+        {
+          "slug": "services_label",
+          "label": "Services label",
+          "type": "string",
+          "required": false
+        },
+        {
+          "slug": "date_label",
+          "label": "Date label",
+          "type": "string",
+          "required": false
+        },
+        {
+          "slug": "completed_label",
+          "label": "Completed label",
+          "type": "string",
+          "required": false
+        },
+        {
+          "slug": "see_live_label",
+          "label": "See live label",
+          "type": "string",
+          "required": false
+        },
+        {
+          "slug": "budget_label",
+          "label": "Budget label",
+          "type": "string",
+          "required": false
+        },
+        {
+          "slug": "client_name_label",
+          "label": "Client name label",
+          "type": "string",
+          "required": false
+        },
+        {
+          "slug": "recent_work_title",
+          "label": "Recent work title",
+          "type": "string",
+          "required": false
+        },
+        {
+          "slug": "related_title",
+          "label": "Related title",
+          "type": "string",
+          "required": false
+        },
+        {
+          "slug": "latest_news_title",
+          "label": "Latest news title",
+          "type": "string",
+          "required": false
+        },
+        {
+          "slug": "popular_tags_title",
+          "label": "Popular tags title",
+          "type": "string",
+          "required": false
+        },
+        {
+          "slug": "service_menu_title",
+          "label": "Service menu title",
+          "type": "string",
+          "required": false
+        },
+        {
+          "slug": "follow_label",
+          "label": "Follow label",
+          "type": "string",
+          "required": false
+        },
+        {
+          "slug": "subscribe_label",
+          "label": "Subscribe label",
+          "type": "string",
+          "required": false
+        },
+        {
+          "slug": "logo_dark",
+          "label": "Logo dark",
+          "type": "image",
+          "required": false
+        },
+        {
+          "slug": "social_items",
+          "label": "Social items",
+          "type": "string",
+          "required": false
+        },
+        {
+          "slug": "show_more_label",
+          "label": "Show more label",
+          "type": "string",
+          "required": false
+        },
+        {
+          "slug": "show_less_label",
+          "label": "Show less label",
+          "type": "string",
+          "required": false
+        },
+        {
+          "slug": "play_video_label",
+          "label": "Play video label",
+          "type": "string",
+          "required": false
+        },
+        {
+          "slug": "nav_label",
+          "label": "Nav label",
+          "type": "string",
+          "required": false
+        },
+        {
+          "slug": "breadcrumb_label",
+          "label": "Breadcrumb label",
+          "type": "string",
+          "required": false
+        },
+        {
+          "slug": "category_branding_label",
+          "label": "Category branding label",
+          "type": "string",
+          "required": false
+        },
+        {
+          "slug": "category_ui_ux_design_label",
+          "label": "Category ui ux design label",
+          "type": "string",
+          "required": false
+        },
+        {
+          "slug": "category_illustration_label",
+          "label": "Category illustration label",
+          "type": "string",
+          "required": false
+        },
+        {
+          "slug": "all_projects_label",
+          "label": "All projects label",
+          "type": "string",
+          "required": false
+        },
+        {
+          "slug": "project_tabs_title",
+          "label": "Project tabs title",
+          "type": "string",
+          "required": false
+        },
+        {
+          "slug": "project_tabs_nav_label",
+          "label": "Project tabs nav label",
+          "type": "string",
+          "required": false
+        },
+        {
+          "slug": "view_all_news_label",
+          "label": "View all news label",
+          "type": "string",
+          "required": false
+        },
+        {
+          "slug": "prev_article_label",
+          "label": "Prev article label",
+          "type": "string",
+          "required": false
+        },
+        {
+          "slug": "next_article_label",
+          "label": "Next article label",
+          "type": "string",
+          "required": false
+        },
+        {
+          "slug": "article_nav_label",
+          "label": "Article nav label",
+          "type": "string",
+          "required": false
+        },
+        {
+          "slug": "page_counter_label",
+          "label": "Page counter label",
+          "type": "string",
+          "required": false
+        },
+        {
+          "slug": "page_title_label",
+          "label": "Page title label",
+          "type": "string",
+          "required": false
+        },
+        {
+          "slug": "pager_page_label",
+          "label": "Pager page label",
+          "type": "string",
+          "required": false
+        },
+        {
+          "slug": "pager_goto_label",
+          "label": "Pager goto label",
+          "type": "string",
+          "required": false
+        },
+        {
+          "slug": "pager_first_label",
+          "label": "Pager first label",
+          "type": "string",
+          "required": false
+        },
+        {
+          "slug": "pager_prev_label",
+          "label": "Pager prev label",
+          "type": "string",
+          "required": false
+        },
+        {
+          "slug": "pager_next_label",
+          "label": "Pager next label",
+          "type": "string",
+          "required": false
+        },
+        {
+          "slug": "pager_last_label",
+          "label": "Pager last label",
+          "type": "string",
+          "required": false
+        },
+        {
+          "slug": "pager_nav_label",
+          "label": "Pager nav label",
+          "type": "string",
+          "required": false
+        },
+        {
+          "slug": "share_facebook_label",
+          "label": "Share facebook label",
+          "type": "string",
+          "required": false
+        },
+        {
+          "slug": "share_twitter_label",
+          "label": "Share twitter label",
+          "type": "string",
+          "required": false
+        },
+        {
+          "slug": "share_reddit_label",
+          "label": "Share reddit label",
+          "type": "string",
+          "required": false
+        },
+        {
+          "slug": "search_terms_label",
+          "label": "Search terms label",
+          "type": "string",
+          "required": false
+        },
+        {
+          "slug": "search_page_title",
+          "label": "Search page title",
+          "type": "string",
+          "required": false
+        },
+        {
+          "slug": "search_results_line",
+          "label": "Search results line",
+          "type": "string",
+          "required": false
+        },
+        {
+          "slug": "blog_title",
+          "label": "Blog title",
+          "type": "string",
+          "required": false
+        },
+        {
+          "slug": "project_title",
+          "label": "Project title",
+          "type": "string",
+          "required": false
+        }
+      ],
+      "seedEntries": 1
+    },
+    {
+      "slug": "contact",
+      "label": "Contact",
+      "routable": false,
+      "fields": [
+        {
+          "slug": "title",
+          "label": "Title",
+          "type": "string",
+          "required": false
+        },
+        {
+          "slug": "address_label",
+          "label": "Address label",
+          "type": "string",
+          "required": false
+        },
+        {
+          "slug": "address",
+          "label": "Address",
+          "type": "string",
+          "required": false
+        },
+        {
+          "slug": "phone_label",
+          "label": "Phone label",
+          "type": "string",
+          "required": false
+        },
+        {
+          "slug": "phone",
+          "label": "Phone",
+          "type": "string",
+          "required": false
+        },
+        {
+          "slug": "email_label",
+          "label": "Email label",
+          "type": "string",
+          "required": false
+        },
+        {
+          "slug": "email",
+          "label": "Email",
+          "type": "string",
+          "required": false
+        },
+        {
+          "slug": "heading",
+          "label": "Heading",
+          "type": "string",
+          "required": false
+        },
+        {
+          "slug": "intro",
+          "label": "Intro",
+          "type": "string",
+          "required": false
+        },
+        {
+          "slug": "follow_label",
+          "label": "Follow label",
+          "type": "string",
+          "required": false
+        },
+        {
+          "slug": "name_label",
+          "label": "Name label",
+          "type": "string",
+          "required": false
+        },
+        {
+          "slug": "email_field_label",
+          "label": "Email field label",
+          "type": "string",
+          "required": false
+        },
+        {
+          "slug": "phone_field_label",
+          "label": "Phone field label",
+          "type": "string",
+          "required": false
+        },
+        {
+          "slug": "subject_label",
+          "label": "Subject label",
+          "type": "string",
+          "required": false
+        },
+        {
+          "slug": "message_label",
+          "label": "Message label",
+          "type": "string",
+          "required": false
+        },
+        {
+          "slug": "submit_label",
+          "label": "Submit label",
+          "type": "string",
+          "required": false
+        },
+        {
+          "slug": "banner",
+          "label": "Banner",
+          "type": "image",
+          "required": false
+        },
+        {
+          "slug": "socials",
+          "label": "Socials",
+          "type": "string",
+          "required": false
+        },
+        {
+          "slug": "form_id",
+          "label": "Form id",
+          "type": "string",
+          "required": false
+        }
+      ],
+      "seedEntries": 1
+    }
+  ],
+  "menus": [
+    {
+      "name": "primary",
+      "label": "Primary",
+      "locale": "en",
+      "items": 10
+    },
+    {
+      "name": "services",
+      "label": "Services",
+      "locale": "en",
+      "items": 7
+    },
+    {
+      "name": "footer-users",
+      "label": "Users",
+      "locale": "en",
+      "items": 0
+    },
+    {
+      "name": "footer-pages",
+      "label": "Pages",
+      "locale": "en",
+      "items": 1
+    },
+    {
+      "name": "footer-content",
+      "label": "Content",
+      "locale": "en",
+      "items": 2
+    }
+  ],
+  "taxonomies": [
+    {
+      "name": "category",
+      "locale": "en",
+      "collections": [
+        "posts"
+      ],
+      "terms": 7
+    }
+  ],
+  "formBindings": [
+    {
+      "form": "contact-{locale}",
+      "collection": "contact",
+      "slug": "contact-layout",
+      "field": "form_id"
+    }
+  ],
+  "dependencies": {
+    "@astrojs/node": "11.1.13",
+    "@astrojs/react": "6.0.0",
+    "@cloudflare/kumo": "2.6.0",
+    "@emdash-cms/auth": "1.1.0",
+    "@emdash-cms/plugin-audit-log": "0.2.3",
+    "@emdash-cms/plugin-forms": "0.2.9",
+    "@phosphor-icons/react": "2.1.10",
+    "@tailwindcss/vite": "4.3.3",
+    "astro": "7.4.12",
+    "better-sqlite3": "12.11.1",
+    "class-variance-authority": "0.7.1",
+    "clsx": "2.1.1",
+    "emdash": "1.1.0",
+    "emdash-smtp": "0.3.3",
+    "highlight.js": "11.11.2",
+    "lowlight": "3.3.0",
+    "lucide-react": "1.45.0",
+    "radix-ui": "1.6.7",
+    "react": "19.2.4",
+    "react-dom": "19.2.4",
+    "sharp": "0.35.5",
+    "tailwind-merge": "3.7.0",
+    "tailwindcss": "4.3.3"
+  },
+  "dependencyNotice": "Declared pins only; enabled plugin registration is owned by astro.config.mjs. Native CMS capabilities need not be separate dependencies.",
+  "routeFiles": [
+    "src/pages/404.astro",
+    "src/pages/[...path].astro"
+  ],
+  "routeNotice": "Route source files only, not expanded URLs. Dynamic/catch-all dispatch and CMS routes require authored guidance and runtime crawl evidence.",
+  "sourceFiles": [
+    "src/components/blocks/Accordion.astro",
+    "src/components/blocks/CategoryTabs.astro",
+    "src/components/blocks/Clients.astro",
+    "src/components/blocks/Cta.astro",
+    "src/components/blocks/FeaturesIntro.astro",
+    "src/components/blocks/Hero.astro",
+    "src/components/blocks/LatestNews.astro",
+    "src/components/blocks/NewsBand.astro",
+    "src/components/blocks/PopularTags.astro",
+    "src/components/blocks/Pricing.astro",
+    "src/components/blocks/RecentWork.astro",
+    "src/components/blocks/RelatedPosts.astro",
+    "src/components/blocks/Sections.astro",
+    "src/components/blocks/Social.astro",
+    "src/components/blocks/Teams.astro",
+    "src/components/blocks/TextSlider.astro",
+    "src/components/blocks/features/ArticleCards.astro",
+    "src/components/blocks/features/Style1.astro",
+    "src/components/blocks/features/Style2.astro",
+    "src/components/blocks/features/Style3.astro",
+    "src/components/blocks/features/Style4.astro",
+    "src/components/blocks/features/Style5.astro",
+    "src/components/blocks/features/Style6.astro",
+    "src/components/blocks/features/Style7.astro",
+    "src/components/blocks/features/links.ts",
+    "src/components/site/ArticleBody.astro",
+    "src/components/site/ArticleImageRow.astro",
+    "src/components/site/BrandLogo.astro",
+    "src/components/site/Breadcrumbs.astro",
+    "src/components/site/ChromeIcon.astro",
+    "src/components/site/ContactForm.astro",
+    "src/components/site/ContactFormWords.astro",
+    "src/components/site/FileGlyph.astro",
+    "src/components/site/Footer.astro",
+    "src/components/site/FormWords.astro",
+    "src/components/site/Header.astro",
+    "src/components/site/Icon.astro",
+    "src/components/site/OffCanvas.astro",
+    "src/components/site/PageOwner.astro",
+    "src/components/site/Pager.astro",
+    "src/components/site/PostCard.astro",
+    "src/components/site/PostNav.astro",
+    "src/components/site/ProjectMeta.astro",
+    "src/components/site/ProseBlock.astro",
+    "src/components/site/ProseListItem.astro",
+    "src/components/site/ProseQuote.astro",
+    "src/components/site/SearchBox.astro",
+    "src/components/site/ShareRow.astro",
+    "src/components/site/SocialIcon.astro",
+    "src/components/site/ThemeToggle.astro",
+    "src/components/site/nova-posts.ts",
+    "src/fonts.json",
+    "src/layouts/Base.astro",
+    "src/lib/about-desc.ts",
+    "src/lib/brand.ts",
+    "src/lib/carousel-client.ts",
+    "src/lib/chrome-labels.ts",
+    "src/lib/chrome.ts",
+    "src/lib/content.ts",
+    "src/lib/data-links.ts",
+    "src/lib/demo-logo.ts",
+    "src/lib/display-locale.ts",
+    "src/lib/ds-slot.ts",
+    "src/lib/font-subsets.mjs",
+    "src/lib/form-embed-words.ts",
+    "src/lib/heading-html.ts",
+    "src/lib/hreflang-plugin.ts",
+    "src/lib/hreflang.ts",
+    "src/lib/html.ts",
+    "src/lib/i18n.ts",
+    "src/lib/layout.ts",
+    "src/lib/link-gate.ts",
+    "src/lib/listed-children.ts",
+    "src/lib/media.ts",
+    "src/lib/menu-gate.ts",
+    "src/lib/newsletter-client.ts",
+    "src/lib/page-layout.json",
+    "src/lib/page-records.ts",
+    "src/lib/page-routes.json",
+    "src/lib/parent-gate.ts",
+    "src/lib/posts.ts",
+    "src/lib/prose-text.ts",
+    "src/lib/public-origin.ts",
+    "src/lib/section-style.ts",
+    "src/lib/stamps.ts",
+    "src/lib/tel.ts",
+    "src/lib/ui-words.ts",
+    "src/lib/ui.ts",
+    "src/lib/utils.ts",
+    "src/live.config.ts",
+    "src/middleware.ts",
+    "src/pages/404.astro",
+    "src/pages/[...path].astro",
+    "src/styles/blocks/bands.css",
+    "src/styles/blocks/carousels.css",
+    "src/styles/blocks/chrome.css",
+    "src/styles/blocks/features.css",
+    "src/styles/blocks/hero.css",
+    "src/styles/global.css",
+    "src/styles/pages/pages.css",
+    "src/styles/pages/posts.css",
+    "src/styles/pages/projects.css",
+    "src/styles/tokens.css",
+    "src/views/BlogList.astro",
+    "src/views/Contact.astro",
+    "src/views/Home.astro",
+    "src/views/NotFound.astro",
+    "src/views/Page.astro",
+    "src/views/Post.astro",
+    "src/views/Search.astro",
+    "src/views/Service.astro"
+  ],
+  "inputs": {
+    "astro.config.mjs": "sha256:c111e5a4874899da9a0590983f5f798b42c51d69dd1a3bfde94278813294c7cd",
+    "package.json": "sha256:fd6131a3ecbc75bdb912c342634b6d09180083cc5d9b03d967062ffed4088398",
+    "pnpm-lock.yaml": "sha256:ce62479079dd519b387ed208f80c2182a76ce5a666762649c7cf2e4d85b05e7b",
+    "seed/field-map.json": "sha256:3007d7c0b1c3d8457dd4eb998c5be09e7017b72babdc2a55e7f690ee4b815e86",
+    "seed/media-map.json": "sha256:7f79edabd6b2bb0b1c6364d11f53c3295b8142e6370b644a99e1d05b0ed7d2c3",
+    "seed/seed.json": "sha256:8485fdfa9cdefed68ab5e29ec4275418a99ebd9f0af5860c0b11d72ac4125e52",
+    "src/components/blocks/Accordion.astro": "sha256:b6fa80a56d864ce0e49c145699531dd6e5a20e127ecf1c5cd1738f9569b006dc",
+    "src/components/blocks/CategoryTabs.astro": "sha256:32a99f5a0e5e278ef4b10107a5ad1b034684b5833562b46d1f62d09cfa326d35",
+    "src/components/blocks/Clients.astro": "sha256:519fe45c5ac2fd1400e46de93d4f3d82ae44590aa08588c80e59f46dccf2a919",
+    "src/components/blocks/Cta.astro": "sha256:188c66bf5858761db565f9aed7d9a017948c7f2736adf8849405101d5c0503ff",
+    "src/components/blocks/features/ArticleCards.astro": "sha256:a44308b4fe805bc1a99899e858064687b1cb58132bf0d02fb46b37eba3cf4955",
+    "src/components/blocks/features/links.ts": "sha256:e5deb20554112d9b2867a154df85330e36cd634d27f92ad826a5695540f8b6c0",
+    "src/components/blocks/features/Style1.astro": "sha256:4b3995ec620b3a670a75ee1314db011d10247332d54ca13253b49f3da068400a",
+    "src/components/blocks/features/Style2.astro": "sha256:ce05b74836a16edcfdf332c418e14dfa81e03c185f9353586953b5ad79e9a7b7",
+    "src/components/blocks/features/Style3.astro": "sha256:6a1b54d9d14cf0bfa8d47e05b261fe50d2672faff3a44efa52b712c98b9b02e4",
+    "src/components/blocks/features/Style4.astro": "sha256:99e01909708a60de4db91a413db1543f887913a5961ecea617314ce4ea4fd104",
+    "src/components/blocks/features/Style5.astro": "sha256:6c9cfd2586f0164816f218ecdfb30bd80eae5533786b19a236939e1499a7ad11",
+    "src/components/blocks/features/Style6.astro": "sha256:44c143649c93234135994ff3226b4966422e19e9b8a9da06c939b3862c8fc19a",
+    "src/components/blocks/features/Style7.astro": "sha256:f6f1a5728a8fda356521e1bcdb69a5b3e40e6bc29a4477654bc333d0eb88ad9d",
+    "src/components/blocks/FeaturesIntro.astro": "sha256:98f7d39f0aba2d7735cbc1a99d5d6e4a396a112f9d3feb529cdab5a2df408f66",
+    "src/components/blocks/Hero.astro": "sha256:8b770a16ac14fecbfcad83b9faf6102662102d0ed6217a438014273bc712716c",
+    "src/components/blocks/LatestNews.astro": "sha256:c30f8babf809f2a9a0d9e0283bf39e3b6373c81a9c0fff4ac131cbc179f7ca73",
+    "src/components/blocks/NewsBand.astro": "sha256:e41b20cea8e4df09f7d0cd4bf9acb1c441c5a7f45c5935f2f32da21cc198038d",
+    "src/components/blocks/PopularTags.astro": "sha256:d0c7aea6b83796c840db074fb5ccc2d57c7d7aaea534748b5a6f62c0df232c70",
+    "src/components/blocks/Pricing.astro": "sha256:8c491b099f1ff8f3e5169a05e97bd5383e5c9f758bdaf2cf8b1854a4986e63b1",
+    "src/components/blocks/RecentWork.astro": "sha256:c3f707c854ad7f94aa3752b28d584f40ea2886ecdf2c9162aace46f871da8ff6",
+    "src/components/blocks/RelatedPosts.astro": "sha256:6d2dd9517cd37784da9a9467020ff572f54d066f988e2256cb2feb08e39fee52",
+    "src/components/blocks/Sections.astro": "sha256:fd50dd5fc0cab04d9dde8ec151597c799e91f5fc700789ea7c8e6edc91699f03",
+    "src/components/blocks/Social.astro": "sha256:6ce9294048620b027663427651376c87aa190a12296b97ace56baa54047ab911",
+    "src/components/blocks/Teams.astro": "sha256:0ca2b9f489ca1db4ec8555aca3a75bd1ede1c730cc2f34cc25cd721caae710b2",
+    "src/components/blocks/TextSlider.astro": "sha256:03b61dfabc92a0bd861c0743c25450c01df323af09372cc7e45da05210af0794",
+    "src/components/site/ArticleBody.astro": "sha256:6db0841a4aa8bbe40c07fd07fed5309c0c2b5045122a6f8c510a944ddfefeccf",
+    "src/components/site/ArticleImageRow.astro": "sha256:6e4528061bee91b5fbd7fd09f5bb4d01a8787562f91364e6af5d88eff356de61",
+    "src/components/site/BrandLogo.astro": "sha256:aebc041719be81813fcf9e040c3da26efadc21a3df296ecdd438cd107b8c4e64",
+    "src/components/site/Breadcrumbs.astro": "sha256:e3675698530251a20944c47ab998b00732f9fbc74271e7d8d2c1bc962c20e0b3",
+    "src/components/site/ChromeIcon.astro": "sha256:399b35c4a554a427929f1f9bc890ace15fce4976cd9d9f4a24608c6cad242442",
+    "src/components/site/ContactForm.astro": "sha256:9d4462f17e55795e950286beb6189aa852f21d06619c5da174d2117957698467",
+    "src/components/site/ContactFormWords.astro": "sha256:9156382d58cb5ea196d48c0aad09272989d4136f10517e07503c1257bb6431ca",
+    "src/components/site/FileGlyph.astro": "sha256:ad3a6a66fb495a2ca70eaac658be3a21de272df88372699bbe1a8fb2dd685fd9",
+    "src/components/site/Footer.astro": "sha256:1efbb05f98e3f9a709842515f5889a03a0b366485e0e356592f7421ecaaf2e9c",
+    "src/components/site/FormWords.astro": "sha256:c0788926837498f7e35d50aa48aae89181f80f60b017e2dd1511ecf24f0ae457",
+    "src/components/site/Header.astro": "sha256:7ca1d98946e9b9dc10902698270d78c12f4cbcf9449aad2b7632d8afb2503e1c",
+    "src/components/site/Icon.astro": "sha256:7dc75e73d004a77c87d1fcb6716ada1f40c1fb5667a15cae84a5fa71f48db9f9",
+    "src/components/site/nova-posts.ts": "sha256:6b3ddabec9e434a2308b396befefb7662d3924bae30b0ab879c8c9542d9ddd88",
+    "src/components/site/OffCanvas.astro": "sha256:295d52a0c91009fa1f67c8f203a5c964d311b1be4994a465f00f952b540f91bb",
+    "src/components/site/PageOwner.astro": "sha256:d13983fefe942ab01a3e54089557972eb869be5d0cb39bc721921a774bd143bd",
+    "src/components/site/Pager.astro": "sha256:37fe3284d02f0902a61ba99da68490831f21b057b48b7f754adf441c13a6ee9e",
+    "src/components/site/PostCard.astro": "sha256:c5ad375f01732e4502faf240bc5ae4f692aafdc660bc69a10b1e2d9a782adc19",
+    "src/components/site/PostNav.astro": "sha256:b1669f126d859b17d54be47f755ffabcd2da0e78e567b75f392aca7953f04aa2",
+    "src/components/site/ProjectMeta.astro": "sha256:a8f5b6d69997cf762f77e6163c3ba4718b8c641cc19c0036353b457da3e5f842",
+    "src/components/site/ProseBlock.astro": "sha256:aae09606433eaaa875e7b16087bc404ed440e95c9fb56cf764ad2ea530364240",
+    "src/components/site/ProseListItem.astro": "sha256:e2c0293803a3cc1337b84ec79f684d76be0819335d31b5d2528abef0661e5404",
+    "src/components/site/ProseQuote.astro": "sha256:2d5ecd7987f911a2b7b2497143ab99c2feb4dc14c3fb417327a7a1ca782bda62",
+    "src/components/site/SearchBox.astro": "sha256:150aa83a083f4d4ee0de7bc74350f398c4b730e7204e165ba0fb8dfa0f8844be",
+    "src/components/site/ShareRow.astro": "sha256:a804482cd1a350ae1c8899f9b0ec2aaa8b806d43feae21355197e567ff8e7de2",
+    "src/components/site/SocialIcon.astro": "sha256:5308a6b0591fa91fb53ec1ae222b05d3590168901085537050dc1c496258380d",
+    "src/components/site/ThemeToggle.astro": "sha256:4924e5dbfbaf062ad9a209b3bdaa2a5fc206ea9c124a81bdb49408f264dc8a33",
+    "src/fonts.json": "sha256:87e9a23224e75aabe1ab36d69cadc7e51390c98a513f16fc24058b366456314a",
+    "src/layouts/Base.astro": "sha256:68b80c76eedae4eebe2352a159fdc886e542af2be9c3a52dcf260abf22cb10ae",
+    "src/lib/about-desc.ts": "sha256:2c4cfa4f6a39fc8df883f3c36452dbc5f6c2db7cf7a805d182af168f5d8c71c7",
+    "src/lib/brand.ts": "sha256:38f8c2adeaa1e083f4ef5cabdd8e2ceac7d9243b9481414e41212c6d493e8939",
+    "src/lib/carousel-client.ts": "sha256:edfc658449c4936d74b0315aac390c77dfbbc0794ca6768cb7bfd47f05a75673",
+    "src/lib/chrome-labels.ts": "sha256:14b42fdf7234d0a0728cea77e6f064037348eda889e14c81d5b515fb7b1637b0",
+    "src/lib/chrome.ts": "sha256:e8565ff3c913d420b6b574a0cc4cea2c11e47a8c35b870ae477664f811b1a5ca",
+    "src/lib/content.ts": "sha256:684f9fba7ecc3ea9332c640791e917a13a2805eb6fe818cd0004a1e06510e31c",
+    "src/lib/data-links.ts": "sha256:fb08660882cf4e99e35cddf7631c84d95405c9e72d0d761f83d1e935ef62910e",
+    "src/lib/demo-logo.ts": "sha256:56b27a2b056e5e0e08e946bd3adf9dd3e9ada7a14d65ab172899eb96e2d1c15d",
+    "src/lib/display-locale.ts": "sha256:a2366fb935787f8d54f7df36e22e5bd3969d4bf50c96155ef02ff8ef516124a6",
+    "src/lib/ds-slot.ts": "sha256:abb05ee8286be80098b7a48902eb18c979de6c2689afa5784460847916ef35f7",
+    "src/lib/font-subsets.mjs": "sha256:01c47a395f56e68deab656f0cb1e43abc75637349f8ac9c21883f0e578845abb",
+    "src/lib/form-embed-words.ts": "sha256:0f341c8e6aea0a904c3a60eb1f5644dc51edf5dbbdc79512a8249fbc82ec3a66",
+    "src/lib/heading-html.ts": "sha256:744f0660214f2c68408c6ce30c53b9e6b4d2b1d3c0aaf59dfaf2d03a9940f395",
+    "src/lib/hreflang-plugin.ts": "sha256:fb1993974b6296c4a677f4691b7038313c5eb3b222088f4c9160a52e744fbe0d",
+    "src/lib/hreflang.ts": "sha256:924561614f01c3e11fa8f6f06b17ef04e1212a47dc7d1bedd83bb64cfe0f5f98",
+    "src/lib/html.ts": "sha256:30442b05e2b16f22159c04d2dace659f7f553d40a0c6651e25bcb04078d8c5ef",
+    "src/lib/i18n.ts": "sha256:aaea1f019b9b16abf51a977a1b120e6078fd15280354f57c9f9d9960a7577d03",
+    "src/lib/layout.ts": "sha256:c7e937be965bfa2ed8814fc82192e7921d545b4ae06311ae7d9642a9d2ba7568",
+    "src/lib/link-gate.ts": "sha256:d83ea58041c7ce94fbfb29c6f4504e2b50cded3fb95fd35ab15a253dc45aea01",
+    "src/lib/listed-children.ts": "sha256:fb03fc5213623a76c22ae6ff13e9f5e6bee4b6a9884b4a9ea5e5e4cf695c13d3",
+    "src/lib/media.ts": "sha256:94a729dd3795edc39ebfdb9378e160b3be43a68d7394c469f8a17669d685b8d6",
+    "src/lib/menu-gate.ts": "sha256:1884514cd874f6edb1a845332a1da81afb4d85abebd65d287538a6a6a79d1441",
+    "src/lib/newsletter-client.ts": "sha256:12327d880e310238857cce2cf6e719fa53c758a2ec01831abf4ddab066ceb507",
+    "src/lib/page-layout.json": "sha256:d96a95822a2f16a1635897a72caae9cacc3f59acddf7bc715d6ae33e9951cec5",
+    "src/lib/page-records.ts": "sha256:490bbe348ae80ac7e429e0342e2f898768e2c43c1331905b83c71e2f51eca1ea",
+    "src/lib/page-routes.json": "sha256:b9037121e13de7ed27b75b740ed50bb69138d3ecfeeb6c86450bd129f006ecd8",
+    "src/lib/parent-gate.ts": "sha256:299a77bee7cb473c869e6e3b9642c99afddf4097f492217a3d9be150bb9ca6bc",
+    "src/lib/posts.ts": "sha256:5e105f6e6d9224db02d1931d84d8c48bd5840d7349d1f41078e54147539b7fa6",
+    "src/lib/prose-text.ts": "sha256:56f0adf1e841c5a2196f3fab4135ee9f38ce62a66c1e31924eac4fef9a223bff",
+    "src/lib/public-origin.ts": "sha256:b79178cd485af15bf5454d6c4cdedbd1529bca8bb2ece3f5690f620a9b05d60d",
+    "src/lib/section-style.ts": "sha256:8c929fcbdd02247ecf02faa8274a3b1940df8a9354afaf85ed57a2dca6d8587c",
+    "src/lib/stamps.ts": "sha256:c14b0b31ff4658ff33179fb67f05442470c12bc42aeb2ac2d038c0d33e2e04bb",
+    "src/lib/tel.ts": "sha256:e4d78945f79f6e0f18ef5e21efe402133d4556fe3030885ca95907d8144c1077",
+    "src/lib/ui-words.ts": "sha256:e3e5d1dab8b3b981efd7b180c95e7bfa1ad573dc65252198c8c006814e3eecbf",
+    "src/lib/ui.ts": "sha256:f83d530f9d9b2c5107f21e14bb2bac40a9cca39733f2b661003250a2fe1171a9",
+    "src/lib/utils.ts": "sha256:0ca01a948ba414a7c7348bda63bf68803a73dbbb6f10b6e8183280e405d3aa13",
+    "src/live.config.ts": "sha256:52f0c8177d0e327ffdf28af8baf680d539d2aae444ba5ceace98baf095f7bf6c",
+    "src/middleware.ts": "sha256:c0ff3fefec37876df4f95f487c479cbd9fbcc8971affe2a1b69a765f2ef59cb0",
+    "src/pages/[...path].astro": "sha256:3e8308a42ee1567455470c931227933cacb9027b39fca7685413d2d95358e2c2",
+    "src/pages/404.astro": "sha256:29234280a3170d62d82536d68e3766c17f5a59cd137bf0ae6b971e24137a488f",
+    "src/styles/blocks/bands.css": "sha256:b1904b99187c52514d4d90c50c5c47d8beb0a78843bca92834fef94d94e57106",
+    "src/styles/blocks/carousels.css": "sha256:363d935cec3a435a7a2c25f85e24a770bcb7770d71c09c0cc36336dd32e0458d",
+    "src/styles/blocks/chrome.css": "sha256:a4d522a764a09ba3cbe9330230f7f478e3648783b7be2cd49e47148470c37377",
+    "src/styles/blocks/features.css": "sha256:0b7b39acd8264d5ce66b1f97d23dce60488c126685330be59fbc9fff341af7db",
+    "src/styles/blocks/hero.css": "sha256:c8a39e693320fa3694b50d851ca1ee067a507322768c275740521bedcc20daff",
+    "src/styles/global.css": "sha256:337762450155c4b865a4cae4db3295287a8b7e0981bca0fc9c1cce4d57ff8c05",
+    "src/styles/pages/pages.css": "sha256:e90a2d2199bc0dd43d3eff89aa3ce5154381ad99d31ab7da8fe42bda7ac8b2fa",
+    "src/styles/pages/posts.css": "sha256:b03bb630d17725f5de8972f2601f96a376d2c14ee5369893b1c0ef02434e1bda",
+    "src/styles/pages/projects.css": "sha256:8ec8c82d03cd5ba854c47648d9c1ef93931d54aa9b12a3faa056cc283311a5a4",
+    "src/styles/tokens.css": "sha256:b1710cb2e9b36fd76da4fe430be0844b8ca85ea6d244843814e80416e762aeab",
+    "src/views/BlogList.astro": "sha256:002b92fd38b97c718eef4a51e7bd24e7279a65e8d63915c9c64f73d40f35f760",
+    "src/views/Contact.astro": "sha256:fb576e5b762755656713567ac589b2395b0abc500744c694f990aac5ce9c686b",
+    "src/views/Home.astro": "sha256:15e70f9a63c19ba565077f7f7db04b77c0ce392bab0579fb74086b0e7a800956",
+    "src/views/NotFound.astro": "sha256:3c6f8d1b828204fab46f33ddeb65351801c0fd04dc7003ad6212698c563164dc",
+    "src/views/Page.astro": "sha256:2c40897e66dde2a55c7f41da2bf55e42ec9be03f1c7b64c3379cd08a8978836e",
+    "src/views/Post.astro": "sha256:ee7f9f4f93f0cd46752d9d29db36b5925ac06a43697cf9d54b6118c959dad2de",
+    "src/views/Search.astro": "sha256:d74d73937152168473a2cd88ffecce311d36b001d0d258e2c9dbe02f459c2a90",
+    "src/views/Service.astro": "sha256:82eb16e5512387fd1329c8ee32a0bc349e2a81783305112295a6e3f0ec73475b",
+    "template.config.json": "sha256:0c11aa7a05c397ff796f49a35be17690d75ea1dfe99d753a41e1d84ec74faf92",
+    "tools/forms.json": "sha256:dacc738ecfa381c295ebc74dbdc571ecf906b681b664b9e13755719240dbaa32",
+    "tools/generate-docs.mjs": "sha256:71c09e89379bec8f70ebbf9d1adf3dc280df819a16281d1742fcef09ba13c867"
+  }
+}

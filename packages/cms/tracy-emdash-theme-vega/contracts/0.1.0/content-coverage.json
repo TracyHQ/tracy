@@ -1,0 +1,1654 @@
+{
+  "schemaVersion": "tracy-content-coverage/v1",
+  "tool": {
+    "name": "@tracy/quickstart-tools content-coverage (emdash)",
+    "version": "1.8.0"
+  },
+  "platform": "emdash",
+  "contract": {
+    "id": "tracy-vega/emdash-0.x/0.1.0",
+    "contentMapSha256": "a7dcaf61c4df175ce39836c72345f977d74c50e3c37e8997654f7785ab13d9e0",
+    "presentationLockSha256": null
+  },
+  "measuredAt": "2026-12-01T01:23:59.806Z",
+  "viewports": [
+    "desktop",
+    "phone"
+  ],
+  "bound": {
+    "stamp": 3257,
+    "entry": 1361,
+    "menu": 1582,
+    "composite": 5,
+    "clone": 90,
+    "words": 1261,
+    "media": 791,
+    "route": 570,
+    "date": 9
+  },
+  "lockedFiles": [
+    "/vega/bg-masthead.jpg",
+    "/vega/bg-wave.jpg",
+    "/vega/bg-wave.jpg",
+    "/vega/bg-wave.jpg",
+    "/vega/bg-wave.jpg",
+    "/vega/ic-1.png",
+    "/vega/ic-2.png",
+    "/vega/ic-3.png"
+  ],
+  "pages": {
+    "audited": 89,
+    "inMap": 71,
+    "notInMap": 18,
+    "failed": 0,
+    "failures": [],
+    "capReached": false
+  },
+  "counts": {
+    "text": {
+      "total": 1410,
+      "matched": 1172,
+      "locked": 0,
+      "capture": 0,
+      "captureLocked": 0,
+      "template": 147,
+      "core": 5,
+      "unknown": 86,
+      "catalogue": 0,
+      "ignored": 5
+    },
+    "images": {
+      "total": 452,
+      "matched": 443,
+      "locked": 8,
+      "capture": 0,
+      "captureLocked": 0,
+      "template": 0,
+      "core": 1,
+      "unknown": 0,
+      "catalogue": 0,
+      "ignored": 0
+    },
+    "links": {
+      "total": 386,
+      "matched": 281,
+      "locked": 0,
+      "capture": 0,
+      "captureLocked": 0,
+      "template": 0,
+      "core": 0,
+      "unknown": 105,
+      "catalogue": 0,
+      "ignored": 2
+    }
+  },
+  "coverage": {
+    "text": 83.4,
+    "images": 100,
+    "links": 72.8
+  },
+  "holes": [
+    {
+      "kind": "text",
+      "value": "Category:",
+      "class": "template",
+      "cause": "words in the template's own source",
+      "evidence": "aside.vg-proj-card > dl > div > dt",
+      "pages": 47,
+      "firstPage": "/portfolio/database-security/project-sentinel-advanced-database-encryption",
+      "accepted": "Built string: the label slot chrome.chrome.category_label (sample \"Category\") plus the colon the template appends. The words are slot content (editable in the chrome entry); only the colon is the template's."
+    },
+    {
+      "kind": "text",
+      "value": "Leave blank",
+      "class": "template",
+      "cause": "words in the template's own source",
+      "evidence": "div.vg-subscribe > div.vg-subscribe-form > form.ec-form > div.ec-form-field",
+      "pages": 89,
+      "firstPage": "/",
+      "accepted": "Translated word: the label of the Forms plugin's honeypot field, hidden off screen (a spam trap no visitor reads), translated per page language by src/lib/form-embed-words.ts (LANG-2); not demo content a customer rewrites."
+    },
+    {
+      "kind": "text",
+      "value": "Link:",
+      "class": "template",
+      "cause": "words in the template's own source",
+      "evidence": "aside.vg-proj-card > dl > div > dt",
+      "pages": 47,
+      "firstPage": "/portfolio/database-security/project-sentinel-advanced-database-encryption",
+      "accepted": "Built string: the label slot chrome.chrome.link_label (sample \"Link\") plus the colon the template appends. The words are slot content (editable in the chrome entry); only the colon is the template's."
+    },
+    {
+      "kind": "text",
+      "value": "Rating:",
+      "class": "template",
+      "cause": "words in the template's own source",
+      "evidence": "aside.vg-proj-card > dl > div > dt",
+      "pages": 47,
+      "firstPage": "/portfolio/database-security/project-sentinel-advanced-database-encryption",
+      "accepted": "Built string: the label slot chrome.chrome.rating_label (sample \"Rating\") plus the colon the template appends. The words are slot content (editable in the chrome entry); only the colon is the template's."
+    },
+    {
+      "kind": "text",
+      "value": "Client:",
+      "class": "template",
+      "cause": "words in the template's own source (stamped posts.project-sentinel-advanced-database-encryption: no slot holds these words)",
+      "evidence": "div.vg-post-body > dl.vg-post-facts > div > dt",
+      "pages": 235,
+      "firstPage": "/portfolio",
+      "accepted": "Built string: the label slot chrome.chrome.client_label (sample \"Client\") plus the colon the template appends. The words are slot content (editable in the chrome entry); only the colon is the template's."
+    },
+    {
+      "kind": "text",
+      "value": "Date:",
+      "class": "template",
+      "cause": "words in the template's own source (stamped posts.project-sentinel-advanced-database-encryption: no slot holds these words)",
+      "evidence": "div.vg-post-body > dl.vg-post-facts > div > dt",
+      "pages": 282,
+      "firstPage": "/portfolio",
+      "accepted": "Built string: the label slot chrome.chrome.date_label (sample \"Date\") plus the colon the template appends. The words are slot content (editable in the chrome entry); only the colon is the template's."
+    },
+    {
+      "kind": "text",
+      "value": "Type:",
+      "class": "template",
+      "cause": "words in the template's own source (stamped posts.project-sentinel-advanced-database-encryption: no slot holds these words)",
+      "evidence": "div.vg-post-body > dl.vg-post-facts > div > dt",
+      "pages": 282,
+      "firstPage": "/portfolio",
+      "accepted": "Built string: the label slot chrome.chrome.type_label (sample \"Type\") plus the colon the template appends. The words are slot content (editable in the chrome entry); only the colon is the template's."
+    },
+    {
+      "kind": "link",
+      "value": "/category-blog?start=7",
+      "class": "unknown",
+      "cause": "an address no link slot, menu, page, term or source holds",
+      "evidence": "nav.vg-pager > ul > li > a",
+      "pages": 3,
+      "firstPage": "/category-blog",
+      "accepted": "Pagination address: the pager (nav.vg-pager) builds ?start=N from the page size and the number of entries; no content slot can hold it."
+    },
+    {
+      "kind": "link",
+      "value": "/featured-articles?start=7",
+      "class": "unknown",
+      "cause": "an address no link slot, menu, page, term or source holds",
+      "evidence": "nav.vg-pager > ul > li > a",
+      "pages": 3,
+      "firstPage": "/featured-articles",
+      "accepted": "Pagination address: the pager (nav.vg-pager) builds ?start=N from the page size and the number of entries; no content slot can hold it."
+    },
+    {
+      "kind": "link",
+      "value": "/portfolio?start=10",
+      "class": "unknown",
+      "cause": "an address no link slot, menu, page, term or source holds",
+      "evidence": "nav.vg-pager > ul > li > a",
+      "pages": 6,
+      "firstPage": "/portfolio",
+      "accepted": "Pagination address: the pager (nav.vg-pager) builds ?start=N from the page size and the number of entries; no content slot can hold it."
+    },
+    {
+      "kind": "link",
+      "value": "/portfolio?start=20",
+      "class": "unknown",
+      "cause": "an address no link slot, menu, page, term or source holds",
+      "evidence": "nav.vg-pager > ul > li > a",
+      "pages": 6,
+      "firstPage": "/portfolio",
+      "accepted": "Pagination address: the pager (nav.vg-pager) builds ?start=N from the page size and the number of entries; no content slot can hold it."
+    },
+    {
+      "kind": "link",
+      "value": "/portfolio?start=30",
+      "class": "unknown",
+      "cause": "an address no link slot, menu, page, term or source holds",
+      "evidence": "nav.vg-pager > ul > li > a",
+      "pages": 6,
+      "firstPage": "/portfolio",
+      "accepted": "Pagination address: the pager (nav.vg-pager) builds ?start=N from the page size and the number of entries; no content slot can hold it."
+    },
+    {
+      "kind": "link",
+      "value": "/portfolio?start=40",
+      "class": "unknown",
+      "cause": "an address no link slot, menu, page, term or source holds",
+      "evidence": "nav.vg-pager > ul > li > a",
+      "pages": 9,
+      "firstPage": "/portfolio",
+      "accepted": "Pagination address: the pager (nav.vg-pager) builds ?start=N from the page size and the number of entries; no content slot can hold it."
+    },
+    {
+      "kind": "link",
+      "value": "/tag/business",
+      "class": "unknown",
+      "cause": "an address no link slot, menu, page, term or source holds",
+      "evidence": "div.vg-news-body > p.vg-news-meta > span.vg-news-tags > a.vg-chip-tag",
+      "pages": 6,
+      "firstPage": "/",
+      "accepted": "Filter address: the tag chip's address is built from the post's own tag word (the chip text is stamped to the post's tags field), the route /tag/<word> lists posts with that tag; no slot can hold the address of a filter."
+    },
+    {
+      "kind": "link",
+      "value": "/tag/business?start=7",
+      "class": "unknown",
+      "cause": "an address no link slot, menu, page, term or source holds",
+      "evidence": "nav.vg-pager > ul > li > a",
+      "pages": 3,
+      "firstPage": "/tag/business",
+      "accepted": "Pagination address: the pager (nav.vg-pager) builds ?start=N from the page size and the number of entries; no content slot can hold it."
+    },
+    {
+      "kind": "link",
+      "value": "/tag/services",
+      "class": "unknown",
+      "cause": "an address no link slot, menu, page, term or source holds",
+      "evidence": "div.vg-news-body > p.vg-news-meta > span.vg-news-tags > a.vg-chip-tag",
+      "pages": 6,
+      "firstPage": "/",
+      "accepted": "Filter address: the tag chip's address is built from the post's own tag word (the chip text is stamped to the post's tags field), the route /tag/<word> lists posts with that tag; no slot can hold the address of a filter."
+    },
+    {
+      "kind": "link",
+      "value": "/tag/services?start=7",
+      "class": "unknown",
+      "cause": "an address no link slot, menu, page, term or source holds",
+      "evidence": "nav.vg-pager > ul > li > a",
+      "pages": 3,
+      "firstPage": "/tag/services",
+      "accepted": "Pagination address: the pager (nav.vg-pager) builds ?start=N from the page size and the number of entries; no content slot can hold it."
+    },
+    {
+      "kind": "link",
+      "value": "/tag/technology",
+      "class": "unknown",
+      "cause": "an address no link slot, menu, page, term or source holds",
+      "evidence": "div.vg-news-body > p.vg-news-meta > span.vg-news-tags > a.vg-chip-tag",
+      "pages": 6,
+      "firstPage": "/",
+      "accepted": "Filter address: the tag chip's address is built from the post's own tag word (the chip text is stamped to the post's tags field), the route /tag/<word> lists posts with that tag; no slot can hold the address of a filter."
+    },
+    {
+      "kind": "link",
+      "value": "/tag/technology?start=7",
+      "class": "unknown",
+      "cause": "an address no link slot, menu, page, term or source holds",
+      "evidence": "nav.vg-pager > ul > li > a",
+      "pages": 3,
+      "firstPage": "/tag/technology",
+      "accepted": "Pagination address: the pager (nav.vg-pager) builds ?start=N from the page size and the number of entries; no content slot can hold it."
+    },
+    {
+      "kind": "link",
+      "value": "https://api.whatsapp.com/send?text=App%20Development%20http%3A%2F%2F127.0.0.1%3A4382%2Fservices%2Fapp-development",
+      "class": "unknown",
+      "cause": "an address no link slot, menu, page, term or source holds",
+      "evidence": "div.vg-share > ul > li.is-whatsapp > a",
+      "pages": 1,
+      "firstPage": "/services/app-development",
+      "accepted": "The share row of a page (DECISIONS L20 and L45; same mechanism as JA Fresco D42): the address of the network's share page (WhatsApp, X, Facebook, LinkedIn) is built at request time from the page's own address and title, so no slot can hold it; it carries no business fact and a customer never edits it."
+    },
+    {
+      "kind": "link",
+      "value": "https://api.whatsapp.com/send?text=Biometrics%20in%20Security%3A%20Trends%20and%20Ethical%20Considerations%202024%20http%3A%2F%2F127.0.0.1%3A4382%2Fcategory-blog%2Fbiometrics-in-security-trends-and...",
+      "class": "unknown",
+      "cause": "an address no link slot, menu, page, term or source holds",
+      "evidence": "div.vg-share > ul > li.is-whatsapp > a",
+      "pages": 1,
+      "firstPage": "/category-blog/biometrics-in-security-trends-and-ethical-considerations-2024",
+      "accepted": "The share row of a page (DECISIONS L20 and L45; same mechanism as JA Fresco D42): the address of the network's share page (WhatsApp, X, Facebook, LinkedIn) is built at request time from the page's own address and title, so no slot can hold it; it carries no business fact and a customer never edits it."
+    },
+    {
+      "kind": "link",
+      "value": "https://api.whatsapp.com/send?text=Cloud%20Services%20http%3A%2F%2F127.0.0.1%3A4382%2Fservices%2Fcloud-services",
+      "class": "unknown",
+      "cause": "an address no link slot, menu, page, term or source holds",
+      "evidence": "div.vg-share > ul > li.is-whatsapp > a",
+      "pages": 1,
+      "firstPage": "/services/cloud-services",
+      "accepted": "The share row of a page (DECISIONS L20 and L45; same mechanism as JA Fresco D42): the address of the network's share page (WhatsApp, X, Facebook, LinkedIn) is built at request time from the page's own address and title, so no slot can hold it; it carries no business fact and a customer never edits it."
+    },
+    {
+      "kind": "link",
+      "value": "https://api.whatsapp.com/send?text=Cybersecurity%20Takeaways%20from%20China%E2%80%99s%20Largest%20Data%20Breach%20http%3A%2F%2F127.0.0.1%3A4382%2Fcategory-blog%2Fcybersecurity-takeaways-from-china-...",
+      "class": "unknown",
+      "cause": "an address no link slot, menu, page, term or source holds",
+      "evidence": "div.vg-share > ul > li.is-whatsapp > a",
+      "pages": 1,
+      "firstPage": "/category-blog/cybersecurity-takeaways-from-china-s-largest-data-breach",
+      "accepted": "The share row of a page (DECISIONS L20 and L45; same mechanism as JA Fresco D42): the address of the network's share page (WhatsApp, X, Facebook, LinkedIn) is built at request time from the page's own address and title, so no slot can hold it; it carries no business fact and a customer never edits it."
+    },
+    {
+      "kind": "link",
+      "value": "https://api.whatsapp.com/send?text=Database%20Security%20http%3A%2F%2F127.0.0.1%3A4382%2Fservices%2Fdatabase-security",
+      "class": "unknown",
+      "cause": "an address no link slot, menu, page, term or source holds",
+      "evidence": "div.vg-share > ul > li.is-whatsapp > a",
+      "pages": 1,
+      "firstPage": "/services/database-security",
+      "accepted": "The share row of a page (DECISIONS L20 and L45; same mechanism as JA Fresco D42): the address of the network's share page (WhatsApp, X, Facebook, LinkedIn) is built at request time from the page's own address and title, so no slot can hold it; it carries no business fact and a customer never edits it."
+    },
+    {
+      "kind": "link",
+      "value": "https://api.whatsapp.com/send?text=Decoding%20the%20Impact%20of%20Blockchain%20on%20Financial%20Services%20http%3A%2F%2F127.0.0.1%3A4382%2Fcategory-blog%2Fdecoding-the-impact-of-blockchain-on-finan...",
+      "class": "unknown",
+      "cause": "an address no link slot, menu, page, term or source holds",
+      "evidence": "div.vg-share > ul > li.is-whatsapp > a",
+      "pages": 1,
+      "firstPage": "/category-blog/decoding-the-impact-of-blockchain-on-financial-services",
+      "accepted": "The share row of a page (DECISIONS L20 and L45; same mechanism as JA Fresco D42): the address of the network's share page (WhatsApp, X, Facebook, LinkedIn) is built at request time from the page's own address and title, so no slot can hold it; it carries no business fact and a customer never edits it."
+    },
+    {
+      "kind": "link",
+      "value": "https://api.whatsapp.com/send?text=IT%20Consultancy%20http%3A%2F%2F127.0.0.1%3A4382%2Fservices%2Fit-consultancy",
+      "class": "unknown",
+      "cause": "an address no link slot, menu, page, term or source holds",
+      "evidence": "div.vg-share > ul > li.is-whatsapp > a",
+      "pages": 1,
+      "firstPage": "/services/it-consultancy",
+      "accepted": "The share row of a page (DECISIONS L20 and L45; same mechanism as JA Fresco D42): the address of the network's share page (WhatsApp, X, Facebook, LinkedIn) is built at request time from the page's own address and title, so no slot can hold it; it carries no business fact and a customer never edits it."
+    },
+    {
+      "kind": "link",
+      "value": "https://api.whatsapp.com/send?text=Managed%20Services%20http%3A%2F%2F127.0.0.1%3A4382%2Fservices%2Fmanaged-services",
+      "class": "unknown",
+      "cause": "an address no link slot, menu, page, term or source holds",
+      "evidence": "div.vg-share > ul > li.is-whatsapp > a",
+      "pages": 1,
+      "firstPage": "/services/managed-services",
+      "accepted": "The share row of a page (DECISIONS L20 and L45; same mechanism as JA Fresco D42): the address of the network's share page (WhatsApp, X, Facebook, LinkedIn) is built at request time from the page's own address and title, so no slot can hold it; it carries no business fact and a customer never edits it."
+    },
+    {
+      "kind": "link",
+      "value": "https://api.whatsapp.com/send?text=Navigating%20the%20Risks%20of%20AI%20in%20Autonomous%20Vehicle%20Development%20http%3A%2F%2F127.0.0.1%3A4382%2Fcategory-blog%2Fnavigating-the-risks-of-ai-in-auton...",
+      "class": "unknown",
+      "cause": "an address no link slot, menu, page, term or source holds",
+      "evidence": "div.vg-share > ul > li.is-whatsapp > a",
+      "pages": 1,
+      "firstPage": "/category-blog/navigating-the-risks-of-ai-in-autonomous-vehicle-development",
+      "accepted": "The share row of a page (DECISIONS L20 and L45; same mechanism as JA Fresco D42): the address of the network's share page (WhatsApp, X, Facebook, LinkedIn) is built at request time from the page's own address and title, so no slot can hold it; it carries no business fact and a customer never edits it."
+    },
+    {
+      "kind": "link",
+      "value": "https://api.whatsapp.com/send?text=Software%20Development%20http%3A%2F%2F127.0.0.1%3A4382%2Fservices%2Fsoftware-development",
+      "class": "unknown",
+      "cause": "an address no link slot, menu, page, term or source holds",
+      "evidence": "div.vg-share > ul > li.is-whatsapp > a",
+      "pages": 1,
+      "firstPage": "/services/software-development",
+      "accepted": "The share row of a page (DECISIONS L20 and L45; same mechanism as JA Fresco D42): the address of the network's share page (WhatsApp, X, Facebook, LinkedIn) is built at request time from the page's own address and title, so no slot can hold it; it carries no business fact and a customer never edits it."
+    },
+    {
+      "kind": "link",
+      "value": "https://api.whatsapp.com/send?text=The%20Digital%20Divide%3A%20Bridging%20the%20Gap%20in%20Internet%20Access%20Worldwide%20http%3A%2F%2F127.0.0.1%3A4382%2Fcategory-blog%2Fthe-digital-divide-bridgin...",
+      "class": "unknown",
+      "cause": "an address no link slot, menu, page, term or source holds",
+      "evidence": "div.vg-share > ul > li.is-whatsapp > a",
+      "pages": 1,
+      "firstPage": "/category-blog/the-digital-divide-bridging-the-gap-in-internet-access-worldwide",
+      "accepted": "The share row of a page (DECISIONS L20 and L45; same mechanism as JA Fresco D42): the address of the network's share page (WhatsApp, X, Facebook, LinkedIn) is built at request time from the page's own address and title, so no slot can hold it; it carries no business fact and a customer never edits it."
+    },
+    {
+      "kind": "link",
+      "value": "https://api.whatsapp.com/send?text=The%20Future%20of%20Work%3A%20How%20Robotics%20is%20Shaping%20Industries%20http%3A%2F%2F127.0.0.1%3A4382%2Fcategory-blog%2Fthe-future-of-work-how-robotics-is-shap...",
+      "class": "unknown",
+      "cause": "an address no link slot, menu, page, term or source holds",
+      "evidence": "div.vg-share > ul > li.is-whatsapp > a",
+      "pages": 1,
+      "firstPage": "/category-blog/the-future-of-work-how-robotics-is-shaping-industries",
+      "accepted": "The share row of a page (DECISIONS L20 and L45; same mechanism as JA Fresco D42): the address of the network's share page (WhatsApp, X, Facebook, LinkedIn) is built at request time from the page's own address and title, so no slot can hold it; it carries no business fact and a customer never edits it."
+    },
+    {
+      "kind": "link",
+      "value": "https://api.whatsapp.com/send?text=The%20Impact%20of%20Cloud%20Computing%20on%20Small%20Business%20Efficiency%20http%3A%2F%2F127.0.0.1%3A4382%2Fcategory-blog%2Fthe-impact-of-cloud-computing-on-smal...",
+      "class": "unknown",
+      "cause": "an address no link slot, menu, page, term or source holds",
+      "evidence": "div.vg-share > ul > li.is-whatsapp > a",
+      "pages": 1,
+      "firstPage": "/category-blog/the-impact-of-cloud-computing-on-small-business-efficiency",
+      "accepted": "The share row of a page (DECISIONS L20 and L45; same mechanism as JA Fresco D42): the address of the network's share page (WhatsApp, X, Facebook, LinkedIn) is built at request time from the page's own address and title, so no slot can hold it; it carries no business fact and a customer never edits it."
+    },
+    {
+      "kind": "link",
+      "value": "https://api.whatsapp.com/send?text=The%20Rise%20of%20Smart%20Cities%3A%20Technology%20and%20Sustainability%20http%3A%2F%2F127.0.0.1%3A4382%2Fcategory-blog%2Fthe-rise-of-smart-cities-technology-and-...",
+      "class": "unknown",
+      "cause": "an address no link slot, menu, page, term or source holds",
+      "evidence": "div.vg-share > ul > li.is-whatsapp > a",
+      "pages": 1,
+      "firstPage": "/category-blog/the-rise-of-smart-cities-technology-and-sustainability",
+      "accepted": "The share row of a page (DECISIONS L20 and L45; same mechanism as JA Fresco D42): the address of the network's share page (WhatsApp, X, Facebook, LinkedIn) is built at request time from the page's own address and title, so no slot can hold it; it carries no business fact and a customer never edits it."
+    },
+    {
+      "kind": "link",
+      "value": "https://api.whatsapp.com/send?text=The%20Role%20of%20Machine%20Learning%20in%20Personalizing%20Consumer%20Experiences%20http%3A%2F%2F127.0.0.1%3A4382%2Fcategory-blog%2Fthe-role-of-machine-learning-...",
+      "class": "unknown",
+      "cause": "an address no link slot, menu, page, term or source holds",
+      "evidence": "div.vg-share > ul > li.is-whatsapp > a",
+      "pages": 1,
+      "firstPage": "/category-blog/the-role-of-machine-learning-in-personalizing-consumer-experiences",
+      "accepted": "The share row of a page (DECISIONS L20 and L45; same mechanism as JA Fresco D42): the address of the network's share page (WhatsApp, X, Facebook, LinkedIn) is built at request time from the page's own address and title, so no slot can hold it; it carries no business fact and a customer never edits it."
+    },
+    {
+      "kind": "link",
+      "value": "https://twitter.com/intent/tweet?url=http%3A%2F%2F127.0.0.1%3A4382%2Fcategory-blog%2Fbiometrics-in-security-trends-and-ethical-considerations-2024&text=Biometrics%20in%20Security%3A%20Trends%20and%...",
+      "class": "unknown",
+      "cause": "an address no link slot, menu, page, term or source holds",
+      "evidence": "div.vg-share > ul > li.is-twitter > a",
+      "pages": 1,
+      "firstPage": "/category-blog/biometrics-in-security-trends-and-ethical-considerations-2024",
+      "accepted": "The share row of a page (DECISIONS L20 and L45; same mechanism as JA Fresco D42): the address of the network's share page (WhatsApp, X, Facebook, LinkedIn) is built at request time from the page's own address and title, so no slot can hold it; it carries no business fact and a customer never edits it."
+    },
+    {
+      "kind": "link",
+      "value": "https://twitter.com/intent/tweet?url=http%3A%2F%2F127.0.0.1%3A4382%2Fcategory-blog%2Fcybersecurity-takeaways-from-china-s-largest-data-breach&text=Cybersecurity%20Takeaways%20from%20China%E2%80%99s...",
+      "class": "unknown",
+      "cause": "an address no link slot, menu, page, term or source holds",
+      "evidence": "div.vg-share > ul > li.is-twitter > a",
+      "pages": 1,
+      "firstPage": "/category-blog/cybersecurity-takeaways-from-china-s-largest-data-breach",
+      "accepted": "The share row of a page (DECISIONS L20 and L45; same mechanism as JA Fresco D42): the address of the network's share page (WhatsApp, X, Facebook, LinkedIn) is built at request time from the page's own address and title, so no slot can hold it; it carries no business fact and a customer never edits it."
+    },
+    {
+      "kind": "link",
+      "value": "https://twitter.com/intent/tweet?url=http%3A%2F%2F127.0.0.1%3A4382%2Fcategory-blog%2Fdecoding-the-impact-of-blockchain-on-financial-services&text=Decoding%20the%20Impact%20of%20Blockchain%20on%20Fi...",
+      "class": "unknown",
+      "cause": "an address no link slot, menu, page, term or source holds",
+      "evidence": "div.vg-share > ul > li.is-twitter > a",
+      "pages": 1,
+      "firstPage": "/category-blog/decoding-the-impact-of-blockchain-on-financial-services",
+      "accepted": "The share row of a page (DECISIONS L20 and L45; same mechanism as JA Fresco D42): the address of the network's share page (WhatsApp, X, Facebook, LinkedIn) is built at request time from the page's own address and title, so no slot can hold it; it carries no business fact and a customer never edits it."
+    },
+    {
+      "kind": "link",
+      "value": "https://twitter.com/intent/tweet?url=http%3A%2F%2F127.0.0.1%3A4382%2Fcategory-blog%2Fnavigating-the-risks-of-ai-in-autonomous-vehicle-development&text=Navigating%20the%20Risks%20of%20AI%20in%20Auto...",
+      "class": "unknown",
+      "cause": "an address no link slot, menu, page, term or source holds",
+      "evidence": "div.vg-share > ul > li.is-twitter > a",
+      "pages": 1,
+      "firstPage": "/category-blog/navigating-the-risks-of-ai-in-autonomous-vehicle-development",
+      "accepted": "The share row of a page (DECISIONS L20 and L45; same mechanism as JA Fresco D42): the address of the network's share page (WhatsApp, X, Facebook, LinkedIn) is built at request time from the page's own address and title, so no slot can hold it; it carries no business fact and a customer never edits it."
+    },
+    {
+      "kind": "link",
+      "value": "https://twitter.com/intent/tweet?url=http%3A%2F%2F127.0.0.1%3A4382%2Fcategory-blog%2Fthe-digital-divide-bridging-the-gap-in-internet-access-worldwide&text=The%20Digital%20Divide%3A%20Bridging%20the...",
+      "class": "unknown",
+      "cause": "an address no link slot, menu, page, term or source holds",
+      "evidence": "div.vg-share > ul > li.is-twitter > a",
+      "pages": 1,
+      "firstPage": "/category-blog/the-digital-divide-bridging-the-gap-in-internet-access-worldwide",
+      "accepted": "The share row of a page (DECISIONS L20 and L45; same mechanism as JA Fresco D42): the address of the network's share page (WhatsApp, X, Facebook, LinkedIn) is built at request time from the page's own address and title, so no slot can hold it; it carries no business fact and a customer never edits it."
+    },
+    {
+      "kind": "link",
+      "value": "https://twitter.com/intent/tweet?url=http%3A%2F%2F127.0.0.1%3A4382%2Fcategory-blog%2Fthe-future-of-work-how-robotics-is-shaping-industries&text=The%20Future%20of%20Work%3A%20How%20Robotics%20is%20S...",
+      "class": "unknown",
+      "cause": "an address no link slot, menu, page, term or source holds",
+      "evidence": "div.vg-share > ul > li.is-twitter > a",
+      "pages": 1,
+      "firstPage": "/category-blog/the-future-of-work-how-robotics-is-shaping-industries",
+      "accepted": "The share row of a page (DECISIONS L20 and L45; same mechanism as JA Fresco D42): the address of the network's share page (WhatsApp, X, Facebook, LinkedIn) is built at request time from the page's own address and title, so no slot can hold it; it carries no business fact and a customer never edits it."
+    },
+    {
+      "kind": "link",
+      "value": "https://twitter.com/intent/tweet?url=http%3A%2F%2F127.0.0.1%3A4382%2Fcategory-blog%2Fthe-impact-of-cloud-computing-on-small-business-efficiency&text=The%20Impact%20of%20Cloud%20Computing%20on%20Sma...",
+      "class": "unknown",
+      "cause": "an address no link slot, menu, page, term or source holds",
+      "evidence": "div.vg-share > ul > li.is-twitter > a",
+      "pages": 1,
+      "firstPage": "/category-blog/the-impact-of-cloud-computing-on-small-business-efficiency",
+      "accepted": "The share row of a page (DECISIONS L20 and L45; same mechanism as JA Fresco D42): the address of the network's share page (WhatsApp, X, Facebook, LinkedIn) is built at request time from the page's own address and title, so no slot can hold it; it carries no business fact and a customer never edits it."
+    },
+    {
+      "kind": "link",
+      "value": "https://twitter.com/intent/tweet?url=http%3A%2F%2F127.0.0.1%3A4382%2Fcategory-blog%2Fthe-rise-of-smart-cities-technology-and-sustainability&text=The%20Rise%20of%20Smart%20Cities%3A%20Technology%20a...",
+      "class": "unknown",
+      "cause": "an address no link slot, menu, page, term or source holds",
+      "evidence": "div.vg-share > ul > li.is-twitter > a",
+      "pages": 1,
+      "firstPage": "/category-blog/the-rise-of-smart-cities-technology-and-sustainability",
+      "accepted": "The share row of a page (DECISIONS L20 and L45; same mechanism as JA Fresco D42): the address of the network's share page (WhatsApp, X, Facebook, LinkedIn) is built at request time from the page's own address and title, so no slot can hold it; it carries no business fact and a customer never edits it."
+    },
+    {
+      "kind": "link",
+      "value": "https://twitter.com/intent/tweet?url=http%3A%2F%2F127.0.0.1%3A4382%2Fcategory-blog%2Fthe-role-of-machine-learning-in-personalizing-consumer-experiences&text=The%20Role%20of%20Machine%20Learning%20i...",
+      "class": "unknown",
+      "cause": "an address no link slot, menu, page, term or source holds",
+      "evidence": "div.vg-share > ul > li.is-twitter > a",
+      "pages": 1,
+      "firstPage": "/category-blog/the-role-of-machine-learning-in-personalizing-consumer-experiences",
+      "accepted": "The share row of a page (DECISIONS L20 and L45; same mechanism as JA Fresco D42): the address of the network's share page (WhatsApp, X, Facebook, LinkedIn) is built at request time from the page's own address and title, so no slot can hold it; it carries no business fact and a customer never edits it."
+    },
+    {
+      "kind": "link",
+      "value": "https://twitter.com/intent/tweet?url=http%3A%2F%2F127.0.0.1%3A4382%2Fservices%2Fapp-development&text=App%20Development",
+      "class": "unknown",
+      "cause": "an address no link slot, menu, page, term or source holds",
+      "evidence": "div.vg-share > ul > li.is-twitter > a",
+      "pages": 1,
+      "firstPage": "/services/app-development",
+      "accepted": "The share row of a page (DECISIONS L20 and L45; same mechanism as JA Fresco D42): the address of the network's share page (WhatsApp, X, Facebook, LinkedIn) is built at request time from the page's own address and title, so no slot can hold it; it carries no business fact and a customer never edits it."
+    },
+    {
+      "kind": "link",
+      "value": "https://twitter.com/intent/tweet?url=http%3A%2F%2F127.0.0.1%3A4382%2Fservices%2Fcloud-services&text=Cloud%20Services",
+      "class": "unknown",
+      "cause": "an address no link slot, menu, page, term or source holds",
+      "evidence": "div.vg-share > ul > li.is-twitter > a",
+      "pages": 1,
+      "firstPage": "/services/cloud-services",
+      "accepted": "The share row of a page (DECISIONS L20 and L45; same mechanism as JA Fresco D42): the address of the network's share page (WhatsApp, X, Facebook, LinkedIn) is built at request time from the page's own address and title, so no slot can hold it; it carries no business fact and a customer never edits it."
+    },
+    {
+      "kind": "link",
+      "value": "https://twitter.com/intent/tweet?url=http%3A%2F%2F127.0.0.1%3A4382%2Fservices%2Fdatabase-security&text=Database%20Security",
+      "class": "unknown",
+      "cause": "an address no link slot, menu, page, term or source holds",
+      "evidence": "div.vg-share > ul > li.is-twitter > a",
+      "pages": 1,
+      "firstPage": "/services/database-security",
+      "accepted": "The share row of a page (DECISIONS L20 and L45; same mechanism as JA Fresco D42): the address of the network's share page (WhatsApp, X, Facebook, LinkedIn) is built at request time from the page's own address and title, so no slot can hold it; it carries no business fact and a customer never edits it."
+    },
+    {
+      "kind": "link",
+      "value": "https://twitter.com/intent/tweet?url=http%3A%2F%2F127.0.0.1%3A4382%2Fservices%2Fit-consultancy&text=IT%20Consultancy",
+      "class": "unknown",
+      "cause": "an address no link slot, menu, page, term or source holds",
+      "evidence": "div.vg-share > ul > li.is-twitter > a",
+      "pages": 1,
+      "firstPage": "/services/it-consultancy",
+      "accepted": "The share row of a page (DECISIONS L20 and L45; same mechanism as JA Fresco D42): the address of the network's share page (WhatsApp, X, Facebook, LinkedIn) is built at request time from the page's own address and title, so no slot can hold it; it carries no business fact and a customer never edits it."
+    },
+    {
+      "kind": "link",
+      "value": "https://twitter.com/intent/tweet?url=http%3A%2F%2F127.0.0.1%3A4382%2Fservices%2Fmanaged-services&text=Managed%20Services",
+      "class": "unknown",
+      "cause": "an address no link slot, menu, page, term or source holds",
+      "evidence": "div.vg-share > ul > li.is-twitter > a",
+      "pages": 1,
+      "firstPage": "/services/managed-services",
+      "accepted": "The share row of a page (DECISIONS L20 and L45; same mechanism as JA Fresco D42): the address of the network's share page (WhatsApp, X, Facebook, LinkedIn) is built at request time from the page's own address and title, so no slot can hold it; it carries no business fact and a customer never edits it."
+    },
+    {
+      "kind": "link",
+      "value": "https://twitter.com/intent/tweet?url=http%3A%2F%2F127.0.0.1%3A4382%2Fservices%2Fsoftware-development&text=Software%20Development",
+      "class": "unknown",
+      "cause": "an address no link slot, menu, page, term or source holds",
+      "evidence": "div.vg-share > ul > li.is-twitter > a",
+      "pages": 1,
+      "firstPage": "/services/software-development",
+      "accepted": "The share row of a page (DECISIONS L20 and L45; same mechanism as JA Fresco D42): the address of the network's share page (WhatsApp, X, Facebook, LinkedIn) is built at request time from the page's own address and title, so no slot can hold it; it carries no business fact and a customer never edits it."
+    },
+    {
+      "kind": "link",
+      "value": "https://www.facebook.com/sharer/sharer.php?u=http%3A%2F%2F127.0.0.1%3A4382%2Fcategory-blog%2Fbiometrics-in-security-trends-and-ethical-considerations-2024",
+      "class": "unknown",
+      "cause": "an address no link slot, menu, page, term or source holds",
+      "evidence": "div.vg-share > ul > li.is-facebook > a",
+      "pages": 1,
+      "firstPage": "/category-blog/biometrics-in-security-trends-and-ethical-considerations-2024",
+      "accepted": "The share row of a page (DECISIONS L20 and L45; same mechanism as JA Fresco D42): the address of the network's share page (WhatsApp, X, Facebook, LinkedIn) is built at request time from the page's own address and title, so no slot can hold it; it carries no business fact and a customer never edits it."
+    },
+    {
+      "kind": "link",
+      "value": "https://www.facebook.com/sharer/sharer.php?u=http%3A%2F%2F127.0.0.1%3A4382%2Fcategory-blog%2Fcybersecurity-takeaways-from-china-s-largest-data-breach",
+      "class": "unknown",
+      "cause": "an address no link slot, menu, page, term or source holds",
+      "evidence": "div.vg-share > ul > li.is-facebook > a",
+      "pages": 1,
+      "firstPage": "/category-blog/cybersecurity-takeaways-from-china-s-largest-data-breach",
+      "accepted": "The share row of a page (DECISIONS L20 and L45; same mechanism as JA Fresco D42): the address of the network's share page (WhatsApp, X, Facebook, LinkedIn) is built at request time from the page's own address and title, so no slot can hold it; it carries no business fact and a customer never edits it."
+    },
+    {
+      "kind": "link",
+      "value": "https://www.facebook.com/sharer/sharer.php?u=http%3A%2F%2F127.0.0.1%3A4382%2Fcategory-blog%2Fdecoding-the-impact-of-blockchain-on-financial-services",
+      "class": "unknown",
+      "cause": "an address no link slot, menu, page, term or source holds",
+      "evidence": "div.vg-share > ul > li.is-facebook > a",
+      "pages": 1,
+      "firstPage": "/category-blog/decoding-the-impact-of-blockchain-on-financial-services",
+      "accepted": "The share row of a page (DECISIONS L20 and L45; same mechanism as JA Fresco D42): the address of the network's share page (WhatsApp, X, Facebook, LinkedIn) is built at request time from the page's own address and title, so no slot can hold it; it carries no business fact and a customer never edits it."
+    },
+    {
+      "kind": "link",
+      "value": "https://www.facebook.com/sharer/sharer.php?u=http%3A%2F%2F127.0.0.1%3A4382%2Fcategory-blog%2Fnavigating-the-risks-of-ai-in-autonomous-vehicle-development",
+      "class": "unknown",
+      "cause": "an address no link slot, menu, page, term or source holds",
+      "evidence": "div.vg-share > ul > li.is-facebook > a",
+      "pages": 1,
+      "firstPage": "/category-blog/navigating-the-risks-of-ai-in-autonomous-vehicle-development",
+      "accepted": "The share row of a page (DECISIONS L20 and L45; same mechanism as JA Fresco D42): the address of the network's share page (WhatsApp, X, Facebook, LinkedIn) is built at request time from the page's own address and title, so no slot can hold it; it carries no business fact and a customer never edits it."
+    },
+    {
+      "kind": "link",
+      "value": "https://www.facebook.com/sharer/sharer.php?u=http%3A%2F%2F127.0.0.1%3A4382%2Fcategory-blog%2Fthe-digital-divide-bridging-the-gap-in-internet-access-worldwide",
+      "class": "unknown",
+      "cause": "an address no link slot, menu, page, term or source holds",
+      "evidence": "div.vg-share > ul > li.is-facebook > a",
+      "pages": 1,
+      "firstPage": "/category-blog/the-digital-divide-bridging-the-gap-in-internet-access-worldwide",
+      "accepted": "The share row of a page (DECISIONS L20 and L45; same mechanism as JA Fresco D42): the address of the network's share page (WhatsApp, X, Facebook, LinkedIn) is built at request time from the page's own address and title, so no slot can hold it; it carries no business fact and a customer never edits it."
+    },
+    {
+      "kind": "link",
+      "value": "https://www.facebook.com/sharer/sharer.php?u=http%3A%2F%2F127.0.0.1%3A4382%2Fcategory-blog%2Fthe-future-of-work-how-robotics-is-shaping-industries",
+      "class": "unknown",
+      "cause": "an address no link slot, menu, page, term or source holds",
+      "evidence": "div.vg-share > ul > li.is-facebook > a",
+      "pages": 1,
+      "firstPage": "/category-blog/the-future-of-work-how-robotics-is-shaping-industries",
+      "accepted": "The share row of a page (DECISIONS L20 and L45; same mechanism as JA Fresco D42): the address of the network's share page (WhatsApp, X, Facebook, LinkedIn) is built at request time from the page's own address and title, so no slot can hold it; it carries no business fact and a customer never edits it."
+    },
+    {
+      "kind": "link",
+      "value": "https://www.facebook.com/sharer/sharer.php?u=http%3A%2F%2F127.0.0.1%3A4382%2Fcategory-blog%2Fthe-impact-of-cloud-computing-on-small-business-efficiency",
+      "class": "unknown",
+      "cause": "an address no link slot, menu, page, term or source holds",
+      "evidence": "div.vg-share > ul > li.is-facebook > a",
+      "pages": 1,
+      "firstPage": "/category-blog/the-impact-of-cloud-computing-on-small-business-efficiency",
+      "accepted": "The share row of a page (DECISIONS L20 and L45; same mechanism as JA Fresco D42): the address of the network's share page (WhatsApp, X, Facebook, LinkedIn) is built at request time from the page's own address and title, so no slot can hold it; it carries no business fact and a customer never edits it."
+    },
+    {
+      "kind": "link",
+      "value": "https://www.facebook.com/sharer/sharer.php?u=http%3A%2F%2F127.0.0.1%3A4382%2Fcategory-blog%2Fthe-rise-of-smart-cities-technology-and-sustainability",
+      "class": "unknown",
+      "cause": "an address no link slot, menu, page, term or source holds",
+      "evidence": "div.vg-share > ul > li.is-facebook > a",
+      "pages": 1,
+      "firstPage": "/category-blog/the-rise-of-smart-cities-technology-and-sustainability",
+      "accepted": "The share row of a page (DECISIONS L20 and L45; same mechanism as JA Fresco D42): the address of the network's share page (WhatsApp, X, Facebook, LinkedIn) is built at request time from the page's own address and title, so no slot can hold it; it carries no business fact and a customer never edits it."
+    },
+    {
+      "kind": "link",
+      "value": "https://www.facebook.com/sharer/sharer.php?u=http%3A%2F%2F127.0.0.1%3A4382%2Fcategory-blog%2Fthe-role-of-machine-learning-in-personalizing-consumer-experiences",
+      "class": "unknown",
+      "cause": "an address no link slot, menu, page, term or source holds",
+      "evidence": "div.vg-share > ul > li.is-facebook > a",
+      "pages": 1,
+      "firstPage": "/category-blog/the-role-of-machine-learning-in-personalizing-consumer-experiences",
+      "accepted": "The share row of a page (DECISIONS L20 and L45; same mechanism as JA Fresco D42): the address of the network's share page (WhatsApp, X, Facebook, LinkedIn) is built at request time from the page's own address and title, so no slot can hold it; it carries no business fact and a customer never edits it."
+    },
+    {
+      "kind": "link",
+      "value": "https://www.facebook.com/sharer/sharer.php?u=http%3A%2F%2F127.0.0.1%3A4382%2Fservices%2Fapp-development",
+      "class": "unknown",
+      "cause": "an address no link slot, menu, page, term or source holds",
+      "evidence": "div.vg-share > ul > li.is-facebook > a",
+      "pages": 1,
+      "firstPage": "/services/app-development",
+      "accepted": "The share row of a page (DECISIONS L20 and L45; same mechanism as JA Fresco D42): the address of the network's share page (WhatsApp, X, Facebook, LinkedIn) is built at request time from the page's own address and title, so no slot can hold it; it carries no business fact and a customer never edits it."
+    },
+    {
+      "kind": "link",
+      "value": "https://www.facebook.com/sharer/sharer.php?u=http%3A%2F%2F127.0.0.1%3A4382%2Fservices%2Fcloud-services",
+      "class": "unknown",
+      "cause": "an address no link slot, menu, page, term or source holds",
+      "evidence": "div.vg-share > ul > li.is-facebook > a",
+      "pages": 1,
+      "firstPage": "/services/cloud-services",
+      "accepted": "The share row of a page (DECISIONS L20 and L45; same mechanism as JA Fresco D42): the address of the network's share page (WhatsApp, X, Facebook, LinkedIn) is built at request time from the page's own address and title, so no slot can hold it; it carries no business fact and a customer never edits it."
+    },
+    {
+      "kind": "link",
+      "value": "https://www.facebook.com/sharer/sharer.php?u=http%3A%2F%2F127.0.0.1%3A4382%2Fservices%2Fdatabase-security",
+      "class": "unknown",
+      "cause": "an address no link slot, menu, page, term or source holds",
+      "evidence": "div.vg-share > ul > li.is-facebook > a",
+      "pages": 1,
+      "firstPage": "/services/database-security",
+      "accepted": "The share row of a page (DECISIONS L20 and L45; same mechanism as JA Fresco D42): the address of the network's share page (WhatsApp, X, Facebook, LinkedIn) is built at request time from the page's own address and title, so no slot can hold it; it carries no business fact and a customer never edits it."
+    },
+    {
+      "kind": "link",
+      "value": "https://www.facebook.com/sharer/sharer.php?u=http%3A%2F%2F127.0.0.1%3A4382%2Fservices%2Fit-consultancy",
+      "class": "unknown",
+      "cause": "an address no link slot, menu, page, term or source holds",
+      "evidence": "div.vg-share > ul > li.is-facebook > a",
+      "pages": 1,
+      "firstPage": "/services/it-consultancy",
+      "accepted": "The share row of a page (DECISIONS L20 and L45; same mechanism as JA Fresco D42): the address of the network's share page (WhatsApp, X, Facebook, LinkedIn) is built at request time from the page's own address and title, so no slot can hold it; it carries no business fact and a customer never edits it."
+    },
+    {
+      "kind": "link",
+      "value": "https://www.facebook.com/sharer/sharer.php?u=http%3A%2F%2F127.0.0.1%3A4382%2Fservices%2Fmanaged-services",
+      "class": "unknown",
+      "cause": "an address no link slot, menu, page, term or source holds",
+      "evidence": "div.vg-share > ul > li.is-facebook > a",
+      "pages": 1,
+      "firstPage": "/services/managed-services",
+      "accepted": "The share row of a page (DECISIONS L20 and L45; same mechanism as JA Fresco D42): the address of the network's share page (WhatsApp, X, Facebook, LinkedIn) is built at request time from the page's own address and title, so no slot can hold it; it carries no business fact and a customer never edits it."
+    },
+    {
+      "kind": "link",
+      "value": "https://www.facebook.com/sharer/sharer.php?u=http%3A%2F%2F127.0.0.1%3A4382%2Fservices%2Fsoftware-development",
+      "class": "unknown",
+      "cause": "an address no link slot, menu, page, term or source holds",
+      "evidence": "div.vg-share > ul > li.is-facebook > a",
+      "pages": 1,
+      "firstPage": "/services/software-development",
+      "accepted": "The share row of a page (DECISIONS L20 and L45; same mechanism as JA Fresco D42): the address of the network's share page (WhatsApp, X, Facebook, LinkedIn) is built at request time from the page's own address and title, so no slot can hold it; it carries no business fact and a customer never edits it."
+    },
+    {
+      "kind": "link",
+      "value": "https://www.linkedin.com/sharing/share-offsite/?url=http%3A%2F%2F127.0.0.1%3A4382%2Fcategory-blog%2Fbiometrics-in-security-trends-and-ethical-considerations-2024",
+      "class": "unknown",
+      "cause": "an address no link slot, menu, page, term or source holds",
+      "evidence": "div.vg-share > ul > li.is-linkedin > a",
+      "pages": 1,
+      "firstPage": "/category-blog/biometrics-in-security-trends-and-ethical-considerations-2024",
+      "accepted": "The share row of a page (DECISIONS L20 and L45; same mechanism as JA Fresco D42): the address of the network's share page (WhatsApp, X, Facebook, LinkedIn) is built at request time from the page's own address and title, so no slot can hold it; it carries no business fact and a customer never edits it."
+    },
+    {
+      "kind": "link",
+      "value": "https://www.linkedin.com/sharing/share-offsite/?url=http%3A%2F%2F127.0.0.1%3A4382%2Fcategory-blog%2Fcybersecurity-takeaways-from-china-s-largest-data-breach",
+      "class": "unknown",
+      "cause": "an address no link slot, menu, page, term or source holds",
+      "evidence": "div.vg-share > ul > li.is-linkedin > a",
+      "pages": 1,
+      "firstPage": "/category-blog/cybersecurity-takeaways-from-china-s-largest-data-breach",
+      "accepted": "The share row of a page (DECISIONS L20 and L45; same mechanism as JA Fresco D42): the address of the network's share page (WhatsApp, X, Facebook, LinkedIn) is built at request time from the page's own address and title, so no slot can hold it; it carries no business fact and a customer never edits it."
+    },
+    {
+      "kind": "link",
+      "value": "https://www.linkedin.com/sharing/share-offsite/?url=http%3A%2F%2F127.0.0.1%3A4382%2Fcategory-blog%2Fdecoding-the-impact-of-blockchain-on-financial-services",
+      "class": "unknown",
+      "cause": "an address no link slot, menu, page, term or source holds",
+      "evidence": "div.vg-share > ul > li.is-linkedin > a",
+      "pages": 1,
+      "firstPage": "/category-blog/decoding-the-impact-of-blockchain-on-financial-services",
+      "accepted": "The share row of a page (DECISIONS L20 and L45; same mechanism as JA Fresco D42): the address of the network's share page (WhatsApp, X, Facebook, LinkedIn) is built at request time from the page's own address and title, so no slot can hold it; it carries no business fact and a customer never edits it."
+    },
+    {
+      "kind": "link",
+      "value": "https://www.linkedin.com/sharing/share-offsite/?url=http%3A%2F%2F127.0.0.1%3A4382%2Fcategory-blog%2Fnavigating-the-risks-of-ai-in-autonomous-vehicle-development",
+      "class": "unknown",
+      "cause": "an address no link slot, menu, page, term or source holds",
+      "evidence": "div.vg-share > ul > li.is-linkedin > a",
+      "pages": 1,
+      "firstPage": "/category-blog/navigating-the-risks-of-ai-in-autonomous-vehicle-development",
+      "accepted": "The share row of a page (DECISIONS L20 and L45; same mechanism as JA Fresco D42): the address of the network's share page (WhatsApp, X, Facebook, LinkedIn) is built at request time from the page's own address and title, so no slot can hold it; it carries no business fact and a customer never edits it."
+    },
+    {
+      "kind": "link",
+      "value": "https://www.linkedin.com/sharing/share-offsite/?url=http%3A%2F%2F127.0.0.1%3A4382%2Fcategory-blog%2Fthe-digital-divide-bridging-the-gap-in-internet-access-worldwide",
+      "class": "unknown",
+      "cause": "an address no link slot, menu, page, term or source holds",
+      "evidence": "div.vg-share > ul > li.is-linkedin > a",
+      "pages": 1,
+      "firstPage": "/category-blog/the-digital-divide-bridging-the-gap-in-internet-access-worldwide",
+      "accepted": "The share row of a page (DECISIONS L20 and L45; same mechanism as JA Fresco D42): the address of the network's share page (WhatsApp, X, Facebook, LinkedIn) is built at request time from the page's own address and title, so no slot can hold it; it carries no business fact and a customer never edits it."
+    },
+    {
+      "kind": "link",
+      "value": "https://www.linkedin.com/sharing/share-offsite/?url=http%3A%2F%2F127.0.0.1%3A4382%2Fcategory-blog%2Fthe-future-of-work-how-robotics-is-shaping-industries",
+      "class": "unknown",
+      "cause": "an address no link slot, menu, page, term or source holds",
+      "evidence": "div.vg-share > ul > li.is-linkedin > a",
+      "pages": 1,
+      "firstPage": "/category-blog/the-future-of-work-how-robotics-is-shaping-industries",
+      "accepted": "The share row of a page (DECISIONS L20 and L45; same mechanism as JA Fresco D42): the address of the network's share page (WhatsApp, X, Facebook, LinkedIn) is built at request time from the page's own address and title, so no slot can hold it; it carries no business fact and a customer never edits it."
+    },
+    {
+      "kind": "link",
+      "value": "https://www.linkedin.com/sharing/share-offsite/?url=http%3A%2F%2F127.0.0.1%3A4382%2Fcategory-blog%2Fthe-impact-of-cloud-computing-on-small-business-efficiency",
+      "class": "unknown",
+      "cause": "an address no link slot, menu, page, term or source holds",
+      "evidence": "div.vg-share > ul > li.is-linkedin > a",
+      "pages": 1,
+      "firstPage": "/category-blog/the-impact-of-cloud-computing-on-small-business-efficiency",
+      "accepted": "The share row of a page (DECISIONS L20 and L45; same mechanism as JA Fresco D42): the address of the network's share page (WhatsApp, X, Facebook, LinkedIn) is built at request time from the page's own address and title, so no slot can hold it; it carries no business fact and a customer never edits it."
+    },
+    {
+      "kind": "link",
+      "value": "https://www.linkedin.com/sharing/share-offsite/?url=http%3A%2F%2F127.0.0.1%3A4382%2Fcategory-blog%2Fthe-rise-of-smart-cities-technology-and-sustainability",
+      "class": "unknown",
+      "cause": "an address no link slot, menu, page, term or source holds",
+      "evidence": "div.vg-share > ul > li.is-linkedin > a",
+      "pages": 1,
+      "firstPage": "/category-blog/the-rise-of-smart-cities-technology-and-sustainability",
+      "accepted": "The share row of a page (DECISIONS L20 and L45; same mechanism as JA Fresco D42): the address of the network's share page (WhatsApp, X, Facebook, LinkedIn) is built at request time from the page's own address and title, so no slot can hold it; it carries no business fact and a customer never edits it."
+    },
+    {
+      "kind": "link",
+      "value": "https://www.linkedin.com/sharing/share-offsite/?url=http%3A%2F%2F127.0.0.1%3A4382%2Fcategory-blog%2Fthe-role-of-machine-learning-in-personalizing-consumer-experiences",
+      "class": "unknown",
+      "cause": "an address no link slot, menu, page, term or source holds",
+      "evidence": "div.vg-share > ul > li.is-linkedin > a",
+      "pages": 1,
+      "firstPage": "/category-blog/the-role-of-machine-learning-in-personalizing-consumer-experiences",
+      "accepted": "The share row of a page (DECISIONS L20 and L45; same mechanism as JA Fresco D42): the address of the network's share page (WhatsApp, X, Facebook, LinkedIn) is built at request time from the page's own address and title, so no slot can hold it; it carries no business fact and a customer never edits it."
+    },
+    {
+      "kind": "link",
+      "value": "https://www.linkedin.com/sharing/share-offsite/?url=http%3A%2F%2F127.0.0.1%3A4382%2Fservices%2Fapp-development",
+      "class": "unknown",
+      "cause": "an address no link slot, menu, page, term or source holds",
+      "evidence": "div.vg-share > ul > li.is-linkedin > a",
+      "pages": 1,
+      "firstPage": "/services/app-development",
+      "accepted": "The share row of a page (DECISIONS L20 and L45; same mechanism as JA Fresco D42): the address of the network's share page (WhatsApp, X, Facebook, LinkedIn) is built at request time from the page's own address and title, so no slot can hold it; it carries no business fact and a customer never edits it."
+    },
+    {
+      "kind": "link",
+      "value": "https://www.linkedin.com/sharing/share-offsite/?url=http%3A%2F%2F127.0.0.1%3A4382%2Fservices%2Fcloud-services",
+      "class": "unknown",
+      "cause": "an address no link slot, menu, page, term or source holds",
+      "evidence": "div.vg-share > ul > li.is-linkedin > a",
+      "pages": 1,
+      "firstPage": "/services/cloud-services",
+      "accepted": "The share row of a page (DECISIONS L20 and L45; same mechanism as JA Fresco D42): the address of the network's share page (WhatsApp, X, Facebook, LinkedIn) is built at request time from the page's own address and title, so no slot can hold it; it carries no business fact and a customer never edits it."
+    },
+    {
+      "kind": "link",
+      "value": "https://www.linkedin.com/sharing/share-offsite/?url=http%3A%2F%2F127.0.0.1%3A4382%2Fservices%2Fdatabase-security",
+      "class": "unknown",
+      "cause": "an address no link slot, menu, page, term or source holds",
+      "evidence": "div.vg-share > ul > li.is-linkedin > a",
+      "pages": 1,
+      "firstPage": "/services/database-security",
+      "accepted": "The share row of a page (DECISIONS L20 and L45; same mechanism as JA Fresco D42): the address of the network's share page (WhatsApp, X, Facebook, LinkedIn) is built at request time from the page's own address and title, so no slot can hold it; it carries no business fact and a customer never edits it."
+    },
+    {
+      "kind": "link",
+      "value": "https://www.linkedin.com/sharing/share-offsite/?url=http%3A%2F%2F127.0.0.1%3A4382%2Fservices%2Fit-consultancy",
+      "class": "unknown",
+      "cause": "an address no link slot, menu, page, term or source holds",
+      "evidence": "div.vg-share > ul > li.is-linkedin > a",
+      "pages": 1,
+      "firstPage": "/services/it-consultancy",
+      "accepted": "The share row of a page (DECISIONS L20 and L45; same mechanism as JA Fresco D42): the address of the network's share page (WhatsApp, X, Facebook, LinkedIn) is built at request time from the page's own address and title, so no slot can hold it; it carries no business fact and a customer never edits it."
+    },
+    {
+      "kind": "link",
+      "value": "https://www.linkedin.com/sharing/share-offsite/?url=http%3A%2F%2F127.0.0.1%3A4382%2Fservices%2Fmanaged-services",
+      "class": "unknown",
+      "cause": "an address no link slot, menu, page, term or source holds",
+      "evidence": "div.vg-share > ul > li.is-linkedin > a",
+      "pages": 1,
+      "firstPage": "/services/managed-services",
+      "accepted": "The share row of a page (DECISIONS L20 and L45; same mechanism as JA Fresco D42): the address of the network's share page (WhatsApp, X, Facebook, LinkedIn) is built at request time from the page's own address and title, so no slot can hold it; it carries no business fact and a customer never edits it."
+    },
+    {
+      "kind": "link",
+      "value": "https://www.linkedin.com/sharing/share-offsite/?url=http%3A%2F%2F127.0.0.1%3A4382%2Fservices%2Fsoftware-development",
+      "class": "unknown",
+      "cause": "an address no link slot, menu, page, term or source holds",
+      "evidence": "div.vg-share > ul > li.is-linkedin > a",
+      "pages": 1,
+      "firstPage": "/services/software-development",
+      "accepted": "The share row of a page (DECISIONS L20 and L45; same mechanism as JA Fresco D42): the address of the network's share page (WhatsApp, X, Facebook, LinkedIn) is built at request time from the page's own address and title, so no slot can hold it; it carries no business fact and a customer never edits it."
+    },
+    {
+      "kind": "text",
+      "value": "01",
+      "class": "unknown",
+      "cause": "words no slot, menu or source holds (stamped pages.managed-services field benefits: no slot holds these words)",
+      "evidence": "div.vg-container > ul.vg-benefits > li.vg-benefit > span.vg-benefit-no",
+      "pages": 6,
+      "firstPage": "/services/managed-services",
+      "accepted": "Ordinal: the step number of the three numbered cards, printed from the card's position (span.vg-benefit-no); a customer reorders cards, the number follows."
+    },
+    {
+      "kind": "text",
+      "value": "02",
+      "class": "unknown",
+      "cause": "words no slot, menu or source holds (stamped pages.managed-services field benefits: no slot holds these words)",
+      "evidence": "div.vg-container > ul.vg-benefits > li.vg-benefit > span.vg-benefit-no",
+      "pages": 6,
+      "firstPage": "/services/managed-services",
+      "accepted": "Ordinal: the step number of the three numbered cards, printed from the card's position (span.vg-benefit-no); a customer reorders cards, the number follows."
+    },
+    {
+      "kind": "text",
+      "value": "03",
+      "class": "unknown",
+      "cause": "words no slot, menu or source holds (stamped pages.managed-services field benefits: no slot holds these words)",
+      "evidence": "div.vg-container > ul.vg-benefits > li.vg-benefit > span.vg-benefit-no",
+      "pages": 6,
+      "firstPage": "/services/managed-services",
+      "accepted": "Ordinal: the step number of the three numbered cards, printed from the card's position (span.vg-benefit-no); a customer reorders cards, the number follows."
+    },
+    {
+      "kind": "text",
+      "value": "Client: TechCorp Inc.",
+      "class": "unknown",
+      "cause": "words no slot, menu or source holds (stamped posts.advancements-in-human-computer-interaction: no slot holds these words)",
+      "evidence": "li.vg-success-slide > div.vg-success-panel > ul > li",
+      "pages": 2,
+      "firstPage": "/",
+      "accepted": "Built string: the label slot chrome.chrome.client_label plus the value of a slot (posts.exploring-quantum-computing-beyond-classical-limits.project_client, same text on 13 slot(s)); the slide joins them with a colon."
+    },
+    {
+      "kind": "text",
+      "value": "Date: 29th Jun, 2024",
+      "class": "unknown",
+      "cause": "words no slot, menu or source holds (stamped posts.advancements-in-human-computer-interaction: no slot holds these words)",
+      "evidence": "li.vg-success-slide > div.vg-success-panel > ul > li",
+      "pages": 1,
+      "firstPage": "/",
+      "accepted": "Built string: the label slot chrome.chrome.date_label plus the value of a slot (posts.the-future-of-work-remote-and-hybrid-models.project_day, same text on 6 slot(s)); the slide joins them with a colon."
+    },
+    {
+      "kind": "text",
+      "value": "Type: Secure Cloud Migration",
+      "class": "unknown",
+      "cause": "words no slot, menu or source holds (stamped posts.advancements-in-human-computer-interaction: no slot holds these words)",
+      "evidence": "li.vg-success-slide > div.vg-success-panel > ul > li",
+      "pages": 1,
+      "firstPage": "/",
+      "accepted": "Built string: the label slot chrome.chrome.type_label plus the value of a slot (posts.exploring-quantum-computing-beyond-classical-limits.project_type, same text on 11 slot(s)); the slide joins them with a colon."
+    },
+    {
+      "kind": "text",
+      "value": "Client: InnovateSoft",
+      "class": "unknown",
+      "cause": "words no slot, menu or source holds (stamped posts.advancements-in-space-exploration-technologies: no slot holds these words)",
+      "evidence": "li.vg-success-slide > div.vg-success-panel > ul > li",
+      "pages": 1,
+      "firstPage": "/",
+      "accepted": "Built string: the label slot chrome.chrome.client_label plus the value of a slot (posts.cybersecurity-in-the-digital-age-protecting-your-data.project_client, same text on 16 slot(s)); the slide joins them with a colon."
+    },
+    {
+      "kind": "text",
+      "value": "Date: 10 May, 2023",
+      "class": "unknown",
+      "cause": "words no slot, menu or source holds (stamped posts.advancements-in-space-exploration-technologies: no slot holds these words)",
+      "evidence": "li.vg-success-slide > div.vg-success-panel > ul > li",
+      "pages": 1,
+      "firstPage": "/",
+      "accepted": "Built string: the label slot chrome.chrome.date_label plus the value of a slot (posts.cybersecurity-in-the-digital-age-protecting-your-data.project_day, same text on 6 slot(s)); the slide joins them with a colon."
+    },
+    {
+      "kind": "text",
+      "value": "Type: App Development",
+      "class": "unknown",
+      "cause": "words no slot, menu or source holds (stamped posts.advancements-in-space-exploration-technologies: no slot holds these words)",
+      "evidence": "li.vg-success-slide > div.vg-success-panel > ul > li",
+      "pages": 1,
+      "firstPage": "/",
+      "accepted": "Built string: the label slot chrome.chrome.type_label plus the value of a slot (pages.app-development.title, same text on 18 slot(s)); the slide joins them with a colon."
+    },
+    {
+      "kind": "text",
+      "value": "Date: 23th Jun, 2024",
+      "class": "unknown",
+      "cause": "words no slot, menu or source holds (stamped posts.advancing-personalized-medicine-with-genomics: no slot holds these words)",
+      "evidence": "li.vg-success-slide > div.vg-success-panel > ul > li",
+      "pages": 1,
+      "firstPage": "/",
+      "accepted": "Built string: the label slot chrome.chrome.date_label plus the value of a slot (posts.the-advancements-in-renewable-energy-technologies.project_day, same text on 2 slot(s)); the slide joins them with a colon."
+    },
+    {
+      "kind": "text",
+      "value": "Type: Impression",
+      "class": "unknown",
+      "cause": "words no slot, menu or source holds (stamped posts.advancing-personalized-medicine-with-genomics: no slot holds these words)",
+      "evidence": "li.vg-success-slide > div.vg-success-panel > ul > li",
+      "pages": 1,
+      "firstPage": "/",
+      "accepted": "Built string: the label slot chrome.chrome.type_label plus the value of a slot (posts.the-evolution-of-cloud-computing-benefits-and-challenges.project_type, same text on 9 slot(s)); the slide joins them with a colon."
+    },
+    {
+      "kind": "text",
+      "value": "Client: GlobalTech Solutions",
+      "class": "unknown",
+      "cause": "words no slot, menu or source holds (stamped posts.augmented-reality-enhancing-real-world-experiences: no slot holds these words)",
+      "evidence": "li.vg-success-slide > div.vg-success-panel > ul > li",
+      "pages": 1,
+      "firstPage": "/",
+      "accepted": "Built string: the label slot chrome.chrome.client_label plus the value of a slot (posts.the-future-of-artificial-intelligence-trends-and-innovations.project_client, same text on 17 slot(s)); the slide joins them with a colon."
+    },
+    {
+      "kind": "text",
+      "value": "Date: 12 May, 2023",
+      "class": "unknown",
+      "cause": "words no slot, menu or source holds (stamped posts.augmented-reality-enhancing-real-world-experiences: no slot holds these words)",
+      "evidence": "li.vg-success-slide > div.vg-success-panel > ul > li",
+      "pages": 1,
+      "firstPage": "/",
+      "accepted": "Built string: the label slot chrome.chrome.date_label plus the value of a slot (posts.augmented-reality-enhancing-real-world-experiences.project_day, same text on 8 slot(s)); the slide joins them with a colon."
+    },
+    {
+      "kind": "text",
+      "value": "Type: Encryption",
+      "class": "unknown",
+      "cause": "words no slot, menu or source holds (stamped posts.augmented-reality-enhancing-real-world-experiences: no slot holds these words)",
+      "evidence": "li.vg-success-slide > div.vg-success-panel > ul > li",
+      "pages": 1,
+      "firstPage": "/",
+      "accepted": "Built string: the label slot chrome.chrome.type_label plus the value of a slot (posts.the-future-of-artificial-intelligence-trends-and-innovations.project_type, same text on 13 slot(s)); the slide joins them with a colon."
+    },
+    {
+      "kind": "text",
+      "value": "By Ignacio Cook",
+      "class": "unknown",
+      "cause": "words no slot, menu or source holds (stamped posts.biometrics-in-security-trends-and-ethical-considerations-2024: no slot holds these words)",
+      "evidence": "article.vg-post-card > div.vg-post-body > p.vg-post-by > span.vg-post-by-author",
+      "pages": 5,
+      "firstPage": "/featured-articles",
+      "accepted": "Byline: the label slot chrome.chrome.by_author_label (\"By\") plus the author's name slot (posts.renewable-energy-technologies-powering-the-future.author); the card joins them."
+    },
+    {
+      "kind": "text",
+      "value": "By Admin",
+      "class": "unknown",
+      "cause": "words no slot, menu or source holds (stamped posts.cybersecurity-takeaways-from-china-s-largest-data-breach: no slot holds these words)",
+      "evidence": "article.vg-post-card > div.vg-post-body > p.vg-post-by > span.vg-post-by-author",
+      "pages": 15,
+      "firstPage": "/featured-articles",
+      "accepted": "Byline: the label slot chrome.chrome.by_author_label (\"By\") plus the author's name slot (posts.cybersecurity-takeaways-from-china-s-largest-data-breach.author); the card joins them."
+    },
+    {
+      "kind": "text",
+      "value": "By Ron Hudson",
+      "class": "unknown",
+      "cause": "words no slot, menu or source holds (stamped posts.navigating-the-risks-of-ai-in-autonomous-vehicle-development: no slot holds these words)",
+      "evidence": "article.vg-post-card > div.vg-post-body > p.vg-post-by > span.vg-post-by-author",
+      "pages": 5,
+      "firstPage": "/featured-articles",
+      "accepted": "Byline: the label slot chrome.chrome.by_author_label (\"By\") plus the author's name slot (posts.navigating-the-risks-of-ai-in-autonomous-vehicle-development.author); the card joins them."
+    },
+    {
+      "kind": "text",
+      "value": "www.joomlart.com",
+      "class": "unknown",
+      "cause": "words no slot, menu or source holds (stamped posts.project-sentinel-advanced-database-encryption field project_link: no slot holds these words)",
+      "evidence": "dl > div > dd > a",
+      "pages": 47,
+      "firstPage": "/portfolio/database-security/project-sentinel-advanced-database-encryption",
+      "accepted": "Built string: the words are the project_link slot's own value (https://www.joomlart.com, a link slot on every project) shown without its scheme by src/views/Post.astro, as the source prints the address; the slot holds the same address, so no second slot is needed."
+    },
+    {
+      "kind": "text",
+      "value": "By Becky Newton",
+      "class": "unknown",
+      "cause": "words no slot, menu or source holds (stamped posts.the-digital-divide-bridging-the-gap-in-internet-access-worldwide: no slot holds these words)",
+      "evidence": "article.vg-post-card > div.vg-post-body > p.vg-post-by > span.vg-post-by-author",
+      "pages": 5,
+      "firstPage": "/featured-articles?start=7",
+      "accepted": "Byline: the label slot chrome.chrome.by_author_label (\"By\") plus the author's name slot (posts.the-digital-divide-bridging-the-gap-in-internet-access-worldwide.author); the card joins them."
+    },
+    {
+      "kind": "text",
+      "value": "By Tabitha Murphy",
+      "class": "unknown",
+      "cause": "words no slot, menu or source holds (stamped posts.the-future-of-work-how-robotics-is-shaping-industries: no slot holds these words)",
+      "evidence": "article.vg-post-card > div.vg-post-body > p.vg-post-by > span.vg-post-by-author",
+      "pages": 5,
+      "firstPage": "/featured-articles",
+      "accepted": "Byline: the label slot chrome.chrome.by_author_label (\"By\") plus the author's name slot (posts.the-future-of-work-how-robotics-is-shaping-industries.author); the card joins them."
+    },
+    {
+      "kind": "text",
+      "value": "By Elsa Anderson",
+      "class": "unknown",
+      "cause": "words no slot, menu or source holds (stamped posts.the-impact-of-cloud-computing-on-small-business-efficiency: no slot holds these words)",
+      "evidence": "article.vg-post-card > div.vg-post-body > p.vg-post-by > span.vg-post-by-author",
+      "pages": 5,
+      "firstPage": "/featured-articles?start=7",
+      "accepted": "Byline: the label slot chrome.chrome.by_author_label (\"By\") plus the author's name slot (posts.the-impact-of-cloud-computing-on-small-business-efficiency.author); the card joins them."
+    },
+    {
+      "kind": "text",
+      "value": "By Nelson Knight",
+      "class": "unknown",
+      "cause": "words no slot, menu or source holds (stamped posts.the-rise-of-smart-cities-technology-and-sustainability: no slot holds these words)",
+      "evidence": "article.vg-post-card > div.vg-post-body > p.vg-post-by > span.vg-post-by-author",
+      "pages": 5,
+      "firstPage": "/featured-articles",
+      "accepted": "Byline: the label slot chrome.chrome.by_author_label (\"By\") plus the author's name slot (posts.the-rise-of-smart-cities-technology-and-sustainability.author); the card joins them."
+    }
+  ],
+  "hygiene": [],
+  "sitePages": [
+    {
+      "entity": "pages.home",
+      "title": "Home",
+      "route": "/",
+      "opens": "live",
+      "status": 200
+    },
+    {
+      "entity": "pages.featured-articles",
+      "title": "Featured Articles",
+      "route": "/featured-articles",
+      "opens": "live",
+      "status": 200
+    },
+    {
+      "entity": "pages.contact",
+      "title": "Contact Us",
+      "route": "/contact",
+      "opens": "live",
+      "status": 200
+    },
+    {
+      "entity": "pages.about-us",
+      "title": "Who We Are",
+      "route": "/about-us",
+      "opens": "live",
+      "status": 200
+    },
+    {
+      "entity": "pages.managed-services",
+      "title": "Managed Services",
+      "route": "/services/managed-services",
+      "opens": "live",
+      "status": 200
+    },
+    {
+      "entity": "pages.software-development",
+      "title": "Software Development",
+      "route": "/services/software-development",
+      "opens": "live",
+      "status": 200
+    },
+    {
+      "entity": "pages.cloud-services",
+      "title": "Cloud Services",
+      "route": "/services/cloud-services",
+      "opens": "live",
+      "status": 200
+    },
+    {
+      "entity": "pages.app-development",
+      "title": "App Development",
+      "route": "/services/app-development",
+      "opens": "live",
+      "status": 200
+    },
+    {
+      "entity": "pages.it-consultancy",
+      "title": "IT Consultancy",
+      "route": "/services/it-consultancy",
+      "opens": "live",
+      "status": 200
+    },
+    {
+      "entity": "pages.database-security",
+      "title": "Database Security",
+      "route": "/services/database-security",
+      "opens": "live",
+      "status": 200
+    },
+    {
+      "entity": "pages.services",
+      "title": "Services",
+      "route": "/services",
+      "opens": "live",
+      "status": 200
+    },
+    {
+      "entity": "pages.portfolio",
+      "title": "Standing out from competitors",
+      "route": "/portfolio",
+      "opens": "live",
+      "status": 200
+    },
+    {
+      "entity": "pages.category-blog",
+      "title": "Category Blog",
+      "route": "/category-blog",
+      "opens": "live",
+      "status": 200
+    },
+    {
+      "entity": "pages.author-listing",
+      "title": "Author Listing",
+      "route": "/author-listing",
+      "opens": "live",
+      "status": 200
+    },
+    {
+      "entity": "pages.tagged-items",
+      "title": "Tagged Items",
+      "route": "/tagged-items",
+      "opens": "live",
+      "status": 200
+    },
+    {
+      "entity": "posts.cybersecurity-takeaways-from-china-s-largest-data-breach",
+      "title": "Cybersecurity Takeaways from China\u2019s Largest Data Breach",
+      "route": "/category-blog/cybersecurity-takeaways-from-china-s-largest-data-breach",
+      "opens": "live",
+      "status": 200
+    },
+    {
+      "entity": "posts.navigating-the-risks-of-ai-in-autonomous-vehicle-development",
+      "title": "Navigating the Risks of AI in Autonomous Vehicle Development",
+      "route": "/category-blog/navigating-the-risks-of-ai-in-autonomous-vehicle-development",
+      "opens": "live",
+      "status": 200
+    },
+    {
+      "entity": "posts.decoding-the-impact-of-blockchain-on-financial-services",
+      "title": "Decoding the Impact of Blockchain on Financial Services",
+      "route": "/category-blog/decoding-the-impact-of-blockchain-on-financial-services",
+      "opens": "live",
+      "status": 200
+    },
+    {
+      "entity": "posts.the-future-of-work-how-robotics-is-shaping-industries",
+      "title": "The Future of Work: How Robotics is Shaping Industries",
+      "route": "/category-blog/the-future-of-work-how-robotics-is-shaping-industries",
+      "opens": "live",
+      "status": 200
+    },
+    {
+      "entity": "posts.the-rise-of-smart-cities-technology-and-sustainability",
+      "title": "The Rise of Smart Cities: Technology and Sustainability",
+      "route": "/category-blog/the-rise-of-smart-cities-technology-and-sustainability",
+      "opens": "live",
+      "status": 200
+    },
+    {
+      "entity": "posts.the-role-of-machine-learning-in-personalizing-consumer-experiences",
+      "title": "The Role of Machine Learning in Personalizing Consumer Experiences",
+      "route": "/category-blog/the-role-of-machine-learning-in-personalizing-consumer-experiences",
+      "opens": "live",
+      "status": 200
+    },
+    {
+      "entity": "posts.the-digital-divide-bridging-the-gap-in-internet-access-worldwide",
+      "title": "The Digital Divide: Bridging the Gap in Internet Access Worldwide",
+      "route": "/category-blog/the-digital-divide-bridging-the-gap-in-internet-access-worldwide",
+      "opens": "live",
+      "status": 200
+    },
+    {
+      "entity": "posts.the-impact-of-cloud-computing-on-small-business-efficiency",
+      "title": "The Impact of Cloud Computing on Small Business Efficiency",
+      "route": "/category-blog/the-impact-of-cloud-computing-on-small-business-efficiency",
+      "opens": "live",
+      "status": 200
+    },
+    {
+      "entity": "posts.project-sentinel-advanced-database-encryption",
+      "title": "Project Sentinel: Advanced Database Encryption",
+      "route": "/portfolio/database-security/project-sentinel-advanced-database-encryption",
+      "opens": "live",
+      "status": 200
+    },
+    {
+      "entity": "posts.the-future-of-artificial-intelligence-trends-and-innovations",
+      "title": "The Future of Artificial Intelligence: Trends and Innovations",
+      "route": "/portfolio/database-security/the-future-of-artificial-intelligence-trends-and-innovations",
+      "opens": "live",
+      "status": 200
+    },
+    {
+      "entity": "posts.exploring-quantum-computing-beyond-classical-limits",
+      "title": "Exploring Quantum Computing: Beyond Classical Limits",
+      "route": "/portfolio/database-security/exploring-quantum-computing-beyond-classical-limits",
+      "opens": "live",
+      "status": 200
+    },
+    {
+      "entity": "posts.cybersecurity-in-the-digital-age-protecting-your-data",
+      "title": "Cybersecurity in the Digital Age: Protecting Your Data",
+      "route": "/portfolio/database-security/cybersecurity-in-the-digital-age-protecting-your-data",
+      "opens": "live",
+      "status": 200
+    },
+    {
+      "entity": "posts.renewable-energy-technologies-powering-the-future",
+      "title": "Renewable Energy Technologies: Powering the Future",
+      "route": "/portfolio/database-security/renewable-energy-technologies-powering-the-future",
+      "opens": "live",
+      "status": 200
+    },
+    {
+      "entity": "posts.the-evolution-of-cloud-computing-benefits-and-challenges",
+      "title": "The Evolution of Cloud Computing: Benefits and Challenges",
+      "route": "/portfolio/database-security/the-evolution-of-cloud-computing-benefits-and-challenges",
+      "opens": "live",
+      "status": 200
+    },
+    {
+      "entity": "posts.augmented-reality-enhancing-real-world-experiences",
+      "title": "Augmented Reality: Enhancing Real-World Experiences",
+      "route": "/portfolio/database-security/augmented-reality-enhancing-real-world-experiences",
+      "opens": "live",
+      "status": 200
+    },
+    {
+      "entity": "posts.blockchain-revolution-applications-beyond-cryptocurrency",
+      "title": "Blockchain Revolution: Applications Beyond Cryptocurrency",
+      "route": "/portfolio/database-security/blockchain-revolution-applications-beyond-cryptocurrency",
+      "opens": "live",
+      "status": 200
+    },
+    {
+      "entity": "posts.the-role-of-machine-learning-in-business-intelligence",
+      "title": "The Role of Machine Learning in Business Intelligence",
+      "route": "/portfolio/it-consultancy/the-role-of-machine-learning-in-business-intelligence",
+      "opens": "live",
+      "status": 200
+    },
+    {
+      "entity": "posts.smart-cities-integrating-technology-for-urban-growth",
+      "title": "Smart Cities: Integrating Technology for Urban Growth",
+      "route": "/portfolio/it-consultancy/smart-cities-integrating-technology-for-urban-growth",
+      "opens": "live",
+      "status": 200
+    },
+    {
+      "entity": "posts.virtual-reality-immersive-experiences-for-everyone",
+      "title": "Virtual Reality: Immersive Experiences for Everyone",
+      "route": "/portfolio/it-consultancy/virtual-reality-immersive-experiences-for-everyone",
+      "opens": "live",
+      "status": 200
+    },
+    {
+      "entity": "posts.the-potential-of-genetic-engineering-in-medicine",
+      "title": "The Potential of Genetic Engineering in Medicine",
+      "route": "/portfolio/it-consultancy/the-potential-of-genetic-engineering-in-medicine",
+      "opens": "live",
+      "status": 200
+    },
+    {
+      "entity": "posts.the-advancements-in-renewable-energy-technologies",
+      "title": "The Advancements in Renewable Energy Technologies",
+      "route": "/portfolio/it-consultancy/the-advancements-in-renewable-energy-technologies",
+      "opens": "live",
+      "status": 200
+    },
+    {
+      "entity": "posts.digital-transformation-adapting-to-the-new-normal",
+      "title": "Digital Transformation: Adapting to the New Normal",
+      "route": "/portfolio/it-consultancy/digital-transformation-adapting-to-the-new-normal",
+      "opens": "live",
+      "status": 200
+    },
+    {
+      "entity": "posts.ethical-considerations-in-artificial-intelligence",
+      "title": "Ethical Considerations in Artificial Intelligence",
+      "route": "/portfolio/it-consultancy/ethical-considerations-in-artificial-intelligence",
+      "opens": "live",
+      "status": 200
+    },
+    {
+      "entity": "posts.the-future-of-work-remote-and-hybrid-models",
+      "title": "The Future of Work: Remote and Hybrid Models",
+      "route": "/portfolio/it-consultancy/the-future-of-work-remote-and-hybrid-models",
+      "opens": "live",
+      "status": 200
+    },
+    {
+      "entity": "posts.the-impact-of-technology-on-healthcare-delivery",
+      "title": "The Impact of Technology on Healthcare Delivery",
+      "route": "/portfolio/app-development/the-impact-of-technology-on-healthcare-delivery",
+      "opens": "live",
+      "status": 200
+    },
+    {
+      "entity": "posts.smart-home-technologies-convenience-and-security",
+      "title": "Smart Home Technologies: Convenience and Security",
+      "route": "/portfolio/app-development/smart-home-technologies-convenience-and-security",
+      "opens": "live",
+      "status": 200
+    },
+    {
+      "entity": "posts.the-role-of-technology-in-environmental-sustainability",
+      "title": "The Role of Technology in Environmental Sustainability",
+      "route": "/portfolio/app-development/the-role-of-technology-in-environmental-sustainability",
+      "opens": "live",
+      "status": 200
+    },
+    {
+      "entity": "posts.revolutionizing-agriculture-with-agritech-innovations",
+      "title": "Revolutionizing Agriculture with AgriTech Innovations",
+      "route": "/portfolio/app-development/revolutionizing-agriculture-with-agritech-innovations",
+      "opens": "live",
+      "status": 200
+    },
+    {
+      "entity": "posts.the-power-of-digital-twins-in-manufacturing",
+      "title": "The Power of Digital Twins in Manufacturing",
+      "route": "/portfolio/app-development/the-power-of-digital-twins-in-manufacturing",
+      "opens": "live",
+      "status": 200
+    },
+    {
+      "entity": "posts.the-rise-of-telemedicine-a-new-era-in-healthcare",
+      "title": "The Rise of Telemedicine: A New Era in Healthcare",
+      "route": "/portfolio/app-development/the-rise-of-telemedicine-a-new-era-in-healthcare",
+      "opens": "live",
+      "status": 200
+    },
+    {
+      "entity": "posts.exploring-the-capabilities-of-crispr-technology",
+      "title": "Exploring the Capabilities of CRISPR Technology",
+      "route": "/portfolio/app-development/exploring-the-capabilities-of-crispr-technology",
+      "opens": "live",
+      "status": 200
+    },
+    {
+      "entity": "posts.advancements-in-space-exploration-technologies",
+      "title": "Advancements in Space Exploration Technologies",
+      "route": "/portfolio/app-development/advancements-in-space-exploration-technologies",
+      "opens": "live",
+      "status": 200
+    },
+    {
+      "entity": "posts.wearable-health-tech-monitoring-and-wellness",
+      "title": "Wearable Health Tech: Monitoring and Wellness",
+      "route": "/portfolio/cloud-services/wearable-health-tech-monitoring-and-wellness",
+      "opens": "live",
+      "status": 200
+    },
+    {
+      "entity": "posts.the-future-of-renewable-energy-storage-solutions",
+      "title": "The Future of Renewable Energy Storage Solutions",
+      "route": "/portfolio/cloud-services/the-future-of-renewable-energy-storage-solutions",
+      "opens": "live",
+      "status": 200
+    },
+    {
+      "entity": "posts.advancing-personalized-medicine-with-genomics",
+      "title": "Advancing Personalized Medicine with Genomics",
+      "route": "/portfolio/cloud-services/advancing-personalized-medicine-with-genomics",
+      "opens": "live",
+      "status": 200
+    },
+    {
+      "entity": "posts.the-evolution-of-smart-assistants-in-daily-life",
+      "title": "The Evolution of Smart Assistants in Daily Life",
+      "route": "/portfolio/cloud-services/the-evolution-of-smart-assistants-in-daily-life",
+      "opens": "live",
+      "status": 200
+    },
+    {
+      "entity": "posts.the-intersection-of-technology-and-privacy",
+      "title": "The Intersection of Technology and Privacy",
+      "route": "/portfolio/cloud-services/the-intersection-of-technology-and-privacy",
+      "opens": "live",
+      "status": 200
+    },
+    {
+      "entity": "posts.breakthroughs-in-nanotechnology-applications",
+      "title": "Breakthroughs in Nanotechnology Applications",
+      "route": "/portfolio/cloud-services/breakthroughs-in-nanotechnology-applications",
+      "opens": "live",
+      "status": 200
+    },
+    {
+      "entity": "posts.the-future-of-electric-and-autonomous-drones",
+      "title": "The Future of Electric and Autonomous Drones",
+      "route": "/portfolio/cloud-services/the-future-of-electric-and-autonomous-drones",
+      "opens": "live",
+      "status": 200
+    },
+    {
+      "entity": "posts.enhancing-customer-experience-with-ai-chatbots",
+      "title": "Enhancing Customer Experience with AI Chatbots",
+      "route": "/portfolio/cloud-services/enhancing-customer-experience-with-ai-chatbots",
+      "opens": "live",
+      "status": 200
+    },
+    {
+      "entity": "posts.the-potential-of-smart-contracts-in-blockchain",
+      "title": "The Potential of Smart Contracts in Blockchain",
+      "route": "/portfolio/software-development/the-potential-of-smart-contracts-in-blockchain",
+      "opens": "live",
+      "status": 200
+    },
+    {
+      "entity": "posts.emerging-trends-in-mobile-app-development",
+      "title": "Emerging Trends in Mobile App Development",
+      "route": "/portfolio/software-development/emerging-trends-in-mobile-app-development",
+      "opens": "live",
+      "status": 200
+    },
+    {
+      "entity": "posts.the-role-of-technology-in-climate-change-mitigation",
+      "title": "The Role of Technology in Climate Change Mitigation",
+      "route": "/portfolio/software-development/the-role-of-technology-in-climate-change-mitigation",
+      "opens": "live",
+      "status": 200
+    },
+    {
+      "entity": "posts.the-impact-of-3d-printing-on-manufacturing",
+      "title": "The Impact of 3D Printing on Manufacturing",
+      "route": "/portfolio/software-development/the-impact-of-3d-printing-on-manufacturing",
+      "opens": "live",
+      "status": 200
+    },
+    {
+      "entity": "posts.exploring-the-future-of-augmented-reality-in-retail",
+      "title": "Exploring the Future of Augmented Reality in Retail",
+      "route": "/portfolio/software-development/exploring-the-future-of-augmented-reality-in-retail",
+      "opens": "live",
+      "status": 200
+    },
+    {
+      "entity": "posts.the-role-of-ai-in-financial-forecasting-2024",
+      "title": "The Role of AI in Financial Forecasting 2024",
+      "route": "/portfolio/software-development/the-role-of-ai-in-financial-forecasting-2024",
+      "opens": "live",
+      "status": 200
+    },
+    {
+      "entity": "posts.the-future-of-workspaces-smart-office-technologies",
+      "title": "The Future of Workspaces: Smart Office Technologies",
+      "route": "/portfolio/software-development/the-future-of-workspaces-smart-office-technologies",
+      "opens": "live",
+      "status": 200
+    },
+    {
+      "entity": "posts.enhancing-public-safety-with-surveillance-technologies",
+      "title": "Enhancing Public Safety with Surveillance Technologies",
+      "route": "/portfolio/managed-services/enhancing-public-safety-with-surveillance-technologies",
+      "opens": "live",
+      "status": 200
+    },
+    {
+      "entity": "posts.the-role-of-big-data-in-market-research-2024",
+      "title": "The Role of Big Data in Market Research 2024",
+      "route": "/portfolio/managed-services/the-role-of-big-data-in-market-research-2024",
+      "opens": "live",
+      "status": 200
+    },
+    {
+      "entity": "posts.the-impact-of-ai-on-supply-chain-management",
+      "title": "The Impact of AI on Supply Chain Management",
+      "route": "/portfolio/managed-services/the-impact-of-ai-on-supply-chain-management",
+      "opens": "live",
+      "status": 200
+    },
+    {
+      "entity": "posts.exploring-the-capabilities-of-ai-in-content-creation",
+      "title": "Exploring the Capabilities of AI in Content Creation",
+      "route": "/portfolio/managed-services/exploring-the-capabilities-of-ai-in-content-creation",
+      "opens": "live",
+      "status": 200
+    },
+    {
+      "entity": "posts.the-role-of-technology-in-enhancing-accessibility",
+      "title": "The Role of Technology in Enhancing Accessibility",
+      "route": "/portfolio/managed-services/the-role-of-technology-in-enhancing-accessibility",
+      "opens": "live",
+      "status": 200
+    },
+    {
+      "entity": "posts.the-impact-of-quantum-computing-on-cryptography",
+      "title": "The Impact of Quantum Computing on Cryptography",
+      "route": "/portfolio/managed-services/the-impact-of-quantum-computing-on-cryptography",
+      "opens": "live",
+      "status": 200
+    },
+    {
+      "entity": "posts.advancements-in-human-computer-interaction",
+      "title": "Advancements in Human-Computer Interaction",
+      "route": "/portfolio/managed-services/advancements-in-human-computer-interaction",
+      "opens": "live",
+      "status": 200
+    },
+    {
+      "entity": "posts.the-role-of-ai-in-environmental-monitoring",
+      "title": "The Role of AI in Environmental Monitoring",
+      "route": "/portfolio/managed-services/the-role-of-ai-in-environmental-monitoring",
+      "opens": "live",
+      "status": 200
+    },
+    {
+      "entity": "posts.biometrics-in-security-trends-and-ethical-considerations-2024",
+      "title": "Biometrics in Security: Trends and Ethical Considerations 2024",
+      "route": "/category-blog/biometrics-in-security-trends-and-ethical-considerations-2024",
+      "opens": "live",
+      "status": 200
+    }
+  ],
+  "labelRules": {
+    "version": "label-rules/1",
+    "roleVocabularyVersion": "place-content-roles/3",
+    "applies": true,
+    "r1": {
+      "facts": 208,
+      "slots": 2487,
+      "percent": 8.4
+    },
+    "rules": {
+      "R2": {
+        "title": "fact-like sample without a contact or price role",
+        "count": 0,
+        "keys": []
+      },
+      "R3": {
+        "title": "URL slot without a role",
+        "count": 0,
+        "keys": []
+      },
+      "R4": {
+        "title": "repeat or CTA not grouped",
+        "count": 0,
+        "keys": []
+      },
+      "R5": {
+        "title": "keep on a fact role, or a face, signature or cut-out without a person, quote or business role",
+        "count": 0,
+        "keys": []
+      },
+      "R6": {
+        "title": "link or list item inside a fact slot",
+        "count": 0,
+        "keys": []
+      },
+      "R7": {
+        "title": "siblings with different roles",
+        "count": 0,
+        "keys": []
+      },
+      "R8": {
+        "title": "adjacent short slots on one line (a cut heading)",
+        "count": 0,
+        "keys": []
+      },
+      "R9": {
+        "title": "fact-like hole",
+        "count": 0,
+        "keys": []
+      }
+    }
+  }
+}

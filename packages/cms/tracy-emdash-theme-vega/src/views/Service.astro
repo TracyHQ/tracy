@@ -1,0 +1,112 @@
+---
+/** A service page: title and line, the share row, three numbered benefits, the banner picture, the article, the questions and the contact box, then the other services. */
+import Base from '@/layouts/Base.astro'
+import PageOwner from '@/components/site/PageOwner.astro'
+import ShareRow from '@/components/site/ShareRow.astro'
+import ArticleBody from '@/components/site/ArticleBody.astro'
+import Arrow from '@/components/site/Arrow.astro'
+import Icon from '@/components/site/Icon.astro'
+import NotFound from '@/views/NotFound.astro'
+import { section, sections } from '@/lib/content'
+import { stampFor } from '@/lib/stamps'
+import { href } from '@/lib/i18n'
+import { mediaUrl } from '@/lib/media'
+import { liveBlocks, liveLinks } from '@/lib/link-gate'
+import { publicOrigin } from '@/lib/public-origin'
+
+const { chrome, locale, path, slug } = Astro.props
+const page = await section('pages', slug, locale)
+const $p = stampFor(Astro.request, 'pages', page)
+const site = chrome.site
+const all = (await sections('pages', locale)).filter((p) => p.view === 'service')
+const others = all
+  .filter((p) => p.slug !== slug)
+  .sort((a, b) => String(a.sort).localeCompare(String(b.sort)))
+  .slice(0, 3)
+const body = (page ? await liveBlocks(Astro.request, locale, page.body) : []) as any[]
+const benefits: any[] = Array.isArray(page?.benefits) ? page.benefits.filter((b: any) => b?.title) : []
+const faq: any[] = Array.isArray(page?.faq) ? page.faq.filter((q: any) => q?.q) : []
+const cta = await section('cta', 'service-cta', locale)
+const $cta = stampFor(Astro.request, 'cta', cta)
+const live = await liveLinks(
+  Astro.request,
+  locale,
+  others.map((o) => o.path)
+)
+const url = `${publicOrigin(Astro.url)}${Astro.url.pathname}`
+---
+
+{!page ? <NotFound chrome={chrome} locale={locale} path={path} /> : (
+	<Base chrome={chrome} title={page.title} description={page.summary || null} currentPath={path} content={{ collection: 'pages', id: page.id, slug, toPath: () => path }}>
+		<main id="main" class="vg-pg vg-pg--service">
+			<PageOwner stamp={$p} />
+			<div class="vg-container vg-svc">
+				<div class="vg-svc-head">
+					<h1 {...$p('title')}>{page.title}</h1>
+					{page.summary && <p {...$p('summary')}>{page.summary}</p>}
+					<ShareRow chrome={chrome} url={url} title={page.title} />
+				</div>
+				{benefits.length > 0 && (
+					<ul class="vg-benefits">
+						{benefits.map((b, i) => (
+							<li class="vg-benefit" {...$p.block('benefits')}>
+								<span class="vg-benefit-no" aria-hidden="true">{String(i + 1).padStart(2, '0')}</span>
+								<h3>{b.title}</h3>
+								<p>{b.desc}</p>
+							</li>
+						))}
+					</ul>
+				)}
+				{mediaUrl(page.banner) && <div class="vg-svc-banner"><img src={mediaUrl(page.banner) ?? ''} alt="" width="1288" height="440" loading="eager" decoding="async" {...$p('banner')} /></div>}
+				<div class="vg-svc-body"><ArticleBody value={body} /></div>
+				{faq.length > 0 && (
+					<div class="vg-faq">
+						<h2 class="vg-faq-title" {...$p('faq_title')}>{page.faq_title}</h2>
+						<div class="vg-acc" data-vg-acc>
+							{faq.map((q, i) => (
+								<div class:list={['vg-acc-card', i === 0 && 'is-open']} {...$p.block('faq')}>
+									<h3><button type="button" class:list={['vg-acc-btn', i === 0 && 'is-open']} data-vg-acc-btn aria-expanded={i === 0 ? 'true' : 'false'} aria-controls={`vg-faq-${i}`}>
+										<span>{q.q}</span>
+										<span class="vg-acc-ico" aria-hidden="true"><span class="vg-ico-plus"><Icon name="plus" size={14} weight="bold" /></span><span class="vg-ico-minus"><Icon name="minus" size={14} weight="bold" /></span></span>
+									</button></h3>
+									<div class="vg-acc-panel" id={`vg-faq-${i}`} role="region" hidden={i !== 0}><p>{q.a}</p></div>
+								</div>
+							))}
+						</div>
+					</div>
+				)}
+				{cta && (
+					<div class="vg-svc-cta" style={mediaUrl(cta.cta_bg) ? `--vg-cta-bg:url('${mediaUrl(cta.cta_bg)}')` : undefined} {...$cta()}>
+						<p class="vg-cta-label" {...$cta('cta_title')}>{cta.cta_title}</p>
+						<h2 class="vg-cta-title" {...$cta('cta_desc')}>{cta.cta_desc}</h2>
+						{cta.items?.[0]?.btn_title && <a class="vg-btn is-glass" href={href(locale, cta.items[0].btn_link || '/contact')} {...$cta.block('items')}>{cta.items[0].btn_title}<Arrow /></a>}
+					</div>
+				)}
+			</div>
+			{others.length > 0 && (
+				<section class="vg-mod vg-top-large vg-bottom-large vg-bg-wash vg-others">
+					<div class="vg-container">
+						<div class="vg-head">
+							<p class="vg-eyebrow" {...stampFor(Astro.request, 'chrome', chrome.entry)('services_label')}><span class="vg-eyebrow-dot" aria-hidden="true"></span>{site.services_label}</p>
+							<h2 class="vg-main-title" {...stampFor(Astro.request, 'chrome', chrome.entry)('other_services_title')}>{site.other_services_title}</h2>
+						</div>
+						<ul class="vg-cards-grid cols-3 is-start">
+							{others.map((o) => (
+								<li class="vg-card is-link" {...stampFor(Astro.request, 'pages', { id: o.id, slug: o.slug })()}>
+									{mediaUrl(o.icon) && <img class="vg-card-icon" src={mediaUrl(o.icon) ?? ''} alt="" width="48" height="48" loading="lazy" />}
+									<h3 class="vg-card-title">{o.title}</h3>
+									<p class="vg-card-desc">{o.summary}</p>
+									{live(o.path) && <a class="vg-card-link" href={href(locale, o.path)} {...stampFor(Astro.request, 'chrome', chrome.entry)('learn_more_label')}>{site.learn_more_label}<Arrow /></a>}
+								</li>
+							))}
+						</ul>
+					</div>
+				</section>
+			)}
+		</main>
+	</Base>
+)}
+
+<script>
+	import "@/lib/carousel-client"
+</script>

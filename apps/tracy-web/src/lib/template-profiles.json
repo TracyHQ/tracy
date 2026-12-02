@@ -3801,6 +3801,22 @@
         "note": "Read off the 0.1.0 source: the header is the only logo spot (BrandLogo with logoSpots('dark'): the page is near-black in both states, so the logo is the chrome entry's logo_dark, else the template's text lockup/demo logo); settings.logo is not drawn (a light-ground logo is never shown on the dark page); the template icon (an accent square with the initial F) only while settings.favicon is empty (templateIconWanted). BrandLogo.astro and lib/brand.ts are the Tracy Base ones."
       }
     },
+    "tracy-impact/emdash-0.x": {
+      "0.1.0": {
+        "logos": "dark",
+        "brandReady": true,
+        "faviconReady": true,
+        "note": "Read off the 0.1.0 source: the header band and the footer are the logo spots (BrandLogo with logoSpots('dark'): both are drawn on the navy ink in both themes), so the logo is the chrome entry's logo_dark, else the template's demo logo (a white wordmark with a coloured mark; under a worn design system it is drawn through a mask in the on-ink colour); settings.logo is not drawn (a light-ground logo is never shown on the navy band); the template icon (three coloured dots on a navy square) only while settings.favicon is empty (templateIconWanted). BrandLogo.astro and lib/brand.ts are the Tracy Base ones."
+      }
+    },
+    "tracy-vega/emdash-0.x": {
+      "0.1.0": {
+        "logos": "dark",
+        "brandReady": true,
+        "faviconReady": true,
+        "note": "Read off the 0.1.0 source: the header is the only logo spot, drawn twice (the bar and the off-canvas menu), each BrandLogo with logoSpots('dark'): the header is near-black in both states, so the logo is the chrome entry's logo_dark, else the template's demo logo (public/brand/logo.png, the source's own dark-ground picture); settings.logo is not drawn (a light-ground logo is never shown on the dark bar); the footer prints no logo. Favicon (run 6, as Tracy Base and JA Fresco): EmDashHead prints the customer's settings.favicon, and src/layouts/Base.astro prints the template icon (/favicon.svg) only while settings.favicon is empty (templateIconWanted), so a tab shows one icon. BrandLogo.astro and lib/brand.ts are the Tracy Base ones."
+      }
+    },
     "tracy-diner/emdash-0.x": {
       "0.1.0": {
         "logos": "pair",
@@ -3825,6 +3841,14 @@
         "brandReady": true,
         "faviconReady": true,
         "note": "As 0.1.2: no file under src/ or public/ changed (the 0.1.4 pack, read 2026-11-17 as 0.1.3, renumbered); 0.1.4 changes the content map (role vocabulary v3), Personalize, and the release tool's SQLite access, so the header logo spot, settings.logo, the chrome entry's logo_dark and the favicon are untouched."
+      }
+    },
+    "tracy-nova/emdash-0.x": {
+      "0.1.0": {
+        "logos": "pair",
+        "brandReady": true,
+        "faviconReady": true,
+        "note": "Read off the 0.1.0 source: three logo spots, the header and the off-canvas panel (BrandLogo with logoSpots('themed'): settings.logo in the light spot and the chrome entry's logo_dark in the dark one, both switched by the appearance toggle; the template's text lockup \"JA Nova\" while no logo is given) and the footer (BrandLogo with logoSpots('dark'): the footer is a dark band in both states); the template icon (public/favicon.svg) only while settings.favicon is empty. BrandLogo.astro and lib/brand.ts are the Tracy Base ones."
       }
     },
     "tracy-essence/emdash-0.x": {
@@ -3969,6 +3993,14 @@
         "brandReady": true,
         "faviconReady": true,
         "note": "As 1.4.14: 1.4.17 is the 1.4.14 release with the picomatch patch (GHSA-fc5q-39xc-vjpf) and the version, nothing else; the header logo spot, the brand settings and the favicon are 1.4.14's, byte for byte."
+      }
+    },
+    "tracy-morgan/emdash-0.x": {
+      "0.1.0": {
+        "logos": "pair",
+        "brandReady": true,
+        "faviconReady": true,
+        "note": "Read off the 0.1.0 source: two logo spots, the header (BrandLogo with logoSpots('themed'); the template's text lockup, the business name with a CSS-drawn dot, while no logo is given) and the off-canvas panel head (the same lockup as text); settings.logo in the light spot and the chrome entry's logo_dark in the dark one (the dark theme switches by data-theme); the template icon only while settings.favicon is empty (templateIconWanted). BrandLogo.astro and lib/brand.ts are the Tracy Base ones."
       }
     }
   }

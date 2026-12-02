@@ -1,0 +1,56 @@
+{
+  "id": "tracy-vega",
+  "label": "JA Vega",
+  "version": "0.1.0",
+  "locales": ["en"],
+  "defaultLocale": "en",
+  "site": {
+    "title": "JA Vega",
+    "tagline": ""
+  },
+  "contentOrder": [],
+  "forms": {
+    "file": "tools/forms.json",
+    "bindings": [
+      {
+        "form": "contact-{locale}",
+        "collection": "contact",
+        "slug": "contact-layout",
+        "field": "form_id"
+      },
+      {
+        "form": "subscribe-{locale}",
+        "collection": "chrome",
+        "slug": "chrome",
+        "field": "subscribe_form_id"
+      }
+    ]
+  },
+  "mail": {
+    "fromEmail": "no-reply@ja-vega.example",
+    "fromName": "JA Vega"
+  },
+  "audit": {
+    "indexable": ["^/(?!search)(?!404$).*"],
+    "noindex": ["^/search"],
+    "notFound": ["^/404$"],
+    "canonicalQuery": ["page"],
+    "unknownProbes": ["/blog/nope"],
+    "alternates": "all-locales"
+  },
+  "qa": {
+    "theme": {
+      "selector": "html",
+      "attribute": "data-theme",
+      "values": {
+        "light": null,
+        "dark": "dark"
+      },
+      "storageKey": "tracy-vega-theme"
+    },
+    "expectedStatus": {
+      "/404": 404
+    }
+  },
+  "$comment": "Template identity and site-specific wiring read by the generic tools. Demo content: the JA Vega sample site (IT and corporate business). Forms bindings are added in P2/P5 with the contact and subscribe forms."
+}

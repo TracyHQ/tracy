@@ -567,6 +567,7 @@ export function DetailView({
     brief: isRecord(body.brief) ? body.brief : null,
     demo: demoView.state,
     demoAt: demoView.state === 'ready' ? (row.demoAction?.updatedAt ?? null) : null,
+    demoError: row.demoAction?.error ?? null,
     approval: isRecord(body.approval) ? body.approval : null
   }
   // What still counts as made: a reset upstream clears the brief and the site on screen (`effectiveOf`).

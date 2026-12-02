@@ -1,0 +1,1496 @@
+/* Inner pages: title band, services, portfolio and news lists, posts, contact. */
+@layer components {
+	/* ---- masthead: the dark band under the header (the header overlaps it) ---- */
+	.vg-masthead { background-color: var(--color-ink); background-image: url("/vega/bg-masthead.jpg"); background-size: cover; background-position: center; color: var(--color-on-ink-muted); padding: 168px 0 94px; text-align: center; }
+	html[data-theme="dark"] .vg-masthead-title { color: var(--color-heading); }
+	.vg-masthead-title { font-size: var(--ds-size-display, 36px); line-height: var(--ds-leading-display, 1.2); font-weight: var(--ds-weight-display, 500); letter-spacing: var(--ds-tracking-display, normal); color: var(--color-on-ink); }
+	.vg-masthead-desc { max-width: 640px; margin: 16px auto 0; font-size: 16px; }
+	@media (max-width: 1399px) { .vg-masthead-title { font-size: var(--ds-size-display, 32px); } }
+	@media (max-width: 991px) { .vg-masthead-title { font-size: var(--ds-size-display, 24px); } .vg-masthead { padding: 120px 0 40px; } }
+	@media (max-width: 767px) { .vg-masthead-title { font-size: var(--ds-size-display-phone, var(--ds-size-display, 24px)); } }
+	.vg-tasks { display: flex; flex-wrap: wrap; justify-content: center; gap: 16px; margin-top: 32px; }
+	.vg-tasks li { min-width: 180px; padding: 16px 24px; border-radius: var(--ds-card-radius, 8px); background: color-mix(in srgb, var(--color-on-ink) 6%, transparent); }
+	.vg-tasks strong { display: block; font-size: 32px; line-height: 1.2; font-weight: 500; color: var(--color-on-ink); }
+	.vg-tasks span { font-size: 14px; }
+
+	/* ---- lists ---- */
+	.vg-list { padding-block: 64px 96px; }
+	.vg-post-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 32px; }
+	.vg-post-grid.is-three { grid-template-columns: repeat(3, 1fr); }
+	@media (max-width: 991px) { .vg-post-grid, .vg-post-grid.is-three { grid-template-columns: repeat(2, 1fr); } }
+	@media (max-width: 575px) { .vg-post-grid, .vg-post-grid.is-three { grid-template-columns: 1fr; } }
+	.vg-post-card { display: flex; flex-direction: column; border: 1px solid var(--color-line); border-radius: var(--ds-card-radius, 8px); background: var(--color-surface); overflow: hidden; }
+	.vg-post-pic img { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; display: block; }
+	.vg-post-card.is-project .vg-post-pic, .vg-post-card.is-news .vg-post-pic { padding: 16px 16px 0; }
+	.vg-post-card .vg-post-pic img { border-radius: var(--ds-card-radius, 6px); }
+	.vg-post-body { padding: 24px; display: flex; flex-direction: column; flex: 1; }
+	.vg-post-cat { display: inline-block; align-self: flex-start; margin-bottom: 16px; padding: 4px 8px; border-radius: var(--ds-pill-radius, 4px); background: color-mix(in srgb, var(--color-accent) 10%, var(--color-bg)); color: var(--color-accent-text); font-size: 10px; line-height: 14px; text-transform: uppercase; }
+	.vg-post-by { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; font-size: 12px; margin-bottom: 12px; color: var(--color-heading); }
+	.vg-post-by img { border-radius: 50%; width: 24px; height: 24px; object-fit: cover; }
+	.vg-post-by-cat { color: var(--color-accent-text); }
+	.vg-post-title { font-size: 20px; line-height: 1.3; font-weight: 500; margin-bottom: 16px; }
+	.vg-post-intro { font-size: 14px; line-height: 21px; margin-bottom: 16px; }
+	.vg-post-facts { margin: auto 0 0; }
+	.vg-post-facts > div { display: flex; justify-content: space-between; gap: 16px; font-size: 12px; line-height: 28px; }
+	.vg-post-facts dt { font-weight: 600; color: var(--color-heading); }
+	.vg-post-facts dd { margin: 0; }
+	.vg-post-card.is-lead { grid-column: 1 / -1; flex-direction: row; align-items: center; background: var(--color-band); border-color: transparent; padding: 48px; gap: 48px; }
+	.vg-post-card.is-lead .vg-post-pic { flex: 0 0 45%; padding: 0; }
+	.vg-post-card.is-lead .vg-post-pic img { aspect-ratio: 4 / 3; }
+	.vg-post-card.is-lead .vg-post-body { padding: 0; flex: 1; }
+	.vg-post-card.is-lead .vg-post-title { font-size: 32px; }
+	.vg-post-card.is-lead .vg-post-intro { font-size: 16px; line-height: 24px; }
+	@media (max-width: 767px) { .vg-post-card.is-lead { flex-direction: column; padding: 16px; } .vg-post-card.is-lead .vg-post-pic { flex: none; width: 100%; } }
+	.vg-more { margin-top: 48px; }
+	.vg-more h4 { font-size: 20px; margin-bottom: 16px; }
+	.vg-more li { padding-block: 6px; font-size: 14px; color: var(--color-heading); }
+	.vg-pager-row { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; margin-top: 48px; gap: 16px; }
+	.vg-pager ul { display: flex; gap: 8px; }
+	.vg-pager li > a, .vg-pager li > span { display: inline-flex; width: 40px; height: 40px; align-items: center; justify-content: center; border: 1px solid var(--color-line); border-radius: var(--ds-btn-radius, 4px); font-size: 14px; color: var(--color-heading); }
+	.vg-pager .is-on > span { background: var(--color-accent); border: 0; color: var(--color-accent-on); }
+	.vg-pager .is-off > span { opacity: .4; }
+	.vg-counter { margin: 0; padding: 6px 16px; border: 1px solid var(--color-line); border-radius: var(--ds-pill-radius, 4px); font-size: 14px; color: var(--color-heading); }
+	.vg-empty { text-align: center; padding-block: 64px; }
+
+	/* ---- article ---- */
+	.vg-art, .vg-proj { padding-block: 64px 96px; }
+	.vg-svc { padding-block: 96px; }
+	.vg-art-head, .vg-svc-head { text-align: center; max-width: 900px; margin: 0 auto 48px; }
+	.vg-art-meta { font-size: 12px; color: var(--color-heading); margin-bottom: 16px; }
+	.vg-art-meta a { color: var(--color-accent-text); }
+	.vg-art-head h1 { max-width: 660px; margin-inline: auto; }
+	.vg-art-head h1, .vg-svc-head h1 { font-size: 40px; line-height: 1.2; font-weight: 500; margin-bottom: 24px; }
+	.vg-svc.vg-container { max-width: 1050px; }
+	.vg-svc-head h1 { font-size: 32px; margin-bottom: 16px; }
+	.vg-svc-head > p { max-width: 560px; margin: 0 auto 24px; }
+	.vg-share { display: inline-flex; align-items: center; gap: 12px; }
+	.vg-share-label { font-size: 12px; font-weight: 500; color: var(--color-heading); }
+	.vg-share ul { display: flex; gap: 8px; }
+	.vg-share a { width: 32px; height: 32px; display: inline-flex; align-items: center; justify-content: center; border-radius: var(--ds-btn-radius, 6px); background: color-mix(in srgb, var(--color-accent) 8%, var(--color-bg)); color: var(--color-accent-text); }
+	.vg-share .is-whatsapp a { color: #25d366; } /* ds-keep: brand colour of a social network */
+	.vg-share .is-twitter a { color: #1da1f2; } /* ds-keep: brand colour of a social network */
+	.vg-art-banner { max-width: 1184px; margin-inline: auto; }
+	.vg-art-banner img, .vg-svc-banner img, .vg-proj-banner img, .vg-contact-banner img { width: 100%; height: auto; max-height: 560px; object-fit: cover; border-radius: var(--ds-card-radius, 16px); display: block; }
+	.vg-art-body, .vg-svc-body { max-width: 820px; margin: 48px auto 0; }
+	.vg-article-body p, .vg-article-body li { font-size: 16px; line-height: 24px; }
+	.vg-article-body h2, .vg-article-body h3 { font-size: 24px; line-height: 1.3; margin: 32px 0 16px; }
+	.vg-article-body h4 { font-size: 18px; margin: 24px 0 12px; }
+	.vg-article-body ul { margin: 24px 0; }
+	.vg-article-body li { display: flex; align-items: flex-start; gap: 12px; padding-block: 12px; border-bottom: 1px dashed var(--color-line); color: var(--color-heading); }
+	.vg-article-body blockquote { margin: 32px 0; padding: 32px; border-radius: var(--ds-card-radius, 8px); background: var(--color-band); text-align: center; color: var(--color-heading); font-size: 22px; line-height: 1.4; }
+	.vg-article-body blockquote p { font-size: inherit; line-height: inherit; }
+	.vg-article-body figure, .vg-article-body img { max-width: 100%; border-radius: var(--ds-card-radius, 8px); }
+	.vg-body-row { display: grid; grid-template-columns: repeat(var(--cols, 2), 1fr); gap: 16px; margin: 32px 0; }
+	.vg-body-row figure { margin: 0; }
+	.vg-body-row img { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; }
+	.vg-article-split { display: grid; grid-template-columns: 1fr 1fr; gap: 32px; align-items: center; margin: 32px 0; }
+	.vg-article-split img { width: 100%; height: auto; }
+	@media (max-width: 767px) { .vg-article-split, .vg-body-row { grid-template-columns: 1fr; } }
+	.vg-article-body li::before { content: ""; flex: none; width: 20px; height: 20px; margin-top: 3px; background: var(--color-accent-text); -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='12' cy='12' r='9.8' stroke-width='2.4'/%3E%3Cpath d='m7.6 12.4 3 3 5.8-6.4' stroke-width='2.6'/%3E%3C/svg%3E") center / contain no-repeat; mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='12' cy='12' r='9.8' stroke-width='2.4'/%3E%3Cpath d='m7.6 12.4 3 3 5.8-6.4' stroke-width='2.6'/%3E%3C/svg%3E") center / contain no-repeat }
+
+	/* ---- service ---- */
+	.vg-benefits { display: grid; grid-template-columns: repeat(3, 1fr); gap: 32px; margin-bottom: 48px; }
+	@media (max-width: 767px) { .vg-benefits { grid-template-columns: 1fr; } }
+	.vg-benefit { padding: 32px 40px; border-radius: var(--ds-card-radius, 8px); background: var(--color-band); }
+	html[data-theme="dark"] .vg-benefit { background: var(--color-surface); }
+	.vg-benefit-no { display: block; font-size: 40px; line-height: 1; font-weight: 500; margin-bottom: 24px; color: color-mix(in srgb, var(--color-heading) 12%, transparent); }
+	.vg-benefit h3 { font-size: 16px; font-weight: 500; margin-bottom: 8px; }
+	.vg-benefit p { font-size: 14px; margin: 0; }
+	.vg-svc-body { margin-top: 48px; max-width: none; }
+	.vg-svc-cta .vg-cta-label { text-transform: none; }
+	.vg-icon-split { align-items: start; }
+	.vg-icon-list li { display: flex; align-items: center; gap: 12px; padding-block: 16px; border-bottom: 1px dashed var(--color-line); color: var(--color-heading); font-weight: 500; }
+	.vg-icon-list li::before { display: none; }
+	.vg-icon-list img { width: 24px; height: auto; }
+	.vg-more li { display: flex; align-items: center; gap: 8px; }
+	.vg-ico-minus { display: none; }
+	.vg-acc-btn.is-open .vg-ico-plus { display: none; }
+	.vg-acc-btn.is-open .vg-ico-minus { display: inline-flex; }
+	.vg-faq { display: grid; grid-template-columns: 1fr 2fr; gap: 48px; margin-top: 64px; padding-top: 64px; border-top: 1px solid var(--color-line); }
+	@media (max-width: 767px) { .vg-faq { grid-template-columns: 1fr; gap: 24px; } }
+	.vg-faq-title { font-size: 32px; }
+	.vg-acc-card { border-bottom: 1px solid var(--color-line); padding-block: 28px; }
+	.vg-acc-btn { width: 100%; display: flex; align-items: center; justify-content: space-between; gap: 16px; border: 0; background: transparent; padding: 0; text-align: left; font-family: var(--font-display); font-size: 16px; font-weight: 500; color: var(--color-heading); cursor: pointer; }
+	.vg-acc-ico { width: 40px; height: 40px; flex: none; display: inline-flex; align-items: center; justify-content: center; border-radius: 50%; background: color-mix(in srgb, var(--color-heading) 8%, transparent); }
+	.vg-acc-btn.is-open .vg-acc-ico { background: var(--color-accent); color: var(--color-accent-on); }
+	.vg-acc-panel { overflow: hidden; transition: height .3s; }
+	.vg-acc-panel p { margin: 12px 0 0; font-size: 14px; }
+	.vg-svc-cta { margin-top: 64px; padding: 64px 32px; border-radius: var(--ds-btn-radius, 16px); text-align: center; background-color: var(--color-accent); background-image: var(--vg-cta-bg, radial-gradient(circle at 80% 70%, rgba(255, 255, 255, .18), transparent 40%)); background-size: cover; background-position: center; color: var(--color-on-ink); }
+	.vg-svc-cta .vg-cta-title { font-size: 32px; margin-bottom: 24px; }
+	.vg-others .vg-card { background: var(--color-band); border-radius: var(--ds-card-radius, 16px); }
+
+	/* ---- project ---- */
+	.vg-proj-banner img { max-height: 520px; }
+	.vg-proj-cols { display: grid; grid-template-columns: 2fr 1fr; gap: 48px; margin-top: 48px; align-items: start; }
+	@media (max-width: 991px) { .vg-proj-cols { grid-template-columns: 1fr; } }
+	.vg-proj-h { font-size: 24px; margin-bottom: 16px; }
+	.vg-proj-card { padding: 32px; border: 1px solid var(--color-line); border-radius: var(--ds-card-radius, 8px); background: var(--color-surface); }
+	.vg-proj-logo { margin-bottom: 8px; }
+	.vg-proj-client { font-size: 14px; margin-bottom: 24px; }
+	.vg-proj-card dl > div { display: flex; justify-content: space-between; gap: 16px; padding-block: 12px; font-size: 14px; }
+	.vg-proj-card dt { font-weight: 600; color: var(--color-heading); }
+	.vg-proj-card dd { margin: 0; text-align: right; }
+	.vg-proj-card dd a { color: var(--color-accent-text); }
+	.vg-stars { display: inline-flex; gap: 2px; color: var(--color-star); }
+	.vg-gallery { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; margin-top: 48px; max-width: 880px; margin-inline: auto; }
+	.vg-gallery img { width: 100%; height: auto; border-radius: var(--ds-card-radius, 8px); display: block; }
+	.vg-proj-cta { text-align: center; max-width: 560px; margin: 48px auto 0; }
+	.vg-proj-cta h3 { font-size: 24px; margin-bottom: 8px; }
+
+	/* ---- contact ---- */
+	.vg-contact { padding-block: 80px 96px; }
+	@media (max-width: 991px) { .vg-contact { padding-top: 48px; } }
+	.vg-contact-cols { display: grid; grid-template-columns: 5fr 7fr; gap: 32px; margin-top: 48px; align-items: start; }
+	@media (max-width: 991px) { .vg-contact-cols { grid-template-columns: 1fr; } }
+	.vg-contact-card { padding: 40px 32px; border-radius: var(--ds-card-radius, 8px); background: var(--color-band); }
+	.vg-contact-card h2 { font-size: 24px; margin-bottom: 16px; }
+	.vg-contact-card > p { font-size: 14px; margin-bottom: 32px; }
+	.vg-contact-card li { display: flex; gap: 16px; align-items: flex-start; margin-bottom: 24px; }
+	.vg-contact-ico { width: 60px; height: 60px; flex: none; border-radius: 50%; background: var(--color-bg) center / 30px no-repeat; }
+	.vg-contact-ico.is-1 { background-image: url("/vega/ic-1.png"); }
+	.vg-contact-ico.is-2 { background-image: url("/vega/ic-2.png"); }
+	.vg-contact-ico.is-3 { background-image: url("/vega/ic-3.png"); }
+	.vg-contact-card strong { display: block; font-size: 14px; color: var(--color-heading); }
+	.vg-contact-card li a, .vg-contact-card li span:not(.vg-contact-ico) { font-size: 20px; }
+	.vg-contact-social h3 { font-size: 20px; margin-bottom: 16px; }
+	.vg-contact-social .vg-social { border: 0; padding: 0; margin: 0; }
+	.vg-contact-net { width: 36px; height: 36px; border-radius: 50%; display: inline-flex; align-items: center; justify-content: center; color: #fff; } /* ds-keep: brand colour of a social network */
+	.vg-contact-net.is-facebook { background: #1877f2; } /* ds-keep: brand colour of a social network */
+	.vg-contact-net.is-twitter, .vg-contact-net.is-x { background: #1da1f2; } /* ds-keep: brand colour of a social network */
+	.vg-contact-net.is-youtube { background: #cd201f; } /* ds-keep: brand colour of a social network */
+	.vg-contact-form h2 { font-size: 32px; margin-bottom: 8px; }
+	.vg-contact-note { font-size: 14px; margin-bottom: 24px; }
+	.vg-contact-form .ec-form-page { display: grid; grid-template-columns: 1fr 1fr; gap: 16px 24px; border: 0; padding: 0; margin: 0; }
+	.vg-contact-form .ec-form-field { grid-column: 1 / -1; display: flex; flex-direction: column; gap: 8px; }
+	.vg-contact-form .ec-form-field--half { grid-column: auto; }
+	.vg-contact-form label { font-size: 14px; color: var(--color-fg); }
+	.vg-contact-form .ec-form-required { margin-left: 4px; color: var(--ds-c-danger-text, #dc3545); }
+	@media (max-width: 767px) { .vg-contact-form .ec-form-page { grid-template-columns: 1fr; } .vg-contact-form .ec-form-field--half { grid-column: 1 / -1; } }
+	.vg-contact-form input, .vg-contact-form textarea { width: 100%; padding: 12px 16px; border: 1px solid var(--color-line); border-radius: var(--ds-input-radius, 8px); background: var(--color-bg); color: var(--color-fg); }
+	.vg-contact-form textarea { min-height: 180px; }
+	.vg-contact-form .ec-form-actions, .vg-contact-form .ec-form-submit { margin-top: 24px; }
+	.vg-contact-form button[type="submit"], .vg-contact-form .ec-form-submit { padding: 15px 24px; border: 0; border-radius: var(--ds-btn-radius, 8px); background: var(--color-accent); color: var(--color-accent-on); font-weight: 500; cursor: pointer; }
+}
+
+@layer components {
+	.vg-contact-form .ec-form-submit::after { content: ""; display: inline-block; width: 12px; height: 12px; margin-left: 8px; background: currentColor; -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 12' fill='none' stroke='black' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M2.5 9.5 9.5 2.5M4 2.5h5.5V8'/%3E%3C/svg%3E") center / contain no-repeat; mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 12' fill='none' stroke='black' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M2.5 9.5 9.5 2.5M4 2.5h5.5V8'/%3E%3C/svg%3E") center / contain no-repeat; vertical-align: -1px; }
+	.vg-icon-col h4 { margin-bottom: 24px; }
+}
+
+@layer components {
+	@media (max-width: 991px) { .vg-svc-head h1, .vg-faq-title { font-size: 24px; } }
+}
+
+@layer components {
+	.vg-authors { display: grid; grid-template-columns: repeat(3, 1fr); gap: 32px; }
+	@media (max-width: 991px) { .vg-authors { grid-template-columns: repeat(2, 1fr); } }
+	@media (max-width: 575px) { .vg-authors { grid-template-columns: 1fr; } }
+	.vg-author img { aspect-ratio: 3 / 4; }
+	.vg-author .vg-team-label strong { font-size: 22px; line-height: 1.3; }
+	.vg-author .vg-team-label span { font-size: 16px; }
+	.vg-tag-list li { padding-block: 16px; border-bottom: 1px solid var(--color-line); font-size: 16px; font-weight: 500; line-height: 1.2; color: var(--color-heading); } /* wp-ja-vega.css `h3.jv-tag-list__title` */
+}
+
+@layer components {
+	@media (max-width: 991px) {
+		.vg-footer-col-empty { display: none; }
+	}
+}
+
+@layer components {
+	@media (min-width: 576px) and (max-width: 991px) {
+		.vg-masthead { padding: 168px 0 94px; }
+		.vg-benefits { grid-template-columns: repeat(2, 1fr); }
+		.vg-clients-list { gap: 24px 32px; }
+	}
+	@media (max-width: 991px) {
+		.vg-team-car { --vg-n: 2; }
+		.vg-faq { grid-template-columns: 1fr; gap: 24px; }
+		.vg-post-card.is-lead { flex-direction: column; padding: 16px; }
+		.vg-post-card.is-lead .vg-post-pic { flex: none; width: 100%; }
+		.vg-split-desc { max-width: none; }
+	}
+}
+
+@layer components {
+	.vg-art-head h1 { font-size: 58px; max-width: 800px; line-height: 1.2; }
+	.vg-art-body h2, .vg-art-body h3 { font-size: 32px; line-height: 1.2; }
+	.vg-contact-form textarea { min-height: 270px; }
+	.vg-tm-quote { font-size: 18.24px; line-height: 1.5; }
+	.vg-hero-avatars { font-size: 14px; line-height: 21px; }
+	@media (max-width: 991px) {
+		.vg-art-head h1 { font-size: 28px; }
+		.vg-art-body h2, .vg-art-body h3 { font-size: 24px; }
+		.vg-header .vg-container { max-width: none; }
+		.vg-svc.vg-container { max-width: 720px; }
+		.vg-gallery { grid-template-columns: 1fr; }
+		.vg-cta-title { font-size: var(--ds-size-heading, 28px); max-width: 560px; }
+		.vg-cta-box { padding: 48px 24px; }
+		.vg-footer-a { display: contents; }
+		.vg-footer-title-2 { margin-top: 0; }
+		.vg-strip-list { display: grid; grid-template-columns: repeat(2, 1fr); gap: 24px 32px; }
+	}
+	@media (max-width: 575px) {
+		.vg-art-head h1 { font-size: 24px; }
+		.vg-team-car { --vg-n: 1; }
+		.vg-cta-title { font-size: var(--ds-size-heading-phone, var(--ds-size-heading, 26px)); }
+		.vg-subscribe { padding: 32px 25px; }
+	}
+}
+
+@layer components {
+	@media (min-width: 576px) and (max-width: 991px) { .vg-err-code { font-size: 176px; } }
+}
+
+@layer components {
+	.vg-card-title { font-size: 24px; line-height: 28.8px; }
+	.vg-contact-card li div > a, .vg-contact-card li div > span { font-size: 20px; }
+	.vg-post-title { font-size: 26px; }
+	.vg-post-by, .vg-post-by * { font-size: 14px; }
+	.vg-post-intro { font-size: 16px; line-height: 24px; }
+	@media (max-width: 991px) {
+		.vg-article-split, .vg-body-row { grid-template-columns: 1fr; }
+		.vg-hero-desc { max-width: none; }
+		.vg-cta-box { padding: 32px 24px; }
+		.vg-cta-label { margin-bottom: 8px; }
+		.vg-cta-title { margin-bottom: 24px; }
+		.vg-post-title { font-size: 24px; }
+		.vg-post-card.is-lead .vg-post-title { font-size: 26px; }
+	}
+	@media (min-width: 576px) and (max-width: 991px) {
+		/* the source's tablet footer: Company wide (352 of 736), Solutions and Join us 160 each, Explore under Company, Resources under the two */
+		.vg-footer-grid { grid-template-columns: 2.2fr 1fr 1fr; }
+		.vg-footer-c { grid-column: span 2; }
+		.vg-subscribe { grid-column: 1 / -1; }
+	}
+	@media (max-width: 767px) {
+		.vg-strip-list { display: flex; flex-direction: column; align-items: flex-start; gap: 16px; }
+	}
+	@media (max-width: 575px) {
+		.vg-cta-box { padding: 28px 24px; }
+		.vg-post-title, .vg-post-card.is-lead .vg-post-title { font-size: 22px; }
+	}
+}
+
+@layer components {
+	.vg-tm { display: flex; flex-direction: column; }
+	.vg-tm-quote { flex: 1; }
+	.vg-tm-person strong { font-size: 18px; }
+	.vg-tm-person span { font-size: 16px; }
+	.vg-benefit h3 { font-size: 20px; }
+	.vg-benefit p { font-size: 16px; }
+	.vg-svc-head > p { font-size: 18px; }
+}
+
+@layer components {
+	.vg-team-card strong { font-size: 18px; }
+	.vg-team-card span { font-size: 16px; }
+}
+
+@layer components {
+	.vg-svc-body h4 { font-size: 24px; line-height: 1.2; }
+	.vg-acc-btn { font-size: 20px; line-height: 1; }
+	.vg-acc-panel p { font-size: 16px; }
+	.vg-post-title { font-size: 25px; }
+	@media (max-width: 991px) {
+		.vg-split-title { font-size: 24px; }
+		.vg-post-title { font-size: 24px; }
+	}
+	@media (max-width: 575px) {
+	}
+}
+
+@layer components {
+	.vg-split-item-title { font-size: 18px; }
+	.vg-contact-card > p, .vg-contact-form > p, .vg-contact-form-head p { font-size: 16px; }
+}
+
+@layer components {
+	.vg-benefit-no { font-size: 56px; }
+	.vg-svc-cta .vg-cta-label { font-size: 18px; text-transform: none; }
+	.vg-svc-body h3, .vg-faq-title { font-size: 24px; line-height: 1.2; }
+}
+
+@layer components {
+	.vg-icon-list li { font-size: 18px; line-height: 1.5; }
+	.vg-svc-head > p { font-size: 18px; line-height: 1.5; max-width: 600px; }
+}
+
+@layer components {
+	.vg-split-desc { font-size: 18.24px; line-height: 1.5; max-width: 600px; }
+	.vg-faq-title { font-size: 32px; line-height: 1.2; }
+	@media (max-width: 991px) { .vg-faq-title { font-size: 24px; } .vg-split-desc { max-width: none; } }
+}
+
+@layer components {
+	.vg-art-body li, .vg-svc-body li { font-size: 18px; line-height: 1.5; }
+}
+
+@layer components {
+	.vg-art-body h4, .vg-svc-body h4.vg-sub { font-size: 24px; line-height: 1.2; }
+	.vg-art-body h4 { margin: 32px 0 16px; }
+	.vg-masthead-desc { font-size: 18px; line-height: 27px; }
+	.vg-strip-text strong { font-size: 18px; line-height: 21.6px; }
+	.vg-strip-text { font-size: 16px; }
+	.vg-svc-head h1 { font-size: 36px; }
+	.vg-svc-body h3 { font-size: 32px; }
+	@media (max-width: 991px) {
+		.vg-svc-head h1 { font-size: 24px; }
+		.vg-svc-body h3 { font-size: 24px; }
+		.vg-contact-form h2 { font-size: 24px; }
+		.vg-art-body h4 { font-size: 24px; }
+	}
+}
+@layer components {
+	@media (min-width: 576px) and (max-width: 991px) {
+		.vg-tm-grid > li:last-child:nth-child(odd) { grid-column: 1 / -1; justify-self: center; width: calc(50% - 16px); }
+	}
+	@media (min-width: 768px) and (max-width: 991px) {
+		.vg-strip-list { display: flex; flex-direction: row; flex-wrap: wrap; justify-content: center; }
+	}
+}
+@layer components { @media (max-width: 575px) { .vg-art-body h4 { font-size: 22px; } } }
+@layer components { .vg-more h4 { font-size: 24px; line-height: 1.2; } @media (max-width:991px){ .vg-more h4 { font-size: 24px; } } }
+
+@layer components {
+	.vg-art-meta { font-size: 14px; }
+	.vg-more li, .vg-more li a { font-size: 16px; }
+	.vg-contact-social h3 { font-size: 24px; }
+	.vg-contact-card > p, .vg-contact-card li strong { font-size: 16px; }
+	.vg-contact-form label { font-size: 16px; }
+	.vg-split-icon svg { width: 22px; height: 22px; }
+	.vg-success-panel h3 { font-size: 22px; }
+	.vg-success-panel li { font-size: 16px; }
+	@media (max-width: 991px) {
+		.vg-tm-stat strong, .vg-split-figure { font-size: 24px; line-height: 36px; }
+	}
+}
+
+@layer components {
+	.vg-nowrap { white-space: nowrap; display: inline-flex; gap: 6px; }
+	.vg-clients-lead { font-size: 16px; }
+	.vg-split-icon svg { width: 36px; height: 36px; }
+	.vg-strip-list { column-gap: 40px; }
+	.vg-subscribe-title { font-size: 24px; }
+	.vg-copyright, .vg-copyright p { font-size: 14px; line-height: 21px; }
+	.vg-post-card.is-lead .vg-post-title { font-size: 24px; }
+	@media (min-width: 1200px) { .vg-post-card.is-lead .vg-post-title { font-size: 32px; } }
+	@media (max-width: 991px) {
+		.vg-svc-cta .vg-cta-title { font-size: 24px; }
+		.vg-split-pic { max-width: 500px; }
+	}
+	@media (max-width: 575px) {
+		.vg-art-body blockquote, .vg-art-body blockquote p { font-size: 20px; line-height: 1.4; }
+		.vg-err-code { font-size: 176px; }
+		.vg-err-msg h1 { font-size: 36px; }
+	}
+}
+
+@layer components {
+	@media (max-width: 991px) {
+		.vg-split:has(+ .vg-split) { padding-bottom: 0; }
+		.vg-split + .vg-split { padding-top: 24px; }
+	}
+}
+
+@layer components {
+	.vg-split-icon svg { width: 22px; height: 22px; }
+	.vg-split-list.is-horizontal .vg-split-icon svg { width: 36px; height: 36px; }
+	.vg-subscribe-title { max-width: 360px; }
+	@media (max-width: 575px) { .vg-subscribe-title { font-size: 22px; } }
+	@media (max-width: 575px) {
+		.vg-post-intro { display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; }
+		.vg-post-card.is-lead .vg-post-intro { -webkit-line-clamp: 2; }
+	}
+}
+
+@layer components {
+	.vg-split-icon svg { width: 36px; height: 36px; }
+	.vg-split-list.is-horizontal .vg-split-icon svg { width: 22px; height: 22px; }
+}
+
+@layer components {
+	.vg-hero-desc { max-width: 520px; }
+	@media (max-width: 991px) {
+		.vg-team-head { flex-direction: column; align-items: flex-start; }
+		.vg-split-media img { max-width: 656px; }
+		.vg-company li > span:not(:first-child), .vg-company li > a { color: var(--color-on-ink-muted); }
+	}
+}
+
+@layer components {
+	@media (max-width: 991px) {
+		.vg-pg--home .vg-mod + .vg-mod[class*="vg-top-"]:not(.vg-top-blank):not(.vg-top-none) { padding-top: 32px; }
+		.vg-pg--home .vg-mod + .vg-mod[class*="vg-bottom-"]:not(.vg-bottom-blank):not(.vg-bottom-none) { padding-bottom: 32px; }
+	}
+}
+
+@layer components {
+	.vg-hero-desc { max-width: 520px; padding-right: 0; }
+	.vg-company li > span:not(:first-child), .vg-company li > a { color: var(--color-on-ink-muted); }
+	.vg-others .vg-card-desc { display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; }
+	@media (max-width: 991px) { .vg-hero-desc { max-width: none; } }
+	@media (max-width: 575px) { .vg-main-title { max-width: none; } }
+}
+
+@layer components {
+	.vg-tm-vote img { height: 40px; }
+	@media (max-width: 991px) {
+		.vg-footer .vg-container { max-width: none; }
+		.vg-success .vg-main-title { max-width: 300px; }
+		.vg-clients { padding-bottom: 32px; }
+	}
+	@media (max-width: 575px) { .vg-success .vg-main-title { max-width: 260px; } }
+}
+
+@layer components {
+	.vg-split-list.is-horizontal .vg-split-item { padding-block: 16px; }
+	.vg-post-card.is-lead .vg-post-pic { flex: 0 0 calc(50% - 24px); }
+	@media (max-width: 991px) { .vg-post-card.is-lead .vg-post-pic { flex: none; } }
+}
+
+@layer components {
+	.vg-split-list.is-horizontal .vg-split-item { min-height: 90px; box-sizing: border-box; }
+	.vg-acc-btn { line-height: 1.2; }
+	@media (max-width: 991px) {
+		.vg-split-media img { max-width: none; }
+		.vg-card-desc { margin-bottom: 0; }
+		.vg-card { padding-bottom: 16px; }
+	}
+}
+
+@layer components {
+	.vg-pager ul { flex-wrap: wrap; justify-content: center; max-width: 100%; }
+}
+
+@layer components {
+	@media (max-width: 991px) {
+		.vg-others .vg-card-desc { margin-bottom: 24px; }
+		.vg-svc { padding-top: 65px; }
+	}
+	@media (max-width: 575px) {
+		.vg-tm.vg-card { padding: 24px 24px 16px; }
+		.vg-tm-stat { margin-top: 16px; padding-top: 16px; }
+	}
+}
+
+@layer components {
+	@media (max-width: 991px) {
+		.vg-card-desc { margin-bottom: 24px; }
+		.vg-split-list.is-horizontal .vg-split-item { min-height: 74px; }
+	}
+}
+
+@layer components {
+	html[data-theme="dark"] .vg-team-label { background: color-mix(in srgb, var(--color-surface) 82%, transparent); }
+	html[data-theme="dark"] .vg-team-label strong { color: var(--color-heading); }
+}
+
+@layer components {
+	/* the form's status line is empty until a post: no height under the Email/Subscribe row (the source's box ends 24-32 px under the row) */
+	.vg-subscribe-form .ec-form-status:empty { display: none; }
+	/* success stories: the active card sits in the middle with the neighbours peeking, 448 px tall, pager dots under it */
+	@media (min-width: 992px) {
+		.vg-success-car { --vg-n: 1.5865; --vg-g: 32px; }
+		.vg-success-car .vg-car-track { position: relative; left: calc((100% - (100% - (var(--vg-n) - 1) * var(--vg-g)) / var(--vg-n)) / 2); }
+		.vg-success-slide { min-height: 448px; }
+	}
+	.vg-car-dots { display: flex; justify-content: center; gap: 8px; margin-top: 40px; }
+	.vg-car-dots button { width: 10px; height: 10px; padding: 0; border: 0; border-radius: var(--ds-pill-radius, 50%); background: var(--color-line); cursor: pointer; }
+	.vg-car-dots button.is-active { border-radius: var(--ds-pill-radius, 50%); background: var(--color-accent); }
+	html[data-theme="dark"] .vg-success-panel { background: rgba(14, 20, 34, .72); }
+	/* review badges: artwork drawn on white, so in dark they sit on a light chip with their own colours */
+	/* team cards: a stacked list below 992 as the source has; the name plate is inset 8 px and 88 px tall */
+	@media (max-width: 991px) { .vg-team-grid, .vg-team-grid.cols-3 { grid-template-columns: 1fr; } .vg-sec-about-features .vg-cards-grid { grid-template-columns: 1fr; } .vg-team-grid > *, .vg-sec-about-features .vg-cards-grid > * { grid-column: auto; } }
+	.vg-team-label { left: 8px; right: 8px; bottom: 8px; padding: 20px 16px; }
+	/* About team: the source's picture is 8 : 11 and its rows are 24 px apart (measured at 358, 688 and 298 px wide) */
+	.vg-pg--about-us .vg-team-grid { row-gap: 24px; }
+	.vg-pg--about-us .vg-team-tile img { aspect-ratio: 8 / 11; }
+	/* about: the four floating cards are 96 px high with a 64 px icon */
+	.vg-chip { padding: 16px; gap: 16px; }
+	.vg-chip-ico { width: 64px; height: 64px; }
+	.vg-chip-text { font-size: 16px; line-height: 24px; }
+	.vg-chip-text strong { font-size: 18.4px; line-height: 20.24px; font-weight: 700; }
+}
+
+@layer components {
+	.vg-more li svg { flex: none; }
+	.vg-list:has(.vg-pager-row) { padding-bottom: 48px; }
+	@media (max-width: 575px) { .vg-art-body > p:first-of-type { font-size: 16px; line-height: 24px; } }
+}
+
+@layer components {
+	/* split blocks: the source's columns at desktop (image 628, text 612, gutter 48) and its spacing around the list */
+	@media (min-width: 992px) {
+		.vg-split-in { gap: 48px; grid-template-columns: 628fr 612fr; }
+		.vg-split-in.is-image-right { grid-template-columns: 612fr 628fr; }
+		.vg-split-desc { margin-bottom: 66px; }
+		.vg-split-list { margin-bottom: 64px; }
+	}
+	@media (max-width: 991px) { .vg-split-list { margin-bottom: 24px; } }
+}
+
+@layer components {
+	@media (max-width: 767px) { .vg-post-card.is-lead { padding: 24px; gap: 24px; } }
+}
+
+@layer components {
+	/* success stories: only the active card prints its caption panel, the neighbours that peek show the picture alone */
+	@media (min-width: 992px) { .vg-success-slide:not(.is-current) .vg-success-panel { visibility: hidden; } }
+	/* split blocks: 64 px between two rows at desktop, as the source */
+	@media (min-width: 992px) {
+		.vg-split.vg-mod:has(+ .vg-split) { padding-bottom: 0; }
+		.vg-split.vg-mod + .vg-split.vg-mod { padding-top: 64px; }
+	}
+	/* author cards: the caption is a left-aligned panel of three quarters of the card, the name 24 px */
+	.vg-author .vg-team-label { right: auto; width: 75%; text-align: left; padding: 16px 24px; }
+	.vg-author .vg-team-label strong { font-size: 24px; }
+	.vg-team-label strong { font-size: 18px; }
+	.vg-team-label span { font-size: 16px; }
+	/* the footer opens 32 px lower than its top edge at tablet and below, and the address keeps its postcode with the county */
+	.vg-footer-company li span, .vg-footer-company p { text-wrap: pretty; }
+	@media (max-width: 991px) {
+		.vg-footer { padding-top: 32px; }
+		.vg-list { padding-bottom: 48px; }
+		.vg-success { padding-bottom: 0; }
+		.vg-clients { padding-top: 40px; }
+		/* about: section joins at tablet and below are the source's */
+		.vg-pg--about-us .vg-why { padding-block: 32px; }
+		.vg-pg--about-us .vg-cta { padding-bottom: 24px; }
+		.vg-pg--about-us .vg-cards { padding-bottom: 32px; }
+		.vg-pg--about-us .vg-team { padding-top: 24px; }
+	}
+	@media (min-width: 992px) { .vg-sec-about-features .vg-head { margin-bottom: 32px; } }
+	@media (max-width: 991px) { .vg-sec-about-features .vg-cards-grid { gap: 25px; } }
+	/* the source's play control: a solid disc with two 1px rings that grow to 1.3x and fade (pulse-border, 2.2 s) */
+	.vg-play { width: 90px; height: 90px; }
+	.vg-play svg { width: 35px; height: 35px; } /* the source's Font Awesome play glyph inks 17 x 20 px */
+	.vg-play::before, .vg-play::after { content: ""; position: absolute; left: 50%; top: 50%; width: 100%; height: 100%; border: 1px solid var(--color-accent); border-radius: 50%; transform: translate(-50%, -50%); pointer-events: none; animation: vg-pulse-border 2200ms ease-out infinite; }
+	@keyframes vg-pulse-border { from { transform: translate(-50%, -50%) scale(1); opacity: 1; } to { transform: translate(-50%, -50%) scale(1.3); opacity: 0; } }
+	@media (prefers-reduced-motion: reduce) { .vg-play::before, .vg-play::after { animation: none; opacity: 0; } }
+}
+
+@layer components {
+	@media (min-width: 992px) { .vg-contact-cols { grid-template-columns: 499px 1fr; } .vg-contact-card { padding-inline: 48px; } }
+	@media (max-width: 575px) { .vg-contact-card { padding-inline: 24px; } }
+	@media (max-width: 991px) { .vg-contact { padding-bottom: 64px; } }
+}
+
+@layer components {
+	/* service pages at tablet and below: the call-to-action box and the joins around it as the source draws them */
+	@media (max-width: 991px) {
+		.vg-svc-cta { margin-top: 44px; padding: 36px 32px; }
+		.vg-svc.vg-container { padding-bottom: 64px; }
+		.vg-others { padding-bottom: 32px; }
+		.vg-cards .vg-card-desc { margin-bottom: 8px; }
+		.vg-split.vg-mod + .vg-split.vg-mod { padding-top: 24px; }
+		.vg-post-card.is-lead { gap: 24px; }
+		.vg-pg--about-us .vg-team { padding-bottom: 32px; }
+		.vg-sec-about-features .vg-card { padding-bottom: 21px; }
+	}
+	@media (min-width: 576px) and (max-width: 991px) { .vg-chips { padding-inline: 26px; margin-top: 32px; } }
+	@media (max-width: 575px) {
+		.vg-svc-cta { padding: 28px 24px; }
+		.vg-contact-cols { margin-top: 32px; }
+		.vg-contact-card { padding-top: 22px; }
+	}
+	/* about: the banner sits 32 px above the cards, a hairline opens the team, the lede is 18 px, the heading stays on one line */
+	@media (min-width: 992px) { .vg-pg--about-us .vg-cta { padding-bottom: 32px; } }
+	.vg-pg--about-us .vg-team { border-top: 1px solid var(--color-line); }
+	.vg-why-desc { font-size: 18px; line-height: 27px; }
+	/* contact: 64 px between the card and the form, value lines 30 px apart */
+	@media (min-width: 992px) { .vg-contact-cols { gap: 64px; } .vg-news-in { grid-template-columns: 387fr 837fr; } }
+	.vg-contact-card li { line-height: 30px; }
+	/* the footer's subscribe row: field and button are the same 56 px */
+	.vg-subscribe-form input, .vg-subscribe-form .ec-form-input { padding-block: 16px; }
+	.vg-subscribe-form .ec-form-submit { padding-block: 16px; }
+	/* article check-lists: medium weight, the text 14 px further from the icon */
+	.vg-art-body li { font-weight: 500; }
+	.vg-article-body li::before { margin-right: 12px; }
+}
+
+@layer components {
+	/* the source's separator between a news item's date and its view count */
+	.vg-news-hits::before { content: "-"; margin-right: 12px; }
+	.vg-news-item { padding-block: 32px; }
+	html[data-theme="dark"] .vg-contact-form .ec-form-input, html[data-theme="dark"] .vg-contact-form textarea { border-color: color-mix(in srgb, var(--color-heading) 30%, transparent); }
+	.vg-others .vg-card { padding: 32px; }
+	@media (max-width: 991px) {
+		.vg-footer-title { margin-bottom: 18px; }
+		.vg-copyright { margin-inline: 24px; }
+		.vg-contact-cols { margin-top: 32px; }
+		.vg-contact-card { padding-inline: 24px; }
+	}
+	@media (min-width: 576px) and (max-width: 991px) {
+		.vg-subscribe { padding: 32px 24px; }
+		.vg-subscribe-form .ec-form-submit { min-width: 180px; }
+		.vg-post-card:not(.is-lead) .vg-post-intro { display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; }
+	}
+	@media (min-width: 992px) { .vg-contact-cols { margin-top: 64px; } }
+	@media (max-width: 575px) {
+		.vg-team-head { margin-bottom: 32px; }
+		.vg-card-title { font-size: 22px; line-height: 26.4px; }
+		.vg-news-title { font-size: 22px; line-height: 26.4px; }
+	}
+}
+
+@layer components {
+	/* author cards: the caption panel sits flush with the card's left and bottom edge, 104 px tall */
+	.vg-author .vg-team-label { left: 0; bottom: 0; padding: 24px; border-radius: 0 var(--ds-card-radius, 6px) 0 0; }
+	@media (max-width: 991px) { .vg-others .vg-card-desc { margin-bottom: 35px; } }
+	.vg-copyright { margin-top: 80px; }
+}
+
+@layer components {
+	/* back to top: wp-ja-vega.css `.jv-back-to-top` (56 x 50 tab at the right edge, a 40 px accent square with the chevron, shown once the header is out of view) */
+	.vg-back-to-top { position: fixed; right: 0; bottom: 16px; z-index: 40; display: flex; align-items: center; justify-content: flex-start; width: 56px; height: 50px; padding: 0 0 0 4px; border: 1px solid var(--color-line); border-right: 0; border-radius: var(--ds-btn-radius, 8px) 0 0 var(--ds-btn-radius, 8px); background: var(--color-surface); opacity: 0; pointer-events: none; transition: opacity .7s ease; }
+	.vg-back-to-top.is-shown { opacity: 1; pointer-events: auto; }
+	.vg-back-to-top svg { box-sizing: content-box; flex: none; width: 16px; height: 16px; padding: 12px; border-radius: var(--ds-btn-radius, 8px); background: var(--color-accent); color: var(--color-accent-on); }
+}
+
+@layer components {
+	/* L13, Home at 390 and 768, each value measured on the live source: split blocks, news list, testimonials, partner logos, success-story slide */
+	.vg-split.vg-mod:has(+ .vg-split) { padding-bottom: 0; }
+	@media (min-width: 576px) and (max-width: 991px) {
+		.vg-split.vg-mod + .vg-split.vg-mod { padding-top: 32px; }
+		.vg-split-list { margin-bottom: 32px; }
+		.vg-split-media img { max-width: 656px; }
+		.vg-news-intro .vg-btn { margin-top: 25px; }
+		.vg-tm.vg-card { padding-bottom: 24px; }
+		.vg-tm-stat { margin-top: 24px; padding-top: 24px; }
+	}
+	@media (max-width: 991px) { .vg-news-item:last-child { padding-bottom: 20px; } }
+	@media (max-width: 575px) {
+		.vg-split-list { margin-bottom: 8px; }
+		.vg-split-list:has(.vg-split-figure) { margin-bottom: 14px; }
+		.vg-split-list:not(.is-horizontal):not(:has(.vg-split-figure)) .vg-split-item:not(:last-child) { padding-bottom: 33px; }
+		.vg-news-item { padding-block: 37px; }
+		.vg-news-item:first-child { padding-top: 12px; }
+		.vg-news-item:last-child { padding-bottom: 0; }
+		.vg-testimonials .vg-head { margin-bottom: 22px; }
+		.vg-tm.vg-card { padding-bottom: 39px; }
+		.vg-tm-grid { gap: 24px; }
+		.vg-clients-list { display: flex; flex-wrap: wrap; justify-content: center; gap: 24px; }
+		.vg-success-panel { margin-bottom: 0; }
+	}
+}
+
+@layer components {
+	/* Home: a split block followed by another has no bottom padding and the source's gap above the next (the rule above these widths sets 32 px on every section) */
+	@media (max-width: 991px) {
+		.vg-pg--home .vg-mod + .vg-mod[class*="vg-bottom-"]:not(.vg-bottom-blank):not(.vg-bottom-none).vg-split:has(+ .vg-split) { padding-bottom: 0; }
+		.vg-success-car { transition: none; }
+		.vg-success-car .vg-car-view { transition: height .3s ease; }
+		.vg-success-car .vg-car-track { align-items: flex-start; }
+	}
+	@media (max-width: 575px) {
+		.vg-pg--home .vg-split.vg-mod + .vg-mod[class*="vg-top-"]:not(.vg-top-blank):not(.vg-top-none).vg-split { padding-top: 24px; }
+	}
+}
+
+@layer components {
+	/* L13, Home block text to list gaps and Services at 390 and 768 (values measured on the live source) */
+	@media (max-width: 991px) {
+		.vg-split-desc:has(+ .vg-split-list:not(.is-horizontal):not(:has(.vg-split-figure))) { margin-bottom: 60px; }
+		.vg-split-desc:has(+ .vg-split-list.is-horizontal) { margin-bottom: 25px; }
+		.vg-faq { padding-top: 32px; gap: 24px; }
+		.vg-others { padding-top: 32px; }
+	}
+	@media (max-width: 575px) {
+		.vg-others { padding-bottom: 21px; }
+		.vg-others .vg-card { padding-bottom: 43px; }
+	}
+}
+
+@layer components {
+	/* L13, Services, masthead, Authors, News and footer joins (values measured on the live source) */
+	@media (max-width: 991px) {
+		.vg-icon-list li { padding-block: 11px; }
+		.vg-icon-list { margin-top: 8px; }
+		.vg-faq { margin-top: 32px; }
+		/* the last horizontal list row sits 26 px above its button in the source (a 74 px row plus 1 px) */
+		.vg-split-list.is-horizontal { margin-bottom: 1px; }
+		.vg-split-text:has(.vg-split-list.is-horizontal) { padding-bottom: 1px; }
+	}
+	@media (min-width: 576px) and (max-width: 991px) {
+		.vg-svc-cta { margin-top: 51px; }
+		.vg-pg--authors .vg-list { padding-top: 51px; }
+		/* about feature cards at tablet: icon 24 px above a 28.8 px title, 207 px tall, 24 px apart (measured on the live source) */
+		.vg-sec-about-features .vg-card-icon { margin-bottom: 24px; }
+		.vg-sec-about-features .vg-card-title { line-height: 28.8px; }
+		.vg-sec-about-features .vg-card { padding-bottom: 26px; }
+		.vg-sec-about-features .vg-cards-grid { gap: 24px; }
+		.vg-pg--about-us .vg-why-desc { margin: 33px auto 24px; }
+		.vg-pg--about-us .vg-bottom { margin-top: 24px; }
+		.vg-pg--about-us .vg-cta { padding-bottom: 31px; }
+	}
+	/* FAQ rows (measured on the live source at 1440 and 768): 24 px above and below, none at the ends, answer 16 px under the question */
+	.vg-acc-card { padding-block: 24px; }
+	.vg-acc-card:first-child { padding-top: 0; }
+	.vg-acc-card:last-child { padding-bottom: 0; border-bottom: 0; }
+	.vg-acc-panel p { margin-top: 16px; }
+	/* service "We Serve The Best Work" list (measured on the live source at 1440, 768 and 390): 16 px icon gap, rows 60 px apart */
+	.vg-pg--service .vg-icon-list li { gap: 16px; padding-block: 16px; }
+	.vg-pg--service .vg-icon-list li:first-child { padding-top: 0; }
+	.vg-pg--service .vg-icon-list li:last-child { padding-bottom: 0; border-bottom: 0; }
+	@media (max-width: 575px) { .vg-pg--service .vg-icon-col h4 { font-size: 22px; line-height: 26.4px; margin-bottom: 32px; } }
+	/* news list (measured on the live source): 80 px under the title band at 1440 and 47 px below 992, the lead card padded 24 px */
+	.vg-pg--list .vg-list { padding-top: 80px; }
+	@media (max-width: 991px) { .vg-pg--list .vg-list { padding-top: 47px; } .vg-pg--list .vg-post-card.is-lead { padding: 24px; } }
+	/* contact form (measured on the live source): label 32 px with no gap, fields 56 px, rows 104 px apart, columns 32 px apart, the message 272 px, a 56 px button 48 px under it */
+	.vg-contact-form .ec-form-field { gap: 0; }
+	.vg-contact-form label { line-height: 32px; }
+	.vg-contact-form input { height: 56px; }
+	.vg-contact-form textarea { min-height: 272px; }
+	.vg-contact-form .ec-form-page { column-gap: 32px; }
+	.vg-contact-form .ec-form-actions, .vg-contact-form .ec-form-submit { margin-top: 48px; }
+	.vg-contact-form button[type="submit"], .vg-contact-form .ec-form-submit { padding: 16px 24px; }
+	/* FAQ at 1440 (measured on the live source): the title column 302 px, the list 667 px */
+	@media (min-width: 992px) { .vg-faq { grid-template-columns: 302fr 667fr; } .vg-icon-split { margin-bottom: 8px; } }
+	/* contact card (measured on the live source at 1440): rows 92 px apart, the three network icons 44 px apart */
+	.vg-contact-card li { margin-bottom: 32px; }
+	.vg-contact-social .vg-social { gap: 8px; }
+	/* service body at 1440 (measured on the live source): the title 32 px above the text, the work list 477 px beside a 477 px picture 64 px away */
+	.vg-pg--service .vg-icon-col h4 { margin: 0 0 32px; }
+	@media (min-width: 992px) {
+		.vg-svc-body .vg-article-body > h3:first-child { margin-bottom: 32px; }
+		.vg-icon-split { gap: 64px; }
+		.vg-pg--service .vg-icon-list { padding-right: 48px; }
+	}
+	/* article page (measured on the live source): the title block 160 px (128 px below 992) under the top, an 800 px column, image pairs 32 px apart */
+	.vg-pg--article .vg-art { padding-top: 80px; padding-bottom: 81px; }
+	@media (max-width: 991px) { .vg-pg--article .vg-art { padding-top: 48px; padding-bottom: 49px; } }
+	@media (min-width: 992px) { .vg-pg--article .vg-art-body { max-width: 800px; } .vg-pg--article .vg-body-row { gap: 32px; } }
+	/* service: the work list heading keeps 24 px above it when the columns stack, the picture 8 px below the list */
+	@media (max-width: 991px) { .vg-pg--service .vg-icon-col h4 { margin-top: 24px; } .vg-pg--service .vg-icon-split { gap: 8px; } }
+	/* check-list rows centre the tick on the whole row, as the source does */
+	.vg-article-body li { align-items: center; }
+	.vg-article-body li::before { margin-top: 0; }
+	/* service step cards (measured on the live source at 1440, 768 and 390): 32 px all round, 16 px above and below the title */
+	.vg-benefit { padding: 32px; }
+	.vg-benefit-no { margin-bottom: 16px; }
+	.vg-benefit h3 { margin-bottom: 16px; }
+	@media (min-width: 992px) { .vg-svc-head { margin-bottom: 65px; } .vg-benefits { margin-bottom: 64px; } .vg-svc-body { margin-top: 64px; } }
+	@media (min-width: 576px) { .vg-masthead { padding-top: 160px; } }
+	@media (max-width: 575px) {
+		.vg-svc-cta { margin-top: 35px; }
+		.vg-faq { gap: 32px; }
+		.vg-masthead { padding-top: 128px; padding-bottom: 32px; }
+		/* About chips at 390 (measured on the live source): 342 px wide, 10.67 px padding, 85 px tall */
+		.vg-pg--about-us .vg-chip { flex-basis: calc(100% - 16px); margin-inline: 8px; padding: 10.67px; }
+		.vg-pg--about-us .vg-why { padding-top: 38px; }
+		.vg-pg--about-us .vg-why-desc { margin: 29px auto 11px; }
+		.vg-pg--about-us .vg-bottom { margin-top: 27px; }
+		.vg-pg--about-us .vg-cta { padding-bottom: 31px; }
+		.vg-pg--about-us .vg-team { padding-top: 39px; padding-bottom: 32px; }
+		.vg-pg--about-us .vg-clients { padding-top: 24px; } /* measured on the live source at 390: the partners band starts 32 px under the last team picture and its text 24 px below the band top */
+		.vg-pg--about-us .vg-team .vg-team-grid { margin-top: -11px; }
+		.vg-pg--authors .vg-list { padding-top: 51px; }
+		.vg-copyright { margin-inline: 0; margin-top: 50px; }
+	}
+}
+
+@layer components {
+	@media (max-width: 991px) {
+		.vg-svc-head { margin-bottom: 32px; }
+		.vg-benefits { margin-bottom: 32px; }
+		.vg-svc-body .vg-article-body > h3:first-child { margin-bottom: 32px; }
+		.vg-svc-body p:has(+ .vg-article-split) { margin-bottom: 8px; }
+		.vg-svc-body .vg-article-split { margin-top: 8px; }
+		.vg-post-card:not(.is-lead).is-project .vg-post-pic, .vg-post-card:not(.is-lead).is-news .vg-post-pic { padding: 24px 24px 0; }
+		.vg-post-card:not(.is-lead) .vg-post-title { font-size: 22px; line-height: 1.3; }
+		.vg-post-card:not(.is-lead) .vg-post-body { padding-bottom: 16px; }
+	}
+	@media (max-width: 575px) {
+		.vg-post-card:not(.is-lead) .vg-post-body { padding-bottom: 24px; }
+		.vg-faq { margin-top: 32px; }
+	}
+}
+
+@layer components {
+	@media (max-width: 991px) { .vg-pager-row { margin-top: 29px; } }
+	@media (max-width: 575px) { .vg-pager-row { gap: 5px 16px; } }
+}
+
+@layer components {
+	@media (max-width: 575px) {
+		.vg-hero { padding-top: 96px; }
+		.vg-hero-title { margin-bottom: 10px; }
+		.vg-strip-list { gap: 8px; }
+		.vg-strip { padding-bottom: 17px; }
+	}
+}
+
+@layer components {
+	.vg-pager li > a, .vg-pager li > span, .vg-counter { font-size: 16px; font-weight: 400; }
+	@media (max-width: 575px) { .vg-post-card.is-lead .vg-post-intro { -webkit-line-clamp: 3; } }
+}
+
+@layer components {
+	/* success stories at tablet: the source's slide is 448 px tall with the panel 24 px in; in dark the panel is as see-through as in light */
+	@media (min-width: 576px) and (max-width: 991px) { .vg-success-slide { min-height: 448px; } .vg-success-panel { margin: 24px; } }
+	html[data-theme="dark"] .vg-success-panel { background: rgba(14, 20, 34, .55); }
+}
+
+@layer components {
+	/* Success stories opens 34 px (768) and 50 px (390) below the team band, as the source */
+	@media (min-width: 576px) and (max-width: 991px) { .vg-success { padding-top: 34px; } }
+	@media (max-width: 575px) { .vg-success { padding-top: 50px; } }
+}
+
+@layer components {
+	/* About: the core-value band is as tall as the source's (374 / 197 / 207 px with its 24-32 px below) */
+	.vg-pg--about-us .vg-cta-box { padding: 60px 32px 40px; }
+	@media (max-width: 991px) { .vg-pg--about-us .vg-cta-box { padding: 25px 24px; } }
+	@media (max-width: 575px) { .vg-pg--about-us .vg-cta-box { padding: 17px 24px 16px; } }
+}
+
+@layer components {
+	/* the source's header button has 12 px at 390; the buttons in the page keep 24 px (measured on the live source) */
+	@media (max-width: 575px) { .vg-btn.vg-header-btn { padding-inline: 12px; } }
+}
+
+@layer components {
+	/* team carousel: 32 px between the cards at desktop, as the source (cards 298 px) */
+	@media (min-width: 1200px) { .vg-team-car { --vg-g: 32px; } }
+	/* the back-to-top chevron is white on the accent square in both themes, as the source's */
+	.vg-back-to-top svg { color: #fff; } /* ds-keep: white chevron on the accent square */
+	html[data-theme="dark"] .vg-back-to-top svg { background: color-mix(in srgb, var(--color-accent-text) 40%, var(--color-heading)); color: var(--color-bg); }
+}
+
+@layer components {
+	/* Home hero at tablet and phone, measured on the live source at 768 and 390 (L17): the heading, the picture, the lede, the buttons, the avatar line and the strip rows */
+	@media (min-width: 576px) and (max-width: 991px) {
+		.vg-hero { padding-top: 128px; padding-bottom: 96px; }
+		.vg-hero-media { margin-top: 8px; margin-bottom: 16px; }
+		.vg-hero-actions { margin-bottom: 32px; }
+		.vg-strip-list { gap: 16px 32px; }
+	}
+	@media (max-width: 575px) {
+		.vg-hero { padding-bottom: 32px; }
+		.vg-hero-media { margin-top: 14px; margin-bottom: 16px; }
+		.vg-strip { padding-top: 16px; }
+		.vg-strip-list { gap: 16px; }
+	}
+	/* success-story panel (measured on the live source): 32 px padding and a 400 px minimum at tablet and up, the title 24 px, rows 24 px apart, the link 16 px */
+	.vg-success-cat { font-size: 11.6px; line-height: 17.4px; margin-bottom: 4px; }
+	.vg-success-panel li { line-height: 24px; margin-top: 8px; }
+	.vg-success-link { font-size: 16px; line-height: 24px; margin-top: 32px; }
+	@media (min-width: 576px) {
+		.vg-success-panel { padding: 32px; min-height: 400px; }
+		.vg-success-panel h3 { font-size: 24px; line-height: 28.8px; margin-bottom: 32px; }
+	}
+	@media (max-width: 575px) {
+		.vg-success-panel h3 { font-size: 22px; line-height: 26.4px; margin-bottom: 16px; }
+		.vg-success-link { margin-top: 24px; }
+	}
+}
+
+@layer components {
+	@media (max-width: 575px) { .vg-split-text:has(.vg-split-list.is-horizontal) { padding-bottom: 5px; } }
+}
+
+@layer components {
+	/* contact card padding below 992 (measured on the live source: 24 px, the list rows keep their place) */
+	@media (min-width: 576px) and (max-width: 991px) { .vg-contact-card { padding: 24px; } }
+	@media (max-width: 575px) { .vg-contact-card { padding: 22px 24px 24px; } }
+}
+
+@layer components {
+	/* back-to-top: the tab fades in over .2 s (a .7 s fade was caught half way by a capture taken right after the scroll) */
+	.vg-back-to-top { transition: opacity .2s ease; }
+	/* service pages: the lavender glow at the top right of the content, 489 x 1037 px, every width, both themes (the source's .t4-main-body::before, drawn as a gradient as WordPress 1.1.16 does: wp-ja-vega.css (17), page-template-page-service .jv-main::before) */
+	.vg-pg--service { position: relative; overflow-x: clip; isolation: isolate; }
+	.vg-pg--service::before { content: ""; position: absolute; z-index: -1; top: 0; right: 0; width: 489px; height: 1037px; pointer-events: none; background: radial-gradient(ellipse 330px 400px at 100% 43%, color-mix(in srgb, var(--color-accent) 25%, transparent) 0%, color-mix(in srgb, var(--color-accent) 13%, transparent) 50%, color-mix(in srgb, var(--color-accent) 5%, transparent) 80%, color-mix(in srgb, var(--color-accent) 0%, transparent) 100%); }
+	/* Home closing band (measured on the live source): padding 64 px (24 px on a phone), label 11.6 px, title 16 px under it, a 54 px button; 32 px more under the logo strip at 1440 */
+	@media (min-width: 992px) {
+		.vg-pg--home .vg-cta-box { padding: 64px 32px; }
+		.vg-pg--home .vg-clients { padding-bottom: 128px; }
+	}
+	@media (min-width: 992px), (max-width: 575px) {
+		.vg-pg--home .vg-cta-label { font-size: 11.6px; line-height: 17.4px; margin-bottom: 16px; }
+		.vg-pg--home .vg-cta-actions .vg-btn { padding-block: 14px; }
+	}
+	@media (max-width: 575px) { .vg-pg--home .vg-cta-box { padding: 24px; } }
+}
+
+@layer components {
+	/* Support list icons: the source draws the inline icon at its own 24 x 25 px (measured on the live source at 1440, 768 and 390) */
+	.vg-split-list.is-horizontal .vg-split-icon svg { width: 24px; height: 25px; }
+}
+
+@layer components {
+	/* hero strip rows at desktop: 16 px apart (measured on the live source at 1440: rows at y 1009 and 1065) */
+	@media (min-width: 992px) { .vg-strip-list { row-gap: 16px; } }
+	/* Support block (measured on the live source at 768 and 390): label 24 px under the picture, title 32 px above the lede at tablet (16 px on a phone), the list 49 px under the lede */
+	@media (min-width: 576px) and (max-width: 991px) {
+		.vg-split-text:has(.vg-split-list.is-horizontal) .vg-split-sub { margin-top: -8px; }
+		.vg-split-text:has(.vg-split-list.is-horizontal) .vg-split-title { margin-bottom: 32px; }
+		.vg-split-desc:has(+ .vg-split-list.is-horizontal) { margin-bottom: 49px; }
+	}
+	@media (max-width: 575px) {
+		.vg-split-text:has(.vg-split-list.is-horizontal) .vg-split-title { margin-bottom: 16px; }
+		.vg-split-desc:has(+ .vg-split-list.is-horizontal) { margin-bottom: 49px; }
+	}
+}
+
+@layer components {
+	/* Home block ledes on a phone: the source sets them at 18.4 px / 27.6 px (measured; 18.24 px at tablet) */
+	@media (max-width: 575px) { .vg-split-desc { font-size: 18.4px; line-height: 27.6px; } }
+}
+
+@layer components {
+	/* news cards (measured on the live source): the card picture inset 24 px at every width, titles 24 px / 28.8 px at 576 px and up (22 px / 26.4 px on a phone), the lead title 32 px / 38.4 px at desktop */
+	.vg-post-card:not(.is-lead).is-project .vg-post-pic, .vg-post-card:not(.is-lead).is-news .vg-post-pic { padding: 24px 24px 0; }
+	@media (min-width: 576px) { .vg-post-card:not(.is-lead) .vg-post-title { font-size: 24px; line-height: 28.8px; } }
+	.vg-post-card.is-lead .vg-post-title { line-height: 1.2; }
+	/* review badges drawn for the dark page: the Google stars keep their warmth (brighter, more saturated) */
+}
+
+@layer components {
+	/* L18, found by the fg80 readers and measured on the live source: the Support block keeps its own 32 px (24 px on a phone) between the previous Learn more button and its picture; Contact card headings are 22 px on a phone; the success-story slide is 306 px tall at 390; the hero picture is 636 x 441 at 1440 (columns 652 / 636) */
+	.vg-hero-slides { aspect-ratio: 636 / 441; }
+	@media (min-width: 1400px) { .vg-hero-in { grid-template-columns: 652fr 636fr; } }
+	/* hero strip: 41 px under the last row at tablet and desktop (measured on the live source; 57 px before) */
+	@media (min-width: 576px) { .vg-strip { padding-bottom: 33px; } }
+	@media (min-width: 1400px) { .vg-hero { padding-bottom: 129px; } }
+	/* Support block at tablet: 34 px from the last list item to "Learn more" (measured on the live source at 768: 6904 -> 6938; 26 px before) */
+	@media (min-width: 576px) and (max-width: 991px) { .vg-split-list.is-horizontal + .vg-btn { margin-top: 8px; } }
+	/* card excerpts: the full text, cut at three lines (the source shows the whole excerpt in a 72 px box; the site clipped it to 150 characters and added dots) */
+	@media (min-width: 992px) { .vg-post-card:not(.is-lead) .vg-post-intro { display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; } }
+	/* hero strip items (measured on the live source at 1440, the page scrolled first): icon 8 px from the number, the bar 6 px either side, items 64 px apart from 1200 px; the first row spans x 143-1298 */
+	.vg-strip-item { gap: 8px; }
+	.vg-strip-sep::before { margin: 0 6px; }
+	@media (min-width: 1200px) { .vg-strip-list { column-gap: 64px; } }
+	/* meta row separators are drawn by CSS and stay with the item before them, as on the source (the dash is not a text node of its own) */
+	.vg-post-by-author::after { content: "\2013"; margin-left: 6px; }
+	.vg-post-by-sep::after { content: "\2013"; }
+	/* Other Services eyebrow (the other bands' pills were fitted to their section totals and are left as they were): the source's pill is 105 x 32 px (12 px / 14.4 px words, 8 px 16 px padding) with its words' block starting 2 px down and 16 px under it (measured on the live source at 1440, 768 and 390) */
+	.vg-others .vg-eyebrow { padding: 8px 16px; line-height: 14.4px; margin: 2px 0 16px; }
+	/* Other Services cards (measured on the live source at 1440, 768 and 390): the card is #fafafa with 16 px corners, the title line is 28.8 px, the arrow sits 5 px after the words */
+	.vg-others .vg-card-link { gap: 5px; }
+	@media (max-width: 991px) { .vg-others .vg-head { margin-bottom: 32px; } .vg-others .vg-card-desc { margin-bottom: 32px; } }
+	@media (max-width: 575px) { .vg-others .vg-head { margin-bottom: 24px; } }
+	/* partner logos (measured on the live source at 768 and 390): the first row starts 24 px under the caption (it was 32) and the rows are 68 px apart at tablet */
+	@media (max-width: 991px) { .vg-clients-lead { margin-bottom: 24px; } }
+	@media (min-width: 576px) and (max-width: 991px) { .vg-clients-list { row-gap: 32px; } }
+	/* Home service cards at tablet (measured on the live source at 768): the title is 24 px under the icon, not 32 */
+	@media (min-width: 576px) and (max-width: 991px) { .vg-pg--home .vg-card-icon { margin-bottom: 24px; } }
+	/* Meet the Minds (measured on the live source, title bottom to the first card's picture / name): 68 px at desktop, 64 at tablet, 36 on a phone */
+	@media (min-width: 992px) { .vg-team-head { margin-bottom: 68px; } }
+	@media (min-width: 576px) and (max-width: 991px) { .vg-team-head { margin-bottom: 64px; } }
+	@media (max-width: 575px) { .vg-team-head { margin-bottom: 36px; } }
+	/* step numerals of the benefit cards (measured on the live source): grey #757575 words under a bottom fade drawn by a pseudo-element, 5 px short of the line's bottom, from the card's own colour (15 %) to clear */
+	.vg-benefit { --vg-ben-bg: var(--color-band); }
+	html[data-theme="dark"] .vg-benefit { --vg-ben-bg: var(--color-surface); }
+	.vg-benefit-no { position: relative; width: fit-content; color: color-mix(in srgb, var(--color-heading) 54%, var(--vg-ben-bg)); }
+	.vg-benefit-no::before { content: ""; position: absolute; inset: 0 0 5px 0; background: linear-gradient(to top, var(--vg-ben-bg) 15%, transparent 150%); }
+	/* L26: in dark the source tints the numerals with its accent-text role, own value #5b9dff (css/darkmode.css; measured rgb(91, 157, 255) by num.mjs); the bottom fade above stays */
+	html[data-theme="dark"] .vg-benefit-no { color: var(--ds-c-accent-text, #5b9dff); }
+	/* hero dots (measured on the live source at 1440): 17 px apart, 3 px higher */
+	.vg-hero-dots { gap: 8px; bottom: 15px; }
+	/* pager: the source's buttons sit 5 px apart (pitch 45 px at 1440) and are 36 px square on a phone */
+	.vg-pager ul { gap: 5px; }
+	@media (max-width: 575px) { .vg-pager li > a, .vg-pager li > span { width: 36px; height: 36px; } }
+	@media (max-width: 575px) {
+		.vg-contact-card h2, .vg-contact-card h3 { font-size: 22px; line-height: 26.4px; }
+		.vg-success-slide { min-height: 306px; }
+	}
+}
+
+@layer components {
+	/* Review badges: the dark page shows its own picture (words light, brand colours as shipped; tools/make-dark-badge.mjs) and no filter */
+	.vg-tm-vote .vg-vote-dark { display: none; }
+	html[data-theme="dark"] .vg-tm-vote .vg-vote-light { display: none; }
+	html[data-theme="dark"] .vg-tm-vote .vg-vote-dark { display: block; }
+}
+
+/* Opus lens, full7: measured on the live source (fin2/fin3 probes, page scrolled first) */
+@layer components {
+	@media (min-width: 992px) { .vg-pg--authors .vg-list { padding-top: 82px; } }
+	@media (min-width: 576px) { .vg-news-body { align-self: flex-start; padding-top: 7px; } }
+}
+
+/* L24 (lead answer): dark surface for the wash bands, the About hairline as the source draws it, the dark footer edge */
+@layer components {
+	/* the pale wave band has no dark picture in WordPress 1.1.16 (its dark mode keeps the section preset `surface`, #161d28 on a #0f141c page, css/darkmode.css); the cards keep the card role (`surface`), so the band is the step above the page, the same family as the source's `--dm-raised` #1d2530 */
+	html[data-theme="dark"] .vg-bg-wash { background: color-mix(in srgb, var(--color-heading) 6%, var(--color-bg)); }
+	/* about: the hairline above the team is the source's `.section-border-t::before`, container wide less 4 px, from 576 px */
+	.vg-pg--about-us .vg-team { border-top: 0; position: relative; }
+	.vg-pg--about-us .vg-team::before { content: ""; position: absolute; top: 0; left: 50%; width: 1284px; height: 1px; background: var(--color-line); transform: translateX(-50%); }
+	@media (max-width: 1399px) { .vg-pg--about-us .vg-team::before { width: 1104px; } }
+	@media (max-width: 1199px) { .vg-pg--about-us .vg-team::before { width: 924px; } }
+	@media (max-width: 991px) { .vg-pg--about-us .vg-team::before { width: 684px; } }
+	@media (max-width: 767px) { .vg-pg--about-us .vg-team::before { width: 504px; } }
+	@media (max-width: 575px) { .vg-pg--about-us .vg-team::before { width: 100%; } }
+	/* dark footer: the top-left glow ended in a vertical tip on the footer's top edge (x ~1060 at 1440), where the footer turned from lighter to darker than the page; it now reaches past the right edge */
+	html[data-theme="dark"] .vg-footer { background-image: radial-gradient(ellipse at 0% 0%, color-mix(in srgb, var(--color-accent) 16%, transparent), transparent 80%), radial-gradient(ellipse at 100% 100%, color-mix(in srgb, var(--color-accent) 14%, transparent), transparent 50%); }
+}
+
+/* 404 as the source's error page draws it (nf.mjs on the live source, 1440 and 390): no theme switch, title 40/48 px with 16 px below, the sentence 25.6 px lines, the button 12/32 px padding with 28 px lines at weight 400, 32 px (24 px on a phone) above it */
+@layer components {
+	.vg-err-msg h1 { margin: 0 0 16px; }
+	.vg-err-other p { margin: 0; line-height: 25.6px; }
+	.vg-err-redirect { padding-top: 32px; }
+	.vg-err-redirect a { padding: 12px 32px; line-height: 28px; font-weight: 400; }
+	@media (max-width: 575px) { .vg-err-redirect { padding-top: 24px; } }
+	@media (max-width: 767px) { .vg-err-msg h1 { font-size: 35.2px; line-height: 42.24px; } }
+}
+
+/* FAQ questions: 20 px lines, 40 px at least (faq2.mjs on the live source at 1440, 768 and 390: lh 20, button height 40 for one and for two lines) */
+@layer components {
+	.vg-acc-btn { line-height: 20px; min-height: 40px; }
+}
+
+/* Opus lens on full9 (measured on the live source with the page scrolled first): the play button is 60 px on a phone; the Support block's title is 32 px above the lede and the lede 32 px above the list at desktop */
+@layer components {
+	@media (max-width: 575px) { .vg-play { width: 60px; height: 60px; } }
+	@media (min-width: 992px) {
+		.vg-split-text:has(.vg-split-list.is-horizontal) .vg-split-title { margin-bottom: 32px; }
+		.vg-split-desc:has(+ .vg-split-list.is-horizontal) { margin-bottom: 32px; }
+	}
+}
+
+/* service pages at 576-991 px (measured on the live source, 768): the banner picture sits 48 px under the benefit cards and 32 px above the article body (here it was 32 and 48) */
+@layer components {
+	@media (min-width: 576px) and (max-width: 991px) {
+		.vg-benefits { margin-bottom: 48px; }
+		.vg-svc-body { margin-top: 32px; }
+	}
+}
+
+/* measured on the live source (/about-us at 390, a post at 1440, 768 and 390): the Why-us video sits 24 px under its heading on a phone (here 40); on a post the title is 5 px higher, the banner 113 px under it (here 104) and the first paragraph 32 px under the banner (here 48) */
+@layer components {
+	@media (max-width: 575px) { .vg-pg--about-us .vg-why .vg-head { margin-bottom: 24px; } .vg-pg--about-us .vg-why .vg-chips { margin-top: 32px; } }
+	.vg-pg--article .vg-art-meta { margin-bottom: 11px; }
+	.vg-pg--article .vg-art-head { margin-bottom: 57px; }
+	.vg-pg--article .vg-art-body { margin-top: 32px; }
+}
+
+/* dark step numerals (measured on the live source in dark, 768: ::before is linear-gradient(to top, <card> 0%, transparent 70%), the glyph stays bright over its upper 30 %; the light fade is the 15 % / 150 % one) */
+@layer components {
+	html[data-theme="dark"] .vg-benefit-no::before { background: linear-gradient(to top, var(--vg-ben-bg) 0%, transparent 70%); }
+}
+
+/* home partner logos at 1440 (ink measured on the live source tile: x 196-1245, here 216-1225): 8 px more between the logos from the xxl width */
+@layer components {
+	@media (min-width: 1400px) { .vg-pg--home .vg-clients-list, .vg-pg--about-us .vg-clients-list { column-gap: 64px; } }
+}
+
+/* About-us at 1440 (measured settled on the live source): 12 px more above the "Why us" badge, the badge 33 px high (was 28), 24 px less between the stat cards and the call-to-action button */
+@layer components {
+	@media (min-width: 1400px) {
+		.vg-pg--about-us .vg-why .vg-eyebrow { margin-top: 12px; padding-block: 6.5px; }
+		.vg-pg--about-us .vg-why-desc { margin-top: 16px; }
+	}
+}
+
+
+@layer components {
+	/* desktop menu: the source's dropdown caret sits in a 22 px box after the label (label 60.8 + 22 = 83 px on Services, 81 px on Portfolio) */
+	@media (min-width: 992px) { .vg-menu-link .vg-caret { margin-left: 1px; margin-right: 7px; } }
+}
+
+@layer components {
+	/* About-us at phone width: the source's closing paragraph runs edge to edge (line boxes x 7-383 of 390, box 0-390), the port sat inside the 16 px container padding (17-373) */
+	@media (max-width: 575px) { .vg-pg--about-us .vg-why-desc { margin-inline: -16px; padding-inline: 3px; } }
+}
+
+@layer components {
+	/* news list at phone width: the lead card's excerpt ends 4 px above the card padding on the source (excerpt bottom to card bottom 24 px against 41 px on the port) */
+	@media (max-width: 575px) { .vg-post-card.is-lead .vg-post-intro { margin-bottom: 4px; } }
+}
+
+@layer components {
+	/* the open mobile menu as the source draws it at 390 (measured by ocgeo.mjs on both sides): logo 74 x 32 at y 12, close glyph 16 px at the right edge, link rows 52 px from y 89, chevron buttons flush right */
+	.vg-offcanvas-panel { padding-top: 12px; }
+	.vg-offcanvas-top { margin-bottom: 45px; }
+	.vg-offcanvas-panel .vg-logo-img { height: 32px; }
+	.vg-offcanvas-close { width: 16px; }
+	.vg-oc-menu > li { margin-bottom: 1px; }
+	.vg-oc-row a { padding-block: 13.5px; }
+	.vg-oc-sub-btn { padding-inline: 0; }
+	/* dark: the source tints its core-value icons brightness(0) invert(.72), a light grey, not white */
+	html[data-theme="dark"] .vg-card-icon { filter: invert(.72); }
+}
+
+/* run 9: section-to-footer gaps shared by every page, checklist pitch, radii, other-services inset (measured on the source) */
+@layer components {
+	.vg-news-item:last-child { padding-bottom: 0; }
+	@media (min-width: 992px) {
+		.vg-list, .vg-list:has(.vg-pager-row) { padding-bottom: 80px; }
+		.vg-pg--about-us .vg-clients { padding-bottom: 68px; }
+		.vg-pg--services > .vg-mod:last-child { padding-bottom: 112px; }
+		.vg-pg--list > .vg-testimonials:last-child { padding-bottom: 97px; }
+		.vg-pg--project > .vg-mod:last-child { padding-bottom: 122px; }
+		.vg-pg--service > .vg-others:last-child { padding-bottom: 132px; }
+	}
+	@media (max-width: 991px) {
+		.vg-pg--list > .vg-testimonials:last-child, .vg-pg--project > .vg-mod:last-child { padding-bottom: 32px; }
+	}
+	@media (max-width: 575px) {
+		.vg-pg--about-us .vg-clients { padding-bottom: 24px; }
+		.vg-pg--service > .vg-others:last-child { padding-bottom: 32px; }
+	}
+	/* checklist: ul margin 32, rows separated by a dashed top border with 16px above and below */
+	.vg-article-body ul:not(.vg-icon-list):not(.vg-split-list) { margin-block: 32px; }
+	.vg-article-body ul:not(.vg-icon-list):not(.vg-split-list) li { padding-block: 0; border-bottom: 0; }
+	.vg-article-body ul:not(.vg-icon-list):not(.vg-split-list) li + li { margin-top: 16px; padding-top: 16px; border-top: 1px dashed var(--color-line); }
+	/* radii as on the source */
+	.vg-contact-banner img, .vg-proj-banner img { border-radius: var(--ds-card-radius, 8px); }
+	.vg-article-split .vg-split-pic img, .vg-article-body figure, .vg-article-body img { border-radius: var(--ds-card-radius, 16px); }
+	/* other services: border + padding = 32 */
+	.vg-others .vg-card { padding-inline: 31px; padding-top: 31px; }
+	@media (min-width: 992px) { .vg-others .vg-card { padding-bottom: 33px; } }
+	/* carousel dots: 24 below the view (16 at 390), 9 px as the source's owl-dot */
+	.vg-car-dots { margin-top: 24px; }
+	.vg-car-dots button { width: 9px; height: 9px; }
+	@media (max-width: 575px) { .vg-car-dots { margin-top: 16px; } }
+	/* what follows the dots keeps its place: caption 130 px under the dots at 1440, 34 at 768 and 390 (source) */
+	.vg-car-dots { margin-bottom: 16px; }
+	@media (max-width: 991px) { .vg-car-dots { margin-bottom: 0; } }
+	@media (max-width: 991px) { .vg-pg--home .vg-clients { padding-top: 32px; } }
+	/* footer social row at 390: divider 16 below the contact rows, icons 16 below the divider, 9 more before Solutions (source) */
+	@media (max-width: 575px) { .vg-social { margin-top: 16px; padding-top: 16px; margin-bottom: 9px; } }
+	/* dark: the team cards sit on a band one shade away, so a 1px inner stroke keeps their edge */
+	html[data-theme="dark"] .vg-team-card { box-shadow: inset 0 0 0 1px var(--color-line); }
+	/* faq circle: 40 px at 6 % of the heading colour, a 14 px plus or minus drawn 3 px thick with rounded ends (the source's glyph) */
+	.vg-acc-ico { background: color-mix(in srgb, var(--color-heading) 6%, transparent); }
+	.vg-acc-btn.is-open .vg-acc-ico { background: var(--color-accent); }
+	.vg-acc-ico svg { display: none; }
+	.vg-ico-plus, .vg-ico-minus { position: relative; width: 14px; height: 14px; }
+	.vg-ico-plus { display: block; }
+	.vg-acc-btn.is-open .vg-ico-plus { display: none; }
+	.vg-acc-btn.is-open .vg-ico-minus { display: block; }
+	.vg-ico-plus::before, .vg-ico-minus::before { content: ""; position: absolute; left: 0; top: 50%; width: 14px; height: 3px; margin-top: -1.5px; border-radius: 2px; /* ds-keep: the rounded end of a 3 px glyph stroke, not a surface corner */ background: currentColor; }
+	.vg-ico-plus::after { content: ""; position: absolute; top: 0; left: 50%; width: 3px; height: 14px; margin-left: -1.5px; border-radius: 2px; /* ds-keep: the rounded end of a 3 px glyph stroke, not a surface corner */ background: currentColor; }
+	/* service page at 390: 48 px between the last question and the call-to-action box (source, screenshot-checked) */
+	@media (max-width: 575px) { .vg-pg--service .vg-svc-cta { margin-top: 48px; } }
+	/* team card: picture, 16 px, name 22 px line, role 6 px under it on a 20 px line, 18 px below (source: 380 tall at 1440, 414 at 768, 440 at 390) */
+	.vg-team-card img { margin-bottom: 16px; }
+	.vg-team-card strong { line-height: 22px; }
+	.vg-team-card span { line-height: 20px; margin-top: 6px; padding-bottom: 18px; }
+	/* footer grid at desktop: 48 px between the columns (source pitch 334 at 1440) */
+	@media (min-width: 992px) { .vg-footer-grid { column-gap: 48px; } }
+	/* run 10: footer and form parity with the source, measured at 1440 / 768 / 390 (ftall.mjs, ftsub.mjs, btnf.mjs, cform.mjs) */
+	.vg-footer-a li, .vg-footer-b li, .vg-footer-c li { font-size: 16px; line-height: 24px; }
+	.vg-footer-title { margin-bottom: 32px; }
+	@media (max-width: 991px) { .vg-footer-title { margin-bottom: 16px; } }
+	@media (min-width: 576px) { .vg-social { margin-top: 40px; } }
+	.vg-subscribe { padding: 32px 32px 34px; }
+	.vg-subscribe-title { font-size: 24px; line-height: 28.8px; max-width: 380px; margin-bottom: 32px; }
+	@media (max-width: 991px) { .vg-subscribe { padding: 24px 24px 26px; } }
+	@media (max-width: 575px) { .vg-subscribe-title { font-size: 22px; line-height: 26.4px; } }
+	.vg-subscribe-form .ec-form-input, .vg-contact-form .ec-form-input, .vg-contact-form input:not([type="checkbox"]):not([type="radio"]), .vg-contact-form textarea { padding: 15.04px 24px; }
+	.vg-subscribe-form .ec-form-nav { flex: 0 0 26.1%; min-width: 108px; }
+	.vg-subscribe-form .ec-form-submit { width: 100%; }
+	.vg-subscribe-form input.ec-form-input, .vg-contact-form input:not([type="checkbox"]):not([type="radio"]) { height: 56px; box-sizing: border-box; }
+	@media (min-width: 992px) { .vg-subscribe-form .ec-form-page { padding-right: 9px; } }
+	.vg-subscribe-form .ec-form-page { gap: 18px; }
+	@media (max-width: 991px) { .vg-subscribe-form .ec-form-page { gap: 21px; } }
+	@media (max-width: 575px) { .vg-subscribe-form .ec-form-page { gap: 13px; } }
+	/* news byline: wrapped rows touch (source 41 px tall wrapped, date line 17 px) */
+	.vg-post-by { row-gap: 0; column-gap: 6px; }
+	.vg-post-by time { line-height: 17px; }
+	/* success stories at 390: the dots sit under the tallest slide, as the owl stage does */
+	@media (max-width: 575px) { .vg-success-car .vg-car-view { height: auto !important; min-height: 333px; } }
+	/* footer grid at 992+: company and the Solutions / Join us stack run beside the two lists and the box (source: box 48 under the Explore list) */
+	@media (min-width: 992px) {
+		.vg-footer-grid { row-gap: 48px; }
+		.vg-footer-company { grid-column: 1; grid-row: 1 / span 2; }
+		.vg-footer-a { grid-column: 2; grid-row: 1 / span 2; }
+		.vg-footer-b { grid-column: 3; grid-row: 1; }
+		.vg-footer-c { grid-column: 4; grid-row: 1; }
+		.vg-subscribe { grid-row: 2; }
+	}
+	/* home support block at 992+: the checklist sits 67 px under the lede (64 + the lede line gap) and 32 above the button, in a 600 px column (source) */
+	@media (min-width: 992px) {
+		.vg-pg--home .vg-split-desc:has(+ .vg-split-list.is-horizontal) { margin-bottom: 64px; }
+		.vg-pg--home .vg-split-list.is-horizontal { margin-bottom: 32px; max-width: 600px; }
+	}
+	/* post meta: the dash has 12 px of air each side (source: 24 px between the category and the date) */
+	.vg-art-meta span[aria-hidden="true"] { margin-inline: 5px; }
+	/* home split blocks at 992+: a 600 px text column and a 628 px picture 60 px apart, as the source draws them */
+	@media (min-width: 992px) {
+		.vg-pg--home .vg-split-in { grid-template-columns: 628px 600px; column-gap: 60px; }
+		.vg-pg--home .vg-split-in.is-image-right { grid-template-columns: 600px 628px; }
+	}
+	/* featured post card at 768 (source: byline 16 above the title, intro ends 24 above the card edge, 709 px tall) */
+	@media (min-width: 576px) and (max-width: 991px) { .vg-post-card.is-lead .vg-post-by { margin-bottom: 16px; } .vg-post-card.is-lead .vg-post-intro { margin-bottom: 0; } }
+	/* pager boxes on a white fill like the source's page-link, so the outline reads on the tinted band */
+	.vg-pager li > a, .vg-pager li > span { background-color: var(--color-bg); }
+	/* author name plate: 8 px on all four corners (source) */
+	.vg-author .vg-team-label { border-radius: var(--ds-card-radius, 8px); }
+	/* pull quote: 20/30 type, padding 32 (24 up to 991) */
+	.vg-article-body blockquote, .vg-article-body blockquote p { font-size: 20px; line-height: 30px; }
+	@media (max-width: 991px) { .vg-article-body blockquote { padding: 24px; } }
+}
+
+/* run 11: the open mega panels as the source draws them (measured at 1440: panel 438 / 489 px tall, columns 353 / 706 / 353 and 471 x 3 with 64 px inset, titles 24/700, rows 40 px, cards 281 x 120, posts 80 px) */
+@layer components {
+	@media (min-width: 992px) {
+		.vg-mega { left: -1px; right: 15px; overflow: hidden; background: color-mix(in srgb, var(--color-bg) 95%, transparent); -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px); box-shadow: 0 5px 10px rgba(0, 0, 0, .1); }
+		.vg-mega .vg-mega-in { grid-template-columns: 1fr 2fr 1fr; max-width: none; width: auto; margin-inline: 7px; padding: 65px 0 64px; gap: 0; }
+		.vg-mega .vg-mega-in.is-portfolio { grid-template-columns: 1fr 1fr 1fr; }
+		.vg-mega .vg-mega-col { padding-inline: 64px; min-width: 0; }
+		.vg-mega .vg-mega-side { position: relative; background: none; margin: 0; padding: 0 64px; }
+		.vg-mega .vg-mega-side::before { content: ""; position: absolute; left: 0; top: -65px; bottom: -64px; width: 2000px; z-index: 0; background: linear-gradient(180deg, color-mix(in srgb, var(--color-accent) 18%, var(--color-bg)) 0%, color-mix(in srgb, var(--color-accent) 3%, var(--color-bg)) 100%); }
+		.vg-mega .vg-mega-side > * { position: relative; z-index: 1; }
+		.vg-mega .vg-mega-title { font-size: 24px; font-weight: 700; line-height: 29px; padding-bottom: 8px; margin-bottom: 16px; }
+		.vg-mega .vg-mega-list li { margin: 0; }
+		.vg-mega .vg-mega-list a, .vg-mega .vg-mega-list li > span { display: block; padding: 8px 0; font-weight: 500; line-height: 24px; }
+		.vg-mega .vg-mega-lead { font-weight: 400; line-height: 1.2; }
+		.vg-mega .vg-mega-card { padding: 16px; gap: 0; border-color: var(--color-line); }
+		.vg-mega .vg-mega-card img { margin-bottom: 16px; }
+		.vg-mega .vg-mega-card span { font-size: 18px; line-height: 21.6px; font-weight: 500; margin: 0 0 8px; }
+		.vg-mega .vg-mega-posts li { padding-block: 16px; }
+		.vg-mega .vg-mega-posts li:first-child { padding-top: 0; }
+		.vg-mega .vg-mega-posts li:last-child { padding-bottom: 0; }
+		.vg-mega .vg-mega-posts a { line-height: 1.2; }
+		.vg-mega .vg-mega-posts img { width: 80px; height: 80px; border-radius: var(--ds-card-radius, 8px); }
+	}
+}
+
+/* run 11: the off-canvas sub menu replaces the list with a back row on top, rows 48 px + 1 px (source drill-down at 768 and 390) */
+@layer components {
+	@media (max-width: 991px) {
+		.vg-oc-menu.is-sub > li:not(.is-open) { display: none; }
+		.vg-oc-menu.is-sub > li.is-open > .vg-oc-row { display: none; }
+		.vg-oc-sub { padding: 16px 0 0; }
+		.vg-oc-sub li { margin: 0 0 1px; }
+		.vg-oc-sub a { padding: 12px 0; font-size: 16px; line-height: 24px; color: var(--ds-c-on-ink, #fff); }
+		.vg-oc-back button { display: flex; align-items: center; gap: 8px; height: 32px; padding: 0; border: 0; background: transparent; color: var(--ds-c-on-ink, #fff); font: inherit; font-size: 16px; font-weight: 600; line-height: 24px; text-transform: uppercase; cursor: pointer; }
+	}
+	@media (min-width: 992px) { .vg-oc-back { display: none; } }
+}
+
+/* run 11: invalid fields of the contact form take the status red after a failed submit, as the source's validator does */
+@layer components {
+	.vg-contact-form :is(input, textarea):user-invalid { border-color: #dc3545; } /* ds-keep: status colour of an invalid field */
+}
+
+@layer components {
+	html[data-theme="dark"] .vg-mega .vg-mega-side::before { background: linear-gradient(180deg, color-mix(in srgb, var(--color-accent) 20%, var(--color-bg)) 0%, color-mix(in srgb, var(--color-accent) 12%, var(--color-bg)) 100%); }
+}
+
+/* run 11: the hero lede as the source sets it (18.24 / 27.36 at 576+, 18.4 / 27.6 on a phone; 527 px wide at 992+, 24 px under at 768) */
+@layer components {
+	.vg-hero-desc { font-size: 18.24px; line-height: 27.36px; }
+	@media (min-width: 992px) { .vg-hero-desc { max-width: 527px; } }
+	@media (min-width: 576px) and (max-width: 991px) { .vg-hero-desc { margin-bottom: 24px; } }
+	@media (max-width: 575px) { .vg-hero-desc { font-size: 18.4px; line-height: 27.6px; } }
+}
+
+/* Run 11: project card pill and facts at the source's size (pill 11.6 px on 8 px, rows 16/24 on a 40 px pitch, bold labels). */
+@layer components {
+	.vg-post-cat { padding: 8px; font-size: 11.6px; line-height: 13.92px; font-weight: 500; }
+	.vg-post-facts > div { padding-block: 8px; font-size: 16px; line-height: 24px; }
+	.vg-post-facts dt { font-weight: 700; }
+}
+
+/* Run 11: project cards (picture 16:9 to the card edge, bold titles) and the project detail page, measured on the live source. */
+@layer components {
+	.vg-post-card.is-project:not(.is-lead) .vg-post-pic { padding: 0; }
+	.vg-post-card.is-project .vg-post-pic img { aspect-ratio: 16 / 9; }
+	.vg-post-card.is-project:not(.is-lead) .vg-post-pic img { border-radius: var(--ds-media-radius, 0); }
+	.vg-post-card.is-project:not(.is-lead) .vg-post-body { padding: 36px 20px 20px; }
+	.vg-post-card.is-project .vg-post-cat { margin-bottom: 15px; }
+	.vg-post-card.is-project .vg-post-title { font-size: 24px; line-height: 28.8px; font-weight: 600; }
+	.vg-post-card.is-project .vg-post-intro { margin-bottom: 32px; }
+	.vg-post-card.is-project.is-lead .vg-post-title { margin-bottom: 24px; }
+	@media (min-width: 992px) {
+		.vg-post-card.is-project:not(.is-lead) .vg-post-body { padding: 36px 28px 28px; }
+		.vg-post-card.is-project.is-lead .vg-post-title { font-size: 32px; line-height: 38.4px; }
+	}
+
+	/* masthead with the stats strip */
+	.vg-pg--project .vg-masthead { padding: 96px 0 32px; }
+	.vg-pg--project .vg-masthead-desc { max-width: 800px; font-size: 18.4px; line-height: 27.6px; }
+	.vg-pg--project .vg-tasks { margin-top: 24px; gap: 16px 32px; }
+	.vg-pg--project .vg-tasks li { box-sizing: border-box; width: calc(100% - 32px); min-width: 0; padding: 16px; text-align: center; }
+	.vg-pg--project .vg-tasks strong { font-size: 26px; line-height: 1.2; }
+	.vg-pg--project .vg-tasks span { display: block; margin-top: 8px; font-size: 16px; line-height: 24px; font-weight: 500; }
+	@media (min-width: 576px) {
+		.vg-pg--project .vg-masthead { padding-bottom: 48px; }
+		.vg-pg--project .vg-proj-text .vg-article-body h4 { font-size: 24px; line-height: 28.8px; }
+		.vg-pg--project .vg-masthead-desc { font-size: 18.24px; line-height: 27.36px; }
+		.vg-pg--project .vg-tasks { margin-top: 32px; }
+		.vg-pg--project .vg-tasks li { width: 312px; }
+		.vg-pg--project .vg-tasks strong { font-size: 28px; }
+	}
+	@media (min-width: 992px) {
+		.vg-pg--project .vg-masthead { padding: 192px 0 128px; }
+		.vg-pg--project .vg-masthead-title { max-width: 800px; margin-inline: auto; }
+		.vg-pg--project .vg-tasks { margin-top: 64px; }
+		.vg-pg--project .vg-tasks li { width: auto; padding-inline: 39px; }
+		.vg-pg--project .vg-tasks strong { font-size: 48px; line-height: 1.2; }
+	}
+
+	/* body */
+	.vg-pg--project .vg-proj { padding-top: 24px; }
+	.vg-pg--project .vg-proj-cols { margin-top: 16px; gap: 16px; }
+	.vg-pg--project .vg-proj-h { font-size: 24px; line-height: 28.8px; }
+	.vg-pg--project .vg-proj-text .vg-article-body h4 { font-size: 22px; line-height: 26.4px; padding-bottom: 8px; margin: 16px 0; }
+	.vg-pg--project .vg-proj-text .vg-article-body ul:not(.vg-icon-list):not(.vg-split-list) { margin: 0; padding-left: 20px; list-style: disc; }
+	.vg-pg--project .vg-proj-text .vg-article-body ul:not(.vg-icon-list):not(.vg-split-list) li { display: list-item; margin: 0 0 5px; padding: 0; border: 0; font-weight: 500; }
+	.vg-pg--project .vg-proj-text .vg-article-body ul:not(.vg-icon-list):not(.vg-split-list) li::before { content: none; }
+	.vg-pg--project .vg-proj-card { padding: 24px; }
+	.vg-pg--project .vg-proj-logo { margin-bottom: 16px; }
+	.vg-pg--project .vg-proj-client { font-size: 16px; line-height: 24px; margin-bottom: 8px; }
+	.vg-pg--project .vg-proj-card dl > div { padding-block: 16px 16px; font-size: 16px; line-height: 24px; }
+	.vg-pg--project .vg-proj-card dl > div + div { border-top: 1px dashed var(--color-line); }
+	.vg-pg--project .vg-proj-card dl > div:last-child { padding-bottom: 0; }
+	.vg-pg--project .vg-proj-card dt { font-weight: 600; }
+	.vg-pg--project .vg-stars { gap: 4px; }
+	.vg-pg--project .vg-stars svg { width: 18px; height: 18px; }
+	.vg-pg--project .vg-gallery { max-width: none; margin-top: 32px; padding-inline: 16px; gap: 32px; }
+	.vg-pg--project .vg-gallery img { height: 372px; object-fit: cover; }
+	.vg-pg--project .vg-proj-cta { max-width: 600px; margin-top: 48px; }
+	.vg-pg--project .vg-proj-cta h3 { font-size: 24px; line-height: 28.8px; margin-bottom: 8px; }
+	.vg-pg--project .vg-proj-cta p { margin-bottom: 24px; }
+	@media (max-width: 575px) { .vg-pg--project .vg-gallery { grid-template-columns: 1fr; } .vg-pg--project .vg-gallery { margin-top: 24px; } }
+	@media (min-width: 576px) { .vg-pg--project .vg-proj { padding-top: 32px; } .vg-pg--project .vg-proj-cols { margin-top: 64px; } }
+	@media (min-width: 576px) and (max-width: 991px) { .vg-pg--project .vg-proj-cols { margin-top: 64px; } }
+	@media (min-width: 992px) {
+		.vg-pg--project .vg-proj { max-width: 1132px; padding-top: 64px; }
+		.vg-pg--project .vg-proj-cols { grid-template-columns: minmax(0, 1fr) 328px; gap: 49px; }
+		.vg-pg--project .vg-proj-h { font-size: 32px; line-height: 38.4px; }
+		.vg-pg--project .vg-proj-text .vg-article-body > * { max-width: 595px; }
+		.vg-pg--project .vg-proj-text .vg-article-body h4 { font-size: 24px; line-height: 28.8px; }
+		.vg-pg--project .vg-proj-card { padding: 32px 32px 32px 15px; }
+		.vg-pg--project .vg-proj-client { margin-bottom: 16px; }
+		.vg-pg--project .vg-gallery { margin-top: 64px; }
+		.vg-pg--project .vg-gallery img { height: auto; aspect-ratio: 1; }
+		.vg-pg--project .vg-proj-cta h3 { font-size: 32px; line-height: 38.4px; }
+		.vg-pg--project .vg-proj-cta p { margin-bottom: 32px; }
+	}
+}
+
+/* Run 11: the lede under a masthead is 600 px wide on the source; project card lists sit in a 40 px grid, the lead card spans the full width. */
+@layer components {
+	.vg-masthead-desc { max-width: 600px; }
+	@media (min-width: 576px) {
+		.vg-post-grid:has(.is-project) { gap: 40px; margin-inline: 4px; }
+		.vg-post-grid:has(.is-project) > .is-lead { margin-inline: -4px; }
+	}
+	@media (max-width: 575px) { .vg-post-grid:has(.is-project) { margin-inline: 4px; } .vg-post-grid:has(.is-project) > .is-lead { margin-inline: -4px; } }
+}
+
+/* Run 11: the services list on the source has 32 px cards on every width, a "Read more …" link, and a 80/48 px band above and 135/119 px below. */
+@layer components {
+	.vg-pg--services .vg-mod { padding-top: 48px; padding-bottom: 119px; }
+	/* 32 px of space on every width as on the source; the shared card rule says 24 px below 992 px, so the card keeps 24 and its children take the other 8 px */
+	.vg-pg--services .vg-card { padding: 24px; }
+	.vg-pg--services .vg-card > * { margin-inline: 8px; }
+	.vg-pg--services .vg-card > :first-child { margin-top: 8px; }
+	.vg-pg--services .vg-card > :last-child { margin-bottom: 8px; }
+	@media (min-width: 992px) { .vg-pg--services .vg-card { padding: 32px; } .vg-pg--services .vg-card > * { margin-inline: 0; } .vg-pg--services .vg-card > :first-child { margin-top: 0; } .vg-pg--services .vg-card > :last-child { margin-bottom: 0; } }
+	.vg-pg--services .vg-card-icon { margin-bottom: 32px; }
+	.vg-pg--services .vg-card-title { font-size: 24px; line-height: 28.8px; }
+	.vg-pg--services .vg-card-link { padding-top: 32px; }
+	@media (min-width: 992px) { .vg-pg--services .vg-mod { padding-top: 80px; padding-bottom: 135px; } }
+}
+
+/* Run 12: the eyebrow pill above "More our projects" is 114 x 32 on the source, like the Other Services one. */
+@layer components {
+	.vg-pg--project .vg-eyebrow { padding: 8px 16px; line-height: 14.4px; }
+}
+
+/* Run 12: the hero Services button is 127 px wide on the source (131 px here: the source's arrow sits 4 px closer to the text). */
+@layer components {
+	.vg-hero-actions .vg-btn.is-glass { padding-right: 20px; }
+}
+
+/* Run 12: the carousel arrows sit 12 px apart on the source. */
+@layer components {
+	.vg-car-arrows { gap: 12px; }
+}
+
+/* Run 12: the form's result line keeps 16 px off the button (dark and light, 768 and 390 swept). */
+@layer components {
+	.vg-contact-form .ec-form-status { margin-top: 16px; }
+}
+
+/* Run 12: lead card text block and pager gap measured on the live source (title to lede 24 px on every list; pager 20 px closer at 1440). */
+@layer components {
+	.vg-post-card.is-lead .vg-post-title { margin-bottom: 24px; }
+	@media (min-width: 992px) { .vg-pager-row { margin-top: 28px; } }
+}
+
+/* Run 12: the hero avatar row sits 16 px lower on the source at 1440 (caption y 645 against 629, buttons identical). */
+@layer components {
+	@media (min-width: 992px) { .vg-hero-actions { margin-bottom: 64px; } }
+}
+
+/* Home vertical rhythm, measured per section on the live source with its scroll-reveal offsets neutralised, at 1440, 768 and 390: the section badge, the head gaps, the paired split-block padding, the testimonial, team, success and news spacing, and the logo strip that has no top padding of its own. Other pages keep their own values: every rule is under the home wrapper. */
+@layer components {
+	.vg-pg--home .vg-head .vg-eyebrow, .vg-pg--home .vg-team-head .vg-eyebrow { padding: 8px 16px; line-height: 14.4px; margin-top: 2px; }
+	@media (min-width: 992px) { .vg-pg--home .vg-head .vg-eyebrow, .vg-pg--home .vg-team-head .vg-eyebrow { margin-top: 10px; } }
+	@media (min-width: 992px) { .vg-pg--home .vg-success { padding-bottom: 112px; } .vg-pg--home .vg-clients { padding-top: 0; } }
+	@media (min-width: 992px) {
+		.vg-pg--home .vg-split.vg-mod:not(.vg-bottom-blank):has(+ .vg-split.vg-top-blank) { padding-bottom: 64px; }
+		.vg-pg--home .vg-split.vg-mod + .vg-split.vg-mod.vg-top-blank { padding-top: 0; }
+	}
+	@media (min-width: 992px) { .vg-pg--home .vg-tm-quote { margin-bottom: 30px; } .vg-pg--home .vg-team-head { margin-bottom: 64px; } }
+	@media (min-width: 576px) and (max-width: 991px) {
+		.vg-pg--home .vg-split.vg-top-large .vg-split-in, .vg-pg--home .vg-split.vg-top-blank .vg-split-in { gap: 24px; }
+		.vg-pg--home .vg-split-title { margin-bottom: 32px; }
+		.vg-pg--home .vg-testimonials .vg-head, .vg-pg--home .vg-split .vg-head { margin-bottom: 32px; }
+		.vg-pg--home .vg-mod + .vg-mod[class*="vg-bottom-"]:not(.vg-bottom-blank):not(.vg-bottom-none).vg-split:has(+ .vg-split.vg-top-blank) { padding-bottom: 32px; }
+		.vg-pg--home .vg-split.vg-mod + .vg-split.vg-mod.vg-top-blank { padding-top: 0; }
+		.vg-pg--home .vg-split-desc:has(+ .vg-split-list:not(.is-horizontal)) { margin-bottom: 58px; }
+		.vg-pg--home .vg-split-text:has(.vg-split-figure) .vg-split-desc { margin-bottom: 48px; }
+		.vg-pg--home .vg-split-text:has(.vg-split-figure) .vg-split-list { margin-bottom: 26px; }
+		.vg-pg--home .vg-mod + .vg-mod[class*="vg-bottom-"]:not(.vg-bottom-blank):not(.vg-bottom-none).vg-split.vg-top-medium { padding-bottom: 29px; }
+		.vg-pg--home .vg-mod + .vg-mod[class*="vg-bottom-"]:not(.vg-bottom-blank):not(.vg-bottom-none).vg-team { padding-bottom: 29px; }
+		.vg-pg--home .vg-success { padding-block: 32px; }
+		.vg-pg--home .vg-success .vg-head { margin-bottom: 32px; }
+		.vg-pg--home .vg-clients { padding-top: 0; }
+		.vg-pg--home .vg-tm-grid { row-gap: 28px; }
+	}
+	@media (max-width: 991px) {
+		.vg-pg--home .vg-news-intro .vg-eyebrow { padding: 8px 16px; line-height: 14.4px; margin-top: 0; }
+		.vg-pg--home .vg-news-intro .vg-btn { margin-top: 32px; }
+		.vg-pg--home .vg-news-in { row-gap: 48px; }
+	}
+	@media (max-width: 991px) { .vg-pg--home .vg-clients { padding-top: 0; } }
+	@media (max-width: 575px) {
+		.vg-pg--home .vg-sec-home-services .vg-head { margin-bottom: 24px; }
+		.vg-pg--home .vg-mod + .vg-mod[class*="vg-bottom-"]:not(.vg-bottom-blank):not(.vg-bottom-none).vg-sec-home-services { padding-bottom: 40px; }
+		.vg-pg--home .vg-testimonials .vg-head { margin-bottom: 23px; }
+		.vg-pg--home .vg-tm-stat { margin-top: 24px; padding-top: 24px; }
+		.vg-pg--home .vg-tm.vg-card { padding-bottom: 23px; }
+		.vg-pg--home .vg-tm-vote img { height: 32px; }
+	}
+	@media (max-width: 575px) {
+		.vg-pg--home .vg-split .vg-head { margin-bottom: 24px; }
+		.vg-pg--home .vg-split-title { margin-bottom: 16px; }
+		.vg-pg--home .vg-mod + .vg-mod[class*="vg-bottom-"]:not(.vg-bottom-blank):not(.vg-bottom-none).vg-split:has(+ .vg-split.vg-top-blank) { padding-bottom: 24px; }
+		.vg-pg--home .vg-split.vg-mod + .vg-split.vg-mod.vg-top-blank { padding-top: 0; }
+		.vg-pg--home .vg-split-desc:has(+ .vg-split-list:not(.is-horizontal)) { margin-bottom: 58px; }
+		.vg-pg--home .vg-split-text:has(.vg-split-figure) .vg-split-desc { margin-bottom: 47px; }
+		.vg-pg--home .vg-split-text:has(.vg-split-figure) .vg-split-list { margin-bottom: 3px; }
+		.vg-pg--home .vg-mod + .vg-mod[class*="vg-bottom-"]:not(.vg-bottom-blank):not(.vg-bottom-none).vg-split.vg-top-medium { padding-bottom: 25px; }
+	}
+	@media (max-width: 575px) {
+		.vg-pg--home .vg-team-head { margin-bottom: 32px; }
+		.vg-pg--home .vg-success { padding-block: 32px; }
+		.vg-pg--home .vg-success .vg-head { margin-bottom: 24px; }
+	}
+	@media (min-width: 992px) {
+		.vg-pg--home .vg-team-head .vg-car-arrows { gap: 20px; margin-right: 8px; align-self: flex-start; margin-top: 79px; }
+		.vg-pg--home .vg-team-head .vg-car-btn { width: 48px; height: 48px; }
+	}
+	@media (min-width: 576px) and (max-width: 991px) {
+		.vg-pg--home .vg-success-panel { padding: 24px; }
+		.vg-pg--home .vg-success-panel ul { margin-top: -16px; }
+		.vg-pg--home .vg-success-link { margin-top: 26px; }
+	}
+	@media (min-width: 992px) {
+		.vg-pg--home .vg-news-intro .vg-eyebrow { padding: 8px 16px; line-height: 14.4px; margin-top: 0; }
+	}
+	@media (min-width: 576px) and (max-width: 991px) {
+		.vg-pg--home .vg-sec-home-services .vg-head { margin-bottom: 32px; }
+		.vg-pg--home .vg-mod + .vg-mod[class*="vg-bottom-"]:not(.vg-bottom-blank):not(.vg-bottom-none).vg-sec-home-services { padding-bottom: 40px; }
+	}
+}

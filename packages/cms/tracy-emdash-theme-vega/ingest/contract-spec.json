@@ -1,0 +1,266 @@
+{
+  "$comment": "Decisions for ingest/build-contract.mjs: which pages, which roles, which strings. Numbers are not here: they are measured on the SOURCE (the live Joomla site) into ingest/source-measures.json by ingest/measure-source.mjs.",
+  "variants": ["1440-light", "1440-dark", "768-light", "768-dark", "390-light", "390-dark"],
+  "base": ["body-type", "nav-link", "footer", "footer-title"],
+  "roles": [
+    [
+      "body-type",
+      "body",
+      "body",
+      ["font-family", "font-size", "font-weight", "line-height", "color", "background-color"]
+    ],
+    [
+      "nav-link",
+      ".vg-menu > .vg-menu-item > .vg-menu-link",
+      "#t4-header .navbar-nav > li > a.nav-link",
+      ["font-size", "font-weight", "color"],
+      true
+    ],
+    ["footer", ".vg-footer", "#t4-footer", ["background-color"]],
+    ["footer-title", ".vg-footer-title", "#t4-footer .module-title span", ["font-size", "font-weight"], true],
+    [
+      "hero-title",
+      ".vg-hero-title",
+      "#t4-hero h1",
+      ["font-size", "font-weight", "letter-spacing", "line-height", "color"]
+    ],
+    [
+      "main-title",
+      ".vg-main-title",
+      ".main-title",
+      ["font-size", "font-weight", "letter-spacing", "text-transform", "color"],
+      true
+    ],
+    ["masthead-title", ".vg-masthead-title", "h1.ja-masthead-title", ["font-size", "font-weight", "color"]],
+    [
+      "btn-primary",
+      ".vg-btn.is-primary:not(.vg-header-btn)",
+      "#t4-hero a.btn.btn-primary",
+      [
+        "background-color",
+        "color",
+        "border-top-left-radius",
+        "font-size",
+        "font-weight",
+        "padding-top",
+        "padding-left"
+      ],
+      true
+    ],
+    [
+      "card",
+      ".vg-cards-grid .vg-card",
+      ".features-item",
+      ["background-color", "border-top-left-radius", "padding-top", "padding-left"],
+      true
+    ]
+  ],
+  "pages": [
+    {
+      "id": "home",
+      "path": "/",
+      "src": "/",
+      "render": {
+        "view": "Home",
+        "cols": ["chrome", "hero", "features_intro", "testimonials", "teams", "cta", "clients", "posts"]
+      },
+      "roles": ["hero-title", "main-title", "btn-primary", "card"],
+      "identity": ".vg-hero-title",
+      "content": [
+        ["hero-title", ".vg-hero-title", "#t4-hero h1", "field", "home hero title"],
+        [
+          "services-cta",
+          ".vg-hero-actions .vg-btn.is-primary",
+          "#t4-hero a.btn-primary",
+          "field",
+          "home hero button"
+        ]
+      ]
+    },
+    {
+      "id": "about",
+      "path": "/about-us",
+      "src": "/about-us",
+      "render": {
+        "view": "Page",
+        "cols": ["chrome", "hero", "cta", "features_intro", "teams", "clients"]
+      },
+      "roles": ["masthead-title", "main-title", "card"],
+      "identity": ".vg-masthead-title",
+      "content": [["masthead", ".vg-masthead-title", "h1.ja-masthead-title", "field", "about page title"]]
+    },
+    {
+      "id": "contact",
+      "path": "/contact",
+      "src": "/contact",
+      "render": {
+        "view": "Contact",
+        "cols": ["chrome", "contact", "pages"]
+      },
+      "roles": ["masthead-title", "btn-primary"],
+      "identity": ".vg-masthead-title",
+      "content": [["masthead", ".vg-masthead-title", "h1.ja-masthead-title", "field", "contact page title"]]
+    },
+    {
+      "id": "services",
+      "path": "/services",
+      "src": "/services",
+      "render": {
+        "view": "Page",
+        "cols": ["chrome", "pages"]
+      },
+      "roles": ["masthead-title", "card"],
+      "identity": ".vg-masthead-title",
+      "content": [["masthead", ".vg-masthead-title", "h1.ja-masthead-title", "field", "services page title"]]
+    },
+    {
+      "id": "svc-it",
+      "path": "/services/it-consultancy",
+      "src": "/services/it-consultancy",
+      "render": {
+        "view": "Service",
+        "cols": ["chrome", "pages", "cta"]
+      },
+      "roles": ["main-title"],
+      "identity": ".vg-svc-head h1",
+      "content": [["title", ".vg-svc-head h1", "h1", "field", "service title"]]
+    },
+    {
+      "id": "news",
+      "path": "/category-blog",
+      "src": "/category-blog",
+      "render": {
+        "view": "List",
+        "cols": ["chrome", "posts", "pages"]
+      },
+      "roles": ["masthead-title"],
+      "identity": ".vg-masthead-title",
+      "content": [["masthead", ".vg-masthead-title", "h1.ja-masthead-title", "field", "news page title"]]
+    },
+    {
+      "id": "news-post",
+      "path": "/category-blog/cybersecurity-takeaways-from-china-s-largest-data-breach",
+      "src": "/category-blog/cybersecurity-takeaways-from-china-s-largest-data-breach",
+      "render": {
+        "view": "Post",
+        "cols": ["chrome", "posts"]
+      },
+      "roles": [],
+      "identity": ".vg-art-head h1",
+      "content": [["title", ".vg-art-head h1", "h1", "field", "article title"]]
+    },
+    {
+      "id": "portfolio",
+      "path": "/portfolio",
+      "src": "/portfolio",
+      "render": {
+        "view": "List",
+        "cols": ["chrome", "posts", "pages", "testimonials"]
+      },
+      "roles": ["masthead-title", "main-title"],
+      "identity": ".vg-masthead-title",
+      "content": [["masthead", ".vg-masthead-title", "h1.ja-masthead-title", "field", "portfolio page title"]]
+    },
+    {
+      "id": "portfolio-it",
+      "path": "/portfolio/it-consultancy",
+      "src": "/portfolio/it-consultancy",
+      "render": {
+        "view": "List",
+        "cols": ["chrome", "posts", "pages"]
+      },
+      "roles": ["masthead-title"],
+      "identity": ".vg-masthead-title",
+      "content": [
+        ["masthead", ".vg-masthead-title", "h1.ja-masthead-title", "field", "portfolio category title"]
+      ]
+    },
+    {
+      "id": "project",
+      "path": "/portfolio/it-consultancy/the-role-of-machine-learning-in-business-intelligence",
+      "src": "/portfolio/it-consultancy/the-role-of-machine-learning-in-business-intelligence",
+      "render": {
+        "view": "Post",
+        "cols": ["chrome", "posts"]
+      },
+      "roles": ["masthead-title"],
+      "identity": ".vg-masthead-title",
+      "content": [["title", ".vg-masthead-title", "h1", "field", "project title"]]
+    },
+    {
+      "id": "not-found",
+      "path": "/404",
+      "src": "/nope-404",
+      "render": {
+        "view": "NotFound",
+        "cols": ["chrome"]
+      },
+      "roles": ["body-type"],
+      "identity": ".vg-err-code",
+      "content": [["code", ".vg-err-code", "span.error-code", "field", "the 404 code"]],
+      "bare": true
+    },
+    {
+      "id": "authors",
+      "path": "/author-listing",
+      "src": "/author-listing",
+      "render": {
+        "view": "Authors",
+        "cols": ["chrome", "authors", "pages"]
+      },
+      "roles": ["masthead-title"],
+      "identity": ".vg-masthead-title",
+      "content": [["masthead", ".vg-masthead-title", "h1.ja-masthead-title", "field", "authors title"]]
+    },
+    {
+      "id": "featured",
+      "path": "/featured-articles",
+      "src": "/featured-articles",
+      "render": {
+        "view": "List",
+        "cols": ["chrome", "posts", "pages"]
+      },
+      "roles": ["masthead-title"],
+      "identity": ".vg-masthead-title",
+      "content": [["masthead", ".vg-masthead-title", "h1.ja-masthead-title", "field", "featured title"]]
+    },
+    {
+      "id": "tagged",
+      "path": "/tagged-items",
+      "src": "/tagged-items",
+      "render": {
+        "view": "Tagged",
+        "cols": ["chrome", "posts", "pages"]
+      },
+      "roles": ["masthead-title"],
+      "identity": ".vg-masthead-title",
+      "content": [["masthead", ".vg-masthead-title", "h1.ja-masthead-title", "field", "tagged title"]]
+    },
+    {
+      "id": "tag",
+      "path": "/tag/business",
+      "src": "/tag-business",
+      "render": {
+        "view": "List",
+        "cols": ["chrome", "posts", "pages"]
+      },
+      "roles": ["masthead-title"],
+      "identity": ".vg-masthead-title",
+      "content": [["masthead", ".vg-masthead-title", "h1.ja-masthead-title", "field", "tag title"]]
+    }
+  ],
+  "exceptions": [
+    {
+      "kind": "scan:contrast",
+      "match": "vg-menu-link|vg-header-phone",
+      "reason": "Source does the same: the header is transparent over the dark first band (the source's `header-overlap`), so a scan that looks for the ground behind the white menu links finds the page's white body. Measured on the live source, page / at 1440, light: #t4-header background rgba(0, 0, 0, 0), nav link color rgb(255, 255, 255), the band behind it is the hero's dark picture (bg-1.jpg, rgb(18,19,22) ground); the links read white on black to the eye (contrast about 19 to 1).",
+      "decision": "DECISIONS D17"
+    },
+    {
+      "kind": "scan:bright-border",
+      "match": "vg-btn\\.is-primary|vg-header-btn",
+      "reason": "Source does the same: the filled primary button has a 1px border of its own fill colour. Measured on the live source, page /, 1440, ?theme=dark: `#t4-hero a.btn.btn-primary` background rgb(59, 139, 255), border 1px solid rgb(59, 139, 255) (the dark accent), text rgb(255, 255, 255).",
+      "decision": "DECISIONS D18"
+    }
+  ]
+}

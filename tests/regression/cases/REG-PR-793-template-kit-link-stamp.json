@@ -1,0 +1,31 @@
+{
+  "id": "REG-PR-793-template-kit-link-stamp",
+  "kind": "fix",
+  "title": "The Template kit names a stuck link's label slot from the field the template stamped on that very link",
+  "pr": 793,
+  "area": "template-kit/link-labels",
+  "cms": ["em"],
+  "needs": [],
+  "flaky_model": false,
+  "steps": [
+    "S1: Run the kit's label step on a block whose link \"Get a quote\" is printed by two slots of other entities, with a stamped link of the page naming one of them as its field.",
+    "S2: Run it again on the same link with no stamp, with a stamp that names a slot with other words, and with a stamp of another address.",
+    "S3: Run it on a link \"Blogs\" to /category-blog stamped as the term whose name it shows, then unstamped, then stamped as a term with other words.",
+    "S4: Run it on a page whose header, call-to-action band and footer each print a link with the same words and address, each stamped by its own field, and again with a stamp naming another slot of the same words on a link the words already resolve."
+  ],
+  "expect": [
+    "S1: the link's labelId is the stamped slot and linksWithoutLabel is 0.",
+    "S2: no label slot is named and linksWithoutLabel is 1 each time: the check is not loosened.",
+    "S3: stamped, the link carries fixedLabel taxonomy-term and the count is 0; unstamped and mismatched, the count is 1.",
+    "S4: each link keeps its own slot; a link the words already resolve keeps its slot whatever its stamp names; the stamps of the other links are never borrowed."
+  ],
+  "selectors": {
+    "files": "packages/cms/tracy-quickstart-tools/template-kit/lib/{link-stamps,link-label-slots,link-label-reasons}.mjs",
+    "tool": "packages/cms/tracy-quickstart-tools/test/template-kit-link-stamp.test.mjs"
+  },
+  "evidence": "JA Impact EmDash: the Home helpline button and 8 event-page links show \"Get a quote\" from two slots (linksWithoutLabel 8); JA Vega EmDash: 9 article-page links \"Blogs\" to /category-blog",
+  "fence": "Unit run of the label step on fabricated slots and stamped links; the browser read of the stamps (read-emdash-sections.js) is not run here",
+  "run": {
+    "cmd": ["node", "--test", "packages/cms/tracy-quickstart-tools/test/template-kit-link-stamp.test.mjs"]
+  }
+}

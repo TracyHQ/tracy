@@ -37,7 +37,11 @@ test('the image carries every seed file the tool reads, for every template that 
     ['tracy-restaurant', 'tracy-emdash-theme-restaurant'],
     ['tracy-diner', 'tracy-emdash-theme-diner'],
     ['tracy-fresco', 'tracy-emdash-theme-fresco'],
-    ['tracy-essence', 'tracy-emdash-theme-essence']
+    ['tracy-impact', 'tracy-emdash-theme-impact'],
+    ['tracy-nova', 'tracy-emdash-theme-nova'],
+    ['tracy-morgan', 'tracy-emdash-theme-morgan'],
+    ['tracy-essence', 'tracy-emdash-theme-essence'],
+    ['tracy-vega', 'tracy-emdash-theme-vega']
   ]) {
     const copied = new Set(
       dockerfile

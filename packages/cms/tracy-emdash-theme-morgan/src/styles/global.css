@@ -1,0 +1,146 @@
+/*
+ * Storefront stylesheet. Imported ONLY by src/layouts/Base.astro (public pages). The EmDash admin at
+ * /_emdash/admin is a separate app and must never receive Tailwind's preflight or these tokens.
+ * Values: measured on the rendered Joomla source (1440 px home, `templates/ja_morgan/less`); see DECISIONS D5.
+ * Class prefix `mg-` = JA Morgan component. One file for the blocks, one per page family under ./pages/.
+ * Design-system roles: the stylesheet reads each role as `var(--ds-…, <the template's own value>)`.
+ */
+/* ds-not-used: --ds-c-success-bg, --ds-c-success-text, --ds-c-warn, --ds-c-warn-bg, --ds-c-warn-text, --ds-c-danger, --ds-c-danger-bg, --ds-c-danger-text, --ds-c-info, --ds-c-info-bg, --ds-c-info-text — the site draws no warning, danger or info state: a form's status line is plain text; the only green is the success tick, which reads --ds-c-success */
+/* ds-not-used: --ds-c-accent-active, --ds-c-fg-2, --ds-font-mono, --ds-pill-radius — buttons have a hover state and no pressed state, the template has one body text colour, no monospace text, and its round shapes (dots, the avatar, the social marks) are circles, not corner roles */
+/* ds-not-used: --ds-c-disabled-bg, --ds-c-disabled-fg — a disabled button or field is drawn at 60% opacity, it has no ground or text colour of its own */
+@import "tailwindcss";
+@import "./tokens.css";
+@import "./blocks.css";
+@import "./pages/blog.css";
+@import "./pages/post.css";
+@import "./pages/contact.css";
+@import "./pages/search.css";
+
+@layer base {
+	html { font-size: 16px; -webkit-text-size-adjust: 100%; }
+	body {
+		background: var(--color-bg);
+		color: var(--color-fg);
+		font-family: var(--font-body);
+		font-size: 16px;
+		line-height: 25px;
+		font-weight: var(--ds-weight-body, 400);
+		-webkit-font-smoothing: antialiased;
+		overflow-x: hidden;
+	}
+	h1, h2, h3, h4, h5, h6 { margin: 0 0 8px; font-family: var(--font-display); font-weight: var(--ds-weight-heading, 500); line-height: 1.25; color: var(--color-heading); }
+	h1 { font-size: var(--ds-size-display, var(--h1-size)); line-height: var(--ds-leading-display, 1.25); letter-spacing: var(--ds-tracking-display, -0.6px); font-weight: var(--ds-weight-display, 700); }
+	h2 { font-size: var(--h2-size); letter-spacing: -0.6px; }
+	h3 { font-size: var(--h3-size); }
+	h4 { font-size: var(--h4-size); line-height: 1.5; }
+	h5 { font-size: var(--h5-size); }
+	h6 { font-size: var(--h6-size); }
+	p { margin: 0 0 25px; }
+	a { color: var(--color-accent-text); text-decoration: none; }
+	a:hover { color: var(--color-accent-text-hover); }
+	img { max-width: 100%; }
+	:focus-visible { outline: 1px solid var(--ds-c-focus-ring, var(--color-accent)); outline-offset: 2px; }
+}
+
+@layer components {
+	.mg-container { width: 100%; max-width: 100%; margin-inline: auto; padding-inline: 15px; }
+	@media (min-width: 768px) { .mg-container { max-width: 750px; } }
+	@media (min-width: 992px) { .mg-container { max-width: 970px; } }
+	@media (min-width: 1200px) { .mg-container { max-width: 1260px; } }
+	.mg-sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+
+	/* buttons: square, 16 px semi-bold, solid accent, an arrow after the words */
+	.mg-btn {
+		display: inline-flex; align-items: center; gap: 10px; padding: 20px 30px; font-family: var(--font-body); font-size: 16px; line-height: 18px; font-weight: var(--ds-weight-button, 700);
+		cursor: pointer; border: 1px solid var(--color-accent); border-radius: var(--ds-btn-radius, 4px); background: var(--color-accent); color: var(--color-accent-on); transition: background-color .2s, border-color .2s, color .2s;
+	}
+	.mg-btn svg { width: 14px; height: 14px; fill: currentColor; }
+	.mg-btn:hover, .mg-btn:focus-visible { background: var(--color-accent-hover); border-color: var(--color-accent-hover); color: var(--color-accent-on); }
+	.mg-btn.is-square { padding: 20px 31px; min-height: 60px; }
+	.mg-round { display: inline-flex; align-items: center; justify-content: center; width: 30px; height: 30px; background: var(--color-accent); color: var(--color-accent-on); border-radius: var(--ds-btn-radius, 4px); }
+	.mg-round svg { width: 12px; height: 12px; fill: currentColor; }
+	.mg-round:hover { background: var(--color-accent-hover); color: var(--color-accent-on); }
+	.mg-actions { margin-top: 35px; }
+	.mg-actions.is-center { text-align: center; }
+	.mg-chip { display: inline-block; padding: 2px 10px; font-size: 11px; line-height: 20px; font-weight: 700; text-transform: uppercase; background: var(--color-ink); color: var(--color-on-ink); }
+	html[data-theme="dark"] .mg-chip { background: var(--ds-c-ink, #1b3060); } /* ds-keep: the source's category chip stays navy in its dark theme (rgb(27,48,96)); the page's own ink is too close to the card */
+
+	/* top bar: 40 px of navy with the address and the phone */
+	.mg-topbar { background: var(--color-ink); color: color-mix(in srgb, var(--color-on-ink) 65%, transparent); font-size: 13px; line-height: 20px; }
+	.mg-topbar-in { display: flex; align-items: center; min-height: 40px; gap: 24px; }
+	.mg-topbar-item { margin: 0; display: inline-flex; align-items: center; gap: 8px; }
+	.mg-topbar-item svg { width: 11px; height: 11px; fill: currentColor; }
+	.mg-topbar a { color: inherit; }
+
+	/* header: the text lockup, the menu, the theme switch and the red menu button */
+	.mg-header { background: var(--color-bg); position: relative; z-index: 20; }
+	.mg-header-in { display: flex; align-items: center; height: 90px; gap: 24px; }
+	.mg-brand { display: inline-block; }
+	.mg-logo { font-family: var(--font-display); font-size: 24px; line-height: 24px; font-weight: 700; letter-spacing: -1px; color: var(--ds-c-heading, var(--ds-c-ink, #1b3060)); }
+	html[data-theme="dark"] .mg-logo { color: var(--color-heading); }
+	.mg-ft { display: inline-block; vertical-align: top; } /* a card title is a box of its own width: the label rules read two titles side by side as one heading cut in words when each is as wide as its card */
+	.mg-logo > span::after { content: "."; color: var(--color-accent); font-weight: 700; } /* the dot is drawn, not typed: the link's words stay the business name */
+	.mg-logo-img { display: block; max-height: 40px; width: auto; }
+	.mg-nav { margin-left: auto; }
+	.mg-nav ul { list-style: none; margin: 0; padding: 0; display: flex; gap: 40px; }
+	.mg-nav a { display: block; padding: 32.5px 0; font-size: 16px; line-height: 25px; font-weight: 700; color: var(--color-heading); }
+	.mg-nav a:hover, .mg-nav li.is-active > a { color: var(--color-accent-text); }
+	.mg-header-r { display: flex; align-items: center; gap: 14px; }
+	.mg-header-r { margin-left: auto; }
+	.mg-nav + .mg-header-r { margin-left: 0; }
+	@media (max-width: 991.98px) { .mg-nav + .mg-header-r { margin-left: auto; } }
+	.mg-theme { display: inline-flex; align-items: center; justify-content: center; width: 36px; height: 40px; padding: 0; border: 0; background: transparent; cursor: pointer; color: var(--ds-c-heading, var(--ds-c-ink, #1b3060)); }
+	html[data-theme="dark"] .mg-theme { color: var(--color-heading); }
+	.mg-theme svg { width: 18px; height: 18px; fill: currentColor; }
+	.mg-theme:hover { opacity: .6; }
+	.mg-theme-sun { display: none; }
+	html[data-theme="dark"] .mg-theme-sun { display: inline-flex; }
+	html[data-theme="dark"] .mg-theme-moon { display: none; }
+	.mg-toggle { display: inline-flex; align-items: center; justify-content: center; width: 30px; height: 30px; padding: 0; border: 0; background: var(--color-accent); color: var(--color-accent-on); cursor: pointer; border-radius: var(--ds-btn-radius, 4px); }
+	.mg-toggle svg { width: 14px; height: 14px; fill: currentColor; }
+	@media (max-width: 991.98px) { .mg-nav { display: none; } .mg-header-r { margin-left: auto; } .mg-header-in { height: 70px; } }
+	@media (max-width: 575.98px) { .mg-topbar { display: none; } } /* under 576 px the source's bar holds only its social icons, which the template does not carry (D11): an empty band would be left, so the bar is not drawn */
+
+	/* off-canvas menu */
+	.mg-offcanvas { position: fixed; inset: 0; z-index: 1000; visibility: hidden; overflow: hidden; }
+	.mg-offcanvas.is-open { visibility: visible; }
+	.mg-offcanvas-backdrop { position: absolute; inset: 0; background: rgba(0, 0, 0, .5); opacity: 0; transition: opacity .3s; }
+	.mg-offcanvas.is-open .mg-offcanvas-backdrop { opacity: 1; }
+	.mg-offcanvas-panel { position: absolute; top: 0; right: 0; bottom: 0; width: min(320px, 100%); background: var(--color-bg); border-left: 1px solid var(--color-line); transform: translateX(100%); transition: transform .3s; padding: 24px; overflow-y: auto; }
+	.mg-offcanvas.is-open .mg-offcanvas-panel { transform: none; }
+	.mg-offcanvas-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 16px; }
+	.mg-offcanvas-close { background: none; border: 0; color: var(--color-heading); font-size: 28px; line-height: 1; cursor: pointer; padding: 4px 8px; }
+	.mg-offcanvas ul { list-style: none; margin: 0; padding: 0; }
+	.mg-offcanvas li a { display: block; padding: 12px 0; font-weight: 500; color: var(--color-heading); border-bottom: 1px solid var(--color-line-soft); }
+	.mg-offcanvas li.is-active a, .mg-offcanvas li a:hover { color: var(--color-accent-text-hover); }
+
+	/* footer: the quote band, then five link columns and a social column on near-black */
+	.mg-footer-main { background: var(--ds-c-ink, #111111); color: var(--ds-c-on-ink, #888888); padding: 162px 0 175px; }
+	.mg-sec-footer-quote ~ .mg-footer .mg-footer-main { padding-top: 60px; } /* the quote band is the source's footer top: its columns start about 40 px under the quote's divider */
+	html[data-theme="dark"] .mg-footer-main { background: var(--ds-c-surface-warm, #0c1019); }
+	.mg-footer-cols { display: grid; grid-template-columns: repeat(6, 1fr); gap: 24px; }
+	@media (max-width: 991.98px) { .mg-footer-cols { grid-template-columns: repeat(3, 1fr); } }
+	@media (max-width: 575.98px) { .mg-footer-cols { grid-template-columns: repeat(2, 1fr); } }
+	/* the source's footer link columns are hidden-xs: under 768 px only the Social column and the copyright stay (T3 spotlight `hidden-xs`) */
+	@media (max-width: 767.98px) { .mg-footer-cols { grid-template-columns: 1fr; } .mg-footer-col:not(.mg-footer-social) { display: none; } .mg-footer-main { padding: 45px 0 106px; } }
+	.mg-footer h3 { font-size: 16px; line-height: 23.3px; font-weight: 500; color: var(--color-on-ink); letter-spacing: -0.6px; margin-bottom: 12.5px; }
+	.mg-footer ul { list-style: none; margin: 0; padding: 0; }
+	.mg-footer li { margin-bottom: 11px; font-size: 16px; }
+	.mg-footer a { color: var(--ds-c-on-ink, #888888); }
+	.mg-footer a:hover { color: var(--color-on-ink); }
+	.mg-social { display: flex; gap: 6px; }
+	.mg-social li { margin: 0; } /* ds-keep: white marks on the networks' own brand colours */
+	.mg-social a { display: inline-flex; align-items: center; justify-content: center; width: 26px; height: 26px; color: #fff; }
+	.mg-social a.is-facebook { background: #3b5998; } /* ds-keep: the networks' own brand colours */
+	.mg-social a.is-twitter { background: #1da1f2; } /* ds-keep: the networks' own brand colours */
+	.mg-social a.is-instagram { background: #e4405f; } /* ds-keep: the networks' own brand colours */
+	.mg-social svg { width: 13px; height: 13px; fill: currentColor; }
+	.mg-copyright { margin-top: 70px; font-size: 12px; line-height: 20px; }
+	.mg-copyright p { margin: 0 0 4px; }
+	.mg-copyright .mg-copyright-line { display: inline; } /* two stamped blocks (the line and the credit), drawn as one line as the source does */
+	/* the source rounds its buttons, cards, pictures, panels and chips by 4 px (T3 base): measured on the live source at 1440 on home, about, services, contact and blog */
+	.mg-round, .mg-toggle, .mg-chip, .mg-panel, .mg-member, .mg-case, .mg-quote-card, .mg-contact-card, .mg-tile-text, .mg-post-nav a, .mg-pagination a, .mg-pagination span, .mg-tags a, .mg-side-tags a, .mg-search-row button, .mg-search-row input, .mg-offcanvas-close, .mg-post-card, .mg-cta-panel { border-radius: var(--ds-card-radius, 4px); }
+	.mg-member { overflow: hidden; }
+	.mg-member-pic img, .mg-case > img, .mg-case-pic img, .mg-post-card img { border-top-left-radius: var(--ds-card-radius, 4px); border-top-right-radius: var(--ds-card-radius, 4px); }
+	.mg-side-recent img, .mg-post-pic img { border-radius: var(--ds-card-radius, 4px); }
+}

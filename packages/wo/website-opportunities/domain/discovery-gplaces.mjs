@@ -348,6 +348,26 @@ export async function searchAreaGplaces(
 
 const GEOGRAPHIC =
   /^(locality|sublocality|neighborhood|administrative_area_level_\d|country|postal_code|route|street_address|premise|geocode|political)$/
+/** The geographic types a named search treats as an area to search around (the suggestion pick's kinds). */
+const AREA = /^(locality|sublocality(?:_level_\d)?|neighborhood|administrative_area_level_[12])$/
+const typesOf = (p) => (Array.isArray(p?.types) ? p.types.filter((t) => typeof t === 'string') : [])
+/**
+ * Whether a Google place is a place on the map rather than a business, judged by `primaryType` and, when Google names
+ * none, by `types`: Find on dev (29/11/2026) got "Nha Trang, Khanh Hoa, Vietnam" back with `primaryType: null` and
+ * listed the city as a business. A place Google types an establishment is a business, whatever else it is typed.
+ * @param {{primaryType?: unknown, types?: unknown}} p
+ * @param {RegExp} [which] - the geographic types that count
+ */
+function geographicPlace(p, which = GEOGRAPHIC) {
+  const types = typesOf(p)
+  // 🔒 An establishment first: `primaryType: "premise"` with `types: [premise, restaurant, establishment]` is a
+  // restaurant in a building, never a building. The area judgment (`AREA`) goes through here too.
+  if (types.includes('establishment')) return false
+  if (typeof p?.primaryType === 'string' && p.primaryType) return which.test(p.primaryType)
+  return types.some((t) => which.test(t))
+}
+/** A business's kind from its `primaryType`, else from the first of its `types` that names one. */
+const kindOfPlace = (p, c) => c.kind ?? typesOf(p).map(kindOfPrimaryType).find(Boolean) ?? null
 
 /**
  * A name/address query is never replaced by a generic nearby query or restricted to an inferred circle.
@@ -358,7 +378,8 @@ export async function searchNamedPlaces(
   { query, placeId, sessionToken, limit = 20, minRating, priceLevels, openNow, anyKind = false },
   deps = {}
 ) {
-  const fields = anyKind ? `${GPLACES_TEXT_FIELDS},places.types` : GPLACES_TEXT_FIELDS
+  // Types are always asked: they tell a town from a business when Google names no primary type.
+  const fields = `${GPLACES_TEXT_FIELDS},places.types`
   const mask = fields.split(',').filter((f) => f !== 'nextPageToken')
   const data = placeId
     ? {
@@ -392,30 +413,23 @@ export async function searchNamedPlaces(
   const center = first
     ? { lat: first.location.latitude, lon: first.location.longitude, label: String(query).trim() }
     : null
-  // Google may resolve a bare city to a geographic place. Only an explicit geographic type opens nearby discovery.
-  const area =
-    !placeId &&
-    first &&
-    /^(locality|sublocality|neighborhood|administrative_area_level_[12])$/.test(first.primaryType ?? '')
-      ? center
-      : null
+  // Google may resolve a bare city to a geographic place. Only a geographic type, its primary one or, with none, one
+  // of its types, opens nearby discovery.
+  const area = !placeId && first && geographicPlace(first, AREA) ? center : null
   const candidates = raw
     .map((p) => {
-      const c = textCandidateFromGplaces(
+      if (geographicPlace(p)) return null
+      const found = textCandidateFromGplaces(
         p,
         p.location ? { lat: p.location.latitude, lon: p.location.longitude } : { lat: 0, lon: 0 }
       )
+      const c = found && { ...found, kind: kindOfPlace(p, found) }
       return c && anyKind
         ? { ...c, trade: tradeOfPlace({ primaryType: c.primaryType, types: p.types, kind: c.kind }) }
         : c
     })
     // A town or a street is where a business is, never the business itself.
-    .filter(
-      (c) =>
-        c &&
-        (c.kind || (anyKind && !GEOGRAPHIC.test(c.primaryType ?? ''))) &&
-        (!placeId || c.providerId === placeId)
-    )
+    .filter((c) => c && (c.kind || anyKind) && (!placeId || c.providerId === placeId))
     .map((c) => ({ ...c, distanceM: null }))
   return { center, area, candidates, pages: 1, provider: 'google-places' }
 }

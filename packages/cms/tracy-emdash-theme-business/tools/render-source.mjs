@@ -14,7 +14,7 @@
 // Browser: Playwright's bundled Chromium. Screenshots are JPEG to keep evidence small.
 import { mkdirSync, writeFileSync } from 'node:fs'
 import path from 'node:path'
-import { launchBrowser } from './qa-browser.mjs'
+import { launchBrowser, revealAos } from './qa-browser.mjs'
 
 const args = process.argv.slice(2)
 const base = args[0]
@@ -103,6 +103,7 @@ for (const page of pages) {
           await p.waitForTimeout(300)
         }
         await p.evaluate(() => document.fonts.ready)
+        await revealAos(p)
         const slug = page
           .replace(/\.html$/, '')
           .replace(/[^a-zA-Z0-9]+/g, '-')

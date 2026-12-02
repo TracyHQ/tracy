@@ -1,0 +1,59 @@
+---
+/**
+ * "Share:" with the four share links of the source (Facebook, WhatsApp, X, LinkedIn). Each is a plain link to the network's
+ * share address for the current page; the names are chrome words.
+ */
+import type { Chrome } from '@/lib/chrome'
+import { stampFor } from '@/lib/stamps'
+import SocialIcon from '@/components/site/SocialIcon.astro'
+
+interface Props {
+  chrome: Chrome
+  url: string
+  title: string
+}
+const { chrome, url, title } = Astro.props
+const $c = stampFor(Astro.request, 'chrome', chrome.entry)
+const w = chrome.site
+const u = encodeURIComponent(url)
+const t = encodeURIComponent(title)
+const links = [
+  {
+    key: 'facebook',
+    href: `https://www.facebook.com/sharer/sharer.php?u=${u}`,
+    label: w.share_facebook_label,
+    field: 'share_facebook_label'
+  },
+  {
+    key: 'whatsapp',
+    href: `https://api.whatsapp.com/send?text=${t}%20${u}`,
+    label: w.share_whatsapp_label,
+    field: 'share_whatsapp_label'
+  },
+  {
+    key: 'twitter',
+    href: `https://twitter.com/intent/tweet?url=${u}&text=${t}`,
+    label: w.share_twitter_label,
+    field: 'share_twitter_label'
+  },
+  {
+    key: 'linkedin',
+    href: `https://www.linkedin.com/sharing/share-offsite/?url=${u}`,
+    label: w.share_linkedin_label,
+    field: 'share_linkedin_label'
+  }
+]
+---
+
+<div class="vg-share">
+	<h5 class="vg-share-label" {...$c('share_label')}>{w.share_label}</h5>
+	<ul>
+		{links.map((l) => (
+			<li class={`is-${l.key}`}>
+				<a href={l.href} target="_blank" rel="noopener noreferrer" aria-label={l.label} {...$c(l.field)}>
+					<SocialIcon name={l.key} size={16} />
+				</a>
+			</li>
+		))}
+	</ul>
+</div>

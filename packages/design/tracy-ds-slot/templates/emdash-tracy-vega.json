@@ -1,0 +1,48 @@
+{
+  "schema": "tracy-ds-template/v1",
+  "template": "emdash/tracy-vega",
+  "minVersion": {
+    "tracy-vega/emdash-0.x": "0.1.0"
+  },
+  "maxVersion": {
+    "tracy-vega/emdash-0.x": "0.1.0"
+  },
+  "maxVersionNote": "0.1.0 reads the type and shape tokens (--ds-size-display, --ds-size-display-phone, --ds-leading-display, --ds-tracking-display, --ds-weight-display, --ds-weight-heading, --ds-weight-button, --ds-weight-body, --ds-btn-radius, --ds-card-radius, --ds-input-radius, --ds-pill-radius) and every colour role systems define in src/styles/tokens.css, global.css, chrome.css, blocks.css and pages.css, with the template value as the fallback; src/lib/ds-slot.ts and the layout load data/ds-slot.css as in Tracy Base. 26/11/2026 (L27): .vg-btn reads --ds-btn-radius (it read --ds-button-radius, which the emitter never writes), the display titles (.vg-masthead-title, .vg-hero-title) read the display size, leading, tracking and weight, the section titles (.vg-main-title, .vg-cta-title) read --ds-size-heading (--ds-size-heading-phone from 767 px down), the section and card titles read --ds-weight-heading, every card, button, field and chip corner reads its radius role, and the amber kickers on the dark header and off-canvas menu read --ds-c-accent-on-ink before the template's --color-warn, and on a photograph (the header over the first band, the hero avatars) --ds-c-on-ink",
+  "release": "tracy-vega/emdash-0.x@0.1.0",
+  "applies": "data/ds-slot.css read per request by src/lib/ds-slot.ts; the template reads every value as var(--ds-*, <its own value>)",
+  "readsComponents": true,
+  "readsRoles": true,
+  "readsRolesNote": "src/styles/tokens.css and the four stylesheets read every standard role variable, or declare it unused with a reason (ds-not-used in global.css); the type and shape tokens are read with the template's own value as the fallback; role-scan.mjs --check: 0 unresolved",
+  "modes": true,
+  "modesNote": "the theme has a light/dark switch (.vg-theme-toggle, data-theme on html): the slot emits the system's own side and the other side derived from it, and does not hide the switch; the layout opens on the system's side (lib/ds-slot.ts reads the sheet's mode line) and a visitor's choice while a system is worn is stored under tracy-vega-theme@<id>",
+  "selectors": {
+    "themeToggle": "[data-theme-toggle]",
+    "logo": [".vg-header .vg-brand img"]
+  },
+  "roles": {
+    "page": "body",
+    "display": ".vg-masthead-title",
+    "heading": "main .vg-main-title",
+    "body": "main .vg-why-desc",
+    "button-primary": "main .vg-btn.is-primary",
+    "card": "main .vg-card",
+    "container": "main .vg-container",
+    "input": ".vg-subscribe-form .ec-form-input[type=\"email\"]"
+  },
+  "contrast": {
+    "accent-text": "main .vg-eyebrow",
+    "muted": "main .vg-card-desc",
+    "body": "main p",
+    "heading": "body :is(h1, h2, h3, h4, h5, h6)",
+    "text": "body :is(p, li, a, span, small, label, td, th, dd, dt, blockquote, figcaption, button)",
+    "block-text": "body div:not(:has(> :is(div, p, ul, ol, section, article, header, footer, nav, main, aside, figure, table, form, h1, h2, h3, h4, h5, h6)))"
+  },
+  "ready": true,
+  "readyNote": "measured 26/11/2026 on the L27 source (packed package installed clean, flow.mjs --cms emdash, About page, the 15 featured systems at 1440 and 390, both modes): 64/64 steps pass; ROLE-1, SCREEN-1, CON-1, UNDO-1, FONT-1, IDENT-1, MODE-1 and MODE-2 pass; the default and clear-to-default views show 0 differences. Measurement: contracts/0.1.0/design-system-measurement.json. Before L27: 4/64 (type and shape tokens not read, the header phone label at 3.5-4.1:1)",
+  "measureStill": true,
+  "discovered": {},
+  "measureNote": "Carousels (the home hero and the success stories) are stopped on their first slide before each measure",
+  "measuredPage": "/about-us",
+  "paletteKeep": [".vg-success-panel", ".vg-team-label"],
+  "paletteKeepNote": "The success-story panel and the team name plate are frosted layers over a photograph (a dark translucent panel with white words, a white translucent plate with dark words): a system does not repaint them."
+}

@@ -23,9 +23,11 @@ const line = (slot, key, owner, status, reason, extra = {}) => ({
 /** A base line with what the page settings stage did to it, when it did anything (write-step/page-settings-stage.js). */
 function staged(base, result) {
   if (!result) return base
-  const { status, reason = null, ordered, readFrom } = result
+  const { status, reason = null, ordered, readFrom, menuPath } = result
   return {
     ...base,
+    // The page a navigation item opens (wordpress-menu.js): the site check reads the menu's words for it (plan-links.js).
+    ...(typeof menuPath === 'string' ? { menuPath } : {}),
     status,
     reason,
     ...(ordered === undefined ? {} : { ordered }),

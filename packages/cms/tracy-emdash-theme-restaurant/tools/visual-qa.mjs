@@ -52,6 +52,7 @@ import { execFile } from 'node:child_process'
 import { promisify } from 'node:util'
 import { pathToFileURL } from 'node:url'
 import { contractHash } from './qa-contract.mjs'
+import { revealAos } from './qa-browser.mjs'
 import { shownPath } from './distribution.mjs'
 import { summaryLine, takeVerbose } from './cli-output.mjs'
 import { resolveFastGate, planMarkdown } from './fast-gate.mjs'
@@ -612,6 +613,11 @@ async function measureAxis(spec, variant) {
             // were undecoded at this exact point on three loads, and 0 of 11 after this pass every
             // time. Reloading cannot fix that -- lazy stays lazy -- so the pass belongs here, inside
             // what an attempt re-does, rather than in the retry that answers a latched render.
+            // A lazy picture inside a strip shifted sideways (a carousel, a tab pane) never enters the viewport vertically, so
+            // scrolling alone leaves it undecoded: ask the browser to load every lazy picture of the source now (JA Nova /project).
+            await ref.evaluate(() => {
+              for (const img of document.querySelectorAll('img[loading="lazy"]')) img.loading = 'eager'
+            })
             await ref.evaluate(async () => {
               const step = Math.max(200, innerHeight - 100)
               for (let y = 0; y < document.documentElement.scrollHeight; y += step) {
@@ -628,6 +634,8 @@ async function measureAxis(spec, variant) {
             // `sourcePending` is for, and the retry that follows is what answers a latched render.
             await ref.waitForLoadState('networkidle').catch(() => {})
             await ref.waitForTimeout(200)
+            // A scroll-reveal source (AOS) hides bands again once they leave the screen: show them for the shot (JA Vega, 2026-11-25).
+            await revealAos(ref)
           }
           // Ask whether the source is actually showing its pictures, and say so when it is not.
           // `prepare()` above already scrolls, which is what a plain-HTML source's lazy images need; the

@@ -1,0 +1,47 @@
+/* Contact: the four info cards on grey, then the picture and the navy form panel. Imported by global.css. */
+@layer components {
+	.mg-sec-contact-cards { padding: 150px 0; }
+	.mg-contact-cards { list-style: none; margin: 0 auto; padding: 0; display: grid; grid-template-columns: repeat(4, 1fr); gap: 25px; }
+	.mg-contact-card { background: var(--color-card); text-align: center; padding: 55px 25px 40px; min-height: 210px; }
+	.mg-contact-icon { display: inline-flex; width: 36px; height: 36px; margin-bottom: 14px; color: var(--ds-c-heading, #1b3060); }
+	html[data-theme="dark"] .mg-contact-icon { color: var(--color-heading); }
+	.mg-contact-icon svg { width: 100%; height: 100%; fill: currentColor; }
+	.mg-contact-card h4 { font-size: 20px; line-height: 30px; font-weight: 500; margin-bottom: 8px; }
+	.mg-contact-card p, .mg-contact-card a { text-wrap: balance; margin: 0; font-size: 14px; line-height: 22px; color: var(--color-fg); display: block; }
+	.mg-contact-card a:hover { color: var(--color-accent-text); }
+	@media (max-width: 991.98px) { .mg-contact-cards { grid-template-columns: repeat(2, 1fr); } .mg-sec-contact-cards { padding: 80px 0; } }
+	/* the source at 768 px: the band keeps its 150 px padding, the title block ends where the source's does, the cards are 254 px tall (50 px padding) and 30 px apart */
+	@media (min-width: 576px) and (max-width: 991.98px) { .mg-sec-contact-cards { padding: 150px 0; } .mg-contact-cards { gap: 30px; } .mg-contact-card { min-height: 254px; padding: 50px 25px; } .mg-sec-contact-cards .mg-sub { margin-bottom: 2px; } .mg-sec-contact-cards .mg-sec-title { margin-bottom: 80px; } }
+	@media (max-width: 575.98px) { .mg-contact-cards { grid-template-columns: 1fr; gap: 15px; } .mg-contact-card { min-height: 0; padding: 40px 25px 32px; } }
+
+	.mg-sec-contact-form .mg-split-pic img { object-position: 0% center; }
+	@media (min-width: 576px) and (max-width: 991.98px) { .mg-sec-contact-form .mg-split.is-left .mg-split-in { padding-block: 30px; } } /* the source form box sits 30 px from the section edges (measured at 768) */
+	.mg-contact-form .mg-sec-h { color: var(--color-on-ink); font-size: 36px; margin-bottom: 20px; }
+	.mg-contact-form .mg-lead { font-size: 14px; line-height: 25px; margin: 0 0 40px; }
+
+	/* the Forms plugin's form on the navy panel (also the home's consultation box): underlined fields, labels above, a red button */
+	.mg-split.is-secondary .ec-form-field label, .mg-split.is-secondary .ec-form-label { color: var(--color-on-ink); font-size: 14px; }
+	.mg-split.is-secondary .ec-form-input, .mg-split.is-secondary input, .mg-split.is-secondary textarea {
+		width: 100%; background: transparent; border: 0; border-bottom: 1px solid color-mix(in srgb, var(--color-on-ink) 50%, transparent); border-radius: var(--ds-input-radius, 0); color: var(--color-on-ink); padding: 10px 0; font: inherit; box-shadow: none;
+	}
+	.mg-split.is-secondary textarea { min-height: 110px; }
+	/* the source's field is a 30 px line under its label and 85 px apart (measured at 1440, 768 and 390) */
+	.mg-split.is-secondary input { height: 30px; padding: 0; }
+	.mg-split.is-secondary textarea { height: 42px; min-height: 42px; padding: 6px 0 0; }
+	.mg-sec-contact-form .mg-split.is-secondary textarea { height: 132px; min-height: 132px; }
+	/* the Contact page's own form band: the source's 60 px fields, 150 px message and the form column that starts on its 825 px line (desktop only) */
+	.mg-split.is-secondary .ec-form-submit::after, .mg-split.is-secondary button[type="submit"]::after { content: ""; display: inline-block; width: 14px; height: 14px; margin-left: 10px; vertical-align: -2px; background: currentColor; -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M2 8h11M9 3l5 5-5 5' fill='none' stroke='black' stroke-width='2'/%3E%3C/svg%3E") center / contain no-repeat; mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M2 8h11M9 3l5 5-5 5' fill='none' stroke='black' stroke-width='2'/%3E%3C/svg%3E") center / contain no-repeat; } /* the source's form button carries the same small arrow as its other buttons */
+	.mg-split.is-secondary input:focus, .mg-split.is-secondary textarea:focus { outline: 0; border-bottom-color: var(--color-accent); }
+	.mg-split.is-secondary .ec-form-submit, .mg-split.is-secondary button[type="submit"] {
+		margin-top: 20px; padding: 20px 30px; border: 1px solid var(--color-accent); background: var(--color-accent); color: var(--color-accent-on); font: inherit; font-weight: 700; cursor: pointer; border-radius: var(--ds-btn-radius, 0);
+	}
+	.mg-split.is-secondary .ec-form-submit:hover { background: var(--color-accent-hover); border-color: var(--color-accent-hover); }
+	.mg-split.is-secondary .ec-form-field { margin-bottom: 29px; }
+	.mg-split.is-secondary .ec-form-field--half { display: inline-block; width: calc(50% - 12px); vertical-align: top; }
+	.mg-split.is-secondary .ec-form-field--half + .ec-form-field--half { margin-left: 20px; }
+	@media (max-width: 575.98px) { .mg-split.is-secondary .ec-form-field--half { display: block; width: 100%; margin-left: 0; } .mg-split.is-secondary .ec-form-field--half + .ec-form-field--half { margin-left: 0; } }
+	.mg-sec-contact-form .mg-split.is-secondary .ec-form-submit, .mg-sec-contact-form .mg-split.is-secondary button[type="submit"] { padding: 0 30px; height: 60px; min-width: 162px; }
+	@media (min-width: 992px) { .mg-sec-contact-form .mg-split .mg-split-in { padding: 125px 105px 119px; } }
+	@media (max-width: 991.98px) { .mg-sec-contact-form .mg-split.is-right .mg-split-pic, .mg-sec-contact-form .mg-split.is-left .mg-split-pic { aspect-ratio: 768 / 350; } }
+	@media (min-width: 576px) and (max-width: 991.98px) { .mg-sec-contact-form .mg-split-in .ec-form { max-width: 600px; } }
+}

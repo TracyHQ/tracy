@@ -1,0 +1,64 @@
+---
+/** Success stories (module "Success Stories"): a carousel of project cards, each with a frosted panel (category, title, client, date, type, link). */
+import type { Chrome } from '@/lib/chrome'
+import { href } from '@/lib/i18n'
+import { stampFor } from '@/lib/stamps'
+import { mediaUrl } from '@/lib/media'
+import { loadPosts, isProject, postPath } from '@/lib/posts'
+import { livePosts } from '@/lib/link-gate'
+import SectionHead from '@/components/blocks/SectionHead.astro'
+import Arrow from '@/components/site/Arrow.astro'
+
+interface Props {
+  chrome: Chrome
+}
+const { chrome } = Astro.props
+const { site, locale } = chrome
+const $c = stampFor(Astro.request, 'chrome', chrome.entry)
+const all = (await loadPosts(locale)).filter(isProject)
+const posts = (
+  await livePosts(
+    Astro.request,
+    locale,
+    all.sort((a, b) => a.title.localeCompare(b.title))
+  )
+).slice(0, 4)
+---
+
+{posts.length > 0 && (
+	<section class="vg-mod vg-top-large vg-bottom-normal vg-bg-normal vg-success">
+		<div class="vg-container">
+			<div class="vg-head">
+				<p class="vg-eyebrow" {...$c('success_eyebrow')}><span class="vg-eyebrow-dot" aria-hidden="true"></span>{site.success_eyebrow}</p>
+				<h2 class="vg-main-title" {...$c('success_title')}>{site.success_title}</h2>
+			</div>
+		</div>
+		<div class="vg-container">
+		<div class="vg-car vg-success-car" data-vg-car data-vg-car-id="vg-success" data-speed="600" data-dots={site.slide_label} data-autoheight>
+			<div class="vg-car-view">
+				<ul class="vg-car-track">
+					{posts.map((p) => (
+						<li class="vg-success-slide" {...stampFor(Astro.request, 'posts', { id: p.id, slug: p.slug })()}>
+							{mediaUrl(p.cover) && <img src={mediaUrl(p.cover) ?? ''} alt="" width="800" height="450" loading="eager" decoding="async" />}
+							<div class="vg-success-panel">
+								<p class="vg-success-cat">{p.category?.label}</p>
+								<h3><a href={href(locale, postPath(p))}>{p.title}</a></h3>
+								<ul>
+									{p.project.client && <li>{site.client_label}: {p.project.client}</li>}
+									{p.project.day && <li>{site.date_label}: {p.project.day}</li>}
+									{p.project.type && <li>{site.type_label}: {p.project.type}</li>}
+								</ul>
+								<a class="vg-success-link" href={href(locale, postPath(p))} {...$c('success_button')}>{site.success_button}<Arrow /></a>
+							</div>
+						</li>
+					))}
+				</ul>
+			</div>
+		</div>
+		</div>
+	</section>
+)}
+
+<script>
+	import "@/lib/carousel-client"
+</script>

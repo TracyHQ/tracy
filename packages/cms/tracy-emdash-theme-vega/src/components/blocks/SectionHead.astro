@@ -1,0 +1,32 @@
+---
+/** The heading block of a section: the eyebrow pill (the module's title) and the large title (the module's main title). */
+import { headingHtml } from '@/lib/heading-html'
+import type { Stamp } from '@/lib/stamps'
+
+interface Props {
+  eyebrow?: string
+  title?: string
+  stamp?: Stamp
+  eyebrowField?: string
+  titleField?: string
+  align?: 'center' | 'start'
+  tag?: 'h2' | 'h3'
+}
+const {
+  eyebrow = '',
+  title = '',
+  stamp,
+  eyebrowField = 'title',
+  titleField = 'main_title',
+  align = 'center',
+  tag = 'h2'
+} = Astro.props
+const Tag = tag
+---
+
+{(eyebrow || title) && (
+	<div class:list={['vg-head', align === 'start' && 'is-start']}>
+		{eyebrow && <p class="vg-eyebrow" {...(stamp ? stamp(eyebrowField) : {})}><span class="vg-eyebrow-dot" aria-hidden="true"></span>{eyebrow}</p>}
+		{title && <Tag class="vg-main-title" set:html={headingHtml(title)} {...(stamp ? stamp(titleField) : {})} />}
+	</div>
+)}

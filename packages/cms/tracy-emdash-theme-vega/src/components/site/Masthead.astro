@@ -1,0 +1,22 @@
+---
+/** The title band under the header on inner pages (module "JA Masthead"): a dark ground, the page title and a line, optional figures under it. */
+import { headingHtml } from '@/lib/heading-html'
+import type { Stamp } from '@/lib/stamps'
+
+interface Props {
+  title: string
+  desc?: string
+  stamp?: Stamp
+  titleField?: string
+  descField?: string
+}
+const { title, desc = '', stamp, titleField = 'title', descField = 'summary' } = Astro.props
+---
+
+<div class="vg-masthead">
+	<div class="vg-container">
+		<h1 class="vg-masthead-title" set:html={headingHtml(title)} {...(stamp ? stamp(titleField) : {})} />
+		{desc && <p class="vg-masthead-desc" {...(stamp ? stamp(descField) : {})}>{desc}</p>}
+		<slot />
+	</div>
+</div>

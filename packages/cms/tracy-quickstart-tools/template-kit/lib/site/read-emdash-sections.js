@@ -81,9 +81,22 @@ export function readEmdashSections() {
       stamps: stampsOf(el)
     }
   }
+  /**
+   * Every shown link of the page in document order, with the field stamps of the link and of the elements inside it
+   * (the one holding its words); a link no stamp reaches lists none. The kit finds a block's links among them by their
+   * order, so a link takes its own stamps, never those of another link with the same words and address.
+   */
+  const links = []
+  for (const a of document.querySelectorAll('a[href]')) {
+    const r = a.getBoundingClientRect()
+    if (r.width < 1 || r.height < 1) continue
+    const label = clean(a.innerText || a.getAttribute('aria-label') || a.getAttribute('title') || '')
+    links.push({ label, href: a.getAttribute('href'), stamps: stampsOf(a).filter((s) => s.field) })
+  }
   const siblings = [...root.children].filter((c) => !SKIP.has(c.tagName))
   const at = siblings.indexOf(main)
   return {
+    links,
     before: siblings.slice(0, at).map(part),
     main: [...main.children].filter((c) => !SKIP.has(c.tagName)).map(part),
     after: siblings.slice(at + 1).map(part)

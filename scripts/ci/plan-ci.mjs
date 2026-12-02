@@ -118,6 +118,26 @@ const EMDASH = [
     group: 'tests emdash-fresco',
     args: '--only tests --tests-part standalone:fresco',
     own: String.raw`packages/cms/tracy-emdash-theme-fresco/`
+  },
+  {
+    group: 'tests emdash-impact',
+    args: '--only tests --tests-part standalone:impact',
+    own: String.raw`packages/cms/tracy-emdash-theme-impact/`
+  },
+  {
+    group: 'tests emdash-nova',
+    args: '--only tests --tests-part standalone:nova',
+    own: String.raw`packages/cms/tracy-emdash-theme-nova/`
+  },
+  {
+    group: 'tests emdash-morgan',
+    args: '--only tests --tests-part standalone:morgan',
+    own: String.raw`packages/cms/tracy-emdash-theme-morgan/`
+  },
+  {
+    group: 'tests emdash-vega',
+    args: '--only tests --tests-part standalone:vega',
+    own: String.raw`packages/cms/tracy-emdash-theme-vega/`
   }
 ]
 

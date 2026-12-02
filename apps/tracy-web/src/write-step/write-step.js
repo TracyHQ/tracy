@@ -48,7 +48,8 @@ import { prepareLinks } from './link-stage.js'
 import { kitWithLiveHead } from './live-head-block.js'
 import { lookGuard } from './look-guard.js'
 import { strandMenuItems, withEveryMenuHide } from './menu-hides.js'
-import { copyClaims, ownerTable, planClaims, unownedSlots } from './owner-table.js'
+import { copyClaims, keptBlocks, ownerTable, planClaims, unownedSlots } from './owner-table.js'
+import { holdsAddress, linkDoors } from './link-doors.js'
 import { createPages, pagesWithoutCopy } from './page-create-stage.js'
 import { routeLines } from './page-route-lines.js'
 import { hasPlanSlugs, restoreRoutes, runRouteStage } from './page-route-stage.js'
@@ -388,6 +389,33 @@ export async function runWriteStep(input) {
       (Array.isArray(contentMap?.slots) ? contentMap.slots : []).map((s) => [s?.key, s])
     )
     const typeOf = new Map([...mapSlots].map(([key, s]) => [key, s?.type]))
+    // The address slots the plan's own links lead from (ADR 0044, decision 3: the plan owns link targets), read on the content
+    // map the site's inspect answers with: an address the copy also gives is the link's. Before (dev arabian-tea-lat41,
+    // 27/11/2026) the writer filled JA Diner's slide button addresses as row fields, and the plan's links to them were refused
+    // "written by another file, which keeps it".
+    const planAddresses = new Map()
+    {
+      // The content map's slots, else the kit's own (its blocks' and list rows' slots, by content map key).
+      const kitSlots = (Array.isArray(kit.doc?.blocks) ? kit.doc.blocks : []).flatMap((b) => [
+        ...(Array.isArray(b?.slots) ? b.slots : []),
+        ...(Array.isArray(b?.lists) ? b.lists : []).flatMap((l) =>
+          Array.isArray(l?.rowSlots) ? l.rowSlots : []
+        )
+      ])
+      const slots = mapSlots.size
+        ? [...mapSlots.values()]
+        : kitSlots.filter((k) => typeof k?.id === 'string').map((k) => ({ ...k, key: contentMapKey(k.id) }))
+      const bySlot = new Map(slots.map((x) => [x.key, x]))
+      const doorOf = linkDoors({ kit: kit.doc, reading: { slots }, rows: [], contentMap })
+      for (const d of keptBlocks(plan))
+        for (const l of Array.isArray(d?.links) ? d.links : []) {
+          if (typeof l?.link !== 'string') continue
+          const door = doorOf(l.link)
+          if (door.via === 'slot' || door.via === 'shared')
+            for (const key of door.keys ?? [])
+              if (holdsAddress(bySlot.get(key))) planAddresses.set(key, l.link)
+        }
+    }
     const wordsOf = (s) => (Array.isArray(s.items) ? s.items.join(' ') : String(s.text ?? '')).trim()
     const notWords = copyRead.view.slots
       .map((s) => {
@@ -406,6 +434,11 @@ export async function runWriteStep(input) {
           return { slot: s.slot, why: 'the template keeps this field empty, and the site never fills it' }
         if (type === 'image' && !IMAGE_PATH.test(words))
           return { slot: s.slot, why: 'words in a picture slot are no picture' }
+        if (planAddresses.has(contentMapKey(s.slot)))
+          return {
+            slot: s.slot,
+            why: `the plan's link ${planAddresses.get(contentMapKey(s.slot))} decides this address, so the link writes it`
+          }
         if (
           (String(roles.get(s.slot)?.role ?? '').endsWith('_url') || type === 'url') &&
           !ADDRESS.test(words)
@@ -765,7 +798,8 @@ export async function runWriteStep(input) {
         extras,
         taken: mapping.changes,
         last,
-        createdPages: created.pages
+        createdPages: created.pages,
+        pageAt: siteDoor.pageAt ? siteDoor.pageAt(inspected.reading) : null
       })
     )
     if (links.audioFailures?.length) {

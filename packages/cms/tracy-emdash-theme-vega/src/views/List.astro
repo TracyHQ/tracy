@@ -1,0 +1,87 @@
+---
+/** A list of posts: the news (`/category-blog`), the portfolio (`/portfolio`) or one portfolio category (`/portfolio/<slug>`), drawn in the source's `?start=N` pages. */
+import Base from '@/layouts/Base.astro'
+import PageOwner from '@/components/site/PageOwner.astro'
+import Masthead from '@/components/site/Masthead.astro'
+import PostCard from '@/components/site/PostCard.astro'
+import Pager from '@/components/site/Pager.astro'
+import Icon from '@/components/site/Icon.astro'
+import Sections from '@/components/blocks/Sections.astro'
+import NotFound from '@/views/NotFound.astro'
+import { section } from '@/lib/content'
+import { stampFor } from '@/lib/stamps'
+import { href } from '@/lib/i18n'
+import { isProject, postPath } from '@/lib/posts'
+import { livePosts } from '@/lib/link-gate'
+import { loadPostsInOrder, startOf } from '@/components/site/vega-posts'
+import { getTaxonomyTerms } from 'emdash'
+
+const { chrome, locale, path, kind, category, tag } = Astro.props
+const site = chrome.site
+const pageSlug =
+  kind === 'news'
+    ? 'category-blog'
+    : kind === 'featured'
+      ? 'featured-articles'
+      : kind === 'tag'
+        ? 'tagged-items'
+        : 'portfolio'
+const page = await section('pages', pageSlug, locale)
+const $p = stampFor(Astro.request, 'pages', page)
+const SIZE = kind === 'news' || kind === 'featured' || kind === 'tag' ? 7 : 10
+const all = await livePosts(Astro.request, locale, await loadPostsInOrder(locale))
+const tagSlug = (t: string) =>
+  t
+    .toLowerCase()
+    .replace(/[^a-z0-9]+/g, '-')
+    .replace(/^-|-$/g, '')
+const tagLabel = tag ? (all.flatMap((p) => p.tags).find((t) => tagSlug(t) === tag) ?? '') : ''
+const list =
+  kind === 'featured'
+    ? all.filter((p) => p.featured).sort((a, b) => a.featured.localeCompare(b.featured))
+    : kind === 'tag'
+      ? all.filter((p) => p.tags.some((t) => tagSlug(t) === tag))
+      : all.filter((p) =>
+          kind === 'news' ? !isProject(p) : isProject(p) && (!category || p.category?.slug === category)
+        )
+const start = startOf(Astro.url, SIZE, list.length)
+const shown = list.slice(start, start + SIZE)
+const more = kind === 'news' ? list.slice(start + SIZE, start + SIZE + 4) : []
+let term = ''
+if (category) {
+  try {
+    term =
+      ((await getTaxonomyTerms('category', { locale })) as any[]).find((t) => t.slug === category)?.label ??
+      ''
+  } catch {}
+}
+const known = Boolean(page) && (!category || Boolean(term)) && (kind !== 'tag' || Boolean(tagLabel))
+const pg = (page ?? {}) as Record<string, any>
+const own = href(locale, path)
+---
+
+{!known ? <NotFound chrome={chrome} locale={locale} path={path} /> : (
+	<Base chrome={chrome} bodyClass="vg-overlap" title={category ? term : kind === 'tag' ? tagLabel : pg.title} description={pg.summary || null} currentPath={path} content={{ collection: 'pages', id: pg.id, slug: pageSlug, toPath: () => path }}>
+		<main id="main" class="vg-pg vg-pg--list">
+			<PageOwner stamp={$p} />
+			<Masthead title={kind === 'tag' ? tagLabel : pg.title} desc={pg.summary} stamp={$p} />
+			<div class="vg-container vg-list">
+				{shown.length === 0 ? <p class="vg-empty" {...stampFor(Astro.request, 'chrome', chrome.entry)('empty_list_text')}>{site.empty_list_text}</p> : (
+					<div class:list={['vg-post-grid', kind === 'news' && 'is-news']}>
+						{shown.map((p, i) => <PostCard chrome={chrome} post={p} lead={i === 0} />)}
+					</div>
+				)}
+				{more.length > 0 && (
+					<div class="vg-more">
+						<h4 {...stampFor(Astro.request, 'chrome', chrome.entry)('more_label')}>{site.more_label}</h4>
+						<ul>
+							{more.map((p) => <li><Icon name="file" size={16} /><a href={href(locale, postPath(p))}>{p.title}</a></li>)}
+						</ul>
+					</div>
+				)}
+				<Pager chrome={chrome} path={own} start={start} size={SIZE} total={list.length} />
+			</div>
+			{kind === 'portfolio' && !category && <Sections chrome={chrome} path="/portfolio" />}
+		</main>
+	</Base>
+)}

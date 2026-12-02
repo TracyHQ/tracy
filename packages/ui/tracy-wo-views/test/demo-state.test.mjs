@@ -133,6 +133,7 @@ test('every known code reads as a plain sentence, never the raw code', () => {
     'AGENT_DEMO_TURN_LOST',
     'AGENT_DEMO_TURN_STOPPED',
     'AGENT_DEMO_ENDED_UNCHECKED',
+    'AGENT_DEMO_ENDED_ASKING',
     'AGENT_DEMO_NOT_GRANTED',
     'AGENT_DEMO_OTHER_WRITER'
   ]

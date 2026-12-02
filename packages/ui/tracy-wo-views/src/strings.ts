@@ -192,6 +192,7 @@ export const en: Record<string, string> = {
   'demo.reason.briefChanged': 'The brief or its template changed after the demo started.',
   'demo.reason.chat': 'The demo chat could not be opened.',
   'demo.reason.check': 'The check of the demo could not finish.',
+  'demo.reason.asked': 'Tracy stopped to ask a question instead of finishing the demo.',
   'demo.reason.researchPending': 'Research on this place was still running.',
   'demo.reason.template': 'No template was chosen for the demo.',
   'demo.reason.limit': 'The daily limit of demo builds was reached.',

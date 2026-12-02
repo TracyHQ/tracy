@@ -6,9 +6,12 @@
  * A logo is a picture whose file is a known logo file, or a picture inside a logo container (`.navbar-brand`, a class
  * holding "logo" in the header, footer or off-canvas menu), or a picture whose text alternative is the site name. Hidden logos (the other theme's twin, the
  * off-canvas menu) are read too, with `shown: false`.
- * @param {{logoFiles: string[], siteName: string|null, brand: string[]}} o
+ * A template that draws its logo as words (EmDash: the demo's text lockup shows until the customer gives a picture) has
+ * no picture to find. With `textLogo`, a logo container of the header that holds words and no picture is read as the
+ * header's logo (`found: 'logo-text'`, no file), when the page shows no other logo in the header.
+ * @param {{logoFiles: string[], siteName: string|null, brand: string[], textLogo?: boolean}} o
  */
-export function readLogos({ logoFiles, siteName, brand }) {
+export function readLogos({ logoFiles, siteName, brand, textLogo = false }) {
   const OFF =
     '.t4-offcanvas, .t4-off-canvas, .t3-off-canvas, .js-offcanvas, .offcanvas, .off-canvas, [id^="off-canvas"]'
   const HEADER =
@@ -93,6 +96,32 @@ export function readLogos({ logoFiles, siteName, brand }) {
       themeClass: twin ? [...twin.classList].find((c) => /light|dark/.test(c)) : null,
       blockTextOnly: blockText !== null && blockText.length === 0
     })
+  }
+  if (textLogo && !logos.some((l) => l.region === 'header')) {
+    const box = [...document.querySelectorAll(LOGO_BOX)].find(
+      (el) =>
+        regionOf(el) === 'header' &&
+        !el.querySelector('img, svg, picture') &&
+        !el.closest('a.btn, button, nav') &&
+        (el.textContent ?? '').trim()
+    )
+    if (box) {
+      const blockEl = box.closest('[data-kit-block]')
+      const r = box.getBoundingClientRect()
+      logos.push({
+        file: null,
+        found: 'logo-text',
+        block: blockEl?.getAttribute('data-kit-block') ?? null,
+        region: 'header',
+        shown: shown(box),
+        width: Math.round(r.width),
+        height: Math.round(r.height),
+        natural: null,
+        ground: groundOf(box),
+        themeClass: null,
+        blockTextOnly: false
+      })
+    }
   }
   for (const o of opened) for (const [p, v, how] of o.was) o.el.style.setProperty(p, v, how)
   const marks = [...document.body.classList, ...document.documentElement.classList].filter((c) =>

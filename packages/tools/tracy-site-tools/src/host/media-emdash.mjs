@@ -92,6 +92,16 @@ export function planScan(params) {
 const LOOK_NEXT =
   'media.scan {id} copies one picture where you can look at it, so an alt is written from the picture, not guessed; an alt goes on the entry field and on the library row (media_update {id, alt}).'
 
+/** A picture this tool could not copy out of the site, in a customer's chat: a person can say what it shows. */
+const COPY_FAILED_NEXT =
+  'Say that the picture could not be opened and ask the customer what it shows; do not write an alt you have not seen.'
+/**
+ * ...and in a build, which nobody answers (dev 29/11/2026, `Ca-men` on EmDash: the build ended on a question about a
+ * photo and failed unchecked): decide from the brief's labelled photos, or leave the picture and say so.
+ */
+export const BUILD_COPY_FAILED_NEXT =
+  'The picture could not be opened, and nobody answers during a build: do not ask what it shows. Decide from the brief\'s labelled photos (tracy_demo {operation:"media.look"} shows them with their labels), or leave this picture as it is; write no alt you have not seen, and say in your final reply which picture you left.'
+
 /**
  * @param {object} input
  * @param {Record<string, unknown>} input.params
@@ -101,8 +111,9 @@ const LOOK_NEXT =
  * @param {(input: { storageKey: string, name: string }) => Promise<{ ok: true, file: string, bytes: number, mediaType: string } | { ok: false, error: string }>} input.copy
  * @param {(shot: { file: string, url: string, mediaType: string }) => Promise<Record<string, unknown>>} input.seen
  * @param {() => number} [input.now]
+ * @param {boolean} [input.build] - the session is an unattended build, which nobody answers: no question to ask.
  */
-export async function emdashMediaScan({ params, label, call, copy, seen, now = Date.now }) {
+export async function emdashMediaScan({ params, label, call, copy, seen, now = Date.now, build = false }) {
   const plan = planScan(params)
   if (!plan.ok) return { ok: false, code: 'BAD_CALL', error: plan.error }
   if (plan.id === null) {
@@ -144,7 +155,7 @@ export async function emdashMediaScan({ params, label, call, copy, seen, now = D
       code: 'MEDIA_COPY_FAILED',
       id: plan.id,
       detail: copied.error,
-      next: 'Say that the picture could not be opened and ask the customer what it shows; do not write an alt you have not seen.'
+      next: build ? BUILD_COPY_FAILED_NEXT : COPY_FAILED_NEXT
     }
   return {
     ok: true,

@@ -2158,104 +2158,161 @@ test(
   }
 )
 
-test(
-  'a client-send turn that ends completed without a passing check fails the action instead of filling forever',
-  opts,
-  async () => {
-    // QuillHaus build 41cfe7d9 (24/10/2026): one failed check, the agent ended its turn, the job sat at "fill".
-    const w = await world({ historical: false, agentWorkflow: true, chatMode: 'client-send/1' })
-    const actionId = (await w.accept()).body.actions[0].id
-    const prepared = await w.deps.clientDemo.prepare({ accountId: w.account, actionId })
-    const sent = await w.deps.clientDemo.send({
-      accountId: w.account,
-      actionId,
-      body: {
+for (const [ending, reply, code] of [
+  ['without a word of why', 'I placed the photos and the menu.', 'AGENT_DEMO_ENDED_UNCHECKED'],
+  [
+    'on a question',
+    'Which photo should I use for the hero — the dining room or the grilled fish?',
+    'AGENT_DEMO_ENDED_ASKING'
+  ]
+])
+  test(
+    `a client-send turn that ends completed without a passing check is sent on once, then fails ${ending}`,
+    opts,
+    async () => {
+      // QuillHaus build 41cfe7d9 (24/10/2026): one failed check, the agent ended its turn, the job sat at "fill".
+      // `Ca-men` on dev (29/11/2026): the agent ended on a question about the hero photo; nobody answers a demo build.
+      const w = await world({ historical: false, agentWorkflow: true, chatMode: 'client-send/1' })
+      const actionId = (await w.accept()).body.actions[0].id
+      const prepared = await w.deps.clientDemo.prepare({ accountId: w.account, actionId })
+      const sent = await w.deps.clientDemo.send({
+        accountId: w.account,
+        actionId,
+        body: {
+          sessionId: prepared.chat.sessionId,
+          briefHash: prepared.brief.hash,
+          nativeRequestId: 'native-user'
+        }
+      })
+      const capability = agentDemoCapabilities({
+        pool: w.pool,
+        objects: null,
+        now: w.deps.now,
+        lifecycle: (auth, params, held) => w.deps.clientDemo.operation(auth, params, held)
+      })
+      const auth = {
+        siteKey: prepared.chat.siteKey,
+        accountId: w.account,
         sessionId: prepared.chat.sessionId,
-        briefHash: prepared.brief.hash,
-        nativeRequestId: 'native-user'
+        turnId: 'user-turn'
       }
-    })
-    const capability = agentDemoCapabilities({
-      pool: w.pool,
-      objects: null,
-      now: w.deps.now,
-      lifecycle: (auth, params, held) => w.deps.clientDemo.operation(auth, params, held)
-    })
-    const auth = {
-      siteKey: prepared.chat.siteKey,
-      accountId: w.account,
-      sessionId: prepared.chat.sessionId,
-      turnId: 'user-turn'
+      await w.pool.query(
+        `insert into site_turn(turn_id,site_key,session_id,turn,actor,title,state,rpc_id,opened_at) values('user-turn',$1,$2,1,'builder@test.example','User brief','open',$3,$4)`,
+        [auth.siteKey, auth.sessionId, sent.submission.nativeRequestId, new Date(w.deps.now())]
+      )
+      const research = await capability.call(auth, { operation: 'read', part: 'catalogue' })
+      await capability.call(auth, { operation: 'provision.start' })
+      assert.equal((await capability.call(auth, { operation: 'provision.status' })).ready, true)
+      const plan = await capability.call(auth, { operation: 'plan.read' })
+      await capability.call(auth, {
+        operation: 'plan.save',
+        plan: {
+          version: 'agent-demo/1',
+          researchHash: research.hash,
+          structureHash: plan.structureHash,
+          rows: [
+            {
+              page: '/',
+              section: 'body',
+              goal: 'Keep layout',
+              sourceIds: [],
+              assetIds: [],
+              target: { kind: 'emdash', collection: 'pages', id: 'home', path: 'body' },
+              operation: 'retain',
+              verify: 'Read page'
+            }
+          ]
+        }
+      })
+      w.deps.demoLook = async () => ({ id: 'looks-finished', pass: false, looked: true, detail: [] })
+      assert.equal((await capability.call(auth, { operation: 'check' })).pass, false)
+      const status = async () => (await w.pool.query('select status,error from wo_demo_action')).rows[0]
+      // While the turn still runs, the build waits for it.
+      await w.advance()
+      await w.runner().drain()
+      assert.equal((await status()).status, 'queued')
+      await w.pool.query(
+        "update site_turn set state='closed',closed_at=now(),end_reason='completed' where turn_id='user-turn'"
+      )
+      // Just closed: a turn-stopping steer may still send the agent on and reopen the record (round 18, 25/10/2026).
+      await w.advance()
+      await w.runner().drain()
+      assert.equal((await status()).status, 'queued')
+      await w.pool.query(
+        "update site_turn set closed_at=now() - interval '3 minutes' where turn_id='user-turn'"
+      )
+      // Settled unchecked: one message sends the agent on in the same chat, and the build waits for its turn.
+      const steerId = `wo-demo-finish:${actionId}`
+      w.messages.clear()
+      await w.advance()
+      await w.runner().drain()
+      assert.equal((await status()).status, 'queued')
+      assert.deepEqual([...w.messages.keys()], [steerId])
+      assert.equal(w.messages.get(steerId).session, auth.sessionId)
+      assert.match(w.messages.get(steerId).text, /Nobody answers during this build/)
+      assert.match(w.messages.get(steerId).text, /tracy_demo \{operation:"check"\}/)
+      let qa = (await w.pool.query('select qa from wo_build')).rows[0].qa
+      assert.deepEqual(qa.expectedRequestIds, ['native-user', steerId])
+      assert.equal(qa.finishSteer.accepted, true)
+      // Its turn not opened yet: still waiting, and nothing is sent twice.
+      await w.advance()
+      await w.runner().drain()
+      assert.equal((await status()).status, 'queued')
+      assert.equal(w.messages.size, 1)
+      await w.pool.query(
+        `insert into site_turn(turn_id,site_key,session_id,turn,actor,title,state,rpc_id,opened_at)
+      values('steer-turn',$1,$2,2,'builder@test.example','Finish','open',$3,$4)`,
+        [auth.siteKey, auth.sessionId, steerId, new Date(w.deps.now())]
+      )
+      await w.advance()
+      await w.runner().drain()
+      assert.equal((await status()).status, 'queued')
+      await w.pool.query(
+        `update site_turn set state='closed',closed_at=now() - interval '3 minutes',end_reason='completed',reply=$1,
+      reply_state='full' where turn_id='steer-turn'`,
+        [reply]
+      )
+      await w.advance()
+      await w.runner().drain()
+      // The steer's turn ended unchecked too: the build fails, and no second steer is sent.
+      assert.deepEqual(await status(), { status: 'failed', error: code })
+      assert.equal(w.messages.size, 1)
+      qa = (await w.pool.query('select qa from wo_build')).rows[0].qa
+      assert.equal(qa.state, 'failed')
+      assert.equal(qa.reason, 'AGENT_DEMO_ENDED_UNCHECKED')
+      assert.equal(qa.endedOn, code === 'AGENT_DEMO_ENDED_ASKING' ? 'question' : undefined)
+      // 🔒 The earlier action's verdict is not its Retry's (The Willow Nook local, 25/10/2026): the Retry closed at once
+      // with QA_NEEDS_REVIEW before its chat could be prepared, so a demo that ended unchecked could never go again.
+      await w.advance()
+      const retry = await acceptDemoActions(w.pool, {
+        accountId: w.account,
+        entries: [{ opportunityId: w.opportunity, requestId: 'retry-unchecked', retryOf: actionId }],
+        now: w.deps.now
+      })
+      const retryId = retry.body.actions[0].id
+      await w.advance()
+      await w.runner().drain()
+      const retried = (await w.pool.query('select status,error from wo_demo_action where id=$1', [retryId]))
+        .rows[0]
+      assert.deepEqual(retried, { status: 'queued', error: null })
+      const again = await w.deps.clientDemo.prepare({ accountId: w.account, actionId: retryId })
+      assert.equal(again.chat.sessionId, prepared.chat.sessionId)
+      // The Retry's own send carries no finishing steer of the earlier action: it gets its own.
+      await w.deps.clientDemo.send({
+        accountId: w.account,
+        actionId: retryId,
+        body: {
+          sessionId: again.chat.sessionId,
+          briefHash: again.brief.hash,
+          nativeRequestId: 'native-retry'
+        }
+      })
+      qa = (await w.pool.query('select qa from wo_build')).rows[0].qa
+      assert.equal(qa.finishSteer, undefined)
+      assert.equal(qa.endedOn, undefined)
+      assert.deepEqual(qa.expectedRequestIds, ['native-retry'])
     }
-    await w.pool.query(
-      `insert into site_turn(turn_id,site_key,session_id,turn,actor,title,state,rpc_id,opened_at) values('user-turn',$1,$2,1,'builder@test.example','User brief','open',$3,$4)`,
-      [auth.siteKey, auth.sessionId, sent.submission.nativeRequestId, new Date(w.deps.now())]
-    )
-    const research = await capability.call(auth, { operation: 'read', part: 'catalogue' })
-    await capability.call(auth, { operation: 'provision.start' })
-    assert.equal((await capability.call(auth, { operation: 'provision.status' })).ready, true)
-    const plan = await capability.call(auth, { operation: 'plan.read' })
-    await capability.call(auth, {
-      operation: 'plan.save',
-      plan: {
-        version: 'agent-demo/1',
-        researchHash: research.hash,
-        structureHash: plan.structureHash,
-        rows: [
-          {
-            page: '/',
-            section: 'body',
-            goal: 'Keep layout',
-            sourceIds: [],
-            assetIds: [],
-            target: { kind: 'emdash', collection: 'pages', id: 'home', path: 'body' },
-            operation: 'retain',
-            verify: 'Read page'
-          }
-        ]
-      }
-    })
-    w.deps.demoLook = async () => ({ id: 'looks-finished', pass: false, looked: true, detail: [] })
-    assert.equal((await capability.call(auth, { operation: 'check' })).pass, false)
-    const status = async () => (await w.pool.query('select status,error from wo_demo_action')).rows[0]
-    // While the turn still runs, the build waits for it.
-    await w.advance()
-    await w.runner().drain()
-    assert.equal((await status()).status, 'queued')
-    await w.pool.query(
-      "update site_turn set state='closed',closed_at=now(),end_reason='completed' where turn_id='user-turn'"
-    )
-    // Just closed: a turn-stopping steer may still send the agent on and reopen the record (round 18, 25/10/2026).
-    await w.advance()
-    await w.runner().drain()
-    assert.equal((await status()).status, 'queued')
-    await w.pool.query(
-      "update site_turn set closed_at=now() - interval '3 minutes' where turn_id='user-turn'"
-    )
-    await w.advance()
-    await w.runner().drain()
-    assert.deepEqual(await status(), { status: 'failed', error: 'AGENT_DEMO_ENDED_UNCHECKED' })
-    const qa = (await w.pool.query('select qa from wo_build')).rows[0].qa
-    assert.equal(qa.state, 'failed')
-    assert.equal(qa.reason, 'AGENT_DEMO_ENDED_UNCHECKED')
-    // 🔒 The earlier action's verdict is not its Retry's (The Willow Nook local, 25/10/2026): the Retry closed at once
-    // with QA_NEEDS_REVIEW before its chat could be prepared, so a demo that ended unchecked could never go again.
-    await w.advance()
-    const retry = await acceptDemoActions(w.pool, {
-      accountId: w.account,
-      entries: [{ opportunityId: w.opportunity, requestId: 'retry-unchecked', retryOf: actionId }],
-      now: w.deps.now
-    })
-    const retryId = retry.body.actions[0].id
-    await w.advance()
-    await w.runner().drain()
-    const retried = (await w.pool.query('select status,error from wo_demo_action where id=$1', [retryId]))
-      .rows[0]
-    assert.deepEqual(retried, { status: 'queued', error: null })
-    const again = await w.deps.clientDemo.prepare({ accountId: w.account, actionId: retryId })
-    assert.equal(again.chat.sessionId, prepared.chat.sessionId)
-  }
-)
+  )
 
 test(
   'a client-send turn that ends completed while its check still runs waits for that check',

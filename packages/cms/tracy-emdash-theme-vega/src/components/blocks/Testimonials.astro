@@ -1,0 +1,50 @@
+---
+/** Testimonials (acm `testimonials` style-1): cards with a quote, the avatar, the name and position, and a figure under a rule; one rating badge image below. */
+import type { Chrome } from '@/lib/chrome'
+import { stampFor } from '@/lib/stamps'
+import { headingHtml } from '@/lib/heading-html'
+import { mediaUrl } from '@/lib/media'
+import { sectionWrap } from '@/lib/section-style'
+import SectionHead from '@/components/blocks/SectionHead.astro'
+
+interface Props {
+  chrome: Chrome
+  row: Record<string, any>
+  style?: string
+  info?: { spacing?: { top?: string | null; bottom?: string | null } } | null
+}
+const { row, info } = Astro.props
+const $s = stampFor(Astro.request, 'testimonials', { id: row.id, slug: row.slug })
+const items: Record<string, any>[] = Array.isArray(row.items)
+  ? row.items.filter((i: any) => i && i.description)
+  : []
+const cols = ['2', '3', '4'].includes(String(row.columns)) ? String(row.columns) : '3'
+---
+
+<section class:list={[sectionWrap(row.slug, info), 'vg-testimonials']} {...$s()}>
+	<div class="vg-container">
+		<SectionHead eyebrow={row.title} title={row.main_title} stamp={$s} />
+		<ul class={`vg-cards-grid cols-${cols} vg-tm-grid`}>
+			{items.map((i) => (
+				<li class="vg-card vg-tm" {...$s.block('items')}>
+					<p class="vg-tm-quote">{i.description}</p>
+					<div class="vg-tm-person">
+						{mediaUrl(i.avatar) && <img src={mediaUrl(i.avatar) ?? ''} alt="" width="60" height="60" loading="lazy" decoding="async" />}
+						<div><strong>{i.author_name}</strong><span>{i.author_position}</span></div>
+					</div>
+					{i.statics_number && (
+						<div class="vg-tm-stat"><strong>{i.statics_number}</strong><span>{i.statics_desc}</span></div>
+					)}
+				</li>
+			))}
+		</ul>
+		{mediaUrl(row.vote_brand) && (
+			<div class="vg-tm-vote">
+				<img class="vg-vote-light" src={mediaUrl(row.vote_brand) ?? ''} alt="" width="320" height="48" loading="lazy" decoding="async" />
+				{mediaUrl(row.vote_brand_dark) && (
+					<img class="vg-vote-dark" src={mediaUrl(row.vote_brand_dark) ?? ''} alt="" width="320" height="48" loading="lazy" decoding="async" />
+				)}
+			</div>
+		)}
+	</div>
+</section>

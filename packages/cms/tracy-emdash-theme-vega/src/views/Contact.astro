@@ -1,0 +1,57 @@
+---
+/** The contact page: the title band, a wide picture, the contact card (phone, mail, place, social) and the form. */
+import Base from '@/layouts/Base.astro'
+import PageOwner from '@/components/site/PageOwner.astro'
+import Masthead from '@/components/site/Masthead.astro'
+import ContactForm from '@/components/site/ContactForm.astro'
+import SocialIcon from '@/components/site/SocialIcon.astro'
+import Icon from '@/components/site/Icon.astro'
+import NotFound from '@/views/NotFound.astro'
+import { section } from '@/lib/content'
+import { stampFor } from '@/lib/stamps'
+import { mediaUrl } from '@/lib/media'
+import { telHref } from '@/lib/tel'
+
+const { chrome, locale, path } = Astro.props
+const page = await section('pages', 'contact', locale)
+const c = await section('contact', 'contact-layout', locale)
+const $p = stampFor(Astro.request, 'pages', page)
+const $c = stampFor(Astro.request, 'contact', c)
+const phone = c ? telHref(c.phone) : null
+---
+
+{!page || !c ? <NotFound chrome={chrome} locale={locale} path={path} /> : (
+	<Base chrome={chrome} bodyClass="vg-overlap" title={page.title} description={page.summary || null} currentPath={path} content={{ collection: 'pages', id: page.id, slug: 'contact', toPath: () => path }}>
+		<main id="main" class="vg-pg vg-pg--contact">
+			<PageOwner stamp={$p} />
+			<Masthead title={page.title} desc={page.summary} stamp={$p} />
+			<div class="vg-container vg-contact">
+				{mediaUrl(c.banner) && <div class="vg-contact-banner"><img src={mediaUrl(c.banner) ?? ''} alt="" width="1288" height="440" loading="eager" decoding="async" {...$c('banner')} /></div>}
+				<div class="vg-contact-cols">
+					<aside class="vg-contact-card">
+						<h2 {...$c('info_title')}>{c.info_title}</h2>
+						{c.info_intro && <p {...$c('info_intro')}>{c.info_intro}</p>}
+						<ul>
+							{c.phone && <li><span class="vg-contact-ico is-1"></span><div><strong {...$c('phone_label')}>{c.phone_label}</strong>{phone ? <a href={phone} {...$c('phone')}>{c.phone}</a> : <span {...$c('phone')}>{c.phone}</span>}</div></li>}
+							{c.email && <li><span class="vg-contact-ico is-2"></span><div><strong {...$c('email_label')}>{c.email_label}</strong><a href={`mailto:${c.email}`} {...$c('email')}>{c.email}</a></div></li>}
+							{c.address && <li><span class="vg-contact-ico is-3"></span><div><strong {...$c('address_label')}>{c.address_label}</strong><span {...$c('address')}>{c.address}</span></div></li>}
+						</ul>
+						{Array.isArray(c.socials) && c.socials.length > 0 && (
+							<div class="vg-contact-social">
+								<h3 {...$c('follow_label')}>{c.follow_label}</h3>
+								<div class="vg-social">
+									{c.socials.map((it: any) => <span class={`vg-contact-net is-${it.network}`} title={it.title} {...$c.block('socials')}><SocialIcon name={it.network} size={14} /></span>)}
+								</div>
+							</div>
+						)}
+					</aside>
+					<div class="vg-contact-form">
+						<h2 {...$c('heading')}>{c.heading}</h2>
+						<p class="vg-contact-note" {...$c('intro')}>{c.intro}</p>
+						<ContactForm locale={locale} c={c} stamp={$c} />
+					</div>
+				</div>
+			</div>
+		</main>
+	</Base>
+)}

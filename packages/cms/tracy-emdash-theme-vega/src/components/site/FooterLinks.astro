@@ -1,0 +1,22 @@
+---
+/** One footer link column: the pages this template has under the column's title (a column with no page prints an empty list). */
+import type { ChromeMenuItem } from '@/lib/chrome'
+
+interface Props {
+  items: ChromeMenuItem[]
+  title: string
+  current?: string
+  own: (url: string) => string
+}
+const { items, title, current, own } = Astro.props
+---
+
+<nav aria-label={title}>
+	<ul>
+		{items.map((l) => (
+			<li>
+				<a href={own(l.url)} aria-current={current && (l.url === current || (l.url.length > 1 && current.startsWith(`${l.url}/`))) ? 'page' : undefined}>{l.label}</a>
+			</li>
+		))}
+	</ul>
+</nav>

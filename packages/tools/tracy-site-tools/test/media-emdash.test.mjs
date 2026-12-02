@@ -70,6 +70,21 @@ test('a copy that fails says so and forbids an alt written unseen; a non-picture
   })
   assert.equal(failing.code, 'MEDIA_COPY_FAILED')
   assert.match(failing.next, /not write an alt you have not seen/)
+  assert.match(failing.next, /ask the customer what it shows/)
+  // In a build nobody answers (dev 29/11/2026, `Ca-men` on EmDash): decide from the labelled photos, never ask.
+  const building = await emdashMediaScan({
+    params: { id: ROW.id },
+    label: 'x',
+    build: true,
+    call: async () => ({ ok: true, result: { item: ROW } }),
+    copy: async () => ({ ok: false, error: 'HTTP 404' }),
+    seen: async () => ({})
+  })
+  assert.equal(building.code, 'MEDIA_COPY_FAILED')
+  assert.doesNotMatch(building.next, /ask the customer/)
+  assert.match(building.next, /nobody answers during a build: do not ask/)
+  assert.match(building.next, /labelled photos \(tracy_demo \{operation:"media\.look"\}/)
+  assert.match(building.next, /write no alt you have not seen/)
   const pdf = await emdashMediaScan({
     params: { id: ROW.id },
     label: 'x',

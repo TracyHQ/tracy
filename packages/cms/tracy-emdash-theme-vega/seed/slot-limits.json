@@ -1,0 +1,1735 @@
+{
+  "$comment": "Limits of text slots that no visible box measures (read by packages/cms/tracy-quickstart-tools/content-coverage/emdash-content-map.mjs into the content map). A number needs a real source: a box that was measured (how is said in `from`). A text no page draws in a box (an aria-label, an alt attribute, a field the template never prints) has no number: it is declared `nonVisual` with where it is used, and the kit asks no limit of it.",
+  "limits": [
+    {
+      "slot": "settings.title",
+      "nonVisual": true,
+      "from": "the site title is used only in the document `<title>` and `og:site_name` (Base.astro `siteTitle`): no page draws it in a box and the setting declares no maxLength (the business name the footer prints is its own slot, chrome.chrome.brand_name, which is measured)"
+    },
+    {
+      "slot": "chrome.chrome.theme_toggle_label",
+      "nonVisual": true,
+      "from": "the label of the theme toggle is the button's `aria-label` and `title` (ThemeToggle.astro): no box draws it"
+    },
+    {
+      "slot": "chrome.chrome.slider_prev_label",
+      "nonVisual": true,
+      "from": "the label of the team slider's previous button is its `aria-label` (Teams.astro): the button draws an arrow, no box draws the words"
+    },
+    {
+      "slot": "chrome.chrome.slider_next_label",
+      "nonVisual": true,
+      "from": "the label of the team slider's next button is its `aria-label` (Teams.astro): the button draws an arrow, no box draws the words"
+    },
+    {
+      "slot": "chrome.chrome.brand_name",
+      "maxCharacters": 18,
+      "from": "the business name is printed inside the copyright line of the footer (Footer.astro, `.vg-copyright p`, the template with {year} and {name} filled in; it is also the brand link's aria-label and the logo's alt text, which no box draws); filled with Latin running text until the line gains a row beyond today's one row (Playwright, Chromium, the live site of this package, /home/agent/out/vega-work/m/slotmeasure.mjs): 175 characters at 1440 px, 73 at 768 px, 18 at 390 px"
+    },
+    {
+      "slot": "chrome.chrome.read_more",
+      "maxCharacters": 33,
+      "from": "the word before the ellipsis of the service cards' link (Page.astro and Service.astro, `.vg-card-link`); filled with Latin running text until the link gains a row beyond today's one row (Playwright, Chromium, the live site of this package, /home/agent/out/vega-work/m/slotmeasure.mjs): 45 characters at 1440 px, 33 at 768 px, 37 at 390 px"
+    },
+    {
+      "slot": "posts.project-sentinel-advanced-database-encryption.gallery[0].alt",
+      "nonVisual": true,
+      "from": "the alternative text of a project gallery picture is the `alt` attribute of its image (Post.astro): no box draws it"
+    },
+    {
+      "slot": "posts.project-sentinel-advanced-database-encryption.gallery[1].alt",
+      "nonVisual": true,
+      "from": "the alternative text of a project gallery picture is the `alt` attribute of its image (Post.astro): no box draws it"
+    },
+    {
+      "slot": "posts.project-sentinel-advanced-database-encryption.gallery[2].alt",
+      "nonVisual": true,
+      "from": "the alternative text of a project gallery picture is the `alt` attribute of its image (Post.astro): no box draws it"
+    },
+    {
+      "slot": "posts.project-sentinel-advanced-database-encryption.gallery[3].alt",
+      "nonVisual": true,
+      "from": "the alternative text of a project gallery picture is the `alt` attribute of its image (Post.astro): no box draws it"
+    },
+    {
+      "slot": "posts.the-future-of-artificial-intelligence-trends-and-innovations.gallery[0].alt",
+      "nonVisual": true,
+      "from": "the alternative text of a project gallery picture is the `alt` attribute of its image (Post.astro): no box draws it"
+    },
+    {
+      "slot": "posts.the-future-of-artificial-intelligence-trends-and-innovations.gallery[1].alt",
+      "nonVisual": true,
+      "from": "the alternative text of a project gallery picture is the `alt` attribute of its image (Post.astro): no box draws it"
+    },
+    {
+      "slot": "posts.the-future-of-artificial-intelligence-trends-and-innovations.gallery[2].alt",
+      "nonVisual": true,
+      "from": "the alternative text of a project gallery picture is the `alt` attribute of its image (Post.astro): no box draws it"
+    },
+    {
+      "slot": "posts.the-future-of-artificial-intelligence-trends-and-innovations.gallery[3].alt",
+      "nonVisual": true,
+      "from": "the alternative text of a project gallery picture is the `alt` attribute of its image (Post.astro): no box draws it"
+    },
+    {
+      "slot": "posts.exploring-quantum-computing-beyond-classical-limits.gallery[0].alt",
+      "nonVisual": true,
+      "from": "the alternative text of a project gallery picture is the `alt` attribute of its image (Post.astro): no box draws it"
+    },
+    {
+      "slot": "posts.exploring-quantum-computing-beyond-classical-limits.gallery[1].alt",
+      "nonVisual": true,
+      "from": "the alternative text of a project gallery picture is the `alt` attribute of its image (Post.astro): no box draws it"
+    },
+    {
+      "slot": "posts.exploring-quantum-computing-beyond-classical-limits.gallery[2].alt",
+      "nonVisual": true,
+      "from": "the alternative text of a project gallery picture is the `alt` attribute of its image (Post.astro): no box draws it"
+    },
+    {
+      "slot": "posts.exploring-quantum-computing-beyond-classical-limits.gallery[3].alt",
+      "nonVisual": true,
+      "from": "the alternative text of a project gallery picture is the `alt` attribute of its image (Post.astro): no box draws it"
+    },
+    {
+      "slot": "posts.cybersecurity-in-the-digital-age-protecting-your-data.gallery[0].alt",
+      "nonVisual": true,
+      "from": "the alternative text of a project gallery picture is the `alt` attribute of its image (Post.astro): no box draws it"
+    },
+    {
+      "slot": "posts.cybersecurity-in-the-digital-age-protecting-your-data.gallery[1].alt",
+      "nonVisual": true,
+      "from": "the alternative text of a project gallery picture is the `alt` attribute of its image (Post.astro): no box draws it"
+    },
+    {
+      "slot": "posts.cybersecurity-in-the-digital-age-protecting-your-data.gallery[2].alt",
+      "nonVisual": true,
+      "from": "the alternative text of a project gallery picture is the `alt` attribute of its image (Post.astro): no box draws it"
+    },
+    {
+      "slot": "posts.cybersecurity-in-the-digital-age-protecting-your-data.gallery[3].alt",
+      "nonVisual": true,
+      "from": "the alternative text of a project gallery picture is the `alt` attribute of its image (Post.astro): no box draws it"
+    },
+    {
+      "slot": "posts.renewable-energy-technologies-powering-the-future.gallery[0].alt",
+      "nonVisual": true,
+      "from": "the alternative text of a project gallery picture is the `alt` attribute of its image (Post.astro): no box draws it"
+    },
+    {
+      "slot": "posts.renewable-energy-technologies-powering-the-future.gallery[1].alt",
+      "nonVisual": true,
+      "from": "the alternative text of a project gallery picture is the `alt` attribute of its image (Post.astro): no box draws it"
+    },
+    {
+      "slot": "posts.renewable-energy-technologies-powering-the-future.gallery[2].alt",
+      "nonVisual": true,
+      "from": "the alternative text of a project gallery picture is the `alt` attribute of its image (Post.astro): no box draws it"
+    },
+    {
+      "slot": "posts.renewable-energy-technologies-powering-the-future.gallery[3].alt",
+      "nonVisual": true,
+      "from": "the alternative text of a project gallery picture is the `alt` attribute of its image (Post.astro): no box draws it"
+    },
+    {
+      "slot": "posts.the-evolution-of-cloud-computing-benefits-and-challenges.gallery[0].alt",
+      "nonVisual": true,
+      "from": "the alternative text of a project gallery picture is the `alt` attribute of its image (Post.astro): no box draws it"
+    },
+    {
+      "slot": "posts.the-evolution-of-cloud-computing-benefits-and-challenges.gallery[1].alt",
+      "nonVisual": true,
+      "from": "the alternative text of a project gallery picture is the `alt` attribute of its image (Post.astro): no box draws it"
+    },
+    {
+      "slot": "posts.the-evolution-of-cloud-computing-benefits-and-challenges.gallery[2].alt",
+      "nonVisual": true,
+      "from": "the alternative text of a project gallery picture is the `alt` attribute of its image (Post.astro): no box draws it"
+    },
+    {
+      "slot": "posts.the-evolution-of-cloud-computing-benefits-and-challenges.gallery[3].alt",
+      "nonVisual": true,
+      "from": "the alternative text of a project gallery picture is the `alt` attribute of its image (Post.astro): no box draws it"
+    },
+    {
+      "slot": "posts.augmented-reality-enhancing-real-world-experiences.gallery[0].alt",
+      "nonVisual": true,
+      "from": "the alternative text of a project gallery picture is the `alt` attribute of its image (Post.astro): no box draws it"
+    },
+    {
+      "slot": "posts.augmented-reality-enhancing-real-world-experiences.gallery[1].alt",
+      "nonVisual": true,
+      "from": "the alternative text of a project gallery picture is the `alt` attribute of its image (Post.astro): no box draws it"
+    },
+    {
+      "slot": "posts.augmented-reality-enhancing-real-world-experiences.gallery[2].alt",
+      "nonVisual": true,
+      "from": "the alternative text of a project gallery picture is the `alt` attribute of its image (Post.astro): no box draws it"
+    },
+    {
+      "slot": "posts.augmented-reality-enhancing-real-world-experiences.gallery[3].alt",
+      "nonVisual": true,
+      "from": "the alternative text of a project gallery picture is the `alt` attribute of its image (Post.astro): no box draws it"
+    },
+    {
+      "slot": "posts.blockchain-revolution-applications-beyond-cryptocurrency.gallery[0].alt",
+      "nonVisual": true,
+      "from": "the alternative text of a project gallery picture is the `alt` attribute of its image (Post.astro): no box draws it"
+    },
+    {
+      "slot": "posts.blockchain-revolution-applications-beyond-cryptocurrency.gallery[1].alt",
+      "nonVisual": true,
+      "from": "the alternative text of a project gallery picture is the `alt` attribute of its image (Post.astro): no box draws it"
+    },
+    {
+      "slot": "posts.blockchain-revolution-applications-beyond-cryptocurrency.gallery[2].alt",
+      "nonVisual": true,
+      "from": "the alternative text of a project gallery picture is the `alt` attribute of its image (Post.astro): no box draws it"
+    },
+    {
+      "slot": "posts.blockchain-revolution-applications-beyond-cryptocurrency.gallery[3].alt",
+      "nonVisual": true,
+      "from": "the alternative text of a project gallery picture is the `alt` attribute of its image (Post.astro): no box draws it"
+    },
+    {
+      "slot": "posts.the-role-of-machine-learning-in-business-intelligence.gallery[0].alt",
+      "nonVisual": true,
+      "from": "the alternative text of a project gallery picture is the `alt` attribute of its image (Post.astro): no box draws it"
+    },
+    {
+      "slot": "posts.the-role-of-machine-learning-in-business-intelligence.gallery[1].alt",
+      "nonVisual": true,
+      "from": "the alternative text of a project gallery picture is the `alt` attribute of its image (Post.astro): no box draws it"
+    },
+    {
+      "slot": "posts.the-role-of-machine-learning-in-business-intelligence.gallery[2].alt",
+      "nonVisual": true,
+      "from": "the alternative text of a project gallery picture is the `alt` attribute of its image (Post.astro): no box draws it"
+    },
+    {
+      "slot": "posts.the-role-of-machine-learning-in-business-intelligence.gallery[3].alt",
+      "nonVisual": true,
+      "from": "the alternative text of a project gallery picture is the `alt` attribute of its image (Post.astro): no box draws it"
+    },
+    {
+      "slot": "posts.smart-cities-integrating-technology-for-urban-growth.gallery[0].alt",
+      "nonVisual": true,
+      "from": "the alternative text of a project gallery picture is the `alt` attribute of its image (Post.astro): no box draws it"
+    },
+    {
+      "slot": "posts.smart-cities-integrating-technology-for-urban-growth.gallery[1].alt",
+      "nonVisual": true,
+      "from": "the alternative text of a project gallery picture is the `alt` attribute of its image (Post.astro): no box draws it"
+    },
+    {
+      "slot": "posts.smart-cities-integrating-technology-for-urban-growth.gallery[2].alt",
+      "nonVisual": true,
+      "from": "the alternative text of a project gallery picture is the `alt` attribute of its image (Post.astro): no box draws it"
+    },
+    {
+      "slot": "posts.smart-cities-integrating-technology-for-urban-growth.gallery[3].alt",
+      "nonVisual": true,
+      "from": "the alternative text of a project gallery picture is the `alt` attribute of its image (Post.astro): no box draws it"
+    },
+    {
+      "slot": "posts.virtual-reality-immersive-experiences-for-everyone.gallery[0].alt",
+      "nonVisual": true,
+      "from": "the alternative text of a project gallery picture is the `alt` attribute of its image (Post.astro): no box draws it"
+    },
+    {
+      "slot": "posts.virtual-reality-immersive-experiences-for-everyone.gallery[1].alt",
+      "nonVisual": true,
+      "from": "the alternative text of a project gallery picture is the `alt` attribute of its image (Post.astro): no box draws it"
+    },
+    {
+      "slot": "posts.virtual-reality-immersive-experiences-for-everyone.gallery[2].alt",
+      "nonVisual": true,
+      "from": "the alternative text of a project gallery picture is the `alt` attribute of its image (Post.astro): no box draws it"
+    },
+    {
+      "slot": "posts.virtual-reality-immersive-experiences-for-everyone.gallery[3].alt",
+      "nonVisual": true,
+      "from": "the alternative text of a project gallery picture is the `alt` attribute of its image (Post.astro): no box draws it"
+    },
+    {
+      "slot": "posts.the-potential-of-genetic-engineering-in-medicine.gallery[0].alt",
+      "nonVisual": true,
+      "from": "the alternative text of a project gallery picture is the `alt` attribute of its image (Post.astro): no box draws it"
+    },
+    {
+      "slot": "posts.the-potential-of-genetic-engineering-in-medicine.gallery[1].alt",
+      "nonVisual": true,
+      "from": "the alternative text of a project gallery picture is the `alt` attribute of its image (Post.astro): no box draws it"
+    },
+    {
+      "slot": "posts.the-potential-of-genetic-engineering-in-medicine.gallery[2].alt",
+      "nonVisual": true,
+      "from": "the alternative text of a project gallery picture is the `alt` attribute of its image (Post.astro): no box draws it"
+    },
+    {
+      "slot": "posts.the-potential-of-genetic-engineering-in-medicine.gallery[3].alt",
+      "nonVisual": true,
+      "from": "the alternative text of a project gallery picture is the `alt` attribute of its image (Post.astro): no box draws it"
+    },
+    {
+      "slot": "posts.the-advancements-in-renewable-energy-technologies.gallery[0].alt",
+      "nonVisual": true,
+      "from": "the alternative text of a project gallery picture is the `alt` attribute of its image (Post.astro): no box draws it"
+    },
+    {
+      "slot": "posts.the-advancements-in-renewable-energy-technologies.gallery[1].alt",
+      "nonVisual": true,
+      "from": "the alternative text of a project gallery picture is the `alt` attribute of its image (Post.astro): no box draws it"
+    },
+    {
+      "slot": "posts.the-advancements-in-renewable-energy-technologies.gallery[2].alt",
+      "nonVisual": true,
+      "from": "the alternative text of a project gallery picture is the `alt` attribute of its image (Post.astro): no box draws it"
+    },
+    {
+      "slot": "posts.the-advancements-in-renewable-energy-technologies.gallery[3].alt",
+      "nonVisual": true,
+      "from": "the alternative text of a project gallery picture is the `alt` attribute of its image (Post.astro): no box draws it"
+    },
+    {
+      "slot": "posts.digital-transformation-adapting-to-the-new-normal.gallery[0].alt",
+      "nonVisual": true,
+      "from": "the alternative text of a project gallery picture is the `alt` attribute of its image (Post.astro): no box draws it"
+    },
+    {
+      "slot": "posts.digital-transformation-adapting-to-the-new-normal.gallery[1].alt",
+      "nonVisual": true,
+      "from": "the alternative text of a project gallery picture is the `alt` attribute of its image (Post.astro): no box draws it"
+    },
+    {
+      "slot": "posts.digital-transformation-adapting-to-the-new-normal.gallery[2].alt",
+      "nonVisual": true,
+      "from": "the alternative text of a project gallery picture is the `alt` attribute of its image (Post.astro): no box draws it"
+    },
+    {
+      "slot": "posts.digital-transformation-adapting-to-the-new-normal.gallery[3].alt",
+      "nonVisual": true,
+      "from": "the alternative text of a project gallery picture is the `alt` attribute of its image (Post.astro): no box draws it"
+    },
+    {
+      "slot": "posts.ethical-considerations-in-artificial-intelligence.gallery[0].alt",
+      "nonVisual": true,
+      "from": "the alternative text of a project gallery picture is the `alt` attribute of its image (Post.astro): no box draws it"
+    },
+    {
+      "slot": "posts.ethical-considerations-in-artificial-intelligence.gallery[1].alt",
+      "nonVisual": true,
+      "from": "the alternative text of a project gallery picture is the `alt` attribute of its image (Post.astro): no box draws it"
+    },
+    {
+      "slot": "posts.ethical-considerations-in-artificial-intelligence.gallery[2].alt",
+      "nonVisual": true,
+      "from": "the alternative text of a project gallery picture is the `alt` attribute of its image (Post.astro): no box draws it"
+    },
+    {
+      "slot": "posts.ethical-considerations-in-artificial-intelligence.gallery[3].alt",
+      "nonVisual": true,
+      "from": "the alternative text of a project gallery picture is the `alt` attribute of its image (Post.astro): no box draws it"
+    },
+    {
+      "slot": "posts.the-future-of-work-remote-and-hybrid-models.gallery[0].alt",
+      "nonVisual": true,
+      "from": "the alternative text of a project gallery picture is the `alt` attribute of its image (Post.astro): no box draws it"
+    },
+    {
+      "slot": "posts.the-future-of-work-remote-and-hybrid-models.gallery[1].alt",
+      "nonVisual": true,
+      "from": "the alternative text of a project gallery picture is the `alt` attribute of its image (Post.astro): no box draws it"
+    },
+    {
+      "slot": "posts.the-future-of-work-remote-and-hybrid-models.gallery[2].alt",
+      "nonVisual": true,
+      "from": "the alternative text of a project gallery picture is the `alt` attribute of its image (Post.astro): no box draws it"
+    },
+    {
+      "slot": "posts.the-future-of-work-remote-and-hybrid-models.gallery[3].alt",
+      "nonVisual": true,
+      "from": "the alternative text of a project gallery picture is the `alt` attribute of its image (Post.astro): no box draws it"
+    },
+    {
+      "slot": "posts.the-impact-of-technology-on-healthcare-delivery.gallery[0].alt",
+      "nonVisual": true,
+      "from": "the alternative text of a project gallery picture is the `alt` attribute of its image (Post.astro): no box draws it"
+    },
+    {
+      "slot": "posts.the-impact-of-technology-on-healthcare-delivery.gallery[1].alt",
+      "nonVisual": true,
+      "from": "the alternative text of a project gallery picture is the `alt` attribute of its image (Post.astro): no box draws it"
+    },
+    {
+      "slot": "posts.the-impact-of-technology-on-healthcare-delivery.gallery[2].alt",
+      "nonVisual": true,
+      "from": "the alternative text of a project gallery picture is the `alt` attribute of its image (Post.astro): no box draws it"
+    },
+    {
+      "slot": "posts.the-impact-of-technology-on-healthcare-delivery.gallery[3].alt",
+      "nonVisual": true,
+      "from": "the alternative text of a project gallery picture is the `alt` attribute of its image (Post.astro): no box draws it"
+    },
+    {
+      "slot": "posts.smart-home-technologies-convenience-and-security.gallery[0].alt",
+      "nonVisual": true,
+      "from": "the alternative text of a project gallery picture is the `alt` attribute of its image (Post.astro): no box draws it"
+    },
+    {
+      "slot": "posts.smart-home-technologies-convenience-and-security.gallery[1].alt",
+      "nonVisual": true,
+      "from": "the alternative text of a project gallery picture is the `alt` attribute of its image (Post.astro): no box draws it"
+    },
+    {
+      "slot": "posts.smart-home-technologies-convenience-and-security.gallery[2].alt",
+      "nonVisual": true,
+      "from": "the alternative text of a project gallery picture is the `alt` attribute of its image (Post.astro): no box draws it"
+    },
+    {
+      "slot": "posts.smart-home-technologies-convenience-and-security.gallery[3].alt",
+      "nonVisual": true,
+      "from": "the alternative text of a project gallery picture is the `alt` attribute of its image (Post.astro): no box draws it"
+    },
+    {
+      "slot": "posts.the-role-of-technology-in-environmental-sustainability.gallery[0].alt",
+      "nonVisual": true,
+      "from": "the alternative text of a project gallery picture is the `alt` attribute of its image (Post.astro): no box draws it"
+    },
+    {
+      "slot": "posts.the-role-of-technology-in-environmental-sustainability.gallery[1].alt",
+      "nonVisual": true,
+      "from": "the alternative text of a project gallery picture is the `alt` attribute of its image (Post.astro): no box draws it"
+    },
+    {
+      "slot": "posts.the-role-of-technology-in-environmental-sustainability.gallery[2].alt",
+      "nonVisual": true,
+      "from": "the alternative text of a project gallery picture is the `alt` attribute of its image (Post.astro): no box draws it"
+    },
+    {
+      "slot": "posts.the-role-of-technology-in-environmental-sustainability.gallery[3].alt",
+      "nonVisual": true,
+      "from": "the alternative text of a project gallery picture is the `alt` attribute of its image (Post.astro): no box draws it"
+    },
+    {
+      "slot": "posts.revolutionizing-agriculture-with-agritech-innovations.gallery[0].alt",
+      "nonVisual": true,
+      "from": "the alternative text of a project gallery picture is the `alt` attribute of its image (Post.astro): no box draws it"
+    },
+    {
+      "slot": "posts.revolutionizing-agriculture-with-agritech-innovations.gallery[1].alt",
+      "nonVisual": true,
+      "from": "the alternative text of a project gallery picture is the `alt` attribute of its image (Post.astro): no box draws it"
+    },
+    {
+      "slot": "posts.revolutionizing-agriculture-with-agritech-innovations.gallery[2].alt",
+      "nonVisual": true,
+      "from": "the alternative text of a project gallery picture is the `alt` attribute of its image (Post.astro): no box draws it"
+    },
+    {
+      "slot": "posts.revolutionizing-agriculture-with-agritech-innovations.gallery[3].alt",
+      "nonVisual": true,
+      "from": "the alternative text of a project gallery picture is the `alt` attribute of its image (Post.astro): no box draws it"
+    },
+    {
+      "slot": "posts.the-power-of-digital-twins-in-manufacturing.gallery[0].alt",
+      "nonVisual": true,
+      "from": "the alternative text of a project gallery picture is the `alt` attribute of its image (Post.astro): no box draws it"
+    },
+    {
+      "slot": "posts.the-power-of-digital-twins-in-manufacturing.gallery[1].alt",
+      "nonVisual": true,
+      "from": "the alternative text of a project gallery picture is the `alt` attribute of its image (Post.astro): no box draws it"
+    },
+    {
+      "slot": "posts.the-power-of-digital-twins-in-manufacturing.gallery[2].alt",
+      "nonVisual": true,
+      "from": "the alternative text of a project gallery picture is the `alt` attribute of its image (Post.astro): no box draws it"
+    },
+    {
+      "slot": "posts.the-power-of-digital-twins-in-manufacturing.gallery[3].alt",
+      "nonVisual": true,
+      "from": "the alternative text of a project gallery picture is the `alt` attribute of its image (Post.astro): no box draws it"
+    },
+    {
+      "slot": "posts.the-rise-of-telemedicine-a-new-era-in-healthcare.gallery[0].alt",
+      "nonVisual": true,
+      "from": "the alternative text of a project gallery picture is the `alt` attribute of its image (Post.astro): no box draws it"
+    },
+    {
+      "slot": "posts.the-rise-of-telemedicine-a-new-era-in-healthcare.gallery[1].alt",
+      "nonVisual": true,
+      "from": "the alternative text of a project gallery picture is the `alt` attribute of its image (Post.astro): no box draws it"
+    },
+    {
+      "slot": "posts.the-rise-of-telemedicine-a-new-era-in-healthcare.gallery[2].alt",
+      "nonVisual": true,
+      "from": "the alternative text of a project gallery picture is the `alt` attribute of its image (Post.astro): no box draws it"
+    },
+    {
+      "slot": "posts.the-rise-of-telemedicine-a-new-era-in-healthcare.gallery[3].alt",
+      "nonVisual": true,
+      "from": "the alternative text of a project gallery picture is the `alt` attribute of its image (Post.astro): no box draws it"
+    },
+    {
+      "slot": "posts.exploring-the-capabilities-of-crispr-technology.gallery[0].alt",
+      "nonVisual": true,
+      "from": "the alternative text of a project gallery picture is the `alt` attribute of its image (Post.astro): no box draws it"
+    },
+    {
+      "slot": "posts.exploring-the-capabilities-of-crispr-technology.gallery[1].alt",
+      "nonVisual": true,
+      "from": "the alternative text of a project gallery picture is the `alt` attribute of its image (Post.astro): no box draws it"
+    },
+    {
+      "slot": "posts.exploring-the-capabilities-of-crispr-technology.gallery[2].alt",
+      "nonVisual": true,
+      "from": "the alternative text of a project gallery picture is the `alt` attribute of its image (Post.astro): no box draws it"
+    },
+    {
+      "slot": "posts.exploring-the-capabilities-of-crispr-technology.gallery[3].alt",
+      "nonVisual": true,
+      "from": "the alternative text of a project gallery picture is the `alt` attribute of its image (Post.astro): no box draws it"
+    },
+    {
+      "slot": "posts.advancements-in-space-exploration-technologies.gallery[0].alt",
+      "nonVisual": true,
+      "from": "the alternative text of a project gallery picture is the `alt` attribute of its image (Post.astro): no box draws it"
+    },
+    {
+      "slot": "posts.advancements-in-space-exploration-technologies.gallery[1].alt",
+      "nonVisual": true,
+      "from": "the alternative text of a project gallery picture is the `alt` attribute of its image (Post.astro): no box draws it"
+    },
+    {
+      "slot": "posts.advancements-in-space-exploration-technologies.gallery[2].alt",
+      "nonVisual": true,
+      "from": "the alternative text of a project gallery picture is the `alt` attribute of its image (Post.astro): no box draws it"
+    },
+    {
+      "slot": "posts.advancements-in-space-exploration-technologies.gallery[3].alt",
+      "nonVisual": true,
+      "from": "the alternative text of a project gallery picture is the `alt` attribute of its image (Post.astro): no box draws it"
+    },
+    {
+      "slot": "posts.wearable-health-tech-monitoring-and-wellness.gallery[0].alt",
+      "nonVisual": true,
+      "from": "the alternative text of a project gallery picture is the `alt` attribute of its image (Post.astro): no box draws it"
+    },
+    {
+      "slot": "posts.wearable-health-tech-monitoring-and-wellness.gallery[1].alt",
+      "nonVisual": true,
+      "from": "the alternative text of a project gallery picture is the `alt` attribute of its image (Post.astro): no box draws it"
+    },
+    {
+      "slot": "posts.wearable-health-tech-monitoring-and-wellness.gallery[2].alt",
+      "nonVisual": true,
+      "from": "the alternative text of a project gallery picture is the `alt` attribute of its image (Post.astro): no box draws it"
+    },
+    {
+      "slot": "posts.wearable-health-tech-monitoring-and-wellness.gallery[3].alt",
+      "nonVisual": true,
+      "from": "the alternative text of a project gallery picture is the `alt` attribute of its image (Post.astro): no box draws it"
+    },
+    {
+      "slot": "posts.the-future-of-renewable-energy-storage-solutions.gallery[0].alt",
+      "nonVisual": true,
+      "from": "the alternative text of a project gallery picture is the `alt` attribute of its image (Post.astro): no box draws it"
+    },
+    {
+      "slot": "posts.the-future-of-renewable-energy-storage-solutions.gallery[1].alt",
+      "nonVisual": true,
+      "from": "the alternative text of a project gallery picture is the `alt` attribute of its image (Post.astro): no box draws it"
+    },
+    {
+      "slot": "posts.the-future-of-renewable-energy-storage-solutions.gallery[2].alt",
+      "nonVisual": true,
+      "from": "the alternative text of a project gallery picture is the `alt` attribute of its image (Post.astro): no box draws it"
+    },
+    {
+      "slot": "posts.the-future-of-renewable-energy-storage-solutions.gallery[3].alt",
+      "nonVisual": true,
+      "from": "the alternative text of a project gallery picture is the `alt` attribute of its image (Post.astro): no box draws it"
+    },
+    {
+      "slot": "posts.advancing-personalized-medicine-with-genomics.gallery[0].alt",
+      "nonVisual": true,
+      "from": "the alternative text of a project gallery picture is the `alt` attribute of its image (Post.astro): no box draws it"
+    },
+    {
+      "slot": "posts.advancing-personalized-medicine-with-genomics.gallery[1].alt",
+      "nonVisual": true,
+      "from": "the alternative text of a project gallery picture is the `alt` attribute of its image (Post.astro): no box draws it"
+    },
+    {
+      "slot": "posts.advancing-personalized-medicine-with-genomics.gallery[2].alt",
+      "nonVisual": true,
+      "from": "the alternative text of a project gallery picture is the `alt` attribute of its image (Post.astro): no box draws it"
+    },
+    {
+      "slot": "posts.advancing-personalized-medicine-with-genomics.gallery[3].alt",
+      "nonVisual": true,
+      "from": "the alternative text of a project gallery picture is the `alt` attribute of its image (Post.astro): no box draws it"
+    },
+    {
+      "slot": "posts.the-evolution-of-smart-assistants-in-daily-life.gallery[0].alt",
+      "nonVisual": true,
+      "from": "the alternative text of a project gallery picture is the `alt` attribute of its image (Post.astro): no box draws it"
+    },
+    {
+      "slot": "posts.the-evolution-of-smart-assistants-in-daily-life.gallery[1].alt",
+      "nonVisual": true,
+      "from": "the alternative text of a project gallery picture is the `alt` attribute of its image (Post.astro): no box draws it"
+    },
+    {
+      "slot": "posts.the-evolution-of-smart-assistants-in-daily-life.gallery[2].alt",
+      "nonVisual": true,
+      "from": "the alternative text of a project gallery picture is the `alt` attribute of its image (Post.astro): no box draws it"
+    },
+    {
+      "slot": "posts.the-evolution-of-smart-assistants-in-daily-life.gallery[3].alt",
+      "nonVisual": true,
+      "from": "the alternative text of a project gallery picture is the `alt` attribute of its image (Post.astro): no box draws it"
+    },
+    {
+      "slot": "posts.the-intersection-of-technology-and-privacy.gallery[0].alt",
+      "nonVisual": true,
+      "from": "the alternative text of a project gallery picture is the `alt` attribute of its image (Post.astro): no box draws it"
+    },
+    {
+      "slot": "posts.the-intersection-of-technology-and-privacy.gallery[1].alt",
+      "nonVisual": true,
+      "from": "the alternative text of a project gallery picture is the `alt` attribute of its image (Post.astro): no box draws it"
+    },
+    {
+      "slot": "posts.the-intersection-of-technology-and-privacy.gallery[2].alt",
+      "nonVisual": true,
+      "from": "the alternative text of a project gallery picture is the `alt` attribute of its image (Post.astro): no box draws it"
+    },
+    {
+      "slot": "posts.the-intersection-of-technology-and-privacy.gallery[3].alt",
+      "nonVisual": true,
+      "from": "the alternative text of a project gallery picture is the `alt` attribute of its image (Post.astro): no box draws it"
+    },
+    {
+      "slot": "posts.breakthroughs-in-nanotechnology-applications.gallery[0].alt",
+      "nonVisual": true,
+      "from": "the alternative text of a project gallery picture is the `alt` attribute of its image (Post.astro): no box draws it"
+    },
+    {
+      "slot": "posts.breakthroughs-in-nanotechnology-applications.gallery[1].alt",
+      "nonVisual": true,
+      "from": "the alternative text of a project gallery picture is the `alt` attribute of its image (Post.astro): no box draws it"
+    },
+    {
+      "slot": "posts.breakthroughs-in-nanotechnology-applications.gallery[2].alt",
+      "nonVisual": true,
+      "from": "the alternative text of a project gallery picture is the `alt` attribute of its image (Post.astro): no box draws it"
+    },
+    {
+      "slot": "posts.breakthroughs-in-nanotechnology-applications.gallery[3].alt",
+      "nonVisual": true,
+      "from": "the alternative text of a project gallery picture is the `alt` attribute of its image (Post.astro): no box draws it"
+    },
+    {
+      "slot": "posts.the-future-of-electric-and-autonomous-drones.gallery[0].alt",
+      "nonVisual": true,
+      "from": "the alternative text of a project gallery picture is the `alt` attribute of its image (Post.astro): no box draws it"
+    },
+    {
+      "slot": "posts.the-future-of-electric-and-autonomous-drones.gallery[1].alt",
+      "nonVisual": true,
+      "from": "the alternative text of a project gallery picture is the `alt` attribute of its image (Post.astro): no box draws it"
+    },
+    {
+      "slot": "posts.the-future-of-electric-and-autonomous-drones.gallery[2].alt",
+      "nonVisual": true,
+      "from": "the alternative text of a project gallery picture is the `alt` attribute of its image (Post.astro): no box draws it"
+    },
+    {
+      "slot": "posts.the-future-of-electric-and-autonomous-drones.gallery[3].alt",
+      "nonVisual": true,
+      "from": "the alternative text of a project gallery picture is the `alt` attribute of its image (Post.astro): no box draws it"
+    },
+    {
+      "slot": "posts.enhancing-customer-experience-with-ai-chatbots.gallery[0].alt",
+      "nonVisual": true,
+      "from": "the alternative text of a project gallery picture is the `alt` attribute of its image (Post.astro): no box draws it"
+    },
+    {
+      "slot": "posts.enhancing-customer-experience-with-ai-chatbots.gallery[1].alt",
+      "nonVisual": true,
+      "from": "the alternative text of a project gallery picture is the `alt` attribute of its image (Post.astro): no box draws it"
+    },
+    {
+      "slot": "posts.enhancing-customer-experience-with-ai-chatbots.gallery[2].alt",
+      "nonVisual": true,
+      "from": "the alternative text of a project gallery picture is the `alt` attribute of its image (Post.astro): no box draws it"
+    },
+    {
+      "slot": "posts.enhancing-customer-experience-with-ai-chatbots.gallery[3].alt",
+      "nonVisual": true,
+      "from": "the alternative text of a project gallery picture is the `alt` attribute of its image (Post.astro): no box draws it"
+    },
+    {
+      "slot": "posts.the-potential-of-smart-contracts-in-blockchain.gallery[0].alt",
+      "nonVisual": true,
+      "from": "the alternative text of a project gallery picture is the `alt` attribute of its image (Post.astro): no box draws it"
+    },
+    {
+      "slot": "posts.the-potential-of-smart-contracts-in-blockchain.gallery[1].alt",
+      "nonVisual": true,
+      "from": "the alternative text of a project gallery picture is the `alt` attribute of its image (Post.astro): no box draws it"
+    },
+    {
+      "slot": "posts.the-potential-of-smart-contracts-in-blockchain.gallery[2].alt",
+      "nonVisual": true,
+      "from": "the alternative text of a project gallery picture is the `alt` attribute of its image (Post.astro): no box draws it"
+    },
+    {
+      "slot": "posts.the-potential-of-smart-contracts-in-blockchain.gallery[3].alt",
+      "nonVisual": true,
+      "from": "the alternative text of a project gallery picture is the `alt` attribute of its image (Post.astro): no box draws it"
+    },
+    {
+      "slot": "posts.emerging-trends-in-mobile-app-development.gallery[0].alt",
+      "nonVisual": true,
+      "from": "the alternative text of a project gallery picture is the `alt` attribute of its image (Post.astro): no box draws it"
+    },
+    {
+      "slot": "posts.emerging-trends-in-mobile-app-development.gallery[1].alt",
+      "nonVisual": true,
+      "from": "the alternative text of a project gallery picture is the `alt` attribute of its image (Post.astro): no box draws it"
+    },
+    {
+      "slot": "posts.emerging-trends-in-mobile-app-development.gallery[2].alt",
+      "nonVisual": true,
+      "from": "the alternative text of a project gallery picture is the `alt` attribute of its image (Post.astro): no box draws it"
+    },
+    {
+      "slot": "posts.emerging-trends-in-mobile-app-development.gallery[3].alt",
+      "nonVisual": true,
+      "from": "the alternative text of a project gallery picture is the `alt` attribute of its image (Post.astro): no box draws it"
+    },
+    {
+      "slot": "posts.the-role-of-technology-in-climate-change-mitigation.gallery[0].alt",
+      "nonVisual": true,
+      "from": "the alternative text of a project gallery picture is the `alt` attribute of its image (Post.astro): no box draws it"
+    },
+    {
+      "slot": "posts.the-role-of-technology-in-climate-change-mitigation.gallery[1].alt",
+      "nonVisual": true,
+      "from": "the alternative text of a project gallery picture is the `alt` attribute of its image (Post.astro): no box draws it"
+    },
+    {
+      "slot": "posts.the-role-of-technology-in-climate-change-mitigation.gallery[2].alt",
+      "nonVisual": true,
+      "from": "the alternative text of a project gallery picture is the `alt` attribute of its image (Post.astro): no box draws it"
+    },
+    {
+      "slot": "posts.the-role-of-technology-in-climate-change-mitigation.gallery[3].alt",
+      "nonVisual": true,
+      "from": "the alternative text of a project gallery picture is the `alt` attribute of its image (Post.astro): no box draws it"
+    },
+    {
+      "slot": "posts.the-impact-of-3d-printing-on-manufacturing.gallery[0].alt",
+      "nonVisual": true,
+      "from": "the alternative text of a project gallery picture is the `alt` attribute of its image (Post.astro): no box draws it"
+    },
+    {
+      "slot": "posts.the-impact-of-3d-printing-on-manufacturing.gallery[1].alt",
+      "nonVisual": true,
+      "from": "the alternative text of a project gallery picture is the `alt` attribute of its image (Post.astro): no box draws it"
+    },
+    {
+      "slot": "posts.the-impact-of-3d-printing-on-manufacturing.gallery[2].alt",
+      "nonVisual": true,
+      "from": "the alternative text of a project gallery picture is the `alt` attribute of its image (Post.astro): no box draws it"
+    },
+    {
+      "slot": "posts.the-impact-of-3d-printing-on-manufacturing.gallery[3].alt",
+      "nonVisual": true,
+      "from": "the alternative text of a project gallery picture is the `alt` attribute of its image (Post.astro): no box draws it"
+    },
+    {
+      "slot": "posts.exploring-the-future-of-augmented-reality-in-retail.gallery[0].alt",
+      "nonVisual": true,
+      "from": "the alternative text of a project gallery picture is the `alt` attribute of its image (Post.astro): no box draws it"
+    },
+    {
+      "slot": "posts.exploring-the-future-of-augmented-reality-in-retail.gallery[1].alt",
+      "nonVisual": true,
+      "from": "the alternative text of a project gallery picture is the `alt` attribute of its image (Post.astro): no box draws it"
+    },
+    {
+      "slot": "posts.exploring-the-future-of-augmented-reality-in-retail.gallery[2].alt",
+      "nonVisual": true,
+      "from": "the alternative text of a project gallery picture is the `alt` attribute of its image (Post.astro): no box draws it"
+    },
+    {
+      "slot": "posts.exploring-the-future-of-augmented-reality-in-retail.gallery[3].alt",
+      "nonVisual": true,
+      "from": "the alternative text of a project gallery picture is the `alt` attribute of its image (Post.astro): no box draws it"
+    },
+    {
+      "slot": "posts.the-role-of-ai-in-financial-forecasting-2024.gallery[0].alt",
+      "nonVisual": true,
+      "from": "the alternative text of a project gallery picture is the `alt` attribute of its image (Post.astro): no box draws it"
+    },
+    {
+      "slot": "posts.the-role-of-ai-in-financial-forecasting-2024.gallery[1].alt",
+      "nonVisual": true,
+      "from": "the alternative text of a project gallery picture is the `alt` attribute of its image (Post.astro): no box draws it"
+    },
+    {
+      "slot": "posts.the-role-of-ai-in-financial-forecasting-2024.gallery[2].alt",
+      "nonVisual": true,
+      "from": "the alternative text of a project gallery picture is the `alt` attribute of its image (Post.astro): no box draws it"
+    },
+    {
+      "slot": "posts.the-role-of-ai-in-financial-forecasting-2024.gallery[3].alt",
+      "nonVisual": true,
+      "from": "the alternative text of a project gallery picture is the `alt` attribute of its image (Post.astro): no box draws it"
+    },
+    {
+      "slot": "posts.the-future-of-workspaces-smart-office-technologies.gallery[0].alt",
+      "nonVisual": true,
+      "from": "the alternative text of a project gallery picture is the `alt` attribute of its image (Post.astro): no box draws it"
+    },
+    {
+      "slot": "posts.the-future-of-workspaces-smart-office-technologies.gallery[1].alt",
+      "nonVisual": true,
+      "from": "the alternative text of a project gallery picture is the `alt` attribute of its image (Post.astro): no box draws it"
+    },
+    {
+      "slot": "posts.the-future-of-workspaces-smart-office-technologies.gallery[2].alt",
+      "nonVisual": true,
+      "from": "the alternative text of a project gallery picture is the `alt` attribute of its image (Post.astro): no box draws it"
+    },
+    {
+      "slot": "posts.the-future-of-workspaces-smart-office-technologies.gallery[3].alt",
+      "nonVisual": true,
+      "from": "the alternative text of a project gallery picture is the `alt` attribute of its image (Post.astro): no box draws it"
+    },
+    {
+      "slot": "posts.enhancing-public-safety-with-surveillance-technologies.gallery[0].alt",
+      "nonVisual": true,
+      "from": "the alternative text of a project gallery picture is the `alt` attribute of its image (Post.astro): no box draws it"
+    },
+    {
+      "slot": "posts.enhancing-public-safety-with-surveillance-technologies.gallery[1].alt",
+      "nonVisual": true,
+      "from": "the alternative text of a project gallery picture is the `alt` attribute of its image (Post.astro): no box draws it"
+    },
+    {
+      "slot": "posts.enhancing-public-safety-with-surveillance-technologies.gallery[2].alt",
+      "nonVisual": true,
+      "from": "the alternative text of a project gallery picture is the `alt` attribute of its image (Post.astro): no box draws it"
+    },
+    {
+      "slot": "posts.enhancing-public-safety-with-surveillance-technologies.gallery[3].alt",
+      "nonVisual": true,
+      "from": "the alternative text of a project gallery picture is the `alt` attribute of its image (Post.astro): no box draws it"
+    },
+    {
+      "slot": "posts.the-role-of-big-data-in-market-research-2024.gallery[0].alt",
+      "nonVisual": true,
+      "from": "the alternative text of a project gallery picture is the `alt` attribute of its image (Post.astro): no box draws it"
+    },
+    {
+      "slot": "posts.the-role-of-big-data-in-market-research-2024.gallery[1].alt",
+      "nonVisual": true,
+      "from": "the alternative text of a project gallery picture is the `alt` attribute of its image (Post.astro): no box draws it"
+    },
+    {
+      "slot": "posts.the-role-of-big-data-in-market-research-2024.gallery[2].alt",
+      "nonVisual": true,
+      "from": "the alternative text of a project gallery picture is the `alt` attribute of its image (Post.astro): no box draws it"
+    },
+    {
+      "slot": "posts.the-role-of-big-data-in-market-research-2024.gallery[3].alt",
+      "nonVisual": true,
+      "from": "the alternative text of a project gallery picture is the `alt` attribute of its image (Post.astro): no box draws it"
+    },
+    {
+      "slot": "posts.the-impact-of-ai-on-supply-chain-management.gallery[0].alt",
+      "nonVisual": true,
+      "from": "the alternative text of a project gallery picture is the `alt` attribute of its image (Post.astro): no box draws it"
+    },
+    {
+      "slot": "posts.the-impact-of-ai-on-supply-chain-management.gallery[1].alt",
+      "nonVisual": true,
+      "from": "the alternative text of a project gallery picture is the `alt` attribute of its image (Post.astro): no box draws it"
+    },
+    {
+      "slot": "posts.the-impact-of-ai-on-supply-chain-management.gallery[2].alt",
+      "nonVisual": true,
+      "from": "the alternative text of a project gallery picture is the `alt` attribute of its image (Post.astro): no box draws it"
+    },
+    {
+      "slot": "posts.the-impact-of-ai-on-supply-chain-management.gallery[3].alt",
+      "nonVisual": true,
+      "from": "the alternative text of a project gallery picture is the `alt` attribute of its image (Post.astro): no box draws it"
+    },
+    {
+      "slot": "posts.exploring-the-capabilities-of-ai-in-content-creation.gallery[0].alt",
+      "nonVisual": true,
+      "from": "the alternative text of a project gallery picture is the `alt` attribute of its image (Post.astro): no box draws it"
+    },
+    {
+      "slot": "posts.exploring-the-capabilities-of-ai-in-content-creation.gallery[1].alt",
+      "nonVisual": true,
+      "from": "the alternative text of a project gallery picture is the `alt` attribute of its image (Post.astro): no box draws it"
+    },
+    {
+      "slot": "posts.exploring-the-capabilities-of-ai-in-content-creation.gallery[2].alt",
+      "nonVisual": true,
+      "from": "the alternative text of a project gallery picture is the `alt` attribute of its image (Post.astro): no box draws it"
+    },
+    {
+      "slot": "posts.exploring-the-capabilities-of-ai-in-content-creation.gallery[3].alt",
+      "nonVisual": true,
+      "from": "the alternative text of a project gallery picture is the `alt` attribute of its image (Post.astro): no box draws it"
+    },
+    {
+      "slot": "posts.the-role-of-technology-in-enhancing-accessibility.gallery[0].alt",
+      "nonVisual": true,
+      "from": "the alternative text of a project gallery picture is the `alt` attribute of its image (Post.astro): no box draws it"
+    },
+    {
+      "slot": "posts.the-role-of-technology-in-enhancing-accessibility.gallery[1].alt",
+      "nonVisual": true,
+      "from": "the alternative text of a project gallery picture is the `alt` attribute of its image (Post.astro): no box draws it"
+    },
+    {
+      "slot": "posts.the-role-of-technology-in-enhancing-accessibility.gallery[2].alt",
+      "nonVisual": true,
+      "from": "the alternative text of a project gallery picture is the `alt` attribute of its image (Post.astro): no box draws it"
+    },
+    {
+      "slot": "posts.the-role-of-technology-in-enhancing-accessibility.gallery[3].alt",
+      "nonVisual": true,
+      "from": "the alternative text of a project gallery picture is the `alt` attribute of its image (Post.astro): no box draws it"
+    },
+    {
+      "slot": "posts.the-impact-of-quantum-computing-on-cryptography.gallery[0].alt",
+      "nonVisual": true,
+      "from": "the alternative text of a project gallery picture is the `alt` attribute of its image (Post.astro): no box draws it"
+    },
+    {
+      "slot": "posts.the-impact-of-quantum-computing-on-cryptography.gallery[1].alt",
+      "nonVisual": true,
+      "from": "the alternative text of a project gallery picture is the `alt` attribute of its image (Post.astro): no box draws it"
+    },
+    {
+      "slot": "posts.the-impact-of-quantum-computing-on-cryptography.gallery[2].alt",
+      "nonVisual": true,
+      "from": "the alternative text of a project gallery picture is the `alt` attribute of its image (Post.astro): no box draws it"
+    },
+    {
+      "slot": "posts.the-impact-of-quantum-computing-on-cryptography.gallery[3].alt",
+      "nonVisual": true,
+      "from": "the alternative text of a project gallery picture is the `alt` attribute of its image (Post.astro): no box draws it"
+    },
+    {
+      "slot": "posts.advancements-in-human-computer-interaction.gallery[0].alt",
+      "nonVisual": true,
+      "from": "the alternative text of a project gallery picture is the `alt` attribute of its image (Post.astro): no box draws it"
+    },
+    {
+      "slot": "posts.advancements-in-human-computer-interaction.gallery[1].alt",
+      "nonVisual": true,
+      "from": "the alternative text of a project gallery picture is the `alt` attribute of its image (Post.astro): no box draws it"
+    },
+    {
+      "slot": "posts.advancements-in-human-computer-interaction.gallery[2].alt",
+      "nonVisual": true,
+      "from": "the alternative text of a project gallery picture is the `alt` attribute of its image (Post.astro): no box draws it"
+    },
+    {
+      "slot": "posts.advancements-in-human-computer-interaction.gallery[3].alt",
+      "nonVisual": true,
+      "from": "the alternative text of a project gallery picture is the `alt` attribute of its image (Post.astro): no box draws it"
+    },
+    {
+      "slot": "posts.the-role-of-ai-in-environmental-monitoring.gallery[0].alt",
+      "nonVisual": true,
+      "from": "the alternative text of a project gallery picture is the `alt` attribute of its image (Post.astro): no box draws it"
+    },
+    {
+      "slot": "posts.the-role-of-ai-in-environmental-monitoring.gallery[1].alt",
+      "nonVisual": true,
+      "from": "the alternative text of a project gallery picture is the `alt` attribute of its image (Post.astro): no box draws it"
+    },
+    {
+      "slot": "posts.the-role-of-ai-in-environmental-monitoring.gallery[2].alt",
+      "nonVisual": true,
+      "from": "the alternative text of a project gallery picture is the `alt` attribute of its image (Post.astro): no box draws it"
+    },
+    {
+      "slot": "posts.the-role-of-ai-in-environmental-monitoring.gallery[3].alt",
+      "nonVisual": true,
+      "from": "the alternative text of a project gallery picture is the `alt` attribute of its image (Post.astro): no box draws it"
+    },
+    {
+      "slot": "features_intro.home-services.items[0].font_icon",
+      "nonVisual": true,
+      "from": "a field of the features items that no component prints (only the footer's social list reads `font_icon`): the template never draws it"
+    },
+    {
+      "slot": "features_intro.home-services.items[1].font_icon",
+      "nonVisual": true,
+      "from": "a field of the features items that no component prints (only the footer's social list reads `font_icon`): the template never draws it"
+    },
+    {
+      "slot": "features_intro.home-services.items[2].font_icon",
+      "nonVisual": true,
+      "from": "a field of the features items that no component prints (only the footer's social list reads `font_icon`): the template never draws it"
+    },
+    {
+      "slot": "features_intro.home-services.items[3].font_icon",
+      "nonVisual": true,
+      "from": "a field of the features items that no component prints (only the footer's social list reads `font_icon`): the template never draws it"
+    },
+    {
+      "slot": "features_intro.home-services.items[4].font_icon",
+      "nonVisual": true,
+      "from": "a field of the features items that no component prints (only the footer's social list reads `font_icon`): the template never draws it"
+    },
+    {
+      "slot": "features_intro.home-services.items[5].font_icon",
+      "nonVisual": true,
+      "from": "a field of the features items that no component prints (only the footer's social list reads `font_icon`): the template never draws it"
+    },
+    {
+      "slot": "features_intro.home-feature-1.items[0].font_icon",
+      "nonVisual": true,
+      "from": "a field of the features items that no component prints (only the footer's social list reads `font_icon`): the template never draws it"
+    },
+    {
+      "slot": "features_intro.home-feature-1.items[1].font_icon",
+      "nonVisual": true,
+      "from": "a field of the features items that no component prints (only the footer's social list reads `font_icon`): the template never draws it"
+    },
+    {
+      "slot": "features_intro.about-features.items[0].font_icon",
+      "nonVisual": true,
+      "from": "a field of the features items that no component prints (only the footer's social list reads `font_icon`): the template never draws it"
+    },
+    {
+      "slot": "features_intro.about-features.items[1].font_icon",
+      "nonVisual": true,
+      "from": "a field of the features items that no component prints (only the footer's social list reads `font_icon`): the template never draws it"
+    },
+    {
+      "slot": "features_intro.about-features.items[2].font_icon",
+      "nonVisual": true,
+      "from": "a field of the features items that no component prints (only the footer's social list reads `font_icon`): the template never draws it"
+    },
+    {
+      "slot": "features_intro.about-features.items[3].font_icon",
+      "nonVisual": true,
+      "from": "a field of the features items that no component prints (only the footer's social list reads `font_icon`): the template never draws it"
+    },
+    {
+      "slot": "features_intro.home-feature-2.items[0].font_icon",
+      "nonVisual": true,
+      "from": "a field of the features items that no component prints (only the footer's social list reads `font_icon`): the template never draws it"
+    },
+    {
+      "slot": "features_intro.home-feature-2.items[1].font_icon",
+      "nonVisual": true,
+      "from": "a field of the features items that no component prints (only the footer's social list reads `font_icon`): the template never draws it"
+    },
+    {
+      "slot": "features_intro.home-feature-3.items[0].font_icon",
+      "nonVisual": true,
+      "from": "a field of the features items that no component prints (only the footer's social list reads `font_icon`): the template never draws it"
+    },
+    {
+      "slot": "features_intro.home-feature-3.items[1].font_icon",
+      "nonVisual": true,
+      "from": "a field of the features items that no component prints (only the footer's social list reads `font_icon`): the template never draws it"
+    },
+    {
+      "slot": "features_intro.home-feature-3.items[2].font_icon",
+      "nonVisual": true,
+      "from": "a field of the features items that no component prints (only the footer's social list reads `font_icon`): the template never draws it"
+    },
+    {
+      "slot": "features_intro.home-feature-3.items[3].font_icon",
+      "nonVisual": true,
+      "from": "a field of the features items that no component prints (only the footer's social list reads `font_icon`): the template never draws it"
+    },
+    {
+      "slot": "features_intro.home-stats.items[0].font_icon",
+      "nonVisual": true,
+      "from": "a field of the features items that no component prints (only the footer's social list reads `font_icon`): the template never draws it"
+    },
+    {
+      "slot": "features_intro.home-stats.items[1].font_icon",
+      "nonVisual": true,
+      "from": "a field of the features items that no component prints (only the footer's social list reads `font_icon`): the template never draws it"
+    },
+    {
+      "slot": "features_intro.home-stats.items[2].font_icon",
+      "nonVisual": true,
+      "from": "a field of the features items that no component prints (only the footer's social list reads `font_icon`): the template never draws it"
+    },
+    {
+      "slot": "features_intro.home-stats.items[3].font_icon",
+      "nonVisual": true,
+      "from": "a field of the features items that no component prints (only the footer's social list reads `font_icon`): the template never draws it"
+    },
+    {
+      "slot": "features_intro.home-stats.items[4].font_icon",
+      "nonVisual": true,
+      "from": "a field of the features items that no component prints (only the footer's social list reads `font_icon`): the template never draws it"
+    },
+    {
+      "slot": "chrome.chrome.back_to_top_label",
+      "nonVisual": true,
+      "from": "the `aria-label` of the back-to-top link (Header, Footer, Pager, ShareRow and Post components): no box draws the words"
+    },
+    {
+      "slot": "chrome.chrome.close_menu_label",
+      "nonVisual": true,
+      "from": "the `aria-label` of the off-canvas close button (Header, Footer, Pager, ShareRow and Post components): no box draws the words"
+    },
+    {
+      "slot": "chrome.chrome.copyright",
+      "maxCharacters": 59,
+      "from": "the whole copyright line is one paragraph in the footer (Footer.astro, `.vg-copyright p`, the template with {year} and {name} filled in); filled with Latin running text until the line gains a row beyond today's one row (Playwright, Chromium, the live site of this package, /home/agent/out/vega-work/m/slot2.mjs): 214 characters at 1440 px, 114 at 768 px, 59 at 390 px"
+    },
+    {
+      "slot": "chrome.chrome.page_counter_label",
+      "maxCharacters": 46,
+      "from": "the pager's counter line `Page {current} of {total}` (Pager.astro, `.vg-counter`), one paragraph; filled with Latin running text until it gains a row (Playwright, Chromium, the live site of this package, slot2.mjs): 183 characters at 1440 px, 94 at 768 px, 46 at 390 px"
+    },
+    {
+      "slot": "chrome.chrome.pager_first_label",
+      "nonVisual": true,
+      "from": "the `aria-label` of the pager first-page link (it draws an icon) (Header, Footer, Pager, ShareRow and Post components): no box draws the words"
+    },
+    {
+      "slot": "chrome.chrome.pager_last_label",
+      "nonVisual": true,
+      "from": "the `aria-label` of the pager last-page link (it draws an icon) (Header, Footer, Pager, ShareRow and Post components): no box draws the words"
+    },
+    {
+      "slot": "chrome.chrome.pager_nav_label",
+      "nonVisual": true,
+      "from": "the `aria-label` of the pager navigation landmark (Header, Footer, Pager, ShareRow and Post components): no box draws the words"
+    },
+    {
+      "slot": "chrome.chrome.pager_next_label",
+      "nonVisual": true,
+      "from": "the `aria-label` of the pager next-page link (it draws an icon) (Header, Footer, Pager, ShareRow and Post components): no box draws the words"
+    },
+    {
+      "slot": "chrome.chrome.pager_prev_label",
+      "nonVisual": true,
+      "from": "the `aria-label` of the pager previous-page link (it draws an icon) (Header, Footer, Pager, ShareRow and Post components): no box draws the words"
+    },
+    {
+      "slot": "chrome.chrome.share_facebook_label",
+      "nonVisual": true,
+      "from": "the `aria-label` of the Facebook share link (it draws an icon) (Header, Footer, Pager, ShareRow and Post components): no box draws the words"
+    },
+    {
+      "slot": "chrome.chrome.share_linkedin_label",
+      "nonVisual": true,
+      "from": "the `aria-label` of the LinkedIn share link (it draws an icon) (Header, Footer, Pager, ShareRow and Post components): no box draws the words"
+    },
+    {
+      "slot": "chrome.chrome.share_twitter_label",
+      "nonVisual": true,
+      "from": "the `aria-label` of the X share link (it draws an icon) (Header, Footer, Pager, ShareRow and Post components): no box draws the words"
+    },
+    {
+      "slot": "chrome.chrome.share_whatsapp_label",
+      "nonVisual": true,
+      "from": "the `aria-label` of the WhatsApp share link (it draws an icon) (Header, Footer, Pager, ShareRow and Post components): no box draws the words"
+    },
+    {
+      "slot": "chrome.chrome.subscribe_placeholder",
+      "maxCharacters": 19,
+      "from": "the placeholder of the footer subscribe field (SubscribeForm.astro, `input[name=email]`), drawn inside the field's one line; the width of Latin running text that fits the field's inner width in its own font (Playwright, Chromium, canvas measureText, the live site of this package, slot2.mjs): 48 characters at 1440 px, 64 at 768 px, 19 at 390 px"
+    },
+    {
+      "slot": "clients.about-partners.items[0].client_name",
+      "nonVisual": true,
+      "from": "empty in the demo: the template draws nothing for this field of this entry, so no box holds it; the same field is measured where another entry fills it"
+    },
+    {
+      "slot": "clients.about-partners.items[1].client_name",
+      "nonVisual": true,
+      "from": "empty in the demo: the template draws nothing for this field of this entry, so no box holds it; the same field is measured where another entry fills it"
+    },
+    {
+      "slot": "clients.about-partners.items[2].client_name",
+      "nonVisual": true,
+      "from": "empty in the demo: the template draws nothing for this field of this entry, so no box holds it; the same field is measured where another entry fills it"
+    },
+    {
+      "slot": "clients.about-partners.items[3].client_name",
+      "nonVisual": true,
+      "from": "empty in the demo: the template draws nothing for this field of this entry, so no box holds it; the same field is measured where another entry fills it"
+    },
+    {
+      "slot": "clients.about-partners.items[4].client_name",
+      "nonVisual": true,
+      "from": "empty in the demo: the template draws nothing for this field of this entry, so no box holds it; the same field is measured where another entry fills it"
+    },
+    {
+      "slot": "clients.about-partners.items[5].client_name",
+      "nonVisual": true,
+      "from": "empty in the demo: the template draws nothing for this field of this entry, so no box holds it; the same field is measured where another entry fills it"
+    },
+    {
+      "slot": "clients.home-partners.items[0].client_name",
+      "nonVisual": true,
+      "from": "empty in the demo: the template draws nothing for this field of this entry, so no box holds it; the same field is measured where another entry fills it"
+    },
+    {
+      "slot": "clients.home-partners.items[1].client_name",
+      "nonVisual": true,
+      "from": "empty in the demo: the template draws nothing for this field of this entry, so no box holds it; the same field is measured where another entry fills it"
+    },
+    {
+      "slot": "clients.home-partners.items[2].client_name",
+      "nonVisual": true,
+      "from": "empty in the demo: the template draws nothing for this field of this entry, so no box holds it; the same field is measured where another entry fills it"
+    },
+    {
+      "slot": "clients.home-partners.items[3].client_name",
+      "nonVisual": true,
+      "from": "empty in the demo: the template draws nothing for this field of this entry, so no box holds it; the same field is measured where another entry fills it"
+    },
+    {
+      "slot": "clients.home-partners.items[4].client_name",
+      "nonVisual": true,
+      "from": "empty in the demo: the template draws nothing for this field of this entry, so no box holds it; the same field is measured where another entry fills it"
+    },
+    {
+      "slot": "clients.home-partners.items[5].client_name",
+      "nonVisual": true,
+      "from": "empty in the demo: the template draws nothing for this field of this entry, so no box holds it; the same field is measured where another entry fills it"
+    },
+    {
+      "slot": "contact.contact-layout.email_field_label",
+      "maxCharacters": 47,
+      "from": "the label above a field of the contact form (ContactForm.astro, `.ec-form-label`), one line; filled with Latin running text until the label gains a row (Playwright, Chromium, the live site of this package, slot2.mjs, the Name label): 50 characters at 1440 px, 47 at 768 px, 51 at 390 px"
+    },
+    {
+      "slot": "contact.contact-layout.message_label",
+      "maxCharacters": 47,
+      "from": "the label above a field of the contact form (ContactForm.astro, `.ec-form-label`), one line; filled with Latin running text until the label gains a row (Playwright, Chromium, the live site of this package, slot2.mjs, the Name label): 50 characters at 1440 px, 47 at 768 px, 51 at 390 px"
+    },
+    {
+      "slot": "contact.contact-layout.name_label",
+      "maxCharacters": 47,
+      "from": "the label above a field of the contact form (ContactForm.astro, `.ec-form-label`), one line; filled with Latin running text until the label gains a row (Playwright, Chromium, the live site of this package, slot2.mjs, the Name label): 50 characters at 1440 px, 47 at 768 px, 51 at 390 px"
+    },
+    {
+      "slot": "contact.contact-layout.socials[0].network",
+      "nonVisual": true,
+      "from": "a social link of the contact page draws an icon chosen by `network` and carries `title` as its title attribute (Contact.astro): no box draws the words"
+    },
+    {
+      "slot": "contact.contact-layout.socials[0].title",
+      "nonVisual": true,
+      "from": "a social link of the contact page draws an icon chosen by `network` and carries `title` as its title attribute (Contact.astro): no box draws the words"
+    },
+    {
+      "slot": "contact.contact-layout.socials[1].network",
+      "nonVisual": true,
+      "from": "a social link of the contact page draws an icon chosen by `network` and carries `title` as its title attribute (Contact.astro): no box draws the words"
+    },
+    {
+      "slot": "contact.contact-layout.socials[1].title",
+      "nonVisual": true,
+      "from": "a social link of the contact page draws an icon chosen by `network` and carries `title` as its title attribute (Contact.astro): no box draws the words"
+    },
+    {
+      "slot": "contact.contact-layout.socials[2].network",
+      "nonVisual": true,
+      "from": "a social link of the contact page draws an icon chosen by `network` and carries `title` as its title attribute (Contact.astro): no box draws the words"
+    },
+    {
+      "slot": "contact.contact-layout.socials[2].title",
+      "nonVisual": true,
+      "from": "a social link of the contact page draws an icon chosen by `network` and carries `title` as its title attribute (Contact.astro): no box draws the words"
+    },
+    {
+      "slot": "contact.contact-layout.subject_label",
+      "maxCharacters": 47,
+      "from": "the label above a field of the contact form (ContactForm.astro, `.ec-form-label`), one line; filled with Latin running text until the label gains a row (Playwright, Chromium, the live site of this package, slot2.mjs, the Name label): 50 characters at 1440 px, 47 at 768 px, 51 at 390 px"
+    },
+    {
+      "slot": "cta.home-cta.items[0].btn_type",
+      "nonVisual": true,
+      "from": "the style name of a button (`btn-light`), read by the component to pick a class: no box draws it"
+    },
+    {
+      "slot": "cta.service-cta.items[0].btn_type",
+      "nonVisual": true,
+      "from": "the style name of a button (`btn-light`), read by the component to pick a class: no box draws it"
+    },
+    {
+      "slot": "features_intro.about-features.items[0].desc",
+      "nonVisual": true,
+      "from": "empty in the demo: the template draws nothing for this field of this entry, so no box holds it; the same field is measured where another entry fills it"
+    },
+    {
+      "slot": "features_intro.about-features.items[0].intro",
+      "nonVisual": true,
+      "from": "empty in the demo: the template draws nothing for this field of this entry, so no box holds it; the same field is measured where another entry fills it"
+    },
+    {
+      "slot": "features_intro.about-features.items[0].more_text",
+      "nonVisual": true,
+      "from": "empty in the demo: the template draws nothing for this field of this entry, so no box holds it; the same field is measured where another entry fills it"
+    },
+    {
+      "slot": "features_intro.about-features.items[1].desc",
+      "nonVisual": true,
+      "from": "empty in the demo: the template draws nothing for this field of this entry, so no box holds it; the same field is measured where another entry fills it"
+    },
+    {
+      "slot": "features_intro.about-features.items[1].intro",
+      "nonVisual": true,
+      "from": "empty in the demo: the template draws nothing for this field of this entry, so no box holds it; the same field is measured where another entry fills it"
+    },
+    {
+      "slot": "features_intro.about-features.items[1].more_text",
+      "nonVisual": true,
+      "from": "empty in the demo: the template draws nothing for this field of this entry, so no box holds it; the same field is measured where another entry fills it"
+    },
+    {
+      "slot": "features_intro.about-features.items[2].desc",
+      "nonVisual": true,
+      "from": "empty in the demo: the template draws nothing for this field of this entry, so no box holds it; the same field is measured where another entry fills it"
+    },
+    {
+      "slot": "features_intro.about-features.items[2].intro",
+      "nonVisual": true,
+      "from": "empty in the demo: the template draws nothing for this field of this entry, so no box holds it; the same field is measured where another entry fills it"
+    },
+    {
+      "slot": "features_intro.about-features.items[2].more_text",
+      "nonVisual": true,
+      "from": "empty in the demo: the template draws nothing for this field of this entry, so no box holds it; the same field is measured where another entry fills it"
+    },
+    {
+      "slot": "features_intro.about-features.items[3].desc",
+      "nonVisual": true,
+      "from": "empty in the demo: the template draws nothing for this field of this entry, so no box holds it; the same field is measured where another entry fills it"
+    },
+    {
+      "slot": "features_intro.about-features.items[3].intro",
+      "nonVisual": true,
+      "from": "empty in the demo: the template draws nothing for this field of this entry, so no box holds it; the same field is measured where another entry fills it"
+    },
+    {
+      "slot": "features_intro.about-features.items[3].more_text",
+      "nonVisual": true,
+      "from": "empty in the demo: the template draws nothing for this field of this entry, so no box holds it; the same field is measured where another entry fills it"
+    },
+    {
+      "slot": "features_intro.home-feature-1.items[0].description",
+      "nonVisual": true,
+      "from": "empty in the demo: the template draws nothing for this field of this entry, so no box holds it; the same field is measured where another entry fills it"
+    },
+    {
+      "slot": "features_intro.home-feature-1.items[0].more_text",
+      "nonVisual": true,
+      "from": "empty in the demo: the template draws nothing for this field of this entry, so no box holds it; the same field is measured where another entry fills it"
+    },
+    {
+      "slot": "features_intro.home-feature-1.items[1].description",
+      "nonVisual": true,
+      "from": "empty in the demo: the template draws nothing for this field of this entry, so no box holds it; the same field is measured where another entry fills it"
+    },
+    {
+      "slot": "features_intro.home-feature-1.items[1].more_text",
+      "nonVisual": true,
+      "from": "empty in the demo: the template draws nothing for this field of this entry, so no box holds it; the same field is measured where another entry fills it"
+    },
+    {
+      "slot": "features_intro.home-feature-2.items[0].description",
+      "nonVisual": true,
+      "from": "empty in the demo: the template draws nothing for this field of this entry, so no box holds it; the same field is measured where another entry fills it"
+    },
+    {
+      "slot": "features_intro.home-feature-2.items[0].more_text",
+      "nonVisual": true,
+      "from": "empty in the demo: the template draws nothing for this field of this entry, so no box holds it; the same field is measured where another entry fills it"
+    },
+    {
+      "slot": "features_intro.home-feature-2.items[1].description",
+      "nonVisual": true,
+      "from": "empty in the demo: the template draws nothing for this field of this entry, so no box holds it; the same field is measured where another entry fills it"
+    },
+    {
+      "slot": "features_intro.home-feature-2.items[1].more_text",
+      "nonVisual": true,
+      "from": "empty in the demo: the template draws nothing for this field of this entry, so no box holds it; the same field is measured where another entry fills it"
+    },
+    {
+      "slot": "features_intro.home-feature-3.items[0].desc",
+      "nonVisual": true,
+      "from": "empty in the demo: the template draws nothing for this field of this entry, so no box holds it; the same field is measured where another entry fills it"
+    },
+    {
+      "slot": "features_intro.home-feature-3.items[0].description",
+      "nonVisual": true,
+      "from": "empty in the demo: the template draws nothing for this field of this entry, so no box holds it; the same field is measured where another entry fills it"
+    },
+    {
+      "slot": "features_intro.home-feature-3.items[0].more_text",
+      "nonVisual": true,
+      "from": "empty in the demo: the template draws nothing for this field of this entry, so no box holds it; the same field is measured where another entry fills it"
+    },
+    {
+      "slot": "features_intro.home-feature-3.items[1].desc",
+      "nonVisual": true,
+      "from": "empty in the demo: the template draws nothing for this field of this entry, so no box holds it; the same field is measured where another entry fills it"
+    },
+    {
+      "slot": "features_intro.home-feature-3.items[1].description",
+      "nonVisual": true,
+      "from": "empty in the demo: the template draws nothing for this field of this entry, so no box holds it; the same field is measured where another entry fills it"
+    },
+    {
+      "slot": "features_intro.home-feature-3.items[1].more_text",
+      "nonVisual": true,
+      "from": "empty in the demo: the template draws nothing for this field of this entry, so no box holds it; the same field is measured where another entry fills it"
+    },
+    {
+      "slot": "features_intro.home-feature-3.items[2].desc",
+      "nonVisual": true,
+      "from": "empty in the demo: the template draws nothing for this field of this entry, so no box holds it; the same field is measured where another entry fills it"
+    },
+    {
+      "slot": "features_intro.home-feature-3.items[2].description",
+      "nonVisual": true,
+      "from": "empty in the demo: the template draws nothing for this field of this entry, so no box holds it; the same field is measured where another entry fills it"
+    },
+    {
+      "slot": "features_intro.home-feature-3.items[2].more_text",
+      "nonVisual": true,
+      "from": "empty in the demo: the template draws nothing for this field of this entry, so no box holds it; the same field is measured where another entry fills it"
+    },
+    {
+      "slot": "features_intro.home-feature-3.items[3].desc",
+      "nonVisual": true,
+      "from": "empty in the demo: the template draws nothing for this field of this entry, so no box holds it; the same field is measured where another entry fills it"
+    },
+    {
+      "slot": "features_intro.home-feature-3.items[3].description",
+      "nonVisual": true,
+      "from": "empty in the demo: the template draws nothing for this field of this entry, so no box holds it; the same field is measured where another entry fills it"
+    },
+    {
+      "slot": "features_intro.home-feature-3.items[3].more_text",
+      "nonVisual": true,
+      "from": "empty in the demo: the template draws nothing for this field of this entry, so no box holds it; the same field is measured where another entry fills it"
+    },
+    {
+      "slot": "features_intro.home-services.items[0].desc",
+      "nonVisual": true,
+      "from": "empty in the demo: the template draws nothing for this field of this entry, so no box holds it; the same field is measured where another entry fills it"
+    },
+    {
+      "slot": "features_intro.home-services.items[0].intro",
+      "nonVisual": true,
+      "from": "empty in the demo: the template draws nothing for this field of this entry, so no box holds it; the same field is measured where another entry fills it"
+    },
+    {
+      "slot": "features_intro.home-services.items[1].desc",
+      "nonVisual": true,
+      "from": "empty in the demo: the template draws nothing for this field of this entry, so no box holds it; the same field is measured where another entry fills it"
+    },
+    {
+      "slot": "features_intro.home-services.items[1].intro",
+      "nonVisual": true,
+      "from": "empty in the demo: the template draws nothing for this field of this entry, so no box holds it; the same field is measured where another entry fills it"
+    },
+    {
+      "slot": "features_intro.home-services.items[2].desc",
+      "nonVisual": true,
+      "from": "empty in the demo: the template draws nothing for this field of this entry, so no box holds it; the same field is measured where another entry fills it"
+    },
+    {
+      "slot": "features_intro.home-services.items[2].intro",
+      "nonVisual": true,
+      "from": "empty in the demo: the template draws nothing for this field of this entry, so no box holds it; the same field is measured where another entry fills it"
+    },
+    {
+      "slot": "features_intro.home-services.items[3].desc",
+      "nonVisual": true,
+      "from": "empty in the demo: the template draws nothing for this field of this entry, so no box holds it; the same field is measured where another entry fills it"
+    },
+    {
+      "slot": "features_intro.home-services.items[3].intro",
+      "nonVisual": true,
+      "from": "empty in the demo: the template draws nothing for this field of this entry, so no box holds it; the same field is measured where another entry fills it"
+    },
+    {
+      "slot": "features_intro.home-services.items[4].desc",
+      "nonVisual": true,
+      "from": "empty in the demo: the template draws nothing for this field of this entry, so no box holds it; the same field is measured where another entry fills it"
+    },
+    {
+      "slot": "features_intro.home-services.items[4].intro",
+      "nonVisual": true,
+      "from": "empty in the demo: the template draws nothing for this field of this entry, so no box holds it; the same field is measured where another entry fills it"
+    },
+    {
+      "slot": "features_intro.home-services.items[5].desc",
+      "nonVisual": true,
+      "from": "empty in the demo: the template draws nothing for this field of this entry, so no box holds it; the same field is measured where another entry fills it"
+    },
+    {
+      "slot": "features_intro.home-services.items[5].intro",
+      "nonVisual": true,
+      "from": "empty in the demo: the template draws nothing for this field of this entry, so no box holds it; the same field is measured where another entry fills it"
+    },
+    {
+      "slot": "features_intro.home-stats.items[0].description",
+      "nonVisual": true,
+      "from": "empty in the demo: the template draws nothing for this field of this entry, so no box holds it; the same field is measured where another entry fills it"
+    },
+    {
+      "slot": "features_intro.home-stats.items[0].intro",
+      "nonVisual": true,
+      "from": "empty in the demo: the template draws nothing for this field of this entry, so no box holds it; the same field is measured where another entry fills it"
+    },
+    {
+      "slot": "features_intro.home-stats.items[0].more_text",
+      "nonVisual": true,
+      "from": "empty in the demo: the template draws nothing for this field of this entry, so no box holds it; the same field is measured where another entry fills it"
+    },
+    {
+      "slot": "features_intro.home-stats.items[1].description",
+      "nonVisual": true,
+      "from": "empty in the demo: the template draws nothing for this field of this entry, so no box holds it; the same field is measured where another entry fills it"
+    },
+    {
+      "slot": "features_intro.home-stats.items[1].intro",
+      "nonVisual": true,
+      "from": "empty in the demo: the template draws nothing for this field of this entry, so no box holds it; the same field is measured where another entry fills it"
+    },
+    {
+      "slot": "features_intro.home-stats.items[1].more_text",
+      "nonVisual": true,
+      "from": "empty in the demo: the template draws nothing for this field of this entry, so no box holds it; the same field is measured where another entry fills it"
+    },
+    {
+      "slot": "features_intro.home-stats.items[2].description",
+      "nonVisual": true,
+      "from": "empty in the demo: the template draws nothing for this field of this entry, so no box holds it; the same field is measured where another entry fills it"
+    },
+    {
+      "slot": "features_intro.home-stats.items[2].intro",
+      "nonVisual": true,
+      "from": "empty in the demo: the template draws nothing for this field of this entry, so no box holds it; the same field is measured where another entry fills it"
+    },
+    {
+      "slot": "features_intro.home-stats.items[2].more_text",
+      "nonVisual": true,
+      "from": "empty in the demo: the template draws nothing for this field of this entry, so no box holds it; the same field is measured where another entry fills it"
+    },
+    {
+      "slot": "features_intro.home-stats.items[3].description",
+      "nonVisual": true,
+      "from": "empty in the demo: the template draws nothing for this field of this entry, so no box holds it; the same field is measured where another entry fills it"
+    },
+    {
+      "slot": "features_intro.home-stats.items[3].intro",
+      "nonVisual": true,
+      "from": "empty in the demo: the template draws nothing for this field of this entry, so no box holds it; the same field is measured where another entry fills it"
+    },
+    {
+      "slot": "features_intro.home-stats.items[3].more_text",
+      "nonVisual": true,
+      "from": "empty in the demo: the template draws nothing for this field of this entry, so no box holds it; the same field is measured where another entry fills it"
+    },
+    {
+      "slot": "features_intro.home-stats.items[4].description",
+      "nonVisual": true,
+      "from": "empty in the demo: the template draws nothing for this field of this entry, so no box holds it; the same field is measured where another entry fills it"
+    },
+    {
+      "slot": "features_intro.home-stats.items[4].intro",
+      "nonVisual": true,
+      "from": "empty in the demo: the template draws nothing for this field of this entry, so no box holds it; the same field is measured where another entry fills it"
+    },
+    {
+      "slot": "features_intro.home-stats.items[4].more_text",
+      "nonVisual": true,
+      "from": "empty in the demo: the template draws nothing for this field of this entry, so no box holds it; the same field is measured where another entry fills it"
+    },
+    {
+      "slot": "hero.about-why.items[0].avatar_title",
+      "nonVisual": true,
+      "from": "empty in the demo: the template draws nothing for this field of this entry, so no box holds it; the same field is measured where another entry fills it"
+    },
+    {
+      "slot": "hero.about-why.items[0].btn_link_2",
+      "nonVisual": true,
+      "from": "the address of the hero's second button: a link target, not drawn text"
+    },
+    {
+      "slot": "hero.about-why.items[0].button",
+      "nonVisual": true,
+      "from": "empty in the demo: the template draws nothing for this field of this entry, so no box holds it; the same field is measured where another entry fills it"
+    },
+    {
+      "slot": "hero.about-why.items[0].button_2",
+      "nonVisual": true,
+      "from": "empty in the demo: the template draws nothing for this field of this entry, so no box holds it; the same field is measured where another entry fills it"
+    },
+    {
+      "slot": "hero.about-why.items[1].avatar_title",
+      "nonVisual": true,
+      "from": "empty in the demo: the template draws nothing for this field of this entry, so no box holds it; the same field is measured where another entry fills it"
+    },
+    {
+      "slot": "hero.about-why.items[1].btn_link_2",
+      "nonVisual": true,
+      "from": "the address of the hero's second button: a link target, not drawn text"
+    },
+    {
+      "slot": "hero.about-why.items[1].button",
+      "nonVisual": true,
+      "from": "empty in the demo: the template draws nothing for this field of this entry, so no box holds it; the same field is measured where another entry fills it"
+    },
+    {
+      "slot": "hero.about-why.items[1].button_2",
+      "nonVisual": true,
+      "from": "empty in the demo: the template draws nothing for this field of this entry, so no box holds it; the same field is measured where another entry fills it"
+    },
+    {
+      "slot": "hero.about-why.items[2].avatar_title",
+      "nonVisual": true,
+      "from": "empty in the demo: the template draws nothing for this field of this entry, so no box holds it; the same field is measured where another entry fills it"
+    },
+    {
+      "slot": "hero.about-why.items[2].btn_link_2",
+      "nonVisual": true,
+      "from": "the address of the hero's second button: a link target, not drawn text"
+    },
+    {
+      "slot": "hero.about-why.items[2].button",
+      "nonVisual": true,
+      "from": "empty in the demo: the template draws nothing for this field of this entry, so no box holds it; the same field is measured where another entry fills it"
+    },
+    {
+      "slot": "hero.about-why.items[2].button_2",
+      "nonVisual": true,
+      "from": "empty in the demo: the template draws nothing for this field of this entry, so no box holds it; the same field is measured where another entry fills it"
+    },
+    {
+      "slot": "hero.about-why.items[3].avatar_title",
+      "nonVisual": true,
+      "from": "empty in the demo: the template draws nothing for this field of this entry, so no box holds it; the same field is measured where another entry fills it"
+    },
+    {
+      "slot": "hero.about-why.items[3].btn_link_2",
+      "nonVisual": true,
+      "from": "the address of the hero's second button: a link target, not drawn text"
+    },
+    {
+      "slot": "hero.about-why.items[3].button",
+      "nonVisual": true,
+      "from": "empty in the demo: the template draws nothing for this field of this entry, so no box holds it; the same field is measured where another entry fills it"
+    },
+    {
+      "slot": "hero.about-why.items[3].button_2",
+      "nonVisual": true,
+      "from": "empty in the demo: the template draws nothing for this field of this entry, so no box holds it; the same field is measured where another entry fills it"
+    },
+    {
+      "slot": "hero.home-hero.items[0].btn_link_2",
+      "nonVisual": true,
+      "from": "the address of the hero's second button: a link target, not drawn text"
+    },
+    {
+      "slot": "hero.home-hero.items[0].intro",
+      "nonVisual": true,
+      "from": "empty in the demo: the template draws nothing for this field of this entry, so no box holds it; the same field is measured where another entry fills it"
+    },
+    {
+      "slot": "hero.home-hero.items[1].btn_link_2",
+      "nonVisual": true,
+      "from": "the address of the hero's second button: a link target, not drawn text"
+    },
+    {
+      "slot": "hero.home-hero.items[1].intro",
+      "nonVisual": true,
+      "from": "empty in the demo: the template draws nothing for this field of this entry, so no box holds it; the same field is measured where another entry fills it"
+    },
+    {
+      "slot": "hero.home-hero.items[2].btn_link_2",
+      "nonVisual": true,
+      "from": "the address of the hero's second button: a link target, not drawn text"
+    },
+    {
+      "slot": "hero.home-hero.items[2].intro",
+      "nonVisual": true,
+      "from": "empty in the demo: the template draws nothing for this field of this entry, so no box holds it; the same field is measured where another entry fills it"
+    },
+    {
+      "slot": "features_intro.home-feature-1.items[0].intro",
+      "nonVisual": true,
+      "from": "an icon of the item (inline SVG markup or a Font Awesome class name): the component draws it as a picture, so no box holds words from it"
+    },
+    {
+      "slot": "features_intro.home-feature-1.items[1].intro",
+      "nonVisual": true,
+      "from": "an icon of the item (inline SVG markup or a Font Awesome class name): the component draws it as a picture, so no box holds words from it"
+    },
+    {
+      "slot": "features_intro.home-feature-3.items[0].intro",
+      "nonVisual": true,
+      "from": "an icon of the item (inline SVG markup or a Font Awesome class name): the component draws it as a picture, so no box holds words from it"
+    },
+    {
+      "slot": "features_intro.home-feature-3.items[1].intro",
+      "nonVisual": true,
+      "from": "an icon of the item (inline SVG markup or a Font Awesome class name): the component draws it as a picture, so no box holds words from it"
+    },
+    {
+      "slot": "features_intro.home-feature-3.items[2].intro",
+      "nonVisual": true,
+      "from": "an icon of the item (inline SVG markup or a Font Awesome class name): the component draws it as a picture, so no box holds words from it"
+    },
+    {
+      "slot": "features_intro.home-feature-3.items[3].intro",
+      "nonVisual": true,
+      "from": "an icon of the item (inline SVG markup or a Font Awesome class name): the component draws it as a picture, so no box holds words from it"
+    },
+    {
+      "slot": "hero.about-why.items[0].intro",
+      "nonVisual": true,
+      "from": "an icon of the item (inline SVG markup or a Font Awesome class name): the component draws it as a picture, so no box holds words from it"
+    },
+    {
+      "slot": "hero.about-why.items[1].intro",
+      "nonVisual": true,
+      "from": "an icon of the item (inline SVG markup or a Font Awesome class name): the component draws it as a picture, so no box holds words from it"
+    },
+    {
+      "slot": "hero.about-why.items[2].intro",
+      "nonVisual": true,
+      "from": "an icon of the item (inline SVG markup or a Font Awesome class name): the component draws it as a picture, so no box holds words from it"
+    },
+    {
+      "slot": "hero.about-why.items[3].intro",
+      "nonVisual": true,
+      "from": "an icon of the item (inline SVG markup or a Font Awesome class name): the component draws it as a picture, so no box holds words from it"
+    }
+  ]
+}
