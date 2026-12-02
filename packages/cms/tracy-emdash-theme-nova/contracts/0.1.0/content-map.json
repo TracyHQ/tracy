@@ -2585,11 +2585,11 @@
         "measured": true,
         "boxes": {
           "desktop": {
-            "width": 296,
+            "width": 94,
             "height": 27
           },
           "phone": {
-            "width": 163,
+            "width": 81,
             "height": 24
           }
         },
@@ -2598,10 +2598,10 @@
           "phone": 1
         },
         "maxChars": {
-          "desktop": 31,
-          "phone": 20
+          "desktop": 10,
+          "phone": 10
         },
-        "maxCharacters": 20,
+        "maxCharacters": 10,
         "casing": "none",
         "overflow": "rewrite"
       }
@@ -2622,11 +2622,11 @@
         "measured": true,
         "boxes": {
           "desktop": {
-            "width": 295,
+            "width": 142,
             "height": 27
           },
           "phone": {
-            "width": 162,
+            "width": 128,
             "height": 24
           }
         },
@@ -2635,10 +2635,10 @@
           "phone": 1
         },
         "maxChars": {
-          "desktop": 29,
-          "phone": 17
+          "desktop": 14,
+          "phone": 14
         },
-        "maxCharacters": 17,
+        "maxCharacters": 14,
         "casing": "none",
         "overflow": "rewrite"
       }
@@ -3054,11 +3054,11 @@
         "measured": true,
         "boxes": {
           "desktop": {
-            "width": 296,
+            "width": 83,
             "height": 27
           },
           "phone": {
-            "width": 163,
+            "width": 71,
             "height": 24
           }
         },
@@ -3067,10 +3067,10 @@
           "phone": 1
         },
         "maxChars": {
-          "desktop": 32,
-          "phone": 20
+          "desktop": 9,
+          "phone": 9
         },
-        "maxCharacters": 20,
+        "maxCharacters": 9,
         "casing": "none",
         "overflow": "rewrite"
       }
@@ -3091,11 +3091,11 @@
         "measured": true,
         "boxes": {
           "desktop": {
-            "width": 295,
+            "width": 130,
             "height": 27
           },
           "phone": {
-            "width": 162,
+            "width": 116,
             "height": 24
           }
         },
@@ -3104,10 +3104,10 @@
           "phone": 1
         },
         "maxChars": {
-          "desktop": 29,
-          "phone": 18
+          "desktop": 13,
+          "phone": 13
         },
-        "maxCharacters": 18,
+        "maxCharacters": 13,
         "casing": "none",
         "overflow": "rewrite"
       }
@@ -3523,11 +3523,11 @@
         "measured": true,
         "boxes": {
           "desktop": {
-            "width": 296,
+            "width": 89,
             "height": 27
           },
           "phone": {
-            "width": 163,
+            "width": 76,
             "height": 24
           }
         },
@@ -3536,10 +3536,10 @@
           "phone": 1
         },
         "maxChars": {
-          "desktop": 33,
-          "phone": 21
+          "desktop": 10,
+          "phone": 10
         },
-        "maxCharacters": 21,
+        "maxCharacters": 10,
         "casing": "none",
         "overflow": "rewrite"
       }
@@ -3560,11 +3560,11 @@
         "measured": true,
         "boxes": {
           "desktop": {
-            "width": 295,
+            "width": 118,
             "height": 27
           },
           "phone": {
-            "width": 162,
+            "width": 104,
             "height": 24
           }
         },
@@ -3573,10 +3573,10 @@
           "phone": 1
         },
         "maxChars": {
-          "desktop": 30,
-          "phone": 18
+          "desktop": 12,
+          "phone": 12
         },
-        "maxCharacters": 18,
+        "maxCharacters": 12,
         "casing": "none",
         "overflow": "rewrite"
       }
@@ -3992,11 +3992,11 @@
         "measured": true,
         "boxes": {
           "desktop": {
-            "width": 296,
+            "width": 85,
             "height": 27
           },
           "phone": {
-            "width": 163,
+            "width": 73,
             "height": 24
           }
         },
@@ -4005,10 +4005,10 @@
           "phone": 1
         },
         "maxChars": {
-          "desktop": 31,
-          "phone": 20
+          "desktop": 9,
+          "phone": 9
         },
-        "maxCharacters": 20,
+        "maxCharacters": 9,
         "casing": "none",
         "overflow": "rewrite"
       }
@@ -4029,7 +4029,7 @@
         "measured": true,
         "boxes": {
           "desktop": {
-            "width": 295,
+            "width": 183,
             "height": 27
           },
           "phone": {
@@ -4042,10 +4042,10 @@
           "phone": 2
         },
         "maxChars": {
-          "desktop": 30,
+          "desktop": 19,
           "phone": 36
         },
-        "maxCharacters": 30,
+        "maxCharacters": 19,
         "casing": "none",
         "overflow": "rewrite"
       }
@@ -4461,11 +4461,11 @@
         "measured": true,
         "boxes": {
           "desktop": {
-            "width": 296,
+            "width": 90,
             "height": 27
           },
           "phone": {
-            "width": 163,
+            "width": 78,
             "height": 24
           }
         },
@@ -4474,10 +4474,10 @@
           "phone": 1
         },
         "maxChars": {
-          "desktop": 32,
-          "phone": 20
+          "desktop": 10,
+          "phone": 10
         },
-        "maxCharacters": 20,
+        "maxCharacters": 10,
         "casing": "none",
         "overflow": "rewrite"
       }
@@ -4498,11 +4498,11 @@
         "measured": true,
         "boxes": {
           "desktop": {
-            "width": 295,
+            "width": 136,
             "height": 27
           },
           "phone": {
-            "width": 162,
+            "width": 121,
             "height": 24
           }
         },
@@ -4511,10 +4511,10 @@
           "phone": 1
         },
         "maxChars": {
-          "desktop": 30,
-          "phone": 18
+          "desktop": 14,
+          "phone": 14
         },
-        "maxCharacters": 18,
+        "maxCharacters": 14,
         "casing": "none",
         "overflow": "rewrite"
       }
@@ -4930,11 +4930,11 @@
         "measured": true,
         "boxes": {
           "desktop": {
-            "width": 296,
+            "width": 93,
             "height": 27
           },
           "phone": {
-            "width": 163,
+            "width": 79,
             "height": 24
           }
         },
@@ -4943,10 +4943,10 @@
           "phone": 1
         },
         "maxChars": {
-          "desktop": 31,
-          "phone": 20
+          "desktop": 10,
+          "phone": 10
         },
-        "maxCharacters": 20,
+        "maxCharacters": 10,
         "casing": "none",
         "overflow": "rewrite"
       }
@@ -4967,11 +4967,11 @@
         "measured": true,
         "boxes": {
           "desktop": {
-            "width": 295,
+            "width": 136,
             "height": 27
           },
           "phone": {
-            "width": 162,
+            "width": 121,
             "height": 24
           }
         },
@@ -4980,10 +4980,10 @@
           "phone": 1
         },
         "maxChars": {
-          "desktop": 30,
-          "phone": 18
+          "desktop": 14,
+          "phone": 14
         },
-        "maxCharacters": 18,
+        "maxCharacters": 14,
         "casing": "none",
         "overflow": "rewrite"
       }
@@ -5399,11 +5399,11 @@
         "measured": true,
         "boxes": {
           "desktop": {
-            "width": 296,
+            "width": 83,
             "height": 27
           },
           "phone": {
-            "width": 163,
+            "width": 72,
             "height": 24
           }
         },
@@ -5412,10 +5412,10 @@
           "phone": 1
         },
         "maxChars": {
-          "desktop": 32,
-          "phone": 20
+          "desktop": 9,
+          "phone": 9
         },
-        "maxCharacters": 20,
+        "maxCharacters": 9,
         "casing": "none",
         "overflow": "rewrite"
       }
@@ -5436,11 +5436,11 @@
         "measured": true,
         "boxes": {
           "desktop": {
-            "width": 295,
+            "width": 152,
             "height": 27
           },
           "phone": {
-            "width": 162,
+            "width": 136,
             "height": 24
           }
         },
@@ -5449,10 +5449,10 @@
           "phone": 1
         },
         "maxChars": {
-          "desktop": 31,
-          "phone": 19
+          "desktop": 16,
+          "phone": 16
         },
-        "maxCharacters": 19,
+        "maxCharacters": 16,
         "casing": "none",
         "overflow": "rewrite"
       }
@@ -5868,11 +5868,11 @@
         "measured": true,
         "boxes": {
           "desktop": {
-            "width": 296,
+            "width": 92,
             "height": 27
           },
           "phone": {
-            "width": 163,
+            "width": 77,
             "height": 24
           }
         },
@@ -5881,10 +5881,10 @@
           "phone": 1
         },
         "maxChars": {
-          "desktop": 32,
-          "phone": 21
+          "desktop": 10,
+          "phone": 10
         },
-        "maxCharacters": 21,
+        "maxCharacters": 10,
         "casing": "none",
         "overflow": "rewrite"
       }
@@ -5905,11 +5905,11 @@
         "measured": true,
         "boxes": {
           "desktop": {
-            "width": 295,
+            "width": 119,
             "height": 27
           },
           "phone": {
-            "width": 162,
+            "width": 104,
             "height": 24
           }
         },
@@ -5918,10 +5918,10 @@
           "phone": 1
         },
         "maxChars": {
-          "desktop": 32,
-          "phone": 20
+          "desktop": 13,
+          "phone": 13
         },
-        "maxCharacters": 20,
+        "maxCharacters": 13,
         "casing": "none",
         "overflow": "rewrite"
       }
@@ -6697,11 +6697,11 @@
         "measured": true,
         "boxes": {
           "desktop": {
-            "width": 296,
+            "width": 94,
             "height": 27
           },
           "phone": {
-            "width": 163,
+            "width": 81,
             "height": 24
           }
         },
@@ -6710,10 +6710,10 @@
           "phone": 1
         },
         "maxChars": {
-          "desktop": 31,
-          "phone": 20
+          "desktop": 10,
+          "phone": 10
         },
-        "maxCharacters": 20,
+        "maxCharacters": 10,
         "casing": "none",
         "overflow": "rewrite"
       }
@@ -6734,11 +6734,11 @@
         "measured": true,
         "boxes": {
           "desktop": {
-            "width": 295,
+            "width": 150,
             "height": 27
           },
           "phone": {
-            "width": 162,
+            "width": 135,
             "height": 24
           }
         },
@@ -6747,10 +6747,10 @@
           "phone": 1
         },
         "maxChars": {
-          "desktop": 29,
-          "phone": 18
+          "desktop": 15,
+          "phone": 15
         },
-        "maxCharacters": 18,
+        "maxCharacters": 15,
         "casing": "none",
         "overflow": "rewrite"
       }
@@ -7166,11 +7166,11 @@
         "measured": true,
         "boxes": {
           "desktop": {
-            "width": 296,
+            "width": 92,
             "height": 27
           },
           "phone": {
-            "width": 163,
+            "width": 79,
             "height": 24
           }
         },
@@ -7179,10 +7179,10 @@
           "phone": 1
         },
         "maxChars": {
-          "desktop": 32,
-          "phone": 20
+          "desktop": 10,
+          "phone": 10
         },
-        "maxCharacters": 20,
+        "maxCharacters": 10,
         "casing": "none",
         "overflow": "rewrite"
       }
@@ -7203,11 +7203,11 @@
         "measured": true,
         "boxes": {
           "desktop": {
-            "width": 295,
+            "width": 130,
             "height": 27
           },
           "phone": {
-            "width": 162,
+            "width": 115,
             "height": 24
           }
         },
@@ -7216,10 +7216,10 @@
           "phone": 1
         },
         "maxChars": {
-          "desktop": 29,
-          "phone": 18
+          "desktop": 13,
+          "phone": 13
         },
-        "maxCharacters": 18,
+        "maxCharacters": 13,
         "casing": "none",
         "overflow": "rewrite"
       }
@@ -7635,11 +7635,11 @@
         "measured": true,
         "boxes": {
           "desktop": {
-            "width": 296,
+            "width": 94,
             "height": 27
           },
           "phone": {
-            "width": 163,
+            "width": 82,
             "height": 24
           }
         },
@@ -7648,10 +7648,10 @@
           "phone": 1
         },
         "maxChars": {
-          "desktop": 31,
-          "phone": 19
+          "desktop": 10,
+          "phone": 10
         },
-        "maxCharacters": 19,
+        "maxCharacters": 10,
         "casing": "none",
         "overflow": "rewrite"
       }
@@ -7672,11 +7672,11 @@
         "measured": true,
         "boxes": {
           "desktop": {
-            "width": 295,
+            "width": 127,
             "height": 27
           },
           "phone": {
-            "width": 162,
+            "width": 110,
             "height": 24
           }
         },
@@ -7685,10 +7685,10 @@
           "phone": 1
         },
         "maxChars": {
-          "desktop": 30,
-          "phone": 19
+          "desktop": 13,
+          "phone": 13
         },
-        "maxCharacters": 19,
+        "maxCharacters": 13,
         "casing": "none",
         "overflow": "rewrite"
       }
@@ -8104,11 +8104,11 @@
         "measured": true,
         "boxes": {
           "desktop": {
-            "width": 296,
+            "width": 94,
             "height": 27
           },
           "phone": {
-            "width": 163,
+            "width": 80,
             "height": 24
           }
         },
@@ -8117,10 +8117,10 @@
           "phone": 1
         },
         "maxChars": {
-          "desktop": 31,
-          "phone": 20
+          "desktop": 10,
+          "phone": 10
         },
-        "maxCharacters": 20,
+        "maxCharacters": 10,
         "casing": "none",
         "overflow": "rewrite"
       }
@@ -8141,11 +8141,11 @@
         "measured": true,
         "boxes": {
           "desktop": {
-            "width": 295,
+            "width": 168,
             "height": 27
           },
           "phone": {
-            "width": 162,
+            "width": 147,
             "height": 24
           }
         },
@@ -8154,10 +8154,10 @@
           "phone": 1
         },
         "maxChars": {
-          "desktop": 29,
-          "phone": 18
+          "desktop": 17,
+          "phone": 17
         },
-        "maxCharacters": 18,
+        "maxCharacters": 17,
         "casing": "none",
         "overflow": "rewrite"
       }
@@ -8573,11 +8573,11 @@
         "measured": true,
         "boxes": {
           "desktop": {
-            "width": 296,
+            "width": 91,
             "height": 27
           },
           "phone": {
-            "width": 163,
+            "width": 78,
             "height": 24
           }
         },
@@ -8586,10 +8586,10 @@
           "phone": 1
         },
         "maxChars": {
-          "desktop": 32,
-          "phone": 20
+          "desktop": 10,
+          "phone": 10
         },
-        "maxCharacters": 20,
+        "maxCharacters": 10,
         "casing": "none",
         "overflow": "rewrite"
       }
@@ -8610,11 +8610,11 @@
         "measured": true,
         "boxes": {
           "desktop": {
-            "width": 295,
+            "width": 115,
             "height": 27
           },
           "phone": {
-            "width": 162,
+            "width": 102,
             "height": 24
           }
         },
@@ -8623,10 +8623,10 @@
           "phone": 1
         },
         "maxChars": {
-          "desktop": 30,
-          "phone": 19
+          "desktop": 12,
+          "phone": 12
         },
-        "maxCharacters": 19,
+        "maxCharacters": 12,
         "casing": "none",
         "overflow": "rewrite"
       }
@@ -9042,11 +9042,11 @@
         "measured": true,
         "boxes": {
           "desktop": {
-            "width": 296,
+            "width": 92,
             "height": 27
           },
           "phone": {
-            "width": 163,
+            "width": 80,
             "height": 24
           }
         },
@@ -9055,10 +9055,10 @@
           "phone": 1
         },
         "maxChars": {
-          "desktop": 32,
-          "phone": 20
+          "desktop": 10,
+          "phone": 10
         },
-        "maxCharacters": 20,
+        "maxCharacters": 10,
         "casing": "none",
         "overflow": "rewrite"
       }
@@ -9079,11 +9079,11 @@
         "measured": true,
         "boxes": {
           "desktop": {
-            "width": 295,
+            "width": 127,
             "height": 27
           },
           "phone": {
-            "width": 162,
+            "width": 112,
             "height": 24
           }
         },
@@ -9092,10 +9092,10 @@
           "phone": 1
         },
         "maxChars": {
-          "desktop": 30,
-          "phone": 18
+          "desktop": 13,
+          "phone": 13
         },
-        "maxCharacters": 18,
+        "maxCharacters": 13,
         "casing": "none",
         "overflow": "rewrite"
       }
@@ -9511,11 +9511,11 @@
         "measured": true,
         "boxes": {
           "desktop": {
-            "width": 296,
+            "width": 83,
             "height": 27
           },
           "phone": {
-            "width": 163,
+            "width": 71,
             "height": 24
           }
         },
@@ -9524,10 +9524,10 @@
           "phone": 1
         },
         "maxChars": {
-          "desktop": 32,
-          "phone": 20
+          "desktop": 9,
+          "phone": 9
         },
-        "maxCharacters": 20,
+        "maxCharacters": 9,
         "casing": "none",
         "overflow": "rewrite"
       }
@@ -9548,11 +9548,11 @@
         "measured": true,
         "boxes": {
           "desktop": {
-            "width": 295,
+            "width": 107,
             "height": 27
           },
           "phone": {
-            "width": 162,
+            "width": 93,
             "height": 24
           }
         },
@@ -9561,10 +9561,10 @@
           "phone": 1
         },
         "maxChars": {
-          "desktop": 33,
-          "phone": 20
+          "desktop": 12,
+          "phone": 12
         },
-        "maxCharacters": 20,
+        "maxCharacters": 12,
         "casing": "none",
         "overflow": "rewrite"
       }
@@ -9980,11 +9980,11 @@
         "measured": true,
         "boxes": {
           "desktop": {
-            "width": 296,
+            "width": 94,
             "height": 27
           },
           "phone": {
-            "width": 163,
+            "width": 80,
             "height": 24
           }
         },
@@ -9993,10 +9993,10 @@
           "phone": 1
         },
         "maxChars": {
-          "desktop": 31,
-          "phone": 20
+          "desktop": 10,
+          "phone": 10
         },
-        "maxCharacters": 20,
+        "maxCharacters": 10,
         "casing": "none",
         "overflow": "rewrite"
       }
@@ -10017,11 +10017,11 @@
         "measured": true,
         "boxes": {
           "desktop": {
-            "width": 295,
+            "width": 107,
             "height": 27
           },
           "phone": {
-            "width": 162,
+            "width": 94,
             "height": 24
           }
         },
@@ -10030,10 +10030,10 @@
           "phone": 1
         },
         "maxChars": {
-          "desktop": 33,
-          "phone": 20
+          "desktop": 12,
+          "phone": 12
         },
-        "maxCharacters": 20,
+        "maxCharacters": 12,
         "casing": "none",
         "overflow": "rewrite"
       }
@@ -10449,11 +10449,11 @@
         "measured": true,
         "boxes": {
           "desktop": {
-            "width": 296,
+            "width": 94,
             "height": 27
           },
           "phone": {
-            "width": 163,
+            "width": 80,
             "height": 24
           }
         },
@@ -10462,10 +10462,10 @@
           "phone": 1
         },
         "maxChars": {
-          "desktop": 31,
-          "phone": 20
+          "desktop": 10,
+          "phone": 10
         },
-        "maxCharacters": 20,
+        "maxCharacters": 10,
         "casing": "none",
         "overflow": "rewrite"
       }
@@ -10486,11 +10486,11 @@
         "measured": true,
         "boxes": {
           "desktop": {
-            "width": 295,
+            "width": 124,
             "height": 27
           },
           "phone": {
-            "width": 162,
+            "width": 109,
             "height": 24
           }
         },
@@ -10499,10 +10499,10 @@
           "phone": 1
         },
         "maxChars": {
-          "desktop": 30,
-          "phone": 19
+          "desktop": 13,
+          "phone": 13
         },
-        "maxCharacters": 19,
+        "maxCharacters": 13,
         "casing": "none",
         "overflow": "rewrite"
       }
@@ -20251,23 +20251,6 @@
       "sample": "",
       "label": "Button 2",
       "role": "editorial.button_label",
-      "fit": {
-        "measured": false
-      }
-    },
-    {
-      "key": "hero.home-hero.btn_link_2",
-      "entity": "hero.home-hero",
-      "target": {
-        "collection": "hero",
-        "entry": "home-hero",
-        "field": "btn_link_2"
-      },
-      "type": "text",
-      "sample": "",
-      "label": "Btn link 2",
-      "role": "editorial.navigation_url",
-      "customize": "keep",
       "fit": {
         "measured": false
       }
@@ -44931,28 +44914,7 @@
       "label": "Footer users title",
       "role": "editorial.heading",
       "fit": {
-        "measured": true,
-        "boxes": {
-          "desktop": {
-            "width": 296,
-            "height": 29
-          },
-          "phone": {
-            "width": 358,
-            "height": 22
-          }
-        },
-        "lines": {
-          "desktop": 1,
-          "phone": 1
-        },
-        "maxChars": {
-          "desktop": 22,
-          "phone": 35
-        },
-        "maxCharacters": 22,
-        "casing": "none",
-        "overflow": "rewrite"
+        "measured": false
       }
     },
     {
@@ -45490,8 +45452,8 @@
         "measured": true,
         "boxes": {
           "desktop": {
-            "width": 42,
-            "height": 80
+            "width": 74,
+            "height": 120
           },
           "phone": {
             "width": 45,
@@ -45503,10 +45465,10 @@
           "phone": 1
         },
         "maxChars": {
-          "desktop": 4,
+          "desktop": 7,
           "phone": 8
         },
-        "maxCharacters": 4,
+        "maxCharacters": 7,
         "casing": "none",
         "overflow": "rewrite"
       }
@@ -45580,8 +45542,8 @@
         "measured": true,
         "boxes": {
           "desktop": {
-            "width": 62,
-            "height": 80
+            "width": 64,
+            "height": 20
           },
           "phone": {
             "width": 64,
@@ -45728,11 +45690,11 @@
         "measured": true,
         "boxes": {
           "desktop": {
-            "width": 296,
+            "width": 49,
             "height": 14
           },
           "phone": {
-            "width": 163,
+            "width": 49,
             "height": 14
           }
         },
@@ -45741,10 +45703,10 @@
           "phone": 1
         },
         "maxChars": {
-          "desktop": 36,
-          "phone": 19
+          "desktop": 6,
+          "phone": 6
         },
-        "maxCharacters": 19,
+        "maxCharacters": 6,
         "casing": "upper",
         "overflow": "rewrite"
       }
@@ -45765,11 +45727,11 @@
         "measured": true,
         "boxes": {
           "desktop": {
-            "width": 295,
+            "width": 80,
             "height": 14
           },
           "phone": {
-            "width": 162,
+            "width": 80,
             "height": 14
           }
         },
@@ -45778,10 +45740,10 @@
           "phone": 1
         },
         "maxChars": {
-          "desktop": 40,
-          "phone": 22
+          "desktop": 11,
+          "phone": 11
         },
-        "maxCharacters": 22,
+        "maxCharacters": 11,
         "casing": "upper",
         "overflow": "rewrite"
       }
@@ -47057,7 +47019,7 @@
         "boxes": {
           "desktop": {
             "width": 542,
-            "height": 77
+            "height": 130
           },
           "phone": {
             "width": 358,
@@ -47065,11 +47027,11 @@
           }
         },
         "lines": {
-          "desktop": 2,
+          "desktop": 3,
           "phone": 2
         },
         "maxChars": {
-          "desktop": 68,
+          "desktop": 102,
           "phone": 44
         },
         "maxCharacters": 44,
