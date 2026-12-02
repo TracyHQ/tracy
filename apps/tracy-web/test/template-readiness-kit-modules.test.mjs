@@ -182,12 +182,12 @@ test('EmDash: the judge names the sections (todo, warn once shown on Design insp
 // The Road's own path: the release row of an EmDash quickstart, its contract folder found as the other steps find it
 // (`contractOfRelease`: the theme's `contracts/<version>`), the kit and the content map read from the committed files.
 const EMDASH_CONTRACTS = [
-  ['tracy-restaurant', '1.0.4'],
-  ['tracy-diner', '0.1.4'],
-  ['tracy-essence', '0.1.0'],
+  ['tracy-restaurant', '1.0.5'],
+  ['tracy-diner', '0.1.5'],
+  ['tracy-essence', '0.1.1'],
   ['tracy-fresco', '0.1.0'],
-  ['tracy-base', '0.5.9'],
-  ['tracy-business', '1.7.26']
+  ['tracy-base', '0.5.10'],
+  ['tracy-business', '1.7.27']
 ]
 const roadRow = (template, version, contracts) => ({
   ...releaseOfPin(latestPin('tracy-business/emdash'), contracts),

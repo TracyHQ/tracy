@@ -13,8 +13,12 @@ import { verifyDistribution } from '../../packages/cms/tracy-emdash-theme-base/t
 import { validateSetting } from '../../packages/site/tracy-site-build-core/src/tracy-setting.mjs'
 import {
   cut,
+  inRange,
   lockedVersions,
   notesFor,
+  overrideEntriesOf,
+  overrideLockfile,
+  overrideWorkspace,
   parseSums,
   patchDockerfile,
   patchHash,
@@ -112,8 +116,26 @@ test('the workspace block and the Dockerfile lines are the develop ones, put whe
   assert.throws(() => patchDockerfile(dev, dev), /already copies/)
 })
 
+const OLD_CROSS_SPAWN = '7.0.6'
+const CROSS_SPAWN_PACKAGE = (/** @type {string} */ v, /** @type {string} */ integrity) => [
+  `  cross-spawn@${v}:`,
+  `    resolution: {integrity: ${integrity}}`,
+  "    engines: {node: '>= 8'}",
+  ''
+]
+const CROSS_SPAWN_SNAPSHOTS = (/** @type {string} */ v) => [
+  `  cross-spawn@${v}:`,
+  '    dependencies:',
+  '      path-key: 3.1.1',
+  '',
+  '  execa@5.1.1:',
+  '    dependencies:',
+  `      cross-spawn: ${v}`,
+  ''
+]
+
 /** A release in the shape tools/release.mjs publishes, for `version` of tracy-base. */
-function publishedRelease({ version = '0.5.6', lockVersions = ['2.3.2', '4.0.7'] } = {}) {
+function publishedRelease({ version = '0.5.6', lockVersions = ['2.3.2', '4.0.7'], crossSpawn = false } = {}) {
   const dir = temp()
   const app = path.join(dir, 'app')
   const pub = path.join(dir, 'pub')
@@ -145,6 +167,7 @@ function publishedRelease({ version = '0.5.6', lockVersions = ['2.3.2', '4.0.7']
     'packages:',
     '',
     ...lockVersions.flatMap((v) => [`  picomatch@${v}:`, '    resolution: {integrity: sha512-x}', '']),
+    ...(crossSpawn ? CROSS_SPAWN_PACKAGE(OLD_CROSS_SPAWN, 'sha512-old') : []),
     '  request-light@0.5.6:',
     '    resolution: {integrity: sha512-y}',
     '',
@@ -155,6 +178,7 @@ function publishedRelease({ version = '0.5.6', lockVersions = ['2.3.2', '4.0.7']
     `      picomatch: ${lockVersions.at(-1)}`,
     '',
     ...lockVersions.flatMap((v) => [`  picomatch@${v}: {}`, '']),
+    ...(crossSpawn ? CROSS_SPAWN_SNAPSHOTS(OLD_CROSS_SPAWN) : []),
     '  request-light@0.5.6: {}',
     ''
   ].join('\n')
@@ -662,4 +686,304 @@ test('the same published release cuts the same bytes, whenever and wherever it i
   ])
     assert.match(dates, new RegExp(`2020-01-01 00:00 +${f.replace(/[\\^$.*+?()[\]{}|]/g, '\\$&')}\\n`), f)
   assert.doesNotMatch(dates, /2020-01-01 00:00 +README\.md\n/)
+})
+
+// ── the override path: cross-spawn 7.0.x → 7.1.0 (GHSA-ghv9-86vm-4v8m, #798) ──────────────────────
+
+const OVERRIDE_ADVISORY = 'GHSA-ghv9-86vm-4v8m'
+const themes = () =>
+  readdirSync(path.join(ROOT, 'packages/cms')).filter((d) => d.startsWith('tracy-emdash-theme-'))
+const themeFile = (/** @type {string} */ t, /** @type {string} */ f) =>
+  readFileSync(path.join(ROOT, 'packages/cms', t, f), 'utf8')
+
+test('inRange reads the comparators the overrides write', () => {
+  assert.equal(inRange('7.0.6', '>=7.0.0 <7.1.0'), true)
+  assert.equal(inRange('7.1.0', '>=7.0.0 <7.1.0'), false)
+  assert.equal(inRange('6.9.9', '>=7.0.0 <7.1.0'), false)
+  assert.equal(inRange('2.18.0', '<2.18.1'), true)
+  assert.equal(inRange('4.3.1', '>=4.2.0 <=4.3.1'), true)
+  assert.throws(() => inRange('1.0.0', '^1.0.0'), /cannot read/)
+})
+
+test('overrideEntriesOf reads the entry, its comment and the entry before it from the develop workspace', () => {
+  const [e] = overrideEntriesOf(themeFile('tracy-emdash-theme-base', 'pnpm-workspace.yaml'), 'cross-spawn')
+  assert.equal(e.key, 'cross-spawn@>=7.0.0 <7.1.0')
+  assert.equal(e.range, '>=7.0.0 <7.1.0')
+  assert.equal(e.to, '7.1.0')
+  assert.match(e.comment.join('\n'), /^# cross-spawn 7\.0\.0 to 7\.0\.6: GHSA-ghv9-86vm-4v8m/)
+  assert.equal(e.after, 'sanitize-html@<2.18.1')
+  assert.throws(
+    () => overrideEntriesOf(themeFile('tracy-emdash-theme-base', 'pnpm-workspace.yaml'), 'nope'),
+    /no override for nope/
+  )
+})
+
+test('overrideWorkspace and overrideLockfile give back, byte for byte, what develop carries (every theme)', () => {
+  for (const t of themes()) {
+    const ws = themeFile(t, 'pnpm-workspace.yaml')
+    const lock = themeFile(t, 'pnpm-lock.yaml')
+    const entries = overrideEntriesOf(ws, 'cross-spawn')
+    // the workspace as it was without the entry and its comment
+    const lines = ws.split('\n')
+    const at = lines.indexOf(entries[0].line)
+    const without = [...lines.slice(0, at - entries[0].comment.length), ...lines.slice(at + 1)].join('\n')
+    assert.notEqual(without, ws, t)
+    assert.equal(overrideWorkspace(without, entries), ws, t)
+    // the lockfile as pnpm wrote it before: 7.0.6, its integrity, no record
+    const before = lock
+      .replace(/^ {2}cross-spawn@>=7\.0\.0 <7\.1\.0: 7\.1\.0\n/m, '')
+      .replace(
+        /^( {2}cross-spawn@)7\.1\.0:\n {4}resolution: \{integrity: [^}]+\}/gm,
+        '$17.0.6:\n    resolution: {integrity: sha512-old}'
+      )
+      .replace(/^( {2}cross-spawn@)7\.1\.0:$/gm, '$17.0.6:')
+      .replace(/^( +cross-spawn: )7\.1\.0$/gm, '$17.0.6')
+    assert.notEqual(before, lock, t)
+    const out = overrideLockfile(before, entries, lock)
+    assert.equal(out, lock, `${t}: the packages entry is develop's, integrity included`)
+  }
+})
+
+test('overrideWorkspace puts a new block ahead of the patch comment, and an entry after its develop neighbour', () => {
+  const entries = overrideEntriesOf(
+    themeFile('tracy-emdash-theme-base', 'pnpm-workspace.yaml'),
+    'cross-spawn'
+  )
+  const patched = [
+    'packages: []',
+    '# picomatch has GHSA',
+    'patchedDependencies:',
+    '  picomatch@4.0.7: patches/x',
+    ''
+  ].join('\n')
+  const out = overrideWorkspace(patched, entries)
+  assert.match(
+    out,
+    /^packages: \[\]\noverrides:\n# cross-spawn 7\.0\.0[^\n]*\n {2}"cross-spawn@>=7\.0\.0 <7\.1\.0": 7\.1\.0\n# picomatch has GHSA\npatchedDependencies:/
+  )
+  assert.equal(
+    overrideWorkspace('packages: []\n', entries),
+    `packages: []\noverrides:\n${entries[0].comment.join('\n')}\n${entries[0].line}\n`
+  )
+  const own =
+    'packages: []\noverrides:\n  \'zod@<4.6.6\': 4.6.7\n  "sanitize-html@<2.18.1": 2.18.1\n  "seroval@<1.6.11": 1.6.11\npatchedDependencies:\n  a@1.0.0: p\n'
+  assert.match(
+    overrideWorkspace(own, entries),
+    /sanitize-html@<2\.18\.1": 2\.18\.1\n# cross-spawn[^\n]*\n {2}"cross-spawn@[^\n]*\n {2}"seroval/
+  )
+  assert.throws(() => overrideWorkspace(out, entries), /already has/)
+})
+
+test('overrideLockfile stops where pnpm would have to resolve', () => {
+  const dev = themeFile('tracy-emdash-theme-base', 'pnpm-lock.yaml')
+  const entries = overrideEntriesOf(
+    themeFile('tracy-emdash-theme-base', 'pnpm-workspace.yaml'),
+    'cross-spawn'
+  )
+  assert.throws(() => overrideLockfile(dev, entries, dev), /already has the override/)
+  const smallDev = developLock()
+  const small = (/** @type {string[]} */ extra, /** @type {string} */ dep = '7.0.6') =>
+    [
+      "lockfileVersion: '9.0'",
+      '',
+      'importers:',
+      '',
+      '  .:',
+      '    dependencies:',
+      '      execa:',
+      '        specifier: 5.1.1',
+      '        version: 5.1.1',
+      '',
+      'packages:',
+      '',
+      ...CROSS_SPAWN_PACKAGE('7.0.6', 'sha512-old'),
+      ...extra,
+      'snapshots:',
+      '',
+      ...CROSS_SPAWN_SNAPSHOTS(dep),
+      ''
+    ].join('\n')
+  const ok = overrideLockfile(small([]), entries, smallDev)
+  assert.match(ok, /^overrides:\n {2}cross-spawn@>=7\.0\.0 <7\.1\.0: 7\.1\.0\n\nimporters:/m)
+  assert.doesNotMatch(ok, /7\.0\.6/)
+  assert.throws(
+    () => overrideLockfile(small(CROSS_SPAWN_PACKAGE('7.0.3', 'sha512-x')), entries, smallDev),
+    /7\.0\.6, 7\.0\.3 inside/
+  )
+  assert.throws(
+    () => overrideLockfile(small(CROSS_SPAWN_PACKAGE('7.1.0', 'sha512-x')), entries, smallDev),
+    /already resolves/
+  )
+  assert.throws(
+    () => overrideLockfile(small([]).replace('execa:', 'cross-spawn:'), entries, smallDev),
+    /importer depends/
+  )
+  assert.throws(
+    () => overrideLockfile(small([]).replace('path-key: 3.1.1', 'path-key: 3.1.2'), entries, smallDev),
+    /snapshot of cross-spawn@7\.0\.6/
+  )
+  assert.throws(
+    () =>
+      overrideLockfile(
+        "lockfileVersion: '9.0'\n\nimporters:\n\npackages:\n\nsnapshots:\n",
+        entries,
+        smallDev
+      ),
+    /resolves no cross-spawn/
+  )
+})
+
+/** The published release of a version that already carries the picomatch patch, as #688 cut them. */
+function patchedRelease() {
+  const first = publishedRelease({ crossSpawn: true })
+  const cutDir = path.join(first.dir, 'tracy-base-0.5.9')
+  cut({ from: first.pub, version: '0.5.9', out: cutDir, themeDir: THEME, patchesDir: PATCHES })
+  const pub = path.join(first.dir, 'pub-0.5.9')
+  mkdirSync(pub)
+  for (const f of readdirSync(cutDir)) writeFileSync(path.join(pub, f), readFileSync(path.join(cutDir, f)))
+  for (const f of ['LICENSE', 'tracy_site_question.json'])
+    writeFileSync(path.join(pub, f), readFileSync(path.join(first.pub, f)))
+  return { dir: first.dir, pub }
+}
+
+/** The lockfile pnpm writes for the override, as a small develop theme carries it. */
+const developLock = () =>
+  [
+    "lockfileVersion: '9.0'",
+    '',
+    'overrides:',
+    '  cross-spawn@>=7.0.0 <7.1.0: 7.1.0',
+    '',
+    'importers:',
+    '',
+    'packages:',
+    '',
+    ...CROSS_SPAWN_PACKAGE('7.1.0', 'sha512-new'),
+    'snapshots:',
+    '',
+    ...CROSS_SPAWN_SNAPSHOTS('7.1.0'),
+    ''
+  ].join('\n')
+
+/** A develop theme folder that carries the override and the lockfile pnpm wrote for it. */
+function overrideTheme(dir) {
+  const theme = path.join(dir, 'theme')
+  mkdirSync(theme)
+  writeFileSync(
+    path.join(theme, 'pnpm-workspace.yaml'),
+    'packages: []\noverrides:\n# cross-spawn 7.0.0 to 7.0.6: GHSA-ghv9-86vm-4v8m (a test comment).\n  "cross-spawn@>=7.0.0 <7.1.0": 7.1.0\n'
+  )
+  writeFileSync(path.join(theme, 'pnpm-lock.yaml'), developLock())
+  return theme
+}
+
+test('cut --override: the zip keeps its patches and gains the override, the lockfile and the notes name the advisory', () => {
+  const { dir, pub } = patchedRelease()
+  const theme = overrideTheme(dir)
+  const out = path.join(dir, 'tracy-base-0.5.10')
+  const report = cut({
+    from: pub,
+    version: '0.5.10',
+    out,
+    themeDir: theme,
+    overrides: ['cross-spawn'],
+    advisory: OVERRIDE_ADVISORY
+  })
+  const zip = 'tracy-base-emdash-quickstart-0.5.10.zip'
+  const was = path.join(dir, 'was')
+  const app = path.join(dir, 'unzipped-override')
+  execFileSync('unzip', ['-q', path.join(pub, 'tracy-base-emdash-quickstart-0.5.9.zip'), '-d', was])
+  execFileSync('unzip', ['-q', path.join(out, zip), '-d', app])
+  assert.deepEqual(verifyDistribution(app).errors, [])
+  const read = (/** @type {string} */ f) => readFileSync(path.join(app, f), 'utf8')
+  assert.deepEqual(report.zipChanged, [
+    'AGENTS.md',
+    'Dockerfile',
+    'artifact.json',
+    'distribution.json',
+    'docs/generated/inventory.json',
+    'package.json',
+    'pnpm-lock.yaml',
+    'pnpm-workspace.yaml',
+    'template.config.json'
+  ])
+  assert.ok(!report.zipChanged.some((f) => f.startsWith('patches')), 'the published patches are not touched')
+  assert.deepEqual(readdirSync(path.join(app, 'patches')), readdirSync(path.join(was, 'patches')))
+  assert.match(
+    read('pnpm-workspace.yaml'),
+    /overrides:\n# cross-spawn 7\.0\.0 to 7\.0\.6[^\n]*\n {2}"cross-spawn@>=7\.0\.0 <7\.1\.0": 7\.1\.0\n# picomatch has GHSA/
+  )
+  assert.match(read('pnpm-workspace.yaml'), /patchedDependencies:\n {2}picomatch@2\.3\.2/)
+  const lock = read('pnpm-lock.yaml')
+  assert.match(lock, /^overrides:\n {2}cross-spawn@>=7\.0\.0 <7\.1\.0: 7\.1\.0\n\npatchedDependencies:/m)
+  assert.match(lock, /^ {2}cross-spawn@7\.1\.0:\n {4}resolution: \{integrity: sha512-new\}/m)
+  assert.doesNotMatch(lock, /cross-spawn[@:] ?7\.0\.6/)
+  assert.match(lock, /patch_hash=/, 'the patch statements stay')
+  // artifact.json and the inventory state the new lockfile's hash
+  assert.equal(
+    JSON.parse(read('docs/generated/inventory.json')).inputs['pnpm-lock.yaml'],
+    `sha256:${sha(readFileSync(path.join(app, 'pnpm-lock.yaml')))}`
+  )
+  const notes = readFileSync(path.join(out, 'README.md'), 'utf8')
+  assert.match(notes, /^## Tracy Base 0\.5\.10 for EmDash/m)
+  assert.match(notes, new RegExp(`Security patch release of 0\\.5\\.9\\*\\* \\(${OVERRIDE_ADVISORY}\\)`))
+  assert.match(notes, /`cross-spawn@>=7\.0\.0 <7\.1\.0: 7\.1\.0`/)
+  const security = /Security patch release of 0\.5\.9\*\*[^]*?as published\./.exec(notes)?.[0] ?? ''
+  assert.doesNotMatch(security, /picomatch|GHSA-fc5q/)
+  const m = JSON.parse(readFileSync(path.join(out, 'manifest.json'), 'utf8'))
+  assert.equal(m.patchRelease.advisory, OVERRIDE_ADVISORY)
+  assert.match(
+    m.patchRelease.reason,
+    /pnpm overrides cross-spawn@>=7\.0\.0 <7\.1\.0: 7\.1\.0, GHSA-ghv9-86vm-4v8m/
+  )
+  assert.doesNotMatch(m.patchRelease.reason, /picomatch/)
+  assert.deepEqual(report.overrides, [{ key: 'cross-spawn@>=7.0.0 <7.1.0', to: '7.1.0' }])
+})
+
+test('cut --override needs the advisory and cannot be mixed with --patches', () => {
+  const { dir, pub } = patchedRelease()
+  const theme = overrideTheme(dir)
+  const base = { from: pub, version: '0.5.10', themeDir: theme, overrides: ['cross-spawn'] }
+  assert.throws(() => cut({ ...base, out: path.join(dir, 'a') }), /needs --advisory/)
+  assert.throws(
+    () => cut({ ...base, out: path.join(dir, 'b'), advisory: OVERRIDE_ADVISORY, patchesDir: PATCHES }),
+    /cannot be combined/
+  )
+})
+
+test('cut without --override still refuses a zip that has patches already', () => {
+  const { dir, pub } = patchedRelease()
+  assert.throws(
+    () =>
+      cut({ from: pub, version: '0.5.10', out: path.join(dir, 'c'), themeDir: THEME, patchesDir: PATCHES }),
+    /already has patches/
+  )
+})
+
+test('cut accepts a tracy_setting.json SHA256SUMS does not list only when it names the manifest zip and state', () => {
+  const { dir, pub } = patchedRelease()
+  const theme = overrideTheme(dir)
+  const sums = readFileSync(path.join(pub, 'SHA256SUMS'), 'utf8')
+    .split('\n')
+    .filter((l) => !l.endsWith('tracy_setting.json'))
+    .join('\n')
+  writeFileSync(path.join(pub, 'SHA256SUMS'), sums)
+  const o = {
+    from: pub,
+    version: '0.5.10',
+    themeDir: theme,
+    overrides: ['cross-spawn'],
+    advisory: OVERRIDE_ADVISORY,
+    settingUnlisted: true
+  }
+  assert.throws(
+    () => cut({ ...o, settingUnlisted: false, out: path.join(dir, 'strict') }),
+    /does not list tracy_setting\.json/
+  )
+  cut({ ...o, out: path.join(dir, 'unlisted') })
+  assert.doesNotMatch(readFileSync(path.join(dir, 'unlisted', 'SHA256SUMS'), 'utf8'), /tracy_setting/)
+  const setting = JSON.parse(readFileSync(path.join(pub, 'tracy_setting.json'), 'utf8'))
+  setting.install.state.sha256 = 'f'.repeat(64)
+  writeFileSync(path.join(pub, 'tracy_setting.json'), JSON.stringify(setting))
+  assert.throws(() => cut({ ...o, out: path.join(dir, 'wrong') }), /not in SHA256SUMS and does not name/)
 })

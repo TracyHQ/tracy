@@ -5,9 +5,9 @@
     "tracy-essence/emdash-0.x": "0.1.0"
   },
   "maxVersion": {
-    "tracy-essence/emdash-0.x": "0.1.0"
+    "tracy-essence/emdash-0.x": "0.1.1"
   },
-  "maxVersionNote": "0.1.0 reads the type and shape tokens (--ds-weight-*, --ds-btn-radius, --ds-card-radius, --ds-input-radius, --ds-media-radius) and every colour role systems define in src/styles/tokens.css and global.css, with the template value as the fallback; src/lib/ds-slot.ts and the layout load data/ds-slot.css as in Tracy Base.",
+  "maxVersionNote": "0.1.0 reads the type and shape tokens (--ds-weight-*, --ds-btn-radius, --ds-card-radius, --ds-input-radius, --ds-media-radius) and every colour role systems define in src/styles/tokens.css and global.css, with the template value as the fallback; src/lib/ds-slot.ts and the layout load data/ds-slot.css as in Tracy Base. 0.1.1 is 0.1.0 with the cross-spawn 7.1.0 override (GHSA-ghv9-86vm-4v8m) and the version only: src/ and every stylesheet byte-identical to 0.1.0, the same reader (contracts/0.1.1 carries the 0.1.0 measurement).",
   "release": "tracy-essence/emdash-0.x@0.1.0",
   "applies": "data/ds-slot.css read per request by src/lib/ds-slot.ts; the template reads every value as var(--ds-*, <its own value>)",
   "readsComponents": true,
