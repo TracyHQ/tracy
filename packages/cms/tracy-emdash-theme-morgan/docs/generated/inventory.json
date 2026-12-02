@@ -1053,7 +1053,7 @@
   "inputs": {
     "astro.config.mjs": "sha256:7a1ec752715daaa9a161fd45da67f6dd85a078f84c170c47a8f2868c0409fe51",
     "package.json": "sha256:24061a8fb7202147de0b699c59c293bae31c3b87fb465cbd6840361ad27ad4ad",
-    "pnpm-lock.yaml": "sha256:ce62479079dd519b387ed208f80c2182a76ce5a666762649c7cf2e4d85b05e7b",
+    "pnpm-lock.yaml": "sha256:6f41f8c744b1f3df518b12d407345484cc28f54cbe6c36659ffd2723b4705190",
     "seed/field-map.json": "sha256:b3e34f046f77dcc2c2a3e25a31e90e06e3946c6d0025ccb943a96af8230b9144",
     "seed/media-map.json": "sha256:3de862dca0d638807e888bf978dd9af6fe7aab5a8ea232707a4be46e4419f4d4",
     "seed/seed.json": "sha256:720ac213fc65ed7dfe8d3ae695b77a3907dd9d9f9b18f8a01caa179c5bfba292",
