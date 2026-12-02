@@ -1,0 +1,1 @@
+{"id":"REG-PR-800-emdash-cross-spawn-patch-releases","verdict":"PASS","commit":"ee11355f1698c0361cdb6215e0467ef9b453242e","ran_at":"2026-12-02T06:49:26.625Z","evidence":"tests/regression/.runs/2026-12-02-ee11355f1/REG-PR-800-emdash-cross-spawn-patch-releases.log"}
