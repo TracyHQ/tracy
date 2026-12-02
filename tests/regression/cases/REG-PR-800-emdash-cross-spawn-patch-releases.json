@@ -1,0 +1,44 @@
+{
+  "id": "REG-PR-800-emdash-cross-spawn-patch-releases",
+  "kind": "fix",
+  "title": "A patch-only EmDash release can carry a dependency override (cross-spawn 7.1.0, GHSA-ghv9-86vm-4v8m): the workspace entry and the lockfile are what develop carries, and the notes name the advisory",
+  "pr": 800,
+  "area": "deps/cross-spawn",
+  "cms": ["em"],
+  "needs": [],
+  "flaky_model": false,
+  "steps": [
+    "S1: In the TCH checkout after pnpm install, run run.cmd (no database, no network).",
+    "S2: Confirm every test named in run.tests reports ok."
+  ],
+  "expect": [
+    "overrideWorkspace and overrideLockfile give back, byte for byte, the workspace file and lockfile develop carries for every EmDash theme.",
+    "A cut with --override keeps the patches of the published zip, gains the override entry and the lockfile pnpm writes for it, and its release notes name the advisory carried.",
+    "--override needs --advisory and cannot be mixed with --patches; a cut without --override still refuses a zip that already has patches."
+  ],
+  "selectors": {
+    "script": "scripts/emdash-patch-release.mjs --override",
+    "workspace": "pnpm-workspace.yaml overrides cross-spawn@>=7.0.0 <7.1.0"
+  },
+  "fence": "override path of scripts/emdash-patch-release.mjs; the picomatch patch path stays covered by REG-PR-684",
+  "run": {
+    "cmd": [
+      "node",
+      "--test",
+      "--test-reporter=tap",
+      "--test-concurrency=1",
+      "scripts/test/emdash-patch-release.test.mjs"
+    ],
+    "needs": [],
+    "tests": [
+      "inRange reads the comparators the overrides write",
+      "overrideEntriesOf reads the entry, its comment and the entry before it from the develop workspace",
+      "overrideWorkspace and overrideLockfile give back, byte for byte, what develop carries (every theme)",
+      "overrideWorkspace puts a new block ahead of the patch comment, and an entry after its develop neighbour",
+      "overrideLockfile stops where pnpm would have to resolve",
+      "cut --override: the zip keeps its patches and gains the override, the lockfile and the notes name the advisory",
+      "cut --override needs the advisory and cannot be mixed with --patches",
+      "cut without --override still refuses a zip that has patches already"
+    ]
+  }
+}

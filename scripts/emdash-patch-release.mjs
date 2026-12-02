@@ -6,6 +6,11 @@
  *   node scripts/emdash-patch-release.mjs --from <dir> --version <new> --out <new-dir>
  *        [--theme-dir packages/cms/tracy-emdash-theme-<name>] [--patches patches] [--advisory GHSA-…]
  *        [--report <file>]
+ *   node scripts/emdash-patch-release.mjs --from <dir> --version <new> --out <new-dir> --override cross-spawn --advisory GHSA-…
+ *
+ * With `--override <name,…>` the cut carries the develop theme's `overrides` entries for those packages (the
+ * workspace entry with its comment, the lockfile as pnpm writes it: override record, the forced version's `packages:`
+ * and `snapshots:` entries, every dependency on it) and no pnpm patch: the published zip already has its own.
  *
  * `--from` holds the downloaded assets of the release tag (`gh release download <product>/emdash-0.x`):
  * `manifest.json`, `SHA256SUMS`, `tracy_setting.json`, `VERIFICATION.json`, `README.md`, the zip and
@@ -165,6 +170,203 @@ export function patchWorkspace(text, block, keys) {
   return `${text.replace(/\n*$/, '\n')}${kept}`
 }
 
+/** `[major, minor, patch]` of a plain `x.y.z` version. */
+const triple = (/** @type {string} */ v) => {
+  const m = /^(\d+)\.(\d+)\.(\d+)$/.exec(v)
+  if (!m) throw new Error(`${v} is not x.y.z`)
+  return [Number(m[1]), Number(m[2]), Number(m[3])]
+}
+const compare = (/** @type {string} */ a, /** @type {string} */ b) => {
+  const x = triple(a)
+  const y = triple(b)
+  for (let i = 0; i < 3; i++) if (x[i] !== y[i]) return x[i] < y[i] ? -1 : 1
+  return 0
+}
+
+/** Whether `version` is inside `range`, written the way the overrides write it: comparators joined by spaces (`>=7.0.0 <7.1.0`, `<2.18.1`). */
+export function inRange(version, range) {
+  return range
+    .trim()
+    .split(/\s+/)
+    .every((c) => {
+      const m = /^(<=|>=|<|>|=)?(\d+\.\d+\.\d+)$/.exec(c)
+      if (!m) throw new Error(`override range ${range}: cannot read ${c}`)
+      const d = compare(version, m[2])
+      return { '<': d < 0, '<=': d <= 0, '>': d > 0, '>=': d >= 0, '=': d === 0, undefined: d === 0 }[m[1]]
+    })
+}
+
+const unquote = (/** @type {string} */ s) => s.replace(/^(['"])(.*)\1$/, '$2')
+
+/** The key of an indented `key: value` line (an `overrides:` or `patchedDependencies:` entry), without its quotes. */
+const keyOfIndented = (/** @type {string} */ l) => {
+  const m = /^\s+(\S.*?):\s+\S+\s*$/.exec(l)
+  return m ? unquote(m[1]) : null
+}
+
+/**
+ * The `overrides:` entries of a pnpm-workspace.yaml (the develop theme's) for the package `name`: the key, the version it
+ * forces, the line, the comment lines above it and the entry before it, so a theme that has other overrides gets the
+ * entry in the place develop has it.
+ * @returns {{ key: string, name: string, range: string, to: string, line: string, comment: string[], after: string | null }[]}
+ */
+export function overrideEntriesOf(workspaceText, name) {
+  const lines = workspaceText.split('\n')
+  const at = lines.findIndex((l) => /^overrides:\s*$/.test(l))
+  if (at < 0) throw new Error('the develop pnpm-workspace.yaml has no overrides')
+  const all = []
+  let comment = []
+  for (let i = at + 1; i < lines.length; i++) {
+    const l = lines[i]
+    if (l.startsWith('#')) {
+      comment.push(l)
+      continue
+    }
+    const m = /^\s+(\S.*?):\s+(\S+)\s*$/.exec(l)
+    if (!m) break
+    all.push({ key: unquote(m[1]), to: unquote(m[2]), line: l, comment })
+    comment = []
+  }
+  const found = all
+    .map((e, i) => ({ ...e, after: i > 0 ? all[i - 1].key : null }))
+    .filter((e) => e.key.startsWith(`${name}@`))
+    .map((e) => ({ ...e, name, range: e.key.slice(name.length + 1) }))
+  if (found.length === 0) throw new Error(`the develop pnpm-workspace.yaml has no override for ${name}`)
+  return found
+}
+
+/** `[start, end)` of the entries under the top-level key `top` of a lockfile, or null. */
+function sectionOf(lines, top) {
+  const at = lines.findIndex((l) => l === `${top}:`)
+  if (at < 0) return null
+  let end = at + 1
+  while (end < lines.length && (lines[end] === '' || lines[end].startsWith(' '))) end++
+  while (lines[end - 1] === '') end--
+  return [at + 1, end]
+}
+
+/** Put `newLines` after the entry `after` of `lines[start,end)`, or after the last one when `after` is not there. */
+function insertAfter(lines, [start, end], after, newLines) {
+  let at = end
+  const i = lines.findIndex((l, n) => n >= start && n < end && keyOfIndented(l) === after)
+  if (after !== null && i >= 0) at = i + 1
+  lines.splice(at, 0, ...newLines)
+}
+
+/** The nearest key before `key` in `keys` that `present` has, or null. */
+const anchorFor = (keys, key, present) => {
+  for (let i = keys.indexOf(key) - 1; i >= 0; i--) if (present.has(keys[i])) return keys[i]
+  return null
+}
+
+/**
+ * `pnpm-workspace.yaml` with the develop `overrides` entries added: into the theme's own `overrides:` block after the entry
+ * develop has before it (else at the end), or, when it has none, as a new block ahead of the comment of
+ * `patchedDependencies:` (else at the end), the order develop keeps.
+ */
+export function overrideWorkspace(text, entries) {
+  const lines = text.replace(/\n*$/, '\n').split('\n')
+  lines.pop()
+  for (const e of entries)
+    if (lines.some((l) => keyOfIndented(l) === e.key))
+      throw new Error(`pnpm-workspace.yaml already has ${e.key}`)
+  const block = (/** @type {typeof entries[number]} */ e) => [...e.comment, e.line]
+  const head = lines.findIndex((l) => /^overrides:\s*$/.test(l))
+  if (head >= 0) {
+    for (const e of entries) {
+      let end = head + 1
+      while (end < lines.length && (lines[end].startsWith('#') || /^\s+\S/.test(lines[end]))) end++
+      const present = new Set(lines.slice(head + 1, end).map(keyOfIndented))
+      const after = e.after !== null && present.has(e.after) ? e.after : null
+      // the comment of the entry after `after` belongs to that entry: insert below the anchor's own line
+      insertAfter(lines, [head + 1, end], after, block(e))
+    }
+    return `${lines.join('\n')}\n`
+  }
+  const patched = lines.findIndex((l) => /^patchedDependencies:\s*$/.test(l))
+  let at = patched < 0 ? lines.length : patched
+  while (patched >= 0 && at > 0 && lines[at - 1].startsWith('#')) at--
+  lines.splice(at, 0, 'overrides:', ...entries.flatMap(block))
+  return `${lines.join('\n')}\n`
+}
+
+/** The lines of the lockfile entry that starts at `head` (`  cross-spawn@7.1.0:`) in section `top`, up to its blank line. */
+function lockEntry(lines, top, head) {
+  const sec = lines.findIndex((l) => l === `${top}:`)
+  const at = lines.findIndex((l, i) => i > sec && l === head)
+  if (sec < 0 || at < 0) return null
+  let end = at + 1
+  while (end < lines.length && lines[end] !== '') end++
+  return lines.slice(at, end)
+}
+
+/**
+ * The lockfile pnpm writes for the override entries `entries` (`overrideEntriesOf`), from the one it wrote without them, and
+ * the develop lockfile `developText`, which holds pnpm's own text for the override record and for the forced
+ * version's `packages:` and `snapshots:` entries. Per entry: the record in `overrides:` (a new section ahead of
+ * `patchedDependencies:`/`importers:` when the lockfile has none) and the one locked version of the package inside the
+ * range moved to the forced version (the `packages:` entry with its integrity, the snapshot key, every dependency on it).
+ * It stops where pnpm would have to resolve: two versions in the range, the forced version already locked, a snapshot
+ * whose dependencies differ from develop's, an importer that depends on the package directly.
+ */
+export function overrideLockfile(text, entries, developText) {
+  const dev = developText.split('\n')
+  const lines = text.split('\n')
+  const devSec = sectionOf(dev, 'overrides')
+  if (!devSec) throw new Error('the develop lockfile has no overrides')
+  const devKeys = dev.slice(...devSec).map(keyOfIndented)
+  for (const e of entries) {
+    const devRecord = dev
+      .slice(...devSec)
+      .find((l) => keyOfIndented(l) === e.key && unquote(l.split(/:\s+/).pop()) === e.to)
+    if (!devRecord) throw new Error(`the develop lockfile has no override record ${e.key}: ${e.to}`)
+    const sec = sectionOf(lines, 'overrides')
+    if (sec) {
+      const present = new Set(lines.slice(...sec).map(keyOfIndented))
+      if (present.has(e.key)) throw new Error(`the lockfile already has the override ${e.key}`)
+      insertAfter(lines, sec, anchorFor(devKeys, e.key, present), [devRecord])
+    } else {
+      const at = lines.findIndex((l) => /^(?:patchedDependencies|pnpmfileChecksum|importers):/.test(l))
+      if (at < 0) throw new Error('the lockfile has no importers section')
+      lines.splice(at, 0, 'overrides:', devRecord, '')
+    }
+    const locked = lockedVersions(lines.join('\n'), e.name)
+    const old = locked.filter((v) => inRange(v, e.range))
+    if (old.length === 0) throw new Error(`the lockfile resolves no ${e.name} inside ${e.range}`)
+    if (old.length > 1)
+      throw new Error(
+        `the lockfile resolves ${e.name} ${old.join(', ')} inside ${e.range}: pnpm has to resolve it`
+      )
+    if (locked.includes(e.to)) throw new Error(`the lockfile already resolves ${e.name}@${e.to}`)
+    const from = old[0]
+    // packages: the entry pnpm wrote for the forced version, integrity included
+    const wantPackage = lockEntry(dev, 'packages', `  ${e.name}@${e.to}:`)
+    if (!wantPackage) throw new Error(`the develop lockfile has no packages entry for ${e.name}@${e.to}`)
+    const havePackage = lockEntry(lines, 'packages', `  ${e.name}@${from}:`)
+    lines.splice(lines.indexOf(havePackage[0]), havePackage.length, ...wantPackage)
+    // snapshots: the key moves; the body must be the one pnpm wrote for the forced version
+    const wantSnap = lockEntry(dev, 'snapshots', `  ${e.name}@${e.to}:`)
+    const haveSnap = lockEntry(lines, 'snapshots', `  ${e.name}@${from}:`)
+    if (!wantSnap || !haveSnap || wantSnap.slice(1).join('\n') !== haveSnap.slice(1).join('\n'))
+      throw new Error(
+        `the snapshot of ${e.name}@${from} is not the develop one of ${e.name}@${e.to}: pnpm has to resolve it`
+      )
+    lines.splice(lines.indexOf(haveSnap[0]), 1, wantSnap[0])
+    // every dependency on it
+    const snaps = sectionOf(lines, 'snapshots')
+    for (let i = snaps[0]; i < snaps[1]; i++)
+      lines[i] = lines[i]
+        .replace(new RegExp(`^(\\s+${esc(e.name)}: )${esc(from)}$`), `$1${e.to}`)
+        .replace(new RegExp(`\\(${esc(e.name)}@${esc(from)}\\)`, 'g'), `(${e.name}@${e.to})`)
+    const imp = sectionOf(lines, 'importers')
+    if (lines.slice(...imp).some((l) => new RegExp(`^ {6}'?${esc(e.name)}'?:$`).test(l)))
+      throw new Error(`an importer depends on ${e.name} directly: pnpm has to resolve it`)
+    if (lockedVersions(lines.join('\n'), e.name).some((v) => inRange(v, e.range)))
+      throw new Error(`${e.name} is left at a version inside ${e.range}`)
+  }
+  return lines.join('\n')
+}
+
 /** The Dockerfile with the develop theme's `COPY patches` lines put right after the manifest COPY, as #684 did. */
 export function patchDockerfile(text, developText) {
   const anchor = /^COPY package\.json pnpm-lock\.yaml pnpm-workspace\.yaml \.\/$/m
@@ -266,11 +468,16 @@ const run = (/** @type {string} */ cmd, /** @type {string[]} */ args, /** @type 
 /**
  * Cut the release. Returns the report (also written to `report`).
  * @param {{ from: string, version: string, out: string, themeDir?: string, patchesDir?: string, advisory?: string,
- *   report?: string }} o
+ *   report?: string, overrides?: string[], settingUnlisted?: boolean }} o
+ * `overrides` (package names, `cross-spawn`) cuts the release that carries the develop theme's `overrides` entries for
+ * them instead of pnpm patches: the zip keeps the patches it already has, and `advisory` must name the advisory.
  */
 export function cut(o) {
   const from = path.resolve(o.from)
   const out = path.resolve(o.out)
+  const overrideNames = o.overrides ?? []
+  if (overrideNames.length > 0 && (!o.advisory || o.patchesDir))
+    throw new Error('--override needs --advisory and cannot be combined with --patches')
   const advisory = o.advisory ?? ADVISORY
   const read = (/** @type {string} */ f) => readFileSync(path.join(from, f), 'utf8')
   const manifest = JSON.parse(read('manifest.json'))
@@ -302,7 +509,7 @@ export function cut(o) {
     manifest.artifact,
     manifest.state.file,
     'manifest.json',
-    'tracy_setting.json',
+    ...(o.settingUnlisted ? [] : ['tracy_setting.json']),
     'VERIFICATION.json',
     'README.md'
   ])
@@ -317,6 +524,23 @@ export function cut(o) {
   )
     throw new Error('manifest.json and SHA256SUMS disagree on the zip or the state')
   const setting = JSON.parse(read('tracy_setting.json'))
+  // `settingUnlisted` (--setting-unlisted yes): the JA releases publish tracy_setting.json beside the tag without listing
+  // it in SHA256SUMS (a switch file the publisher uploads on its own). Unlisted, its bytes are not checked, so what it
+  // says of the zip and the state must be what the manifest, which SHA256SUMS does verify, says.
+  if (o.settingUnlisted && !listed.has('tracy_setting.json')) {
+    const bound = (
+      /** @type {{ file?: string, sha256?: string }} */ a,
+      /** @type {string} */ file,
+      /** @type {string} */ sha
+    ) => a?.file === file && a?.sha256 === sha
+    if (
+      !bound(setting.install?.source, manifest.artifact, manifest.sha256) ||
+      !bound(setting.install?.state, manifest.state.file, manifest.state.sha256)
+    )
+      throw new Error(
+        "tracy_setting.json is not in SHA256SUMS and does not name the manifest's zip and state with their sha256"
+      )
+  }
   if (setting.version !== old)
     throw new Error(`tracy_setting.json is ${setting.version}, the manifest ${old}`)
   const gatesFrom = verificationGates(JSON.parse(read('VERIFICATION.json')), manifest, old)
@@ -376,44 +600,63 @@ export function cut(o) {
         throw new Error(`published zip: ${f} does not verify`)
     if (before.size !== Object.keys(dist.checksums).length + 1)
       throw new Error('published zip: file set differs from distribution.json')
-    if (existsSync(path.join(tree, 'patches'))) throw new Error('the published zip already has patches/')
+    if (overrideNames.length === 0 && existsSync(path.join(tree, 'patches')))
+      throw new Error('the published zip already has patches/')
 
-    // ── the patch ────────────────────────────────────────────────────────────────────────────
-    const lock = readFileSync(path.join(tree, 'pnpm-lock.yaml'), 'utf8')
-    const patchFiles = readdirSync(patchesDir)
-      .filter((f) => f.endsWith('.patch'))
-      .sort()
-    const available = Object.fromEntries(patchFiles.map((f) => [f.slice(0, -'.patch'.length), f]))
-    const names = [...new Set(Object.keys(available).map((k) => k.slice(0, k.lastIndexOf('@'))))]
+    const df = path.join(tree, 'Dockerfile')
+    // ── the patch, or the override ───────────────────────────────────────────────────────────
     /** @type {Record<string, string>} */
     const patches = {}
-    for (const name of names)
-      for (const v of lockedVersions(lock, name)) {
-        const key = `${name}@${v}`
-        if (!available[key])
-          throw new Error(`the lockfile resolves ${key} and ${patchesDir} has no patch for it`)
-        patches[key] = patchHash(readFileSync(path.join(patchesDir, available[key])))
-      }
-    if (Object.keys(patches).length === 0)
-      throw new Error('the lockfile resolves none of the patched packages')
-    mkdirSync(path.join(tree, 'patches'))
-    for (const key of Object.keys(patches))
-      copyFileSync(path.join(patchesDir, available[key]), path.join(tree, 'patches', available[key]))
-    writeFileSync(path.join(tree, 'pnpm-lock.yaml'), patchLockfile(lock, patches))
-    const ws = path.join(tree, 'pnpm-workspace.yaml')
-    writeFileSync(
-      ws,
-      patchWorkspace(
-        readFileSync(ws, 'utf8'),
-        workspaceBlockOf(readFileSync(path.join(themeDir, 'pnpm-workspace.yaml'), 'utf8')),
-        Object.keys(patches)
+    /** @type {ReturnType<typeof overrideEntriesOf>} */
+    const overrides = []
+    const themeFile = (/** @type {string} */ f) => readFileSync(path.join(themeDir, f), 'utf8')
+    if (overrideNames.length > 0) {
+      for (const name of overrideNames)
+        overrides.push(...overrideEntriesOf(themeFile('pnpm-workspace.yaml'), name))
+      writeFileSync(
+        path.join(tree, 'pnpm-lock.yaml'),
+        overrideLockfile(
+          readFileSync(path.join(tree, 'pnpm-lock.yaml'), 'utf8'),
+          overrides,
+          themeFile('pnpm-lock.yaml')
+        )
       )
-    )
-    const df = path.join(tree, 'Dockerfile')
-    writeFileSync(
-      df,
-      patchDockerfile(readFileSync(df, 'utf8'), readFileSync(path.join(themeDir, 'Dockerfile'), 'utf8'))
-    )
+      const ws = path.join(tree, 'pnpm-workspace.yaml')
+      writeFileSync(ws, overrideWorkspace(readFileSync(ws, 'utf8'), overrides))
+    } else {
+      const lock = readFileSync(path.join(tree, 'pnpm-lock.yaml'), 'utf8')
+      const patchFiles = readdirSync(patchesDir)
+        .filter((f) => f.endsWith('.patch'))
+        .sort()
+      const available = Object.fromEntries(patchFiles.map((f) => [f.slice(0, -'.patch'.length), f]))
+      const names = [...new Set(Object.keys(available).map((k) => k.slice(0, k.lastIndexOf('@'))))]
+      for (const name of names)
+        for (const v of lockedVersions(lock, name)) {
+          const key = `${name}@${v}`
+          if (!available[key])
+            throw new Error(`the lockfile resolves ${key} and ${patchesDir} has no patch for it`)
+          patches[key] = patchHash(readFileSync(path.join(patchesDir, available[key])))
+        }
+      if (Object.keys(patches).length === 0)
+        throw new Error('the lockfile resolves none of the patched packages')
+      mkdirSync(path.join(tree, 'patches'))
+      for (const key of Object.keys(patches))
+        copyFileSync(path.join(patchesDir, available[key]), path.join(tree, 'patches', available[key]))
+      writeFileSync(path.join(tree, 'pnpm-lock.yaml'), patchLockfile(lock, patches))
+      const ws = path.join(tree, 'pnpm-workspace.yaml')
+      writeFileSync(
+        ws,
+        patchWorkspace(
+          readFileSync(ws, 'utf8'),
+          workspaceBlockOf(readFileSync(path.join(themeDir, 'pnpm-workspace.yaml'), 'utf8')),
+          Object.keys(patches)
+        )
+      )
+      writeFileSync(
+        df,
+        patchDockerfile(readFileSync(df, 'utf8'), readFileSync(path.join(themeDir, 'Dockerfile'), 'utf8'))
+      )
+    }
 
     // ── the version ──────────────────────────────────────────────────────────────────────────
     /** @type {{ file: string, where: string }[]} */
@@ -504,7 +747,7 @@ export function cut(o) {
     // 🔒 THE SAME INPUT CUTS THE SAME BYTES. The zip's sha256 is pinned elsewhere (the where map, the fleet's
     // quickstarts.json), so a re-cut must not move it: what this cut wrote is dated PATCH_TIME, every other entry gets
     // back the published zip's own time, and both directions read DOS times in UTC.
-    const wrote = new Set([...changedFiles, 'patches'])
+    const wrote = new Set([...changedFiles, ...(overrideNames.length > 0 ? [] : ['patches'])])
     for (const [f, t] of published) if (!wrote.has(f)) utimesSync(path.join(tree, f), t, t)
     for (const f of wrote) utimesSync(path.join(tree, f), PATCH_TIME, PATCH_TIME)
     run('zip', ['-q', '-r', '-X', path.join(out, zipName), '.'], { cwd: tree, env: UTC })
@@ -542,10 +785,14 @@ export function cut(o) {
     )
 
     // ── manifest, verification, notes, setting, sums ─────────────────────────────────────────
+    const carried =
+      overrides.length > 0
+        ? `pnpm overrides ${overrides.map((e) => `${e.key}: ${e.to}`).join(', ')}`
+        : `pnpm patches for ${Object.keys(patches).join(', ')}`
     const patchRelease = {
       of: old,
       advisory,
-      reason: `security patch release of ${old}: pnpm patches for ${Object.keys(patches).join(', ')} (${advisory}); no content, design or state change`,
+      reason: `security patch release of ${old}: ${carried}, ${advisory}; no content, design or state change`,
       changed: changedFiles,
       state: `the ${old} state tarball, byte for byte`,
       gates: `the gates and receipts are ${old}'s as published (${gatesFrom.pass.length} pass, ${gatesFrom.pending.length} pending); the release chain was not rerun`
@@ -579,6 +826,7 @@ export function cut(o) {
       z,
       s,
       patches,
+      overrides,
       advisory
     })
     write('README.md', notes.text)
@@ -638,6 +886,7 @@ export function cut(o) {
       gates: gatesFrom,
       artifactHash: { from: dist.artifactHash, to: artifactHash },
       patches,
+      overrides: overrides.map((e) => ({ key: e.key, to: e.to })),
       zipChanged: changedFiles,
       versionFields: bumped,
       shaStatements: restated,
@@ -757,7 +1006,10 @@ export function writeKit(o) {
 }
 
 /** The published notes with the new version's heading, a security paragraph, and the new file names and sums. */
-export function notesFor(published, { manifest, old, to, zipName, stateName, z, s, patches, advisory }) {
+export function notesFor(
+  published,
+  { manifest, old, to, zipName, stateName, z, s, patches, overrides = [], advisory }
+) {
   let text = published
     .split(manifest.artifact)
     .join(zipName)
@@ -775,13 +1027,23 @@ export function notesFor(published, { manifest, old, to, zipName, stateName, z, 
   const head = /^## (.+?) (\S+) for EmDash (.+)$/m.exec(text)
   if (!head || head[2] !== old)
     throw new Error(`README.md has no "## <label> ${old} for EmDash <cms>" heading`)
-  const security = [
-    '',
-    `**Security patch release of ${old}** (${advisory}, picomatch ReDoS). The only change from ${old} is the pnpm patch`,
-    `of ${Object.keys(patches).join(' and ')} (\`patches/\`, \`patchedDependencies\` in \`pnpm-workspace.yaml\` and the`,
-    `lockfile, \`COPY patches\` in the Dockerfile) and the version: content, design and the state snapshot are byte for`,
-    `byte the ${old} ones, and the gates in \`VERIFICATION.json\` are ${old}'s as published.`
-  ].join('\n')
+  const security = (
+    overrides.length > 0
+      ? [
+          '',
+          `**Security patch release of ${old}** (${advisory}). The only change from ${old} is the dependency override`,
+          `${overrides.map((e) => `\`${e.key}: ${e.to}\``).join(' and ')} (\`overrides\` in \`pnpm-workspace.yaml\` and the`,
+          `lockfile, with the \`${[...new Set(overrides.map((e) => e.name))].join('`, `')}\` entries pnpm writes for it) and the version: content, design and the`,
+          `state snapshot are byte for byte the ${old} ones, and the gates in \`VERIFICATION.json\` are ${old}'s as published.`
+        ]
+      : [
+          '',
+          `**Security patch release of ${old}** (${advisory}, picomatch ReDoS). The only change from ${old} is the pnpm patch`,
+          `of ${Object.keys(patches).join(' and ')} (\`patches/\`, \`patchedDependencies\` in \`pnpm-workspace.yaml\` and the`,
+          `lockfile, \`COPY patches\` in the Dockerfile) and the version: content, design and the state snapshot are byte for`,
+          `byte the ${old} ones, and the gates in \`VERIFICATION.json\` are ${old}'s as published.`
+        ]
+  ).join('\n')
   text = text.replace(head[0], `## ${head[1]} ${to} for EmDash ${head[3]}\n${security}`)
   // Any other mention of the old version is the publisher's to read: it is reported, never guessed at.
   const left = text
@@ -806,7 +1068,7 @@ if (process.argv[1] && import.meta.url === pathToFileURL(path.resolve(process.ar
     const a = args(process.argv.slice(2))
     if (!a.from || !a.version || !a.out)
       throw new Error(
-        'usage: emdash-patch-release.mjs --from <dir> --version <new> --out <new-dir> [--theme-dir d] [--patches d] [--report f]'
+        'usage: emdash-patch-release.mjs --from <dir> --version <new> --out <new-dir> [--theme-dir d] [--patches d | --override <name,…> --advisory GHSA-…] [--setting-unlisted yes] [--report f]'
       )
     const r = cut({
       from: a.from,
@@ -814,6 +1076,8 @@ if (process.argv[1] && import.meta.url === pathToFileURL(path.resolve(process.ar
       out: a.out,
       themeDir: a['theme-dir'],
       patchesDir: a.patches,
+      overrides: a.override ? a.override.split(',') : undefined,
+      settingUnlisted: a['setting-unlisted'] === 'yes',
       advisory: a.advisory,
       report: a.report
     })

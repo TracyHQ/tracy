@@ -990,12 +990,14 @@ test('contractFor refuses a release newer than the last one confirmed to wear th
   assert.deepEqual(business('1.7.23'), { contract: 'emdash-tracy-business-source' })
   // 1.7.25 (#271): 1.7.23 with the cached Content API reader, the same styles
   assert.deepEqual(business('1.7.25'), { contract: 'emdash-tracy-business-source' })
-  // 1.7.26: 1.7.23 with the picomatch patch (GHSA-fc5q-39xc-vjpf), the same styles; the last checked
+  // 1.7.26: 1.7.23 with the picomatch patch (GHSA-fc5q-39xc-vjpf), the same styles
   assert.deepEqual(business('1.7.26'), { contract: 'emdash-tracy-business-source' })
-  assert.deepEqual(business('1.7.27'), {
+  // 1.7.27: 1.7.26 with the cross-spawn 7.1.0 override (GHSA-ghv9-86vm-4v8m), the same styles; the last checked
+  assert.deepEqual(business('1.7.27'), { contract: 'emdash-tracy-business-source' })
+  assert.deepEqual(business('1.7.28'), {
     reason: 'TEMPLATE_VERSION_UNCHECKED',
-    upTo: '1.7.26',
-    have: '1.7.27'
+    upTo: '1.7.27',
+    have: '1.7.28'
   })
   const base = (version) => contractFor('emdash/tracy-base', { key: 'tracy-base/emdash-0.x', version })
   assert.deepEqual(base('0.5.4'), { contract: 'emdash-base' })
@@ -1003,9 +1005,11 @@ test('contractFor refuses a release newer than the last one confirmed to wear th
   assert.deepEqual(base('0.5.6'), { contract: 'emdash-base-roles' })
   // 0.5.8 (#271): 0.5.6 with the cached Content API reader, the same styles
   assert.deepEqual(base('0.5.8'), { contract: 'emdash-base-roles' })
-  // 0.5.9: 0.5.6 with the picomatch patch (GHSA-fc5q-39xc-vjpf), the same styles; the last checked
+  // 0.5.9: 0.5.6 with the picomatch patch (GHSA-fc5q-39xc-vjpf), the same styles
   assert.deepEqual(base('0.5.9'), { contract: 'emdash-base-roles' })
-  assert.deepEqual(base('0.5.10'), { reason: 'TEMPLATE_VERSION_UNCHECKED', upTo: '0.5.9', have: '0.5.10' })
+  // 0.5.10: 0.5.9 with the cross-spawn 7.1.0 override (GHSA-ghv9-86vm-4v8m), the same styles; the last checked
+  assert.deepEqual(base('0.5.10'), { contract: 'emdash-base-roles' })
+  assert.deepEqual(base('0.5.11'), { reason: 'TEMPLATE_VERSION_UNCHECKED', upTo: '0.5.10', have: '0.5.11' })
   assert.deepEqual(base('0.4.0'), { reason: 'TEMPLATE_NEEDS_UPDATE', need: '0.5.0', have: '0.4.0' })
   assert.deepEqual(contractFor('wordpress/wp-ja-vega', { key: 'wp-ja-vega', version: '1.1.20' }), {
     contract: 'wordpress-ja-vega'
