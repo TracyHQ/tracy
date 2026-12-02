@@ -7,7 +7,7 @@
 		"version": "0.1.0"
 	},
 	"demoContent": "JA Morgan",
-	"generatedAt": "2026-11-30T18:20:58.862Z",
+	"generatedAt": "2026-12-02T03:19:22.838Z",
 	"cms": {
 		"name": "emdash",
 		"version": "1.1.0"
@@ -75,7 +75,7 @@
 		"docs/content-model.md": "sha256:66d6432cb585decaac52da09a4d55a4f813502c164b17c40cb01b57f19bda169",
 		"docs/content-rules.md": "sha256:abcc6bab20fb84f34f8c1186a95622c6491005a92845cfd6f7c522d2fbf8cf9d",
 		"docs/design-system.md": "sha256:9857b016d93757429556fba09a6428315c689350896af960e7a2bdf9de562a78",
-		"docs/generated/inventory.json": "sha256:2364c4e379779c0e277ac169d13393212f620bbfd5c8010859eec139bce20576",
+		"docs/generated/inventory.json": "sha256:c57de6dd586458b291781abda06809f7fb7b46ef22674eb9a1855af4e5665e93",
 		"docs/generated/inventory.md": "sha256:50a7def9c1a4f2c4fc9be6c04526bf0257e88b9db166519b3103bcb2f3c30bc5",
 		"docs/install.md": "sha256:702d66fa1c0ca82fc23f7d7c940d029ee3af2fc0713a925bd54f3e30aa6243d2",
 		"docs/languages.md": "sha256:46108a25ebd4d4826848ba520bfb599e1f3f99553b0bbe2d0cd73064da175cb5",
@@ -83,7 +83,7 @@
 		"seed/seed.json": "sha256:720ac213fc65ed7dfe8d3ae695b77a3907dd9d9f9b18f8a01caa179c5bfba292",
 		"seed/media-map.json": "sha256:3de862dca0d638807e888bf978dd9af6fe7aab5a8ea232707a4be46e4419f4d4",
 		"seed/field-map.json": "sha256:b3e34f046f77dcc2c2a3e25a31e90e06e3946c6d0025ccb943a96af8230b9144",
-		"pnpm-lock.yaml": "sha256:ce62479079dd519b387ed208f80c2182a76ce5a666762649c7cf2e4d85b05e7b",
+		"pnpm-lock.yaml": "sha256:6f41f8c744b1f3df518b12d407345484cc28f54cbe6c36659ffd2723b4705190",
 		"tools/forms.json": "sha256:60b56fbd7d35b91f90dd38cc469dc3ec9979250ec265b2e20f7435702e360d9c",
 		"seed/media/*": "sha256:d6b477f910240a2cf77c58d8023768c796792161057d10be84c9762a95ae30a2 (93 files)"
 	}

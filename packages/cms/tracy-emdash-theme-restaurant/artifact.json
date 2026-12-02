@@ -7,7 +7,7 @@
 		"version": "1.0.4"
 	},
 	"demoContent": "JA Restaurant",
-	"generatedAt": "2026-11-18T11:33:45.632Z",
+	"generatedAt": "2026-12-02T03:19:22.938Z",
 	"cms": {
 		"name": "emdash",
 		"version": "1.1.0"
@@ -75,7 +75,7 @@
 		"docs/content-model.md": "sha256:e03a5d200e23f80fbfda9fcb867c9cace885001d6ca10cf10040640b88af2a38",
 		"docs/content-rules.md": "sha256:3e558db93f8e949e84759b03b9df9529247a23607aa9eaf816f60bed86ad4f91",
 		"docs/design-system.md": "sha256:ef68f4b375faaa5c7ee867ecd6a2b7b08673b62a51095b08a848bda6c29cc685",
-		"docs/generated/inventory.json": "sha256:57ecf02f12514d87dec0d6a76465f4875c340a1db2065b1b8464a2bff5d5dd33",
+		"docs/generated/inventory.json": "sha256:0fe5246597209986731b4bb4eca7277f5781d4b41ea005133fcd896b3ab8ce9d",
 		"docs/generated/inventory.md": "sha256:f698752ae1d54deca3729ff8a0d09ef95483fd72b31c52127fba4861a89d4b25",
 		"docs/install.md": "sha256:e14534cda03505f71377bd2abbdf52f7e2d7a3a9c43e7762f774aed6be83adf9",
 		"docs/languages.md": "sha256:04b96e69bafea8a38ca630452e5f418578e42bf198a4f8e53b848425f0bc7590",
@@ -83,7 +83,7 @@
 		"seed/seed.json": "sha256:44a101a108fa198426955521ab8bcfa71182e6590f375016e32603a58d71b363",
 		"seed/media-map.json": "sha256:abeff3c9896fc913a0521cc254bb885dc4d90db64f4e84a58a3def2d2f95c883",
 		"seed/field-map.json": "sha256:ab54e7247c9dae40fd3e48713303a50e2dac574c6c7eab055444acd951514ac8",
-		"pnpm-lock.yaml": "sha256:d7a904f4d0cc00b3c5d5012916f76bcd7a021cfedb84133d3ea15adf598f96af",
+		"pnpm-lock.yaml": "sha256:fc300cab5eea832a6f1521ff56e86e8037cc86e3e6d2c864b216736905c465b6",
 		"tools/forms.json": "sha256:762e87a9fda1fba307ee2e2ebf2f9535c23d93c4b97801b11e91731dca548777",
 		"seed/media/*": "sha256:281a31fb658d188bb5cb3bee1264043c9a63bceacf643b17eae2021863e84276 (66 files)"
 	}
