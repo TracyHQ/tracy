@@ -7,10 +7,10 @@
   "platform": "emdash",
   "contract": {
     "id": "tracy-nova/emdash-0.x/0.1.0",
-    "contentMapSha256": "5efb7609653b9613e22648f8b265d98d2cec78b5930fbb27f6854b24e8989b16",
+    "contentMapSha256": "20d75e1470d3296c6ad83111cb33f72203bacd6949ac5659b4d944bc1b2fc22e",
     "presentationLockSha256": null
   },
-  "measuredAt": "2026-11-30T05:54:56.938Z",
+  "measuredAt": "2026-12-02T03:25:10.410Z",
   "viewports": [
     "desktop",
     "phone"
@@ -202,7 +202,7 @@
     },
     {
       "kind": "link",
-      "value": "https://twitter.com/intent/tweet?url=http%3A%2F%2F127.0.0.1%3A4405%2Fblog%2Fbeyond-the-funeral-navigating-grief-in-the-age-of-business-technology&text=Beyond%20the%20Funeral%3A%20Navigating%20Grief...",
+      "value": "https://twitter.com/intent/tweet?url=http%3A%2F%2F127.0.0.1%3A4361%2Fblog%2Fbeyond-the-funeral-navigating-grief-in-the-age-of-business-technology&text=Beyond%20the%20Funeral%3A%20Navigating%20Grief...",
       "class": "unknown",
       "cause": "an address no link slot, menu, page, term or source holds",
       "evidence": "div.nv-share > ul > li.is-twitter > a",
@@ -212,7 +212,7 @@
     },
     {
       "kind": "link",
-      "value": "https://twitter.com/intent/tweet?url=http%3A%2F%2F127.0.0.1%3A4405%2Fblog%2Fdigital-tributes-examining-the-changing-face-of-mourning-with-business-technology&text=Digital%20Tributes%3A%20Examining%...",
+      "value": "https://twitter.com/intent/tweet?url=http%3A%2F%2F127.0.0.1%3A4361%2Fblog%2Fdigital-tributes-examining-the-changing-face-of-mourning-with-business-technology&text=Digital%20Tributes%3A%20Examining%...",
       "class": "unknown",
       "cause": "an address no link slot, menu, page, term or source holds",
       "evidence": "div.nv-share > ul > li.is-twitter > a",
@@ -222,7 +222,7 @@
     },
     {
       "kind": "link",
-      "value": "https://twitter.com/intent/tweet?url=http%3A%2F%2F127.0.0.1%3A4405%2Fblog%2Fembracing-the-virtual-goodbye-the-role-of-business-technology-in-modern-mourning&text=Embracing%20the%20Virtual%20Goodbye...",
+      "value": "https://twitter.com/intent/tweet?url=http%3A%2F%2F127.0.0.1%3A4361%2Fblog%2Fembracing-the-virtual-goodbye-the-role-of-business-technology-in-modern-mourning&text=Embracing%20the%20Virtual%20Goodbye...",
       "class": "unknown",
       "cause": "an address no link slot, menu, page, term or source holds",
       "evidence": "div.nv-share > ul > li.is-twitter > a",
@@ -232,7 +232,7 @@
     },
     {
       "kind": "link",
-      "value": "https://twitter.com/intent/tweet?url=http%3A%2F%2F127.0.0.1%3A4405%2Fblog%2Fexamining-the-role-of-business-technology-in-the-mourning-process&text=Examining%20the%20Role%20of%20Business%20Technolog...",
+      "value": "https://twitter.com/intent/tweet?url=http%3A%2F%2F127.0.0.1%3A4361%2Fblog%2Fexamining-the-role-of-business-technology-in-the-mourning-process&text=Examining%20the%20Role%20of%20Business%20Technolog...",
       "class": "unknown",
       "cause": "an address no link slot, menu, page, term or source holds",
       "evidence": "div.nv-share > ul > li.is-twitter > a",
@@ -242,7 +242,7 @@
     },
     {
       "kind": "link",
-      "value": "https://twitter.com/intent/tweet?url=http%3A%2F%2F127.0.0.1%3A4405%2Fblog%2Ffrom-legacy-planning-to-digital-estates-business-tech-s-influence-on-inheritance&text=From%20Legacy%20Planning%20to%20Dig...",
+      "value": "https://twitter.com/intent/tweet?url=http%3A%2F%2F127.0.0.1%3A4361%2Fblog%2Ffrom-legacy-planning-to-digital-estates-business-tech-s-influence-on-inheritance&text=From%20Legacy%20Planning%20to%20Dig...",
       "class": "unknown",
       "cause": "an address no link slot, menu, page, term or source holds",
       "evidence": "div.nv-share > ul > li.is-twitter > a",
@@ -252,7 +252,7 @@
     },
     {
       "kind": "link",
-      "value": "https://twitter.com/intent/tweet?url=http%3A%2F%2F127.0.0.1%3A4405%2Fblog%2Ffrom-offline-to-online-how-business-technology-is-transforming-the-mourning-journey&text=From%20Offline%20to%20Online%3A%...",
+      "value": "https://twitter.com/intent/tweet?url=http%3A%2F%2F127.0.0.1%3A4361%2Fblog%2Ffrom-offline-to-online-how-business-technology-is-transforming-the-mourning-journey&text=From%20Offline%20to%20Online%3A%...",
       "class": "unknown",
       "cause": "an address no link slot, menu, page, term or source holds",
       "evidence": "div.nv-share > ul > li.is-twitter > a",
@@ -262,7 +262,7 @@
     },
     {
       "kind": "link",
-      "value": "https://twitter.com/intent/tweet?url=http%3A%2F%2F127.0.0.1%3A4405%2Fblog%2Fhow-business-technology-changed-how-we-think-about-death&text=How%20business%20technology%20changed%20how%20we%20think%20...",
+      "value": "https://twitter.com/intent/tweet?url=http%3A%2F%2F127.0.0.1%3A4361%2Fblog%2Fhow-business-technology-changed-how-we-think-about-death&text=How%20business%20technology%20changed%20how%20we%20think%20...",
       "class": "unknown",
       "cause": "an address no link slot, menu, page, term or source holds",
       "evidence": "div.nv-share > ul > li.is-twitter > a",
@@ -272,7 +272,7 @@
     },
     {
       "kind": "link",
-      "value": "https://twitter.com/intent/tweet?url=http%3A%2F%2F127.0.0.1%3A4405%2Fblog%2Fhow-business-technology-is-shaping-the-way-we-remember-2023&text=How%20Business%20Technology%20is%20Shaping%20the%20Way%2...",
+      "value": "https://twitter.com/intent/tweet?url=http%3A%2F%2F127.0.0.1%3A4361%2Fblog%2Fhow-business-technology-is-shaping-the-way-we-remember-2023&text=How%20Business%20Technology%20is%20Shaping%20the%20Way%2...",
       "class": "unknown",
       "cause": "an address no link slot, menu, page, term or source holds",
       "evidence": "div.nv-share > ul > li.is-twitter > a",
@@ -282,7 +282,7 @@
     },
     {
       "kind": "link",
-      "value": "https://twitter.com/intent/tweet?url=http%3A%2F%2F127.0.0.1%3A4405%2Fblog%2Fhow-to-create-an-awesome-software-video-about-success-busines&text=How%20to%20create%20an%20awesome%20software%20video%20...",
+      "value": "https://twitter.com/intent/tweet?url=http%3A%2F%2F127.0.0.1%3A4361%2Fblog%2Fhow-to-create-an-awesome-software-video-about-success-busines&text=How%20to%20create%20an%20awesome%20software%20video%20...",
       "class": "unknown",
       "cause": "an address no link slot, menu, page, term or source holds",
       "evidence": "div.nv-share > ul > li.is-twitter > a",
@@ -292,7 +292,7 @@
     },
     {
       "kind": "link",
-      "value": "https://twitter.com/intent/tweet?url=http%3A%2F%2F127.0.0.1%3A4405%2Fblog%2Fmourning-in-the-cloud-the-role-of-business-technology-in-remembering-loved-ones&text=Mourning%20in%20the%20Cloud%3A%20The...",
+      "value": "https://twitter.com/intent/tweet?url=http%3A%2F%2F127.0.0.1%3A4361%2Fblog%2Fmourning-in-the-cloud-the-role-of-business-technology-in-remembering-loved-ones&text=Mourning%20in%20the%20Cloud%3A%20The...",
       "class": "unknown",
       "cause": "an address no link slot, menu, page, term or source holds",
       "evidence": "div.nv-share > ul > li.is-twitter > a",
@@ -302,7 +302,7 @@
     },
     {
       "kind": "link",
-      "value": "https://twitter.com/intent/tweet?url=http%3A%2F%2F127.0.0.1%3A4405%2Fblog%2Fmourning-in-the-digital-age-unpacking-the-influence-of-business-technology&text=Mourning%20in%20the%20Digital%20Age%3A%20...",
+      "value": "https://twitter.com/intent/tweet?url=http%3A%2F%2F127.0.0.1%3A4361%2Fblog%2Fmourning-in-the-digital-age-unpacking-the-influence-of-business-technology&text=Mourning%20in%20the%20Digital%20Age%3A%20...",
       "class": "unknown",
       "cause": "an address no link slot, menu, page, term or source holds",
       "evidence": "div.nv-share > ul > li.is-twitter > a",
@@ -312,7 +312,7 @@
     },
     {
       "kind": "link",
-      "value": "https://twitter.com/intent/tweet?url=http%3A%2F%2F127.0.0.1%3A4405%2Fblog%2Fmourning-in-the-digital-world-examining-the-impact-of-business-technology&text=Mourning%20in%20the%20Digital%20World%3A%2...",
+      "value": "https://twitter.com/intent/tweet?url=http%3A%2F%2F127.0.0.1%3A4361%2Fblog%2Fmourning-in-the-digital-world-examining-the-impact-of-business-technology&text=Mourning%20in%20the%20Digital%20World%3A%2...",
       "class": "unknown",
       "cause": "an address no link slot, menu, page, term or source holds",
       "evidence": "div.nv-share > ul > li.is-twitter > a",
@@ -322,7 +322,7 @@
     },
     {
       "kind": "link",
-      "value": "https://twitter.com/intent/tweet?url=http%3A%2F%2F127.0.0.1%3A4405%2Fblog%2Fremembering-beyond-borders-the-global-impact-of-business-technology-on-mourning&text=Remembering%20Beyond%20Borders%3A%20...",
+      "value": "https://twitter.com/intent/tweet?url=http%3A%2F%2F127.0.0.1%3A4361%2Fblog%2Fremembering-beyond-borders-the-global-impact-of-business-technology-on-mourning&text=Remembering%20Beyond%20Borders%3A%20...",
       "class": "unknown",
       "cause": "an address no link slot, menu, page, term or source holds",
       "evidence": "div.nv-share > ul > li.is-twitter > a",
@@ -332,7 +332,7 @@
     },
     {
       "kind": "link",
-      "value": "https://twitter.com/intent/tweet?url=http%3A%2F%2F127.0.0.1%3A4405%2Fblog%2Fremembering-in-the-digital-era-unpacking-the-role-of-business-technology-in-grief&text=Remembering%20in%20the%20Digital%2...",
+      "value": "https://twitter.com/intent/tweet?url=http%3A%2F%2F127.0.0.1%3A4361%2Fblog%2Fremembering-in-the-digital-era-unpacking-the-role-of-business-technology-in-grief&text=Remembering%20in%20the%20Digital%2...",
       "class": "unknown",
       "cause": "an address no link slot, menu, page, term or source holds",
       "evidence": "div.nv-share > ul > li.is-twitter > a",
@@ -342,7 +342,7 @@
     },
     {
       "kind": "link",
-      "value": "https://twitter.com/intent/tweet?url=http%3A%2F%2F127.0.0.1%3A4405%2Fblog%2Frevolutionizing-death-care-the-business-tech-disruption-in-funeral-services&text=Revolutionizing%20Death%20Care%3A%20The%...",
+      "value": "https://twitter.com/intent/tweet?url=http%3A%2F%2F127.0.0.1%3A4361%2Fblog%2Frevolutionizing-death-care-the-business-tech-disruption-in-funeral-services&text=Revolutionizing%20Death%20Care%3A%20The%...",
       "class": "unknown",
       "cause": "an address no link slot, menu, page, term or source holds",
       "evidence": "div.nv-share > ul > li.is-twitter > a",
@@ -352,7 +352,7 @@
     },
     {
       "kind": "link",
-      "value": "https://twitter.com/intent/tweet?url=http%3A%2F%2F127.0.0.1%3A4405%2Fblog%2Ftech-enabled-funeral-industry-changing-the-paradigm-of-saying-goodbye&text=Tech-Enabled%20Funeral%20Industry%3A%20Changin...",
+      "value": "https://twitter.com/intent/tweet?url=http%3A%2F%2F127.0.0.1%3A4361%2Fblog%2Ftech-enabled-funeral-industry-changing-the-paradigm-of-saying-goodbye&text=Tech-Enabled%20Funeral%20Industry%3A%20Changin...",
       "class": "unknown",
       "cause": "an address no link slot, menu, page, term or source holds",
       "evidence": "div.nv-share > ul > li.is-twitter > a",
@@ -362,7 +362,7 @@
     },
     {
       "kind": "link",
-      "value": "https://twitter.com/intent/tweet?url=http%3A%2F%2F127.0.0.1%3A4405%2Fblog%2Fthe-digital-age-of-death-how-business-technology-is-transforming-end-of-life&text=The%20Digital%20Age%20of%20Death%3A%20H...",
+      "value": "https://twitter.com/intent/tweet?url=http%3A%2F%2F127.0.0.1%3A4361%2Fblog%2Fthe-digital-age-of-death-how-business-technology-is-transforming-end-of-life&text=The%20Digital%20Age%20of%20Death%3A%20H...",
       "class": "unknown",
       "cause": "an address no link slot, menu, page, term or source holds",
       "evidence": "div.nv-share > ul > li.is-twitter > a",
@@ -372,7 +372,7 @@
     },
     {
       "kind": "link",
-      "value": "https://twitter.com/intent/tweet?url=http%3A%2F%2F127.0.0.1%3A4405%2Fblog%2Fthe-digital-mourning-ritual-examining-the-influence-of-business-technology&text=The%20Digital%20Mourning%20Ritual%3A%20Ex...",
+      "value": "https://twitter.com/intent/tweet?url=http%3A%2F%2F127.0.0.1%3A4361%2Fblog%2Fthe-digital-mourning-ritual-examining-the-influence-of-business-technology&text=The%20Digital%20Mourning%20Ritual%3A%20Ex...",
       "class": "unknown",
       "cause": "an address no link slot, menu, page, term or source holds",
       "evidence": "div.nv-share > ul > li.is-twitter > a",
@@ -382,7 +382,7 @@
     },
     {
       "kind": "link",
-      "value": "https://twitter.com/intent/tweet?url=http%3A%2F%2F127.0.0.1%3A4405%2Fblog%2Fthe-digital-remembrance-investigating-the-role-of-business-technology-in-grief&text=The%20Digital%20Remembrance%3A%20Inve...",
+      "value": "https://twitter.com/intent/tweet?url=http%3A%2F%2F127.0.0.1%3A4361%2Fblog%2Fthe-digital-remembrance-investigating-the-role-of-business-technology-in-grief&text=The%20Digital%20Remembrance%3A%20Inve...",
       "class": "unknown",
       "cause": "an address no link slot, menu, page, term or source holds",
       "evidence": "div.nv-share > ul > li.is-twitter > a",
@@ -392,7 +392,7 @@
     },
     {
       "kind": "link",
-      "value": "https://twitter.com/intent/tweet?url=http%3A%2F%2F127.0.0.1%3A4405%2Fblog%2Fthe-evolving-landscape-of-mourning-business-technology-s-role-in-the-digital-era&text=The%20Evolving%20Landscape%20of%20M...",
+      "value": "https://twitter.com/intent/tweet?url=http%3A%2F%2F127.0.0.1%3A4361%2Fblog%2Fthe-evolving-landscape-of-mourning-business-technology-s-role-in-the-digital-era&text=The%20Evolving%20Landscape%20of%20M...",
       "class": "unknown",
       "cause": "an address no link slot, menu, page, term or source holds",
       "evidence": "div.nv-share > ul > li.is-twitter > a",
@@ -402,7 +402,7 @@
     },
     {
       "kind": "link",
-      "value": "https://twitter.com/intent/tweet?url=http%3A%2F%2F127.0.0.1%3A4405%2Fblog%2Fthe-influence-of-business-technology-on-mourning-practices-2023&text=The%20Influence%20of%20Business%20Technology%20on%20...",
+      "value": "https://twitter.com/intent/tweet?url=http%3A%2F%2F127.0.0.1%3A4361%2Fblog%2Fthe-influence-of-business-technology-on-mourning-practices-2023&text=The%20Influence%20of%20Business%20Technology%20on%20...",
       "class": "unknown",
       "cause": "an address no link slot, menu, page, term or source holds",
       "evidence": "div.nv-share > ul > li.is-twitter > a",
@@ -412,7 +412,7 @@
     },
     {
       "kind": "link",
-      "value": "https://twitter.com/intent/tweet?url=http%3A%2F%2F127.0.0.1%3A4405%2Fblog%2Fthe-rise-of-online-funeral-services-business-technology-s-role&text=The%20Rise%20of%20Online%20Funeral%20Services%3A%20Bu...",
+      "value": "https://twitter.com/intent/tweet?url=http%3A%2F%2F127.0.0.1%3A4361%2Fblog%2Fthe-rise-of-online-funeral-services-business-technology-s-role&text=The%20Rise%20of%20Online%20Funeral%20Services%3A%20Bu...",
       "class": "unknown",
       "cause": "an address no link slot, menu, page, term or source holds",
       "evidence": "div.nv-share > ul > li.is-twitter > a",
@@ -422,7 +422,7 @@
     },
     {
       "kind": "link",
-      "value": "https://twitter.com/intent/tweet?url=http%3A%2F%2F127.0.0.1%3A4405%2Fblog%2Fthe-virtual-funeral-how-business-technology-is-reshaping-the-mourning-process&text=The%20Virtual%20Funeral%3A%20How%20Bus...",
+      "value": "https://twitter.com/intent/tweet?url=http%3A%2F%2F127.0.0.1%3A4361%2Fblog%2Fthe-virtual-funeral-how-business-technology-is-reshaping-the-mourning-process&text=The%20Virtual%20Funeral%3A%20How%20Bus...",
       "class": "unknown",
       "cause": "an address no link slot, menu, page, term or source holds",
       "evidence": "div.nv-share > ul > li.is-twitter > a",
@@ -432,7 +432,7 @@
     },
     {
       "kind": "link",
-      "value": "https://twitter.com/intent/tweet?url=http%3A%2F%2F127.0.0.1%3A4405%2Fblog%2Ftransforming-grief-exploring-the-impact-of-business-technology-on-memorialization&text=Transforming%20Grief%3A%20Explorin...",
+      "value": "https://twitter.com/intent/tweet?url=http%3A%2F%2F127.0.0.1%3A4361%2Fblog%2Ftransforming-grief-exploring-the-impact-of-business-technology-on-memorialization&text=Transforming%20Grief%3A%20Explorin...",
       "class": "unknown",
       "cause": "an address no link slot, menu, page, term or source holds",
       "evidence": "div.nv-share > ul > li.is-twitter > a",
@@ -442,7 +442,7 @@
     },
     {
       "kind": "link",
-      "value": "https://twitter.com/intent/tweet?url=http%3A%2F%2F127.0.0.1%3A4405%2Fblog%2Fvirtual-connections-exploring-how-business-technology-is-redefining-mourning&text=Virtual%20Connections%3A%20Exploring%20...",
+      "value": "https://twitter.com/intent/tweet?url=http%3A%2F%2F127.0.0.1%3A4361%2Fblog%2Fvirtual-connections-exploring-how-business-technology-is-redefining-mourning&text=Virtual%20Connections%3A%20Exploring%20...",
       "class": "unknown",
       "cause": "an address no link slot, menu, page, term or source holds",
       "evidence": "div.nv-share > ul > li.is-twitter > a",
@@ -452,7 +452,7 @@
     },
     {
       "kind": "link",
-      "value": "https://twitter.com/intent/tweet?url=http%3A%2F%2F127.0.0.1%3A4405%2Fblog%2Fvirtual-memorials-exploring-the-impact-of-business-technology-on-mourning&text=Virtual%20Memorials%3A%20Exploring%20the%2...",
+      "value": "https://twitter.com/intent/tweet?url=http%3A%2F%2F127.0.0.1%3A4361%2Fblog%2Fvirtual-memorials-exploring-the-impact-of-business-technology-on-mourning&text=Virtual%20Memorials%3A%20Exploring%20the%2...",
       "class": "unknown",
       "cause": "an address no link slot, menu, page, term or source holds",
       "evidence": "div.nv-share > ul > li.is-twitter > a",
@@ -462,7 +462,7 @@
     },
     {
       "kind": "link",
-      "value": "https://twitter.com/intent/tweet?url=http%3A%2F%2F127.0.0.1%3A4405%2Fblog%2Fwhy-the-biggest-myths-about-business-may-actually-be-right&text=Why%20the%20biggest%20myths%20about%20business%20may%20ac...",
+      "value": "https://twitter.com/intent/tweet?url=http%3A%2F%2F127.0.0.1%3A4361%2Fblog%2Fwhy-the-biggest-myths-about-business-may-actually-be-right&text=Why%20the%20biggest%20myths%20about%20business%20may%20ac...",
       "class": "unknown",
       "cause": "an address no link slot, menu, page, term or source holds",
       "evidence": "div.nv-share > ul > li.is-twitter > a",
@@ -472,7 +472,7 @@
     },
     {
       "kind": "link",
-      "value": "https://twitter.com/intent/tweet?url=http%3A%2F%2F127.0.0.1%3A4405%2Fcloud-solutions&text=Cloud%20solutions",
+      "value": "https://twitter.com/intent/tweet?url=http%3A%2F%2F127.0.0.1%3A4361%2Fcloud-solutions&text=Cloud%20solutions",
       "class": "unknown",
       "cause": "an address no link slot, menu, page, term or source holds",
       "evidence": "div.nv-share > ul > li.is-twitter > a",
@@ -482,7 +482,7 @@
     },
     {
       "kind": "link",
-      "value": "https://twitter.com/intent/tweet?url=http%3A%2F%2F127.0.0.1%3A4405%2Fcybersecurity&text=Cybersecurity",
+      "value": "https://twitter.com/intent/tweet?url=http%3A%2F%2F127.0.0.1%3A4361%2Fcybersecurity&text=Cybersecurity",
       "class": "unknown",
       "cause": "an address no link slot, menu, page, term or source holds",
       "evidence": "div.nv-share > ul > li.is-twitter > a",
@@ -492,7 +492,7 @@
     },
     {
       "kind": "link",
-      "value": "https://twitter.com/intent/tweet?url=http%3A%2F%2F127.0.0.1%3A4405%2Fdevelopment&text=Development",
+      "value": "https://twitter.com/intent/tweet?url=http%3A%2F%2F127.0.0.1%3A4361%2Fdevelopment&text=Development",
       "class": "unknown",
       "cause": "an address no link slot, menu, page, term or source holds",
       "evidence": "div.nv-share > ul > li.is-twitter > a",
@@ -502,7 +502,7 @@
     },
     {
       "kind": "link",
-      "value": "https://twitter.com/intent/tweet?url=http%3A%2F%2F127.0.0.1%3A4405%2Fillustration&text=Illustration",
+      "value": "https://twitter.com/intent/tweet?url=http%3A%2F%2F127.0.0.1%3A4361%2Fillustration&text=Illustration",
       "class": "unknown",
       "cause": "an address no link slot, menu, page, term or source holds",
       "evidence": "div.nv-share > ul > li.is-twitter > a",
@@ -512,7 +512,7 @@
     },
     {
       "kind": "link",
-      "value": "https://twitter.com/intent/tweet?url=http%3A%2F%2F127.0.0.1%3A4405%2Fit-infrastructure&text=IT%20infrastructure",
+      "value": "https://twitter.com/intent/tweet?url=http%3A%2F%2F127.0.0.1%3A4361%2Fit-infrastructure&text=IT%20infrastructure",
       "class": "unknown",
       "cause": "an address no link slot, menu, page, term or source holds",
       "evidence": "div.nv-share > ul > li.is-twitter > a",
@@ -522,7 +522,7 @@
     },
     {
       "kind": "link",
-      "value": "https://twitter.com/intent/tweet?url=http%3A%2F%2F127.0.0.1%3A4405%2Fmobile-application&text=Mobile%20Application",
+      "value": "https://twitter.com/intent/tweet?url=http%3A%2F%2F127.0.0.1%3A4361%2Fmobile-application&text=Mobile%20Application",
       "class": "unknown",
       "cause": "an address no link slot, menu, page, term or source holds",
       "evidence": "div.nv-share > ul > li.is-twitter > a",
@@ -532,7 +532,7 @@
     },
     {
       "kind": "link",
-      "value": "https://twitter.com/intent/tweet?url=http%3A%2F%2F127.0.0.1%3A4405%2Fproject%2Fbranding%2Fdesign-system-ul-kit&text=Design%20system%20%26%20Ul%20kit",
+      "value": "https://twitter.com/intent/tweet?url=http%3A%2F%2F127.0.0.1%3A4361%2Fproject%2Fbranding%2Fdesign-system-ul-kit&text=Design%20system%20%26%20Ul%20kit",
       "class": "unknown",
       "cause": "an address no link slot, menu, page, term or source holds",
       "evidence": "div.nv-share > ul > li.is-twitter > a",
@@ -542,7 +542,7 @@
     },
     {
       "kind": "link",
-      "value": "https://twitter.com/intent/tweet?url=http%3A%2F%2F127.0.0.1%3A4405%2Fproject%2Fbranding%2Flanding-page-design&text=Landing%20page%20design",
+      "value": "https://twitter.com/intent/tweet?url=http%3A%2F%2F127.0.0.1%3A4361%2Fproject%2Fbranding%2Flanding-page-design&text=Landing%20page%20design",
       "class": "unknown",
       "cause": "an address no link slot, menu, page, term or source holds",
       "evidence": "div.nv-share > ul > li.is-twitter > a",
@@ -552,7 +552,7 @@
     },
     {
       "kind": "link",
-      "value": "https://twitter.com/intent/tweet?url=http%3A%2F%2F127.0.0.1%3A4405%2Fproject%2Fbranding%2Fmobile-app-design&text=Mobile%20app%20design",
+      "value": "https://twitter.com/intent/tweet?url=http%3A%2F%2F127.0.0.1%3A4361%2Fproject%2Fbranding%2Fmobile-app-design&text=Mobile%20app%20design",
       "class": "unknown",
       "cause": "an address no link slot, menu, page, term or source holds",
       "evidence": "div.nv-share > ul > li.is-twitter > a",
@@ -562,7 +562,7 @@
     },
     {
       "kind": "link",
-      "value": "https://twitter.com/intent/tweet?url=http%3A%2F%2F127.0.0.1%3A4405%2Fproject%2Fbranding%2Fmuckup-design&text=Muckup%20design",
+      "value": "https://twitter.com/intent/tweet?url=http%3A%2F%2F127.0.0.1%3A4361%2Fproject%2Fbranding%2Fmuckup-design&text=Muckup%20design",
       "class": "unknown",
       "cause": "an address no link slot, menu, page, term or source holds",
       "evidence": "div.nv-share > ul > li.is-twitter > a",
@@ -572,7 +572,7 @@
     },
     {
       "kind": "link",
-      "value": "https://twitter.com/intent/tweet?url=http%3A%2F%2F127.0.0.1%3A4405%2Fproject%2Fbranding%2Frealistic-scenarios&text=Realistic%20scenarios",
+      "value": "https://twitter.com/intent/tweet?url=http%3A%2F%2F127.0.0.1%3A4361%2Fproject%2Fbranding%2Frealistic-scenarios&text=Realistic%20scenarios",
       "class": "unknown",
       "cause": "an address no link slot, menu, page, term or source holds",
       "evidence": "div.nv-share > ul > li.is-twitter > a",
@@ -582,7 +582,7 @@
     },
     {
       "kind": "link",
-      "value": "https://twitter.com/intent/tweet?url=http%3A%2F%2F127.0.0.1%3A4405%2Fproject%2Fbranding%2Fweb-application-design&text=Web%20Application%20Design",
+      "value": "https://twitter.com/intent/tweet?url=http%3A%2F%2F127.0.0.1%3A4361%2Fproject%2Fbranding%2Fweb-application-design&text=Web%20Application%20Design",
       "class": "unknown",
       "cause": "an address no link slot, menu, page, term or source holds",
       "evidence": "div.nv-share > ul > li.is-twitter > a",
@@ -592,7 +592,7 @@
     },
     {
       "kind": "link",
-      "value": "https://twitter.com/intent/tweet?url=http%3A%2F%2F127.0.0.1%3A4405%2Fproject%2Fillustration%2Fbrochure-flyer-design&text=Brochure%20%26%20Flyer%20Design",
+      "value": "https://twitter.com/intent/tweet?url=http%3A%2F%2F127.0.0.1%3A4361%2Fproject%2Fillustration%2Fbrochure-flyer-design&text=Brochure%20%26%20Flyer%20Design",
       "class": "unknown",
       "cause": "an address no link slot, menu, page, term or source holds",
       "evidence": "div.nv-share > ul > li.is-twitter > a",
@@ -602,7 +602,7 @@
     },
     {
       "kind": "link",
-      "value": "https://twitter.com/intent/tweet?url=http%3A%2F%2F127.0.0.1%3A4405%2Fproject%2Fillustration%2Femail-newsletter-design&text=Email%20Newsletter%20Design",
+      "value": "https://twitter.com/intent/tweet?url=http%3A%2F%2F127.0.0.1%3A4361%2Fproject%2Fillustration%2Femail-newsletter-design&text=Email%20Newsletter%20Design",
       "class": "unknown",
       "cause": "an address no link slot, menu, page, term or source holds",
       "evidence": "div.nv-share > ul > li.is-twitter > a",
@@ -612,7 +612,7 @@
     },
     {
       "kind": "link",
-      "value": "https://twitter.com/intent/tweet?url=http%3A%2F%2F127.0.0.1%3A4405%2Fproject%2Fillustration%2Fevent-invitation-design&text=Event%20Invitation%20Design",
+      "value": "https://twitter.com/intent/tweet?url=http%3A%2F%2F127.0.0.1%3A4361%2Fproject%2Fillustration%2Fevent-invitation-design&text=Event%20Invitation%20Design",
       "class": "unknown",
       "cause": "an address no link slot, menu, page, term or source holds",
       "evidence": "div.nv-share > ul > li.is-twitter > a",
@@ -622,7 +622,7 @@
     },
     {
       "kind": "link",
-      "value": "https://twitter.com/intent/tweet?url=http%3A%2F%2F127.0.0.1%3A4405%2Fproject%2Fillustration%2Fpackaging-design&text=Packaging%20Design",
+      "value": "https://twitter.com/intent/tweet?url=http%3A%2F%2F127.0.0.1%3A4361%2Fproject%2Fillustration%2Fpackaging-design&text=Packaging%20Design",
       "class": "unknown",
       "cause": "an address no link slot, menu, page, term or source holds",
       "evidence": "div.nv-share > ul > li.is-twitter > a",
@@ -632,7 +632,7 @@
     },
     {
       "kind": "link",
-      "value": "https://twitter.com/intent/tweet?url=http%3A%2F%2F127.0.0.1%3A4405%2Fproject%2Fillustration%2Fposter-banner-design&text=Poster%20%26%20Banner%20Design",
+      "value": "https://twitter.com/intent/tweet?url=http%3A%2F%2F127.0.0.1%3A4361%2Fproject%2Fillustration%2Fposter-banner-design&text=Poster%20%26%20Banner%20Design",
       "class": "unknown",
       "cause": "an address no link slot, menu, page, term or source holds",
       "evidence": "div.nv-share > ul > li.is-twitter > a",
@@ -642,7 +642,7 @@
     },
     {
       "kind": "link",
-      "value": "https://twitter.com/intent/tweet?url=http%3A%2F%2F127.0.0.1%3A4405%2Fproject%2Fillustration%2Fpresentation-design&text=Presentation%20Design",
+      "value": "https://twitter.com/intent/tweet?url=http%3A%2F%2F127.0.0.1%3A4361%2Fproject%2Fillustration%2Fpresentation-design&text=Presentation%20Design",
       "class": "unknown",
       "cause": "an address no link slot, menu, page, term or source holds",
       "evidence": "div.nv-share > ul > li.is-twitter > a",
@@ -652,7 +652,7 @@
     },
     {
       "kind": "link",
-      "value": "https://twitter.com/intent/tweet?url=http%3A%2F%2F127.0.0.1%3A4405%2Fproject%2Fui-ux-design%2Fblog-design-layout&text=Blog%20Design%20%26%20Layout",
+      "value": "https://twitter.com/intent/tweet?url=http%3A%2F%2F127.0.0.1%3A4361%2Fproject%2Fui-ux-design%2Fblog-design-layout&text=Blog%20Design%20%26%20Layout",
       "class": "unknown",
       "cause": "an address no link slot, menu, page, term or source holds",
       "evidence": "div.nv-share > ul > li.is-twitter > a",
@@ -662,7 +662,7 @@
     },
     {
       "kind": "link",
-      "value": "https://twitter.com/intent/tweet?url=http%3A%2F%2F127.0.0.1%3A4405%2Fproject%2Fui-ux-design%2Fbrand-identity-design&text=Brand%20Identity%20Design",
+      "value": "https://twitter.com/intent/tweet?url=http%3A%2F%2F127.0.0.1%3A4361%2Fproject%2Fui-ux-design%2Fbrand-identity-design&text=Brand%20Identity%20Design",
       "class": "unknown",
       "cause": "an address no link slot, menu, page, term or source holds",
       "evidence": "div.nv-share > ul > li.is-twitter > a",
@@ -672,7 +672,7 @@
     },
     {
       "kind": "link",
-      "value": "https://twitter.com/intent/tweet?url=http%3A%2F%2F127.0.0.1%3A4405%2Fproject%2Fui-ux-design%2Fcorporate-website-design&text=Corporate%20Website%20Design",
+      "value": "https://twitter.com/intent/tweet?url=http%3A%2F%2F127.0.0.1%3A4361%2Fproject%2Fui-ux-design%2Fcorporate-website-design&text=Corporate%20Website%20Design",
       "class": "unknown",
       "cause": "an address no link slot, menu, page, term or source holds",
       "evidence": "div.nv-share > ul > li.is-twitter > a",
@@ -682,7 +682,7 @@
     },
     {
       "kind": "link",
-      "value": "https://twitter.com/intent/tweet?url=http%3A%2F%2F127.0.0.1%3A4405%2Fproject%2Fui-ux-design%2Finfographic-design&text=Infographic%20Design",
+      "value": "https://twitter.com/intent/tweet?url=http%3A%2F%2F127.0.0.1%3A4361%2Fproject%2Fui-ux-design%2Finfographic-design&text=Infographic%20Design",
       "class": "unknown",
       "cause": "an address no link slot, menu, page, term or source holds",
       "evidence": "div.nv-share > ul > li.is-twitter > a",
@@ -692,7 +692,7 @@
     },
     {
       "kind": "link",
-      "value": "https://twitter.com/intent/tweet?url=http%3A%2F%2F127.0.0.1%3A4405%2Fproject%2Fui-ux-design%2Flogo-design-branding&text=Logo%20Design%20%26%20Branding",
+      "value": "https://twitter.com/intent/tweet?url=http%3A%2F%2F127.0.0.1%3A4361%2Fproject%2Fui-ux-design%2Flogo-design-branding&text=Logo%20Design%20%26%20Branding",
       "class": "unknown",
       "cause": "an address no link slot, menu, page, term or source holds",
       "evidence": "div.nv-share > ul > li.is-twitter > a",
@@ -702,7 +702,7 @@
     },
     {
       "kind": "link",
-      "value": "https://twitter.com/intent/tweet?url=http%3A%2F%2F127.0.0.1%3A4405%2Fproject%2Fui-ux-design%2Fsocial-media-graphics&text=Social%20Media%20Graphics",
+      "value": "https://twitter.com/intent/tweet?url=http%3A%2F%2F127.0.0.1%3A4361%2Fproject%2Fui-ux-design%2Fsocial-media-graphics&text=Social%20Media%20Graphics",
       "class": "unknown",
       "cause": "an address no link slot, menu, page, term or source holds",
       "evidence": "div.nv-share > ul > li.is-twitter > a",
@@ -712,7 +712,7 @@
     },
     {
       "kind": "link",
-      "value": "https://twitter.com/intent/tweet?url=http%3A%2F%2F127.0.0.1%3A4405%2Fvirtualization&text=Virtualization",
+      "value": "https://twitter.com/intent/tweet?url=http%3A%2F%2F127.0.0.1%3A4361%2Fvirtualization&text=Virtualization",
       "class": "unknown",
       "cause": "an address no link slot, menu, page, term or source holds",
       "evidence": "div.nv-share > ul > li.is-twitter > a",
@@ -722,7 +722,7 @@
     },
     {
       "kind": "link",
-      "value": "https://www.facebook.com/sharer/sharer.php?u=http%3A%2F%2F127.0.0.1%3A4405%2Fblog%2Fbeyond-the-funeral-navigating-grief-in-the-age-of-business-technology",
+      "value": "https://www.facebook.com/sharer/sharer.php?u=http%3A%2F%2F127.0.0.1%3A4361%2Fblog%2Fbeyond-the-funeral-navigating-grief-in-the-age-of-business-technology",
       "class": "unknown",
       "cause": "an address no link slot, menu, page, term or source holds",
       "evidence": "div.nv-share > ul > li.is-facebook > a",
@@ -732,7 +732,7 @@
     },
     {
       "kind": "link",
-      "value": "https://www.facebook.com/sharer/sharer.php?u=http%3A%2F%2F127.0.0.1%3A4405%2Fblog%2Fdigital-tributes-examining-the-changing-face-of-mourning-with-business-technology",
+      "value": "https://www.facebook.com/sharer/sharer.php?u=http%3A%2F%2F127.0.0.1%3A4361%2Fblog%2Fdigital-tributes-examining-the-changing-face-of-mourning-with-business-technology",
       "class": "unknown",
       "cause": "an address no link slot, menu, page, term or source holds",
       "evidence": "div.nv-share > ul > li.is-facebook > a",
@@ -742,7 +742,7 @@
     },
     {
       "kind": "link",
-      "value": "https://www.facebook.com/sharer/sharer.php?u=http%3A%2F%2F127.0.0.1%3A4405%2Fblog%2Fembracing-the-virtual-goodbye-the-role-of-business-technology-in-modern-mourning",
+      "value": "https://www.facebook.com/sharer/sharer.php?u=http%3A%2F%2F127.0.0.1%3A4361%2Fblog%2Fembracing-the-virtual-goodbye-the-role-of-business-technology-in-modern-mourning",
       "class": "unknown",
       "cause": "an address no link slot, menu, page, term or source holds",
       "evidence": "div.nv-share > ul > li.is-facebook > a",
@@ -752,7 +752,7 @@
     },
     {
       "kind": "link",
-      "value": "https://www.facebook.com/sharer/sharer.php?u=http%3A%2F%2F127.0.0.1%3A4405%2Fblog%2Fexamining-the-role-of-business-technology-in-the-mourning-process",
+      "value": "https://www.facebook.com/sharer/sharer.php?u=http%3A%2F%2F127.0.0.1%3A4361%2Fblog%2Fexamining-the-role-of-business-technology-in-the-mourning-process",
       "class": "unknown",
       "cause": "an address no link slot, menu, page, term or source holds",
       "evidence": "div.nv-share > ul > li.is-facebook > a",
@@ -762,7 +762,7 @@
     },
     {
       "kind": "link",
-      "value": "https://www.facebook.com/sharer/sharer.php?u=http%3A%2F%2F127.0.0.1%3A4405%2Fblog%2Ffrom-legacy-planning-to-digital-estates-business-tech-s-influence-on-inheritance",
+      "value": "https://www.facebook.com/sharer/sharer.php?u=http%3A%2F%2F127.0.0.1%3A4361%2Fblog%2Ffrom-legacy-planning-to-digital-estates-business-tech-s-influence-on-inheritance",
       "class": "unknown",
       "cause": "an address no link slot, menu, page, term or source holds",
       "evidence": "div.nv-share > ul > li.is-facebook > a",
@@ -772,7 +772,7 @@
     },
     {
       "kind": "link",
-      "value": "https://www.facebook.com/sharer/sharer.php?u=http%3A%2F%2F127.0.0.1%3A4405%2Fblog%2Ffrom-offline-to-online-how-business-technology-is-transforming-the-mourning-journey",
+      "value": "https://www.facebook.com/sharer/sharer.php?u=http%3A%2F%2F127.0.0.1%3A4361%2Fblog%2Ffrom-offline-to-online-how-business-technology-is-transforming-the-mourning-journey",
       "class": "unknown",
       "cause": "an address no link slot, menu, page, term or source holds",
       "evidence": "div.nv-share > ul > li.is-facebook > a",
@@ -782,7 +782,7 @@
     },
     {
       "kind": "link",
-      "value": "https://www.facebook.com/sharer/sharer.php?u=http%3A%2F%2F127.0.0.1%3A4405%2Fblog%2Fhow-business-technology-changed-how-we-think-about-death",
+      "value": "https://www.facebook.com/sharer/sharer.php?u=http%3A%2F%2F127.0.0.1%3A4361%2Fblog%2Fhow-business-technology-changed-how-we-think-about-death",
       "class": "unknown",
       "cause": "an address no link slot, menu, page, term or source holds",
       "evidence": "div.nv-share > ul > li.is-facebook > a",
@@ -792,7 +792,7 @@
     },
     {
       "kind": "link",
-      "value": "https://www.facebook.com/sharer/sharer.php?u=http%3A%2F%2F127.0.0.1%3A4405%2Fblog%2Fhow-business-technology-is-shaping-the-way-we-remember-2023",
+      "value": "https://www.facebook.com/sharer/sharer.php?u=http%3A%2F%2F127.0.0.1%3A4361%2Fblog%2Fhow-business-technology-is-shaping-the-way-we-remember-2023",
       "class": "unknown",
       "cause": "an address no link slot, menu, page, term or source holds",
       "evidence": "div.nv-share > ul > li.is-facebook > a",
@@ -802,7 +802,7 @@
     },
     {
       "kind": "link",
-      "value": "https://www.facebook.com/sharer/sharer.php?u=http%3A%2F%2F127.0.0.1%3A4405%2Fblog%2Fhow-to-create-an-awesome-software-video-about-success-busines",
+      "value": "https://www.facebook.com/sharer/sharer.php?u=http%3A%2F%2F127.0.0.1%3A4361%2Fblog%2Fhow-to-create-an-awesome-software-video-about-success-busines",
       "class": "unknown",
       "cause": "an address no link slot, menu, page, term or source holds",
       "evidence": "div.nv-share > ul > li.is-facebook > a",
@@ -812,7 +812,7 @@
     },
     {
       "kind": "link",
-      "value": "https://www.facebook.com/sharer/sharer.php?u=http%3A%2F%2F127.0.0.1%3A4405%2Fblog%2Fmourning-in-the-cloud-the-role-of-business-technology-in-remembering-loved-ones",
+      "value": "https://www.facebook.com/sharer/sharer.php?u=http%3A%2F%2F127.0.0.1%3A4361%2Fblog%2Fmourning-in-the-cloud-the-role-of-business-technology-in-remembering-loved-ones",
       "class": "unknown",
       "cause": "an address no link slot, menu, page, term or source holds",
       "evidence": "div.nv-share > ul > li.is-facebook > a",
@@ -822,7 +822,7 @@
     },
     {
       "kind": "link",
-      "value": "https://www.facebook.com/sharer/sharer.php?u=http%3A%2F%2F127.0.0.1%3A4405%2Fblog%2Fmourning-in-the-digital-age-unpacking-the-influence-of-business-technology",
+      "value": "https://www.facebook.com/sharer/sharer.php?u=http%3A%2F%2F127.0.0.1%3A4361%2Fblog%2Fmourning-in-the-digital-age-unpacking-the-influence-of-business-technology",
       "class": "unknown",
       "cause": "an address no link slot, menu, page, term or source holds",
       "evidence": "div.nv-share > ul > li.is-facebook > a",
@@ -832,7 +832,7 @@
     },
     {
       "kind": "link",
-      "value": "https://www.facebook.com/sharer/sharer.php?u=http%3A%2F%2F127.0.0.1%3A4405%2Fblog%2Fmourning-in-the-digital-world-examining-the-impact-of-business-technology",
+      "value": "https://www.facebook.com/sharer/sharer.php?u=http%3A%2F%2F127.0.0.1%3A4361%2Fblog%2Fmourning-in-the-digital-world-examining-the-impact-of-business-technology",
       "class": "unknown",
       "cause": "an address no link slot, menu, page, term or source holds",
       "evidence": "div.nv-share > ul > li.is-facebook > a",
@@ -842,7 +842,7 @@
     },
     {
       "kind": "link",
-      "value": "https://www.facebook.com/sharer/sharer.php?u=http%3A%2F%2F127.0.0.1%3A4405%2Fblog%2Fremembering-beyond-borders-the-global-impact-of-business-technology-on-mourning",
+      "value": "https://www.facebook.com/sharer/sharer.php?u=http%3A%2F%2F127.0.0.1%3A4361%2Fblog%2Fremembering-beyond-borders-the-global-impact-of-business-technology-on-mourning",
       "class": "unknown",
       "cause": "an address no link slot, menu, page, term or source holds",
       "evidence": "div.nv-share > ul > li.is-facebook > a",
@@ -852,7 +852,7 @@
     },
     {
       "kind": "link",
-      "value": "https://www.facebook.com/sharer/sharer.php?u=http%3A%2F%2F127.0.0.1%3A4405%2Fblog%2Fremembering-in-the-digital-era-unpacking-the-role-of-business-technology-in-grief",
+      "value": "https://www.facebook.com/sharer/sharer.php?u=http%3A%2F%2F127.0.0.1%3A4361%2Fblog%2Fremembering-in-the-digital-era-unpacking-the-role-of-business-technology-in-grief",
       "class": "unknown",
       "cause": "an address no link slot, menu, page, term or source holds",
       "evidence": "div.nv-share > ul > li.is-facebook > a",
@@ -862,7 +862,7 @@
     },
     {
       "kind": "link",
-      "value": "https://www.facebook.com/sharer/sharer.php?u=http%3A%2F%2F127.0.0.1%3A4405%2Fblog%2Frevolutionizing-death-care-the-business-tech-disruption-in-funeral-services",
+      "value": "https://www.facebook.com/sharer/sharer.php?u=http%3A%2F%2F127.0.0.1%3A4361%2Fblog%2Frevolutionizing-death-care-the-business-tech-disruption-in-funeral-services",
       "class": "unknown",
       "cause": "an address no link slot, menu, page, term or source holds",
       "evidence": "div.nv-share > ul > li.is-facebook > a",
@@ -872,7 +872,7 @@
     },
     {
       "kind": "link",
-      "value": "https://www.facebook.com/sharer/sharer.php?u=http%3A%2F%2F127.0.0.1%3A4405%2Fblog%2Ftech-enabled-funeral-industry-changing-the-paradigm-of-saying-goodbye",
+      "value": "https://www.facebook.com/sharer/sharer.php?u=http%3A%2F%2F127.0.0.1%3A4361%2Fblog%2Ftech-enabled-funeral-industry-changing-the-paradigm-of-saying-goodbye",
       "class": "unknown",
       "cause": "an address no link slot, menu, page, term or source holds",
       "evidence": "div.nv-share > ul > li.is-facebook > a",
@@ -882,7 +882,7 @@
     },
     {
       "kind": "link",
-      "value": "https://www.facebook.com/sharer/sharer.php?u=http%3A%2F%2F127.0.0.1%3A4405%2Fblog%2Fthe-digital-age-of-death-how-business-technology-is-transforming-end-of-life",
+      "value": "https://www.facebook.com/sharer/sharer.php?u=http%3A%2F%2F127.0.0.1%3A4361%2Fblog%2Fthe-digital-age-of-death-how-business-technology-is-transforming-end-of-life",
       "class": "unknown",
       "cause": "an address no link slot, menu, page, term or source holds",
       "evidence": "div.nv-share > ul > li.is-facebook > a",
@@ -892,7 +892,7 @@
     },
     {
       "kind": "link",
-      "value": "https://www.facebook.com/sharer/sharer.php?u=http%3A%2F%2F127.0.0.1%3A4405%2Fblog%2Fthe-digital-mourning-ritual-examining-the-influence-of-business-technology",
+      "value": "https://www.facebook.com/sharer/sharer.php?u=http%3A%2F%2F127.0.0.1%3A4361%2Fblog%2Fthe-digital-mourning-ritual-examining-the-influence-of-business-technology",
       "class": "unknown",
       "cause": "an address no link slot, menu, page, term or source holds",
       "evidence": "div.nv-share > ul > li.is-facebook > a",
@@ -902,7 +902,7 @@
     },
     {
       "kind": "link",
-      "value": "https://www.facebook.com/sharer/sharer.php?u=http%3A%2F%2F127.0.0.1%3A4405%2Fblog%2Fthe-digital-remembrance-investigating-the-role-of-business-technology-in-grief",
+      "value": "https://www.facebook.com/sharer/sharer.php?u=http%3A%2F%2F127.0.0.1%3A4361%2Fblog%2Fthe-digital-remembrance-investigating-the-role-of-business-technology-in-grief",
       "class": "unknown",
       "cause": "an address no link slot, menu, page, term or source holds",
       "evidence": "div.nv-share > ul > li.is-facebook > a",
@@ -912,7 +912,7 @@
     },
     {
       "kind": "link",
-      "value": "https://www.facebook.com/sharer/sharer.php?u=http%3A%2F%2F127.0.0.1%3A4405%2Fblog%2Fthe-evolving-landscape-of-mourning-business-technology-s-role-in-the-digital-era",
+      "value": "https://www.facebook.com/sharer/sharer.php?u=http%3A%2F%2F127.0.0.1%3A4361%2Fblog%2Fthe-evolving-landscape-of-mourning-business-technology-s-role-in-the-digital-era",
       "class": "unknown",
       "cause": "an address no link slot, menu, page, term or source holds",
       "evidence": "div.nv-share > ul > li.is-facebook > a",
@@ -922,7 +922,7 @@
     },
     {
       "kind": "link",
-      "value": "https://www.facebook.com/sharer/sharer.php?u=http%3A%2F%2F127.0.0.1%3A4405%2Fblog%2Fthe-influence-of-business-technology-on-mourning-practices-2023",
+      "value": "https://www.facebook.com/sharer/sharer.php?u=http%3A%2F%2F127.0.0.1%3A4361%2Fblog%2Fthe-influence-of-business-technology-on-mourning-practices-2023",
       "class": "unknown",
       "cause": "an address no link slot, menu, page, term or source holds",
       "evidence": "div.nv-share > ul > li.is-facebook > a",
@@ -932,7 +932,7 @@
     },
     {
       "kind": "link",
-      "value": "https://www.facebook.com/sharer/sharer.php?u=http%3A%2F%2F127.0.0.1%3A4405%2Fblog%2Fthe-rise-of-online-funeral-services-business-technology-s-role",
+      "value": "https://www.facebook.com/sharer/sharer.php?u=http%3A%2F%2F127.0.0.1%3A4361%2Fblog%2Fthe-rise-of-online-funeral-services-business-technology-s-role",
       "class": "unknown",
       "cause": "an address no link slot, menu, page, term or source holds",
       "evidence": "div.nv-share > ul > li.is-facebook > a",
@@ -942,7 +942,7 @@
     },
     {
       "kind": "link",
-      "value": "https://www.facebook.com/sharer/sharer.php?u=http%3A%2F%2F127.0.0.1%3A4405%2Fblog%2Fthe-virtual-funeral-how-business-technology-is-reshaping-the-mourning-process",
+      "value": "https://www.facebook.com/sharer/sharer.php?u=http%3A%2F%2F127.0.0.1%3A4361%2Fblog%2Fthe-virtual-funeral-how-business-technology-is-reshaping-the-mourning-process",
       "class": "unknown",
       "cause": "an address no link slot, menu, page, term or source holds",
       "evidence": "div.nv-share > ul > li.is-facebook > a",
@@ -952,7 +952,7 @@
     },
     {
       "kind": "link",
-      "value": "https://www.facebook.com/sharer/sharer.php?u=http%3A%2F%2F127.0.0.1%3A4405%2Fblog%2Ftransforming-grief-exploring-the-impact-of-business-technology-on-memorialization",
+      "value": "https://www.facebook.com/sharer/sharer.php?u=http%3A%2F%2F127.0.0.1%3A4361%2Fblog%2Ftransforming-grief-exploring-the-impact-of-business-technology-on-memorialization",
       "class": "unknown",
       "cause": "an address no link slot, menu, page, term or source holds",
       "evidence": "div.nv-share > ul > li.is-facebook > a",
@@ -962,7 +962,7 @@
     },
     {
       "kind": "link",
-      "value": "https://www.facebook.com/sharer/sharer.php?u=http%3A%2F%2F127.0.0.1%3A4405%2Fblog%2Fvirtual-connections-exploring-how-business-technology-is-redefining-mourning",
+      "value": "https://www.facebook.com/sharer/sharer.php?u=http%3A%2F%2F127.0.0.1%3A4361%2Fblog%2Fvirtual-connections-exploring-how-business-technology-is-redefining-mourning",
       "class": "unknown",
       "cause": "an address no link slot, menu, page, term or source holds",
       "evidence": "div.nv-share > ul > li.is-facebook > a",
@@ -972,7 +972,7 @@
     },
     {
       "kind": "link",
-      "value": "https://www.facebook.com/sharer/sharer.php?u=http%3A%2F%2F127.0.0.1%3A4405%2Fblog%2Fvirtual-memorials-exploring-the-impact-of-business-technology-on-mourning",
+      "value": "https://www.facebook.com/sharer/sharer.php?u=http%3A%2F%2F127.0.0.1%3A4361%2Fblog%2Fvirtual-memorials-exploring-the-impact-of-business-technology-on-mourning",
       "class": "unknown",
       "cause": "an address no link slot, menu, page, term or source holds",
       "evidence": "div.nv-share > ul > li.is-facebook > a",
@@ -982,7 +982,7 @@
     },
     {
       "kind": "link",
-      "value": "https://www.facebook.com/sharer/sharer.php?u=http%3A%2F%2F127.0.0.1%3A4405%2Fblog%2Fwhy-the-biggest-myths-about-business-may-actually-be-right",
+      "value": "https://www.facebook.com/sharer/sharer.php?u=http%3A%2F%2F127.0.0.1%3A4361%2Fblog%2Fwhy-the-biggest-myths-about-business-may-actually-be-right",
       "class": "unknown",
       "cause": "an address no link slot, menu, page, term or source holds",
       "evidence": "div.nv-share > ul > li.is-facebook > a",
@@ -992,7 +992,7 @@
     },
     {
       "kind": "link",
-      "value": "https://www.facebook.com/sharer/sharer.php?u=http%3A%2F%2F127.0.0.1%3A4405%2Fcloud-solutions",
+      "value": "https://www.facebook.com/sharer/sharer.php?u=http%3A%2F%2F127.0.0.1%3A4361%2Fcloud-solutions",
       "class": "unknown",
       "cause": "an address no link slot, menu, page, term or source holds",
       "evidence": "div.nv-share > ul > li.is-facebook > a",
@@ -1002,7 +1002,7 @@
     },
     {
       "kind": "link",
-      "value": "https://www.facebook.com/sharer/sharer.php?u=http%3A%2F%2F127.0.0.1%3A4405%2Fcybersecurity",
+      "value": "https://www.facebook.com/sharer/sharer.php?u=http%3A%2F%2F127.0.0.1%3A4361%2Fcybersecurity",
       "class": "unknown",
       "cause": "an address no link slot, menu, page, term or source holds",
       "evidence": "div.nv-share > ul > li.is-facebook > a",
@@ -1012,7 +1012,7 @@
     },
     {
       "kind": "link",
-      "value": "https://www.facebook.com/sharer/sharer.php?u=http%3A%2F%2F127.0.0.1%3A4405%2Fdevelopment",
+      "value": "https://www.facebook.com/sharer/sharer.php?u=http%3A%2F%2F127.0.0.1%3A4361%2Fdevelopment",
       "class": "unknown",
       "cause": "an address no link slot, menu, page, term or source holds",
       "evidence": "div.nv-share > ul > li.is-facebook > a",
@@ -1022,7 +1022,7 @@
     },
     {
       "kind": "link",
-      "value": "https://www.facebook.com/sharer/sharer.php?u=http%3A%2F%2F127.0.0.1%3A4405%2Fillustration",
+      "value": "https://www.facebook.com/sharer/sharer.php?u=http%3A%2F%2F127.0.0.1%3A4361%2Fillustration",
       "class": "unknown",
       "cause": "an address no link slot, menu, page, term or source holds",
       "evidence": "div.nv-share > ul > li.is-facebook > a",
@@ -1032,7 +1032,7 @@
     },
     {
       "kind": "link",
-      "value": "https://www.facebook.com/sharer/sharer.php?u=http%3A%2F%2F127.0.0.1%3A4405%2Fit-infrastructure",
+      "value": "https://www.facebook.com/sharer/sharer.php?u=http%3A%2F%2F127.0.0.1%3A4361%2Fit-infrastructure",
       "class": "unknown",
       "cause": "an address no link slot, menu, page, term or source holds",
       "evidence": "div.nv-share > ul > li.is-facebook > a",
@@ -1042,7 +1042,7 @@
     },
     {
       "kind": "link",
-      "value": "https://www.facebook.com/sharer/sharer.php?u=http%3A%2F%2F127.0.0.1%3A4405%2Fmobile-application",
+      "value": "https://www.facebook.com/sharer/sharer.php?u=http%3A%2F%2F127.0.0.1%3A4361%2Fmobile-application",
       "class": "unknown",
       "cause": "an address no link slot, menu, page, term or source holds",
       "evidence": "div.nv-share > ul > li.is-facebook > a",
@@ -1052,7 +1052,7 @@
     },
     {
       "kind": "link",
-      "value": "https://www.facebook.com/sharer/sharer.php?u=http%3A%2F%2F127.0.0.1%3A4405%2Fproject%2Fbranding%2Fdesign-system-ul-kit",
+      "value": "https://www.facebook.com/sharer/sharer.php?u=http%3A%2F%2F127.0.0.1%3A4361%2Fproject%2Fbranding%2Fdesign-system-ul-kit",
       "class": "unknown",
       "cause": "an address no link slot, menu, page, term or source holds",
       "evidence": "div.nv-share > ul > li.is-facebook > a",
@@ -1062,7 +1062,7 @@
     },
     {
       "kind": "link",
-      "value": "https://www.facebook.com/sharer/sharer.php?u=http%3A%2F%2F127.0.0.1%3A4405%2Fproject%2Fbranding%2Flanding-page-design",
+      "value": "https://www.facebook.com/sharer/sharer.php?u=http%3A%2F%2F127.0.0.1%3A4361%2Fproject%2Fbranding%2Flanding-page-design",
       "class": "unknown",
       "cause": "an address no link slot, menu, page, term or source holds",
       "evidence": "div.nv-share > ul > li.is-facebook > a",
@@ -1072,7 +1072,7 @@
     },
     {
       "kind": "link",
-      "value": "https://www.facebook.com/sharer/sharer.php?u=http%3A%2F%2F127.0.0.1%3A4405%2Fproject%2Fbranding%2Fmobile-app-design",
+      "value": "https://www.facebook.com/sharer/sharer.php?u=http%3A%2F%2F127.0.0.1%3A4361%2Fproject%2Fbranding%2Fmobile-app-design",
       "class": "unknown",
       "cause": "an address no link slot, menu, page, term or source holds",
       "evidence": "div.nv-share > ul > li.is-facebook > a",
@@ -1082,7 +1082,7 @@
     },
     {
       "kind": "link",
-      "value": "https://www.facebook.com/sharer/sharer.php?u=http%3A%2F%2F127.0.0.1%3A4405%2Fproject%2Fbranding%2Fmuckup-design",
+      "value": "https://www.facebook.com/sharer/sharer.php?u=http%3A%2F%2F127.0.0.1%3A4361%2Fproject%2Fbranding%2Fmuckup-design",
       "class": "unknown",
       "cause": "an address no link slot, menu, page, term or source holds",
       "evidence": "div.nv-share > ul > li.is-facebook > a",
@@ -1092,7 +1092,7 @@
     },
     {
       "kind": "link",
-      "value": "https://www.facebook.com/sharer/sharer.php?u=http%3A%2F%2F127.0.0.1%3A4405%2Fproject%2Fbranding%2Frealistic-scenarios",
+      "value": "https://www.facebook.com/sharer/sharer.php?u=http%3A%2F%2F127.0.0.1%3A4361%2Fproject%2Fbranding%2Frealistic-scenarios",
       "class": "unknown",
       "cause": "an address no link slot, menu, page, term or source holds",
       "evidence": "div.nv-share > ul > li.is-facebook > a",
@@ -1102,7 +1102,7 @@
     },
     {
       "kind": "link",
-      "value": "https://www.facebook.com/sharer/sharer.php?u=http%3A%2F%2F127.0.0.1%3A4405%2Fproject%2Fbranding%2Fweb-application-design",
+      "value": "https://www.facebook.com/sharer/sharer.php?u=http%3A%2F%2F127.0.0.1%3A4361%2Fproject%2Fbranding%2Fweb-application-design",
       "class": "unknown",
       "cause": "an address no link slot, menu, page, term or source holds",
       "evidence": "div.nv-share > ul > li.is-facebook > a",
@@ -1112,7 +1112,7 @@
     },
     {
       "kind": "link",
-      "value": "https://www.facebook.com/sharer/sharer.php?u=http%3A%2F%2F127.0.0.1%3A4405%2Fproject%2Fillustration%2Fbrochure-flyer-design",
+      "value": "https://www.facebook.com/sharer/sharer.php?u=http%3A%2F%2F127.0.0.1%3A4361%2Fproject%2Fillustration%2Fbrochure-flyer-design",
       "class": "unknown",
       "cause": "an address no link slot, menu, page, term or source holds",
       "evidence": "div.nv-share > ul > li.is-facebook > a",
@@ -1122,7 +1122,7 @@
     },
     {
       "kind": "link",
-      "value": "https://www.facebook.com/sharer/sharer.php?u=http%3A%2F%2F127.0.0.1%3A4405%2Fproject%2Fillustration%2Femail-newsletter-design",
+      "value": "https://www.facebook.com/sharer/sharer.php?u=http%3A%2F%2F127.0.0.1%3A4361%2Fproject%2Fillustration%2Femail-newsletter-design",
       "class": "unknown",
       "cause": "an address no link slot, menu, page, term or source holds",
       "evidence": "div.nv-share > ul > li.is-facebook > a",
@@ -1132,7 +1132,7 @@
     },
     {
       "kind": "link",
-      "value": "https://www.facebook.com/sharer/sharer.php?u=http%3A%2F%2F127.0.0.1%3A4405%2Fproject%2Fillustration%2Fevent-invitation-design",
+      "value": "https://www.facebook.com/sharer/sharer.php?u=http%3A%2F%2F127.0.0.1%3A4361%2Fproject%2Fillustration%2Fevent-invitation-design",
       "class": "unknown",
       "cause": "an address no link slot, menu, page, term or source holds",
       "evidence": "div.nv-share > ul > li.is-facebook > a",
@@ -1142,7 +1142,7 @@
     },
     {
       "kind": "link",
-      "value": "https://www.facebook.com/sharer/sharer.php?u=http%3A%2F%2F127.0.0.1%3A4405%2Fproject%2Fillustration%2Fpackaging-design",
+      "value": "https://www.facebook.com/sharer/sharer.php?u=http%3A%2F%2F127.0.0.1%3A4361%2Fproject%2Fillustration%2Fpackaging-design",
       "class": "unknown",
       "cause": "an address no link slot, menu, page, term or source holds",
       "evidence": "div.nv-share > ul > li.is-facebook > a",
@@ -1152,7 +1152,7 @@
     },
     {
       "kind": "link",
-      "value": "https://www.facebook.com/sharer/sharer.php?u=http%3A%2F%2F127.0.0.1%3A4405%2Fproject%2Fillustration%2Fposter-banner-design",
+      "value": "https://www.facebook.com/sharer/sharer.php?u=http%3A%2F%2F127.0.0.1%3A4361%2Fproject%2Fillustration%2Fposter-banner-design",
       "class": "unknown",
       "cause": "an address no link slot, menu, page, term or source holds",
       "evidence": "div.nv-share > ul > li.is-facebook > a",
@@ -1162,7 +1162,7 @@
     },
     {
       "kind": "link",
-      "value": "https://www.facebook.com/sharer/sharer.php?u=http%3A%2F%2F127.0.0.1%3A4405%2Fproject%2Fillustration%2Fpresentation-design",
+      "value": "https://www.facebook.com/sharer/sharer.php?u=http%3A%2F%2F127.0.0.1%3A4361%2Fproject%2Fillustration%2Fpresentation-design",
       "class": "unknown",
       "cause": "an address no link slot, menu, page, term or source holds",
       "evidence": "div.nv-share > ul > li.is-facebook > a",
@@ -1172,7 +1172,7 @@
     },
     {
       "kind": "link",
-      "value": "https://www.facebook.com/sharer/sharer.php?u=http%3A%2F%2F127.0.0.1%3A4405%2Fproject%2Fui-ux-design%2Fblog-design-layout",
+      "value": "https://www.facebook.com/sharer/sharer.php?u=http%3A%2F%2F127.0.0.1%3A4361%2Fproject%2Fui-ux-design%2Fblog-design-layout",
       "class": "unknown",
       "cause": "an address no link slot, menu, page, term or source holds",
       "evidence": "div.nv-share > ul > li.is-facebook > a",
@@ -1182,7 +1182,7 @@
     },
     {
       "kind": "link",
-      "value": "https://www.facebook.com/sharer/sharer.php?u=http%3A%2F%2F127.0.0.1%3A4405%2Fproject%2Fui-ux-design%2Fbrand-identity-design",
+      "value": "https://www.facebook.com/sharer/sharer.php?u=http%3A%2F%2F127.0.0.1%3A4361%2Fproject%2Fui-ux-design%2Fbrand-identity-design",
       "class": "unknown",
       "cause": "an address no link slot, menu, page, term or source holds",
       "evidence": "div.nv-share > ul > li.is-facebook > a",
@@ -1192,7 +1192,7 @@
     },
     {
       "kind": "link",
-      "value": "https://www.facebook.com/sharer/sharer.php?u=http%3A%2F%2F127.0.0.1%3A4405%2Fproject%2Fui-ux-design%2Fcorporate-website-design",
+      "value": "https://www.facebook.com/sharer/sharer.php?u=http%3A%2F%2F127.0.0.1%3A4361%2Fproject%2Fui-ux-design%2Fcorporate-website-design",
       "class": "unknown",
       "cause": "an address no link slot, menu, page, term or source holds",
       "evidence": "div.nv-share > ul > li.is-facebook > a",
@@ -1202,7 +1202,7 @@
     },
     {
       "kind": "link",
-      "value": "https://www.facebook.com/sharer/sharer.php?u=http%3A%2F%2F127.0.0.1%3A4405%2Fproject%2Fui-ux-design%2Finfographic-design",
+      "value": "https://www.facebook.com/sharer/sharer.php?u=http%3A%2F%2F127.0.0.1%3A4361%2Fproject%2Fui-ux-design%2Finfographic-design",
       "class": "unknown",
       "cause": "an address no link slot, menu, page, term or source holds",
       "evidence": "div.nv-share > ul > li.is-facebook > a",
@@ -1212,7 +1212,7 @@
     },
     {
       "kind": "link",
-      "value": "https://www.facebook.com/sharer/sharer.php?u=http%3A%2F%2F127.0.0.1%3A4405%2Fproject%2Fui-ux-design%2Flogo-design-branding",
+      "value": "https://www.facebook.com/sharer/sharer.php?u=http%3A%2F%2F127.0.0.1%3A4361%2Fproject%2Fui-ux-design%2Flogo-design-branding",
       "class": "unknown",
       "cause": "an address no link slot, menu, page, term or source holds",
       "evidence": "div.nv-share > ul > li.is-facebook > a",
@@ -1222,7 +1222,7 @@
     },
     {
       "kind": "link",
-      "value": "https://www.facebook.com/sharer/sharer.php?u=http%3A%2F%2F127.0.0.1%3A4405%2Fproject%2Fui-ux-design%2Fsocial-media-graphics",
+      "value": "https://www.facebook.com/sharer/sharer.php?u=http%3A%2F%2F127.0.0.1%3A4361%2Fproject%2Fui-ux-design%2Fsocial-media-graphics",
       "class": "unknown",
       "cause": "an address no link slot, menu, page, term or source holds",
       "evidence": "div.nv-share > ul > li.is-facebook > a",
@@ -1232,7 +1232,7 @@
     },
     {
       "kind": "link",
-      "value": "https://www.facebook.com/sharer/sharer.php?u=http%3A%2F%2F127.0.0.1%3A4405%2Fvirtualization",
+      "value": "https://www.facebook.com/sharer/sharer.php?u=http%3A%2F%2F127.0.0.1%3A4361%2Fvirtualization",
       "class": "unknown",
       "cause": "an address no link slot, menu, page, term or source holds",
       "evidence": "div.nv-share > ul > li.is-facebook > a",
@@ -1242,7 +1242,7 @@
     },
     {
       "kind": "link",
-      "value": "https://www.reddit.com/submit?url=http%3A%2F%2F127.0.0.1%3A4405%2Fblog%2Fbeyond-the-funeral-navigating-grief-in-the-age-of-business-technology&title=Beyond%20the%20Funeral%3A%20Navigating%20Grief%2...",
+      "value": "https://www.reddit.com/submit?url=http%3A%2F%2F127.0.0.1%3A4361%2Fblog%2Fbeyond-the-funeral-navigating-grief-in-the-age-of-business-technology&title=Beyond%20the%20Funeral%3A%20Navigating%20Grief%2...",
       "class": "unknown",
       "cause": "an address no link slot, menu, page, term or source holds",
       "evidence": "div.nv-share > ul > li.is-reddit > a",
@@ -1252,7 +1252,7 @@
     },
     {
       "kind": "link",
-      "value": "https://www.reddit.com/submit?url=http%3A%2F%2F127.0.0.1%3A4405%2Fblog%2Fdigital-tributes-examining-the-changing-face-of-mourning-with-business-technology&title=Digital%20Tributes%3A%20Examining%20...",
+      "value": "https://www.reddit.com/submit?url=http%3A%2F%2F127.0.0.1%3A4361%2Fblog%2Fdigital-tributes-examining-the-changing-face-of-mourning-with-business-technology&title=Digital%20Tributes%3A%20Examining%20...",
       "class": "unknown",
       "cause": "an address no link slot, menu, page, term or source holds",
       "evidence": "div.nv-share > ul > li.is-reddit > a",
@@ -1262,7 +1262,7 @@
     },
     {
       "kind": "link",
-      "value": "https://www.reddit.com/submit?url=http%3A%2F%2F127.0.0.1%3A4405%2Fblog%2Fembracing-the-virtual-goodbye-the-role-of-business-technology-in-modern-mourning&title=Embracing%20the%20Virtual%20Goodbye%3...",
+      "value": "https://www.reddit.com/submit?url=http%3A%2F%2F127.0.0.1%3A4361%2Fblog%2Fembracing-the-virtual-goodbye-the-role-of-business-technology-in-modern-mourning&title=Embracing%20the%20Virtual%20Goodbye%3...",
       "class": "unknown",
       "cause": "an address no link slot, menu, page, term or source holds",
       "evidence": "div.nv-share > ul > li.is-reddit > a",
@@ -1272,7 +1272,7 @@
     },
     {
       "kind": "link",
-      "value": "https://www.reddit.com/submit?url=http%3A%2F%2F127.0.0.1%3A4405%2Fblog%2Fexamining-the-role-of-business-technology-in-the-mourning-process&title=Examining%20the%20Role%20of%20Business%20Technology%...",
+      "value": "https://www.reddit.com/submit?url=http%3A%2F%2F127.0.0.1%3A4361%2Fblog%2Fexamining-the-role-of-business-technology-in-the-mourning-process&title=Examining%20the%20Role%20of%20Business%20Technology%...",
       "class": "unknown",
       "cause": "an address no link slot, menu, page, term or source holds",
       "evidence": "div.nv-share > ul > li.is-reddit > a",
@@ -1282,7 +1282,7 @@
     },
     {
       "kind": "link",
-      "value": "https://www.reddit.com/submit?url=http%3A%2F%2F127.0.0.1%3A4405%2Fblog%2Ffrom-legacy-planning-to-digital-estates-business-tech-s-influence-on-inheritance&title=From%20Legacy%20Planning%20to%20Digit...",
+      "value": "https://www.reddit.com/submit?url=http%3A%2F%2F127.0.0.1%3A4361%2Fblog%2Ffrom-legacy-planning-to-digital-estates-business-tech-s-influence-on-inheritance&title=From%20Legacy%20Planning%20to%20Digit...",
       "class": "unknown",
       "cause": "an address no link slot, menu, page, term or source holds",
       "evidence": "div.nv-share > ul > li.is-reddit > a",
@@ -1292,7 +1292,7 @@
     },
     {
       "kind": "link",
-      "value": "https://www.reddit.com/submit?url=http%3A%2F%2F127.0.0.1%3A4405%2Fblog%2Ffrom-offline-to-online-how-business-technology-is-transforming-the-mourning-journey&title=From%20Offline%20to%20Online%3A%20...",
+      "value": "https://www.reddit.com/submit?url=http%3A%2F%2F127.0.0.1%3A4361%2Fblog%2Ffrom-offline-to-online-how-business-technology-is-transforming-the-mourning-journey&title=From%20Offline%20to%20Online%3A%20...",
       "class": "unknown",
       "cause": "an address no link slot, menu, page, term or source holds",
       "evidence": "div.nv-share > ul > li.is-reddit > a",
@@ -1302,7 +1302,7 @@
     },
     {
       "kind": "link",
-      "value": "https://www.reddit.com/submit?url=http%3A%2F%2F127.0.0.1%3A4405%2Fblog%2Fhow-business-technology-changed-how-we-think-about-death&title=How%20business%20technology%20changed%20how%20we%20think%20ab...",
+      "value": "https://www.reddit.com/submit?url=http%3A%2F%2F127.0.0.1%3A4361%2Fblog%2Fhow-business-technology-changed-how-we-think-about-death&title=How%20business%20technology%20changed%20how%20we%20think%20ab...",
       "class": "unknown",
       "cause": "an address no link slot, menu, page, term or source holds",
       "evidence": "div.nv-share > ul > li.is-reddit > a",
@@ -1312,7 +1312,7 @@
     },
     {
       "kind": "link",
-      "value": "https://www.reddit.com/submit?url=http%3A%2F%2F127.0.0.1%3A4405%2Fblog%2Fhow-business-technology-is-shaping-the-way-we-remember-2023&title=How%20Business%20Technology%20is%20Shaping%20the%20Way%20W...",
+      "value": "https://www.reddit.com/submit?url=http%3A%2F%2F127.0.0.1%3A4361%2Fblog%2Fhow-business-technology-is-shaping-the-way-we-remember-2023&title=How%20Business%20Technology%20is%20Shaping%20the%20Way%20W...",
       "class": "unknown",
       "cause": "an address no link slot, menu, page, term or source holds",
       "evidence": "div.nv-share > ul > li.is-reddit > a",
@@ -1322,7 +1322,7 @@
     },
     {
       "kind": "link",
-      "value": "https://www.reddit.com/submit?url=http%3A%2F%2F127.0.0.1%3A4405%2Fblog%2Fhow-to-create-an-awesome-software-video-about-success-busines&title=How%20to%20create%20an%20awesome%20software%20video%20ab...",
+      "value": "https://www.reddit.com/submit?url=http%3A%2F%2F127.0.0.1%3A4361%2Fblog%2Fhow-to-create-an-awesome-software-video-about-success-busines&title=How%20to%20create%20an%20awesome%20software%20video%20ab...",
       "class": "unknown",
       "cause": "an address no link slot, menu, page, term or source holds",
       "evidence": "div.nv-share > ul > li.is-reddit > a",
@@ -1332,7 +1332,7 @@
     },
     {
       "kind": "link",
-      "value": "https://www.reddit.com/submit?url=http%3A%2F%2F127.0.0.1%3A4405%2Fblog%2Fmourning-in-the-cloud-the-role-of-business-technology-in-remembering-loved-ones&title=Mourning%20in%20the%20Cloud%3A%20The%2...",
+      "value": "https://www.reddit.com/submit?url=http%3A%2F%2F127.0.0.1%3A4361%2Fblog%2Fmourning-in-the-cloud-the-role-of-business-technology-in-remembering-loved-ones&title=Mourning%20in%20the%20Cloud%3A%20The%2...",
       "class": "unknown",
       "cause": "an address no link slot, menu, page, term or source holds",
       "evidence": "div.nv-share > ul > li.is-reddit > a",
@@ -1342,7 +1342,7 @@
     },
     {
       "kind": "link",
-      "value": "https://www.reddit.com/submit?url=http%3A%2F%2F127.0.0.1%3A4405%2Fblog%2Fmourning-in-the-digital-age-unpacking-the-influence-of-business-technology&title=Mourning%20in%20the%20Digital%20Age%3A%20Un...",
+      "value": "https://www.reddit.com/submit?url=http%3A%2F%2F127.0.0.1%3A4361%2Fblog%2Fmourning-in-the-digital-age-unpacking-the-influence-of-business-technology&title=Mourning%20in%20the%20Digital%20Age%3A%20Un...",
       "class": "unknown",
       "cause": "an address no link slot, menu, page, term or source holds",
       "evidence": "div.nv-share > ul > li.is-reddit > a",
@@ -1352,7 +1352,7 @@
     },
     {
       "kind": "link",
-      "value": "https://www.reddit.com/submit?url=http%3A%2F%2F127.0.0.1%3A4405%2Fblog%2Fmourning-in-the-digital-world-examining-the-impact-of-business-technology&title=Mourning%20in%20the%20Digital%20World%3A%20E...",
+      "value": "https://www.reddit.com/submit?url=http%3A%2F%2F127.0.0.1%3A4361%2Fblog%2Fmourning-in-the-digital-world-examining-the-impact-of-business-technology&title=Mourning%20in%20the%20Digital%20World%3A%20E...",
       "class": "unknown",
       "cause": "an address no link slot, menu, page, term or source holds",
       "evidence": "div.nv-share > ul > li.is-reddit > a",
@@ -1362,7 +1362,7 @@
     },
     {
       "kind": "link",
-      "value": "https://www.reddit.com/submit?url=http%3A%2F%2F127.0.0.1%3A4405%2Fblog%2Fremembering-beyond-borders-the-global-impact-of-business-technology-on-mourning&title=Remembering%20Beyond%20Borders%3A%20Th...",
+      "value": "https://www.reddit.com/submit?url=http%3A%2F%2F127.0.0.1%3A4361%2Fblog%2Fremembering-beyond-borders-the-global-impact-of-business-technology-on-mourning&title=Remembering%20Beyond%20Borders%3A%20Th...",
       "class": "unknown",
       "cause": "an address no link slot, menu, page, term or source holds",
       "evidence": "div.nv-share > ul > li.is-reddit > a",
@@ -1372,7 +1372,7 @@
     },
     {
       "kind": "link",
-      "value": "https://www.reddit.com/submit?url=http%3A%2F%2F127.0.0.1%3A4405%2Fblog%2Fremembering-in-the-digital-era-unpacking-the-role-of-business-technology-in-grief&title=Remembering%20in%20the%20Digital%20E...",
+      "value": "https://www.reddit.com/submit?url=http%3A%2F%2F127.0.0.1%3A4361%2Fblog%2Fremembering-in-the-digital-era-unpacking-the-role-of-business-technology-in-grief&title=Remembering%20in%20the%20Digital%20E...",
       "class": "unknown",
       "cause": "an address no link slot, menu, page, term or source holds",
       "evidence": "div.nv-share > ul > li.is-reddit > a",
@@ -1382,7 +1382,7 @@
     },
     {
       "kind": "link",
-      "value": "https://www.reddit.com/submit?url=http%3A%2F%2F127.0.0.1%3A4405%2Fblog%2Frevolutionizing-death-care-the-business-tech-disruption-in-funeral-services&title=Revolutionizing%20Death%20Care%3A%20The%20...",
+      "value": "https://www.reddit.com/submit?url=http%3A%2F%2F127.0.0.1%3A4361%2Fblog%2Frevolutionizing-death-care-the-business-tech-disruption-in-funeral-services&title=Revolutionizing%20Death%20Care%3A%20The%20...",
       "class": "unknown",
       "cause": "an address no link slot, menu, page, term or source holds",
       "evidence": "div.nv-share > ul > li.is-reddit > a",
@@ -1392,7 +1392,7 @@
     },
     {
       "kind": "link",
-      "value": "https://www.reddit.com/submit?url=http%3A%2F%2F127.0.0.1%3A4405%2Fblog%2Ftech-enabled-funeral-industry-changing-the-paradigm-of-saying-goodbye&title=Tech-Enabled%20Funeral%20Industry%3A%20Changing%...",
+      "value": "https://www.reddit.com/submit?url=http%3A%2F%2F127.0.0.1%3A4361%2Fblog%2Ftech-enabled-funeral-industry-changing-the-paradigm-of-saying-goodbye&title=Tech-Enabled%20Funeral%20Industry%3A%20Changing%...",
       "class": "unknown",
       "cause": "an address no link slot, menu, page, term or source holds",
       "evidence": "div.nv-share > ul > li.is-reddit > a",
@@ -1402,7 +1402,7 @@
     },
     {
       "kind": "link",
-      "value": "https://www.reddit.com/submit?url=http%3A%2F%2F127.0.0.1%3A4405%2Fblog%2Fthe-digital-age-of-death-how-business-technology-is-transforming-end-of-life&title=The%20Digital%20Age%20of%20Death%3A%20How...",
+      "value": "https://www.reddit.com/submit?url=http%3A%2F%2F127.0.0.1%3A4361%2Fblog%2Fthe-digital-age-of-death-how-business-technology-is-transforming-end-of-life&title=The%20Digital%20Age%20of%20Death%3A%20How...",
       "class": "unknown",
       "cause": "an address no link slot, menu, page, term or source holds",
       "evidence": "div.nv-share > ul > li.is-reddit > a",
@@ -1412,7 +1412,7 @@
     },
     {
       "kind": "link",
-      "value": "https://www.reddit.com/submit?url=http%3A%2F%2F127.0.0.1%3A4405%2Fblog%2Fthe-digital-mourning-ritual-examining-the-influence-of-business-technology&title=The%20Digital%20Mourning%20Ritual%3A%20Exam...",
+      "value": "https://www.reddit.com/submit?url=http%3A%2F%2F127.0.0.1%3A4361%2Fblog%2Fthe-digital-mourning-ritual-examining-the-influence-of-business-technology&title=The%20Digital%20Mourning%20Ritual%3A%20Exam...",
       "class": "unknown",
       "cause": "an address no link slot, menu, page, term or source holds",
       "evidence": "div.nv-share > ul > li.is-reddit > a",
@@ -1422,7 +1422,7 @@
     },
     {
       "kind": "link",
-      "value": "https://www.reddit.com/submit?url=http%3A%2F%2F127.0.0.1%3A4405%2Fblog%2Fthe-digital-remembrance-investigating-the-role-of-business-technology-in-grief&title=The%20Digital%20Remembrance%3A%20Invest...",
+      "value": "https://www.reddit.com/submit?url=http%3A%2F%2F127.0.0.1%3A4361%2Fblog%2Fthe-digital-remembrance-investigating-the-role-of-business-technology-in-grief&title=The%20Digital%20Remembrance%3A%20Invest...",
       "class": "unknown",
       "cause": "an address no link slot, menu, page, term or source holds",
       "evidence": "div.nv-share > ul > li.is-reddit > a",
@@ -1432,7 +1432,7 @@
     },
     {
       "kind": "link",
-      "value": "https://www.reddit.com/submit?url=http%3A%2F%2F127.0.0.1%3A4405%2Fblog%2Fthe-evolving-landscape-of-mourning-business-technology-s-role-in-the-digital-era&title=The%20Evolving%20Landscape%20of%20Mou...",
+      "value": "https://www.reddit.com/submit?url=http%3A%2F%2F127.0.0.1%3A4361%2Fblog%2Fthe-evolving-landscape-of-mourning-business-technology-s-role-in-the-digital-era&title=The%20Evolving%20Landscape%20of%20Mou...",
       "class": "unknown",
       "cause": "an address no link slot, menu, page, term or source holds",
       "evidence": "div.nv-share > ul > li.is-reddit > a",
@@ -1442,7 +1442,7 @@
     },
     {
       "kind": "link",
-      "value": "https://www.reddit.com/submit?url=http%3A%2F%2F127.0.0.1%3A4405%2Fblog%2Fthe-influence-of-business-technology-on-mourning-practices-2023&title=The%20Influence%20of%20Business%20Technology%20on%20Mo...",
+      "value": "https://www.reddit.com/submit?url=http%3A%2F%2F127.0.0.1%3A4361%2Fblog%2Fthe-influence-of-business-technology-on-mourning-practices-2023&title=The%20Influence%20of%20Business%20Technology%20on%20Mo...",
       "class": "unknown",
       "cause": "an address no link slot, menu, page, term or source holds",
       "evidence": "div.nv-share > ul > li.is-reddit > a",
@@ -1452,7 +1452,7 @@
     },
     {
       "kind": "link",
-      "value": "https://www.reddit.com/submit?url=http%3A%2F%2F127.0.0.1%3A4405%2Fblog%2Fthe-rise-of-online-funeral-services-business-technology-s-role&title=The%20Rise%20of%20Online%20Funeral%20Services%3A%20Busi...",
+      "value": "https://www.reddit.com/submit?url=http%3A%2F%2F127.0.0.1%3A4361%2Fblog%2Fthe-rise-of-online-funeral-services-business-technology-s-role&title=The%20Rise%20of%20Online%20Funeral%20Services%3A%20Busi...",
       "class": "unknown",
       "cause": "an address no link slot, menu, page, term or source holds",
       "evidence": "div.nv-share > ul > li.is-reddit > a",
@@ -1462,7 +1462,7 @@
     },
     {
       "kind": "link",
-      "value": "https://www.reddit.com/submit?url=http%3A%2F%2F127.0.0.1%3A4405%2Fblog%2Fthe-virtual-funeral-how-business-technology-is-reshaping-the-mourning-process&title=The%20Virtual%20Funeral%3A%20How%20Busin...",
+      "value": "https://www.reddit.com/submit?url=http%3A%2F%2F127.0.0.1%3A4361%2Fblog%2Fthe-virtual-funeral-how-business-technology-is-reshaping-the-mourning-process&title=The%20Virtual%20Funeral%3A%20How%20Busin...",
       "class": "unknown",
       "cause": "an address no link slot, menu, page, term or source holds",
       "evidence": "div.nv-share > ul > li.is-reddit > a",
@@ -1472,7 +1472,7 @@
     },
     {
       "kind": "link",
-      "value": "https://www.reddit.com/submit?url=http%3A%2F%2F127.0.0.1%3A4405%2Fblog%2Ftransforming-grief-exploring-the-impact-of-business-technology-on-memorialization&title=Transforming%20Grief%3A%20Exploring%...",
+      "value": "https://www.reddit.com/submit?url=http%3A%2F%2F127.0.0.1%3A4361%2Fblog%2Ftransforming-grief-exploring-the-impact-of-business-technology-on-memorialization&title=Transforming%20Grief%3A%20Exploring%...",
       "class": "unknown",
       "cause": "an address no link slot, menu, page, term or source holds",
       "evidence": "div.nv-share > ul > li.is-reddit > a",
@@ -1482,7 +1482,7 @@
     },
     {
       "kind": "link",
-      "value": "https://www.reddit.com/submit?url=http%3A%2F%2F127.0.0.1%3A4405%2Fblog%2Fvirtual-connections-exploring-how-business-technology-is-redefining-mourning&title=Virtual%20Connections%3A%20Exploring%20Ho...",
+      "value": "https://www.reddit.com/submit?url=http%3A%2F%2F127.0.0.1%3A4361%2Fblog%2Fvirtual-connections-exploring-how-business-technology-is-redefining-mourning&title=Virtual%20Connections%3A%20Exploring%20Ho...",
       "class": "unknown",
       "cause": "an address no link slot, menu, page, term or source holds",
       "evidence": "div.nv-share > ul > li.is-reddit > a",
@@ -1492,7 +1492,7 @@
     },
     {
       "kind": "link",
-      "value": "https://www.reddit.com/submit?url=http%3A%2F%2F127.0.0.1%3A4405%2Fblog%2Fvirtual-memorials-exploring-the-impact-of-business-technology-on-mourning&title=Virtual%20Memorials%3A%20Exploring%20the%20I...",
+      "value": "https://www.reddit.com/submit?url=http%3A%2F%2F127.0.0.1%3A4361%2Fblog%2Fvirtual-memorials-exploring-the-impact-of-business-technology-on-mourning&title=Virtual%20Memorials%3A%20Exploring%20the%20I...",
       "class": "unknown",
       "cause": "an address no link slot, menu, page, term or source holds",
       "evidence": "div.nv-share > ul > li.is-reddit > a",
@@ -1502,7 +1502,7 @@
     },
     {
       "kind": "link",
-      "value": "https://www.reddit.com/submit?url=http%3A%2F%2F127.0.0.1%3A4405%2Fblog%2Fwhy-the-biggest-myths-about-business-may-actually-be-right&title=Why%20the%20biggest%20myths%20about%20business%20may%20actu...",
+      "value": "https://www.reddit.com/submit?url=http%3A%2F%2F127.0.0.1%3A4361%2Fblog%2Fwhy-the-biggest-myths-about-business-may-actually-be-right&title=Why%20the%20biggest%20myths%20about%20business%20may%20actu...",
       "class": "unknown",
       "cause": "an address no link slot, menu, page, term or source holds",
       "evidence": "div.nv-share > ul > li.is-reddit > a",
@@ -1512,7 +1512,7 @@
     },
     {
       "kind": "link",
-      "value": "https://www.reddit.com/submit?url=http%3A%2F%2F127.0.0.1%3A4405%2Fcloud-solutions&title=Cloud%20solutions",
+      "value": "https://www.reddit.com/submit?url=http%3A%2F%2F127.0.0.1%3A4361%2Fcloud-solutions&title=Cloud%20solutions",
       "class": "unknown",
       "cause": "an address no link slot, menu, page, term or source holds",
       "evidence": "div.nv-share > ul > li.is-reddit > a",
@@ -1522,7 +1522,7 @@
     },
     {
       "kind": "link",
-      "value": "https://www.reddit.com/submit?url=http%3A%2F%2F127.0.0.1%3A4405%2Fcybersecurity&title=Cybersecurity",
+      "value": "https://www.reddit.com/submit?url=http%3A%2F%2F127.0.0.1%3A4361%2Fcybersecurity&title=Cybersecurity",
       "class": "unknown",
       "cause": "an address no link slot, menu, page, term or source holds",
       "evidence": "div.nv-share > ul > li.is-reddit > a",
@@ -1532,7 +1532,7 @@
     },
     {
       "kind": "link",
-      "value": "https://www.reddit.com/submit?url=http%3A%2F%2F127.0.0.1%3A4405%2Fdevelopment&title=Development",
+      "value": "https://www.reddit.com/submit?url=http%3A%2F%2F127.0.0.1%3A4361%2Fdevelopment&title=Development",
       "class": "unknown",
       "cause": "an address no link slot, menu, page, term or source holds",
       "evidence": "div.nv-share > ul > li.is-reddit > a",
@@ -1542,7 +1542,7 @@
     },
     {
       "kind": "link",
-      "value": "https://www.reddit.com/submit?url=http%3A%2F%2F127.0.0.1%3A4405%2Fillustration&title=Illustration",
+      "value": "https://www.reddit.com/submit?url=http%3A%2F%2F127.0.0.1%3A4361%2Fillustration&title=Illustration",
       "class": "unknown",
       "cause": "an address no link slot, menu, page, term or source holds",
       "evidence": "div.nv-share > ul > li.is-reddit > a",
@@ -1552,7 +1552,7 @@
     },
     {
       "kind": "link",
-      "value": "https://www.reddit.com/submit?url=http%3A%2F%2F127.0.0.1%3A4405%2Fit-infrastructure&title=IT%20infrastructure",
+      "value": "https://www.reddit.com/submit?url=http%3A%2F%2F127.0.0.1%3A4361%2Fit-infrastructure&title=IT%20infrastructure",
       "class": "unknown",
       "cause": "an address no link slot, menu, page, term or source holds",
       "evidence": "div.nv-share > ul > li.is-reddit > a",
@@ -1562,7 +1562,7 @@
     },
     {
       "kind": "link",
-      "value": "https://www.reddit.com/submit?url=http%3A%2F%2F127.0.0.1%3A4405%2Fmobile-application&title=Mobile%20Application",
+      "value": "https://www.reddit.com/submit?url=http%3A%2F%2F127.0.0.1%3A4361%2Fmobile-application&title=Mobile%20Application",
       "class": "unknown",
       "cause": "an address no link slot, menu, page, term or source holds",
       "evidence": "div.nv-share > ul > li.is-reddit > a",
@@ -1572,7 +1572,7 @@
     },
     {
       "kind": "link",
-      "value": "https://www.reddit.com/submit?url=http%3A%2F%2F127.0.0.1%3A4405%2Fproject%2Fbranding%2Fdesign-system-ul-kit&title=Design%20system%20%26%20Ul%20kit",
+      "value": "https://www.reddit.com/submit?url=http%3A%2F%2F127.0.0.1%3A4361%2Fproject%2Fbranding%2Fdesign-system-ul-kit&title=Design%20system%20%26%20Ul%20kit",
       "class": "unknown",
       "cause": "an address no link slot, menu, page, term or source holds",
       "evidence": "div.nv-share > ul > li.is-reddit > a",
@@ -1582,7 +1582,7 @@
     },
     {
       "kind": "link",
-      "value": "https://www.reddit.com/submit?url=http%3A%2F%2F127.0.0.1%3A4405%2Fproject%2Fbranding%2Flanding-page-design&title=Landing%20page%20design",
+      "value": "https://www.reddit.com/submit?url=http%3A%2F%2F127.0.0.1%3A4361%2Fproject%2Fbranding%2Flanding-page-design&title=Landing%20page%20design",
       "class": "unknown",
       "cause": "an address no link slot, menu, page, term or source holds",
       "evidence": "div.nv-share > ul > li.is-reddit > a",
@@ -1592,7 +1592,7 @@
     },
     {
       "kind": "link",
-      "value": "https://www.reddit.com/submit?url=http%3A%2F%2F127.0.0.1%3A4405%2Fproject%2Fbranding%2Fmobile-app-design&title=Mobile%20app%20design",
+      "value": "https://www.reddit.com/submit?url=http%3A%2F%2F127.0.0.1%3A4361%2Fproject%2Fbranding%2Fmobile-app-design&title=Mobile%20app%20design",
       "class": "unknown",
       "cause": "an address no link slot, menu, page, term or source holds",
       "evidence": "div.nv-share > ul > li.is-reddit > a",
@@ -1602,7 +1602,7 @@
     },
     {
       "kind": "link",
-      "value": "https://www.reddit.com/submit?url=http%3A%2F%2F127.0.0.1%3A4405%2Fproject%2Fbranding%2Fmuckup-design&title=Muckup%20design",
+      "value": "https://www.reddit.com/submit?url=http%3A%2F%2F127.0.0.1%3A4361%2Fproject%2Fbranding%2Fmuckup-design&title=Muckup%20design",
       "class": "unknown",
       "cause": "an address no link slot, menu, page, term or source holds",
       "evidence": "div.nv-share > ul > li.is-reddit > a",
@@ -1612,7 +1612,7 @@
     },
     {
       "kind": "link",
-      "value": "https://www.reddit.com/submit?url=http%3A%2F%2F127.0.0.1%3A4405%2Fproject%2Fbranding%2Frealistic-scenarios&title=Realistic%20scenarios",
+      "value": "https://www.reddit.com/submit?url=http%3A%2F%2F127.0.0.1%3A4361%2Fproject%2Fbranding%2Frealistic-scenarios&title=Realistic%20scenarios",
       "class": "unknown",
       "cause": "an address no link slot, menu, page, term or source holds",
       "evidence": "div.nv-share > ul > li.is-reddit > a",
@@ -1622,7 +1622,7 @@
     },
     {
       "kind": "link",
-      "value": "https://www.reddit.com/submit?url=http%3A%2F%2F127.0.0.1%3A4405%2Fproject%2Fbranding%2Fweb-application-design&title=Web%20Application%20Design",
+      "value": "https://www.reddit.com/submit?url=http%3A%2F%2F127.0.0.1%3A4361%2Fproject%2Fbranding%2Fweb-application-design&title=Web%20Application%20Design",
       "class": "unknown",
       "cause": "an address no link slot, menu, page, term or source holds",
       "evidence": "div.nv-share > ul > li.is-reddit > a",
@@ -1632,7 +1632,7 @@
     },
     {
       "kind": "link",
-      "value": "https://www.reddit.com/submit?url=http%3A%2F%2F127.0.0.1%3A4405%2Fproject%2Fillustration%2Fbrochure-flyer-design&title=Brochure%20%26%20Flyer%20Design",
+      "value": "https://www.reddit.com/submit?url=http%3A%2F%2F127.0.0.1%3A4361%2Fproject%2Fillustration%2Fbrochure-flyer-design&title=Brochure%20%26%20Flyer%20Design",
       "class": "unknown",
       "cause": "an address no link slot, menu, page, term or source holds",
       "evidence": "div.nv-share > ul > li.is-reddit > a",
@@ -1642,7 +1642,7 @@
     },
     {
       "kind": "link",
-      "value": "https://www.reddit.com/submit?url=http%3A%2F%2F127.0.0.1%3A4405%2Fproject%2Fillustration%2Femail-newsletter-design&title=Email%20Newsletter%20Design",
+      "value": "https://www.reddit.com/submit?url=http%3A%2F%2F127.0.0.1%3A4361%2Fproject%2Fillustration%2Femail-newsletter-design&title=Email%20Newsletter%20Design",
       "class": "unknown",
       "cause": "an address no link slot, menu, page, term or source holds",
       "evidence": "div.nv-share > ul > li.is-reddit > a",
@@ -1652,7 +1652,7 @@
     },
     {
       "kind": "link",
-      "value": "https://www.reddit.com/submit?url=http%3A%2F%2F127.0.0.1%3A4405%2Fproject%2Fillustration%2Fevent-invitation-design&title=Event%20Invitation%20Design",
+      "value": "https://www.reddit.com/submit?url=http%3A%2F%2F127.0.0.1%3A4361%2Fproject%2Fillustration%2Fevent-invitation-design&title=Event%20Invitation%20Design",
       "class": "unknown",
       "cause": "an address no link slot, menu, page, term or source holds",
       "evidence": "div.nv-share > ul > li.is-reddit > a",
@@ -1662,7 +1662,7 @@
     },
     {
       "kind": "link",
-      "value": "https://www.reddit.com/submit?url=http%3A%2F%2F127.0.0.1%3A4405%2Fproject%2Fillustration%2Fpackaging-design&title=Packaging%20Design",
+      "value": "https://www.reddit.com/submit?url=http%3A%2F%2F127.0.0.1%3A4361%2Fproject%2Fillustration%2Fpackaging-design&title=Packaging%20Design",
       "class": "unknown",
       "cause": "an address no link slot, menu, page, term or source holds",
       "evidence": "div.nv-share > ul > li.is-reddit > a",
@@ -1672,7 +1672,7 @@
     },
     {
       "kind": "link",
-      "value": "https://www.reddit.com/submit?url=http%3A%2F%2F127.0.0.1%3A4405%2Fproject%2Fillustration%2Fposter-banner-design&title=Poster%20%26%20Banner%20Design",
+      "value": "https://www.reddit.com/submit?url=http%3A%2F%2F127.0.0.1%3A4361%2Fproject%2Fillustration%2Fposter-banner-design&title=Poster%20%26%20Banner%20Design",
       "class": "unknown",
       "cause": "an address no link slot, menu, page, term or source holds",
       "evidence": "div.nv-share > ul > li.is-reddit > a",
@@ -1682,7 +1682,7 @@
     },
     {
       "kind": "link",
-      "value": "https://www.reddit.com/submit?url=http%3A%2F%2F127.0.0.1%3A4405%2Fproject%2Fillustration%2Fpresentation-design&title=Presentation%20Design",
+      "value": "https://www.reddit.com/submit?url=http%3A%2F%2F127.0.0.1%3A4361%2Fproject%2Fillustration%2Fpresentation-design&title=Presentation%20Design",
       "class": "unknown",
       "cause": "an address no link slot, menu, page, term or source holds",
       "evidence": "div.nv-share > ul > li.is-reddit > a",
@@ -1692,7 +1692,7 @@
     },
     {
       "kind": "link",
-      "value": "https://www.reddit.com/submit?url=http%3A%2F%2F127.0.0.1%3A4405%2Fproject%2Fui-ux-design%2Fblog-design-layout&title=Blog%20Design%20%26%20Layout",
+      "value": "https://www.reddit.com/submit?url=http%3A%2F%2F127.0.0.1%3A4361%2Fproject%2Fui-ux-design%2Fblog-design-layout&title=Blog%20Design%20%26%20Layout",
       "class": "unknown",
       "cause": "an address no link slot, menu, page, term or source holds",
       "evidence": "div.nv-share > ul > li.is-reddit > a",
@@ -1702,7 +1702,7 @@
     },
     {
       "kind": "link",
-      "value": "https://www.reddit.com/submit?url=http%3A%2F%2F127.0.0.1%3A4405%2Fproject%2Fui-ux-design%2Fbrand-identity-design&title=Brand%20Identity%20Design",
+      "value": "https://www.reddit.com/submit?url=http%3A%2F%2F127.0.0.1%3A4361%2Fproject%2Fui-ux-design%2Fbrand-identity-design&title=Brand%20Identity%20Design",
       "class": "unknown",
       "cause": "an address no link slot, menu, page, term or source holds",
       "evidence": "div.nv-share > ul > li.is-reddit > a",
@@ -1712,7 +1712,7 @@
     },
     {
       "kind": "link",
-      "value": "https://www.reddit.com/submit?url=http%3A%2F%2F127.0.0.1%3A4405%2Fproject%2Fui-ux-design%2Fcorporate-website-design&title=Corporate%20Website%20Design",
+      "value": "https://www.reddit.com/submit?url=http%3A%2F%2F127.0.0.1%3A4361%2Fproject%2Fui-ux-design%2Fcorporate-website-design&title=Corporate%20Website%20Design",
       "class": "unknown",
       "cause": "an address no link slot, menu, page, term or source holds",
       "evidence": "div.nv-share > ul > li.is-reddit > a",
@@ -1722,7 +1722,7 @@
     },
     {
       "kind": "link",
-      "value": "https://www.reddit.com/submit?url=http%3A%2F%2F127.0.0.1%3A4405%2Fproject%2Fui-ux-design%2Finfographic-design&title=Infographic%20Design",
+      "value": "https://www.reddit.com/submit?url=http%3A%2F%2F127.0.0.1%3A4361%2Fproject%2Fui-ux-design%2Finfographic-design&title=Infographic%20Design",
       "class": "unknown",
       "cause": "an address no link slot, menu, page, term or source holds",
       "evidence": "div.nv-share > ul > li.is-reddit > a",
@@ -1732,7 +1732,7 @@
     },
     {
       "kind": "link",
-      "value": "https://www.reddit.com/submit?url=http%3A%2F%2F127.0.0.1%3A4405%2Fproject%2Fui-ux-design%2Flogo-design-branding&title=Logo%20Design%20%26%20Branding",
+      "value": "https://www.reddit.com/submit?url=http%3A%2F%2F127.0.0.1%3A4361%2Fproject%2Fui-ux-design%2Flogo-design-branding&title=Logo%20Design%20%26%20Branding",
       "class": "unknown",
       "cause": "an address no link slot, menu, page, term or source holds",
       "evidence": "div.nv-share > ul > li.is-reddit > a",
@@ -1742,7 +1742,7 @@
     },
     {
       "kind": "link",
-      "value": "https://www.reddit.com/submit?url=http%3A%2F%2F127.0.0.1%3A4405%2Fproject%2Fui-ux-design%2Fsocial-media-graphics&title=Social%20Media%20Graphics",
+      "value": "https://www.reddit.com/submit?url=http%3A%2F%2F127.0.0.1%3A4361%2Fproject%2Fui-ux-design%2Fsocial-media-graphics&title=Social%20Media%20Graphics",
       "class": "unknown",
       "cause": "an address no link slot, menu, page, term or source holds",
       "evidence": "div.nv-share > ul > li.is-reddit > a",
@@ -1752,7 +1752,7 @@
     },
     {
       "kind": "link",
-      "value": "https://www.reddit.com/submit?url=http%3A%2F%2F127.0.0.1%3A4405%2Fvirtualization&title=Virtualization",
+      "value": "https://www.reddit.com/submit?url=http%3A%2F%2F127.0.0.1%3A4361%2Fvirtualization&title=Virtualization",
       "class": "unknown",
       "cause": "an address no link slot, menu, page, term or source holds",
       "evidence": "div.nv-share > ul > li.is-reddit > a",
@@ -3203,7 +3203,7 @@
     "applies": true,
     "r1": {
       "facts": 182,
-      "slots": 1800,
+      "slots": 1799,
       "percent": 10.1
     },
     "rules": {
