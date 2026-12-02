@@ -53,6 +53,7 @@ import {
 import { tmpdir } from 'node:os'
 import path from 'node:path'
 import { fileURLToPath, pathToFileURL } from 'node:url'
+import { releaseRoleScan, ROLE_SCAN_FILE } from '../packages/design/tracy-ds-slot/src/release-role-scan.mjs'
 import { SETTING_SCHEMA, validateSetting } from '../packages/site/tracy-site-build-core/src/tracy-setting.mjs'
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..')
@@ -468,7 +469,8 @@ const run = (/** @type {string} */ cmd, /** @type {string[]} */ args, /** @type 
 /**
  * Cut the release. Returns the report (also written to `report`).
  * @param {{ from: string, version: string, out: string, themeDir?: string, patchesDir?: string, advisory?: string,
- *   report?: string, overrides?: string[], settingUnlisted?: boolean }} o
+ *   report?: string, overrides?: string[], settingUnlisted?: boolean,
+ *   roleScanner?: typeof releaseRoleScan }} o
  * `overrides` (package names, `cross-spawn`) cuts the release that carries the develop theme's `overrides` entries for
  * them instead of pnpm patches: the zip keeps the patches it already has, and `advisory` must name the advisory.
  */
@@ -742,6 +744,23 @@ export function cut(o) {
       if (!allowed.has(f) && !f.startsWith('patches/')) throw new Error(`unexpected change in the zip: ${f}`)
     const leftOld = versionHits(tree, old).map((h) => ({ ...h, reason: hitReason(h) }))
 
+    // ── the role scan of the new version (TCH rule VARS-1) ───────────────────────────────────
+    // design-system-roles.json is an unversioned asset of the tag that names the version it was made for, and VARS-1
+    // counts a scan only for the release whose version it names, so a release without a scan of its own version is held
+    // on the road. The source is the published one, so the scan must find what the published scan found. A tag
+    // may carry the file without listing it in SHA256SUMS (the JA releases): it is then compared all the same and the
+    // new one stays unlisted too. A tag with none gets one, listed, and the report says what it declares and hardcodes.
+    const rolesPublished = existsSync(path.join(from, ROLE_SCAN_FILE))
+    const roleScan = scanOwnVersion({
+      tree,
+      published: rolesPublished ? JSON.parse(read(ROLE_SCAN_FILE)) : null,
+      product,
+      to,
+      work: path.join(work, 'role-scan'),
+      scan: o.roleScanner
+    })
+    const roleScanListed = listed.has(ROLE_SCAN_FILE) || !rolesPublished
+
     // ── assets ───────────────────────────────────────────────────────────────────────────────
     mkdirSync(out, { recursive: true })
     // 🔒 THE SAME INPUT CUTS THE SAME BYTES. The zip's sha256 is pinned elsewhere (the where map, the fleet's
@@ -850,7 +869,9 @@ export function cut(o) {
       throw new Error(`tracy_setting.json would be refused:\n  - ${problems.join('\n  - ')}`)
     write('tracy_setting.json', `${JSON.stringify(nextSetting, null, 2)}\n`)
 
+    writeFileSync(path.join(out, ROLE_SCAN_FILE), roleScan.text)
     const upload = new Set([
+      ROLE_SCAN_FILE,
       'manifest.json',
       'VERIFICATION.json',
       'README.md',
@@ -858,7 +879,9 @@ export function cut(o) {
       zipName,
       stateName
     ])
-    const lines = sumNames.map((f) => `${fileSha(path.join(upload.has(f) ? out : from, f))}  ${f}`)
+    const sumFiles =
+      roleScanListed && !sumNames.includes(ROLE_SCAN_FILE) ? [...sumNames, ROLE_SCAN_FILE] : sumNames
+    const lines = sumFiles.map((f) => `${fileSha(path.join(upload.has(f) ? out : from, f))}  ${f}`)
     write('SHA256SUMS', `${lines.join('\n')}\n`)
     for (const f of readdirSync(out))
       if (f.endsWith('.md') || f.endsWith('.json'))
@@ -892,13 +915,74 @@ export function cut(o) {
       shaStatements: restated,
       oldVersionLeftInZip: leftOld,
       oldVersionInState: stateHits,
-      oldVersionInNotes: notes.left
+      oldVersionInNotes: notes.left,
+      roleScan: { ...roleScan.summary, listedInSha256sums: roleScanListed }
     }
     const reportFile = path.resolve(o.report ?? `${out}.report.json`)
     writeFileSync(reportFile, `${JSON.stringify(report, null, 2)}\n`)
     return report
   } finally {
     rmSync(work, { recursive: true, force: true })
+  }
+}
+
+/**
+ * The role scan of the unpacked new zip, the way the release chain makes it (`releaseRoleScan`, as the theme's
+ * tools/release.mjs calls it), held to the published scan: `declared` and `hardcoded` must be equal, as the source is
+ * unchanged, or the cut stops and names the difference. `scannedAt` is the published scan's (PATCH_TIME when the tag has
+ * none), so a re-cut writes the same bytes. With no published scan there is nothing to compare: the summary says what
+ * the new one declares and hardcodes.
+ * `scan` is the scanner (tests hand in a small one).
+ * @param {{ tree: string, published: any, product: string, to: string, work: string, scan?: typeof releaseRoleScan }} o
+ * @returns {{ text: string, summary: object }}
+ */
+export function scanOwnVersion({ tree, published, product, to, work, scan = releaseRoleScan }) {
+  if (published && (published.template !== product || published.platform !== 'emdash'))
+    throw new Error(
+      `${ROLE_SCAN_FILE} is a scan of ${published.template} (${published.platform}), not of ${product} (emdash)`
+    )
+  const r = scan({
+    templateDir: tree,
+    releaseDir: path.join(work, 'release'),
+    summaryDir: path.join(work, 'summary'),
+    template: product,
+    platform: 'emdash',
+    version: to,
+    now: published ? new Date(published.scannedAt) : PATCH_TIME
+  })
+  // A published scan passed the release chain, so the same source cannot hold anything now. With none to compare
+  // with, the tag never had a clean scan: the new one is written as it is and VARS-1 reports what it finds.
+  if (published && r.blockers.length > 0)
+    throw new Error(
+      `the role scan of ${to} holds ${r.blockers.length} item(s): ${r.blockers.slice(0, 3).join('; ')}`
+    )
+  const counts = {
+    declared: r.report.declared.length,
+    hardcoded: r.report.hardcoded.length,
+    unresolved: r.report.unresolved,
+    blockers: r.blockers.length
+  }
+  if (!published)
+    return {
+      text: readFileSync(r.file, 'utf8'),
+      summary: { from: null, version: to, scanner: r.report.scanner, ...counts }
+    }
+  const same = (/** @type {string} */ k) => JSON.stringify(r.report[k]) === JSON.stringify(published[k])
+  const differs = ['declared', 'hardcoded'].filter((k) => !same(k))
+  if (differs.length > 0)
+    throw new Error(
+      `the role scan of ${to} finds another ${differs.join(' and ')} than the published scan of ${published.version}, though the source is unchanged: not written`
+    )
+  const other = Object.keys(r.report).filter((k) => !['version', 'scannedAt'].includes(k) && !same(k))
+  return {
+    text: readFileSync(r.file, 'utf8'),
+    summary: {
+      from: published.version,
+      version: to,
+      scanner: r.report.scanner,
+      ...counts,
+      otherDifferences: other
+    }
   }
 }
 

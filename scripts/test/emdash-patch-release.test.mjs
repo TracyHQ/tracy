@@ -10,9 +10,10 @@ import path from 'node:path'
 import { after, test } from 'node:test'
 import { fileURLToPath } from 'node:url'
 import { verifyDistribution } from '../../packages/cms/tracy-emdash-theme-base/tools/distribution.mjs'
+import { releaseRoleScan } from '../../packages/design/tracy-ds-slot/src/release-role-scan.mjs'
 import { validateSetting } from '../../packages/site/tracy-site-build-core/src/tracy-setting.mjs'
 import {
-  cut,
+  cut as cutRelease,
   inRange,
   lockedVersions,
   notesFor,
@@ -24,8 +25,27 @@ import {
   patchHash,
   patchLockfile,
   patchWorkspace,
+  scanOwnVersion,
   workspaceBlockOf
 } from '../emdash-patch-release.mjs'
+
+/** The cuts of the synthetic releases below have no real template to scan: a small scanner stands in for it. */
+const fakeScan = (/** @type {any} */ o) => {
+  const report = {
+    template: o.template,
+    platform: o.platform,
+    version: o.version,
+    scannedAt: o.now?.toISOString() ?? 'now',
+    scanner: 'test',
+    declared: ['--ds-x'],
+    hardcoded: []
+  }
+  mkdirSync(o.releaseDir, { recursive: true })
+  const file = path.join(o.releaseDir, 'design-system-roles.json')
+  writeFileSync(file, `${JSON.stringify(report, null, 2)}\n`)
+  return { report, blockers: [], file, summary: '' }
+}
+const cut = (/** @type {any} */ o) => cutRelease({ roleScanner: fakeScan, ...o })
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../..')
 const THEME = path.join(ROOT, 'packages/cms/tracy-emdash-theme-base')
@@ -293,7 +313,16 @@ test('cut: the new zip carries the patch and the version, verifies, and the rele
   const state = 'tracy-base-emdash-state-0.5.9.tar.gz'
   assert.deepEqual(
     readdirSync(out).sort(),
-    ['README.md', 'SHA256SUMS', 'VERIFICATION.json', 'manifest.json', state, zip, 'tracy_setting.json'].sort()
+    [
+      'README.md',
+      'SHA256SUMS',
+      'VERIFICATION.json',
+      'design-system-roles.json',
+      'manifest.json',
+      state,
+      zip,
+      'tracy_setting.json'
+    ].sort()
   )
   assert.ok(existsSync(`${out}.report.json`))
 
@@ -986,4 +1015,186 @@ test('cut accepts a tracy_setting.json SHA256SUMS does not list only when it nam
   setting.install.state.sha256 = 'f'.repeat(64)
   writeFileSync(path.join(pub, 'tracy_setting.json'), JSON.stringify(setting))
   assert.throws(() => cut({ ...o, out: path.join(dir, 'wrong') }), /not in SHA256SUMS and does not name/)
+})
+
+// ── the role scan of the new version (VARS-1 counts a scan only for the version it names) ──────────
+
+test('scanOwnVersion writes the scan of the new version, equal to the published one in everything but version', () => {
+  const dir = temp()
+  const was = releaseRoleScan({
+    templateDir: THEME,
+    releaseDir: path.join(dir, 'was'),
+    template: 'tracy-base',
+    platform: 'emdash',
+    version: '0.5.6',
+    now: new Date('2026-10-15T23:55:17.327Z')
+  })
+  const published = JSON.parse(readFileSync(was.file, 'utf8'))
+  const r = scanOwnVersion({
+    tree: THEME,
+    published,
+    product: 'tracy-base',
+    to: '0.5.10',
+    work: path.join(dir, 'w')
+  })
+  const next = JSON.parse(r.text)
+  assert.equal(next.version, '0.5.10')
+  assert.equal(next.platform, 'emdash')
+  assert.equal(next.template, 'tracy-base')
+  assert.equal(next.scannedAt, published.scannedAt, 'a re-cut writes the same bytes')
+  assert.deepEqual({ ...next, version: published.version }, published)
+  assert.deepEqual(r.summary.otherDifferences, [])
+  assert.equal(r.text.endsWith('}\n'), true)
+})
+
+test('scanOwnVersion stops, writing nothing, when the scan finds another declared or hardcoded than the published one', () => {
+  const dir = temp()
+  const was = releaseRoleScan({
+    templateDir: THEME,
+    releaseDir: path.join(dir, 'was'),
+    template: 'tracy-base',
+    platform: 'emdash',
+    version: '0.5.6'
+  })
+  const published = JSON.parse(readFileSync(was.file, 'utf8'))
+  const run = (/** @type {any} */ p) =>
+    scanOwnVersion({
+      tree: THEME,
+      published: p,
+      product: 'tracy-base',
+      to: '0.5.10',
+      work: path.join(temp(), 'w')
+    })
+  assert.throws(
+    () => run({ ...published, declared: published.declared.slice(1) }),
+    /another declared than the published scan/
+  )
+  assert.throws(
+    () => run({ ...published, hardcoded: [...published.hardcoded, { file: 'x.css', line: 1 }] }),
+    /another hardcoded/
+  )
+  assert.throws(() => run({ ...published, template: 'tracy-saas' }), /not of tracy-base/)
+})
+
+test('scanOwnVersion with no published scan writes one for the new version and says what it declares and hardcodes', () => {
+  const dir = temp()
+  const r = scanOwnVersion({
+    tree: THEME,
+    published: null,
+    product: 'tracy-base',
+    to: '0.5.10',
+    work: path.join(dir, 'w')
+  })
+  const next = JSON.parse(r.text)
+  assert.equal(next.version, '0.5.10')
+  assert.equal(next.scannedAt, '2020-01-01T00:00:00.000Z', 'a fixed time: a re-cut writes the same bytes')
+  assert.equal(r.summary.from, null)
+  assert.equal(r.summary.blockers, 0)
+  assert.equal(r.summary.declared, next.declared.length)
+  assert.equal(r.summary.hardcoded, next.hardcoded.length)
+})
+
+test('cut writes the role scan of the new version: listed when the tag lists one or has none, unlisted when the tag carries it unlisted', () => {
+  const sumsOf = (/** @type {string} */ d) => readFileSync(path.join(d, 'SHA256SUMS'), 'utf8')
+  // no scan on the tag: one is made and listed
+  const none = publishedRelease()
+  cut({
+    from: none.pub,
+    version: '0.5.7',
+    out: path.join(none.dir, 'o'),
+    themeDir: THEME,
+    patchesDir: PATCHES
+  })
+  const made = JSON.parse(readFileSync(path.join(none.dir, 'o', 'design-system-roles.json'), 'utf8'))
+  assert.equal(made.version, '0.5.7')
+  assert.match(
+    sumsOf(path.join(none.dir, 'o')),
+    new RegExp(
+      `^${sha(readFileSync(path.join(none.dir, 'o', 'design-system-roles.json')))}  design-system-roles.json$`,
+      'm'
+    )
+  )
+  // a scan on the tag, listed: replaced, its line follows
+  const listed = publishedRelease()
+  const old = {
+    template: 'tracy-base',
+    platform: 'emdash',
+    version: '0.5.6',
+    scannedAt: '2026-10-15T00:00:00.000Z',
+    scanner: 'test',
+    declared: ['--ds-x'],
+    hardcoded: []
+  }
+  writeFileSync(path.join(listed.pub, 'design-system-roles.json'), `${JSON.stringify(old, null, 2)}\n`)
+  writeFileSync(
+    path.join(listed.pub, 'SHA256SUMS'),
+    `${sumsOf(listed.pub)}${sha(readFileSync(path.join(listed.pub, 'design-system-roles.json')))}  design-system-roles.json\n`
+  )
+  cut({
+    from: listed.pub,
+    version: '0.5.7',
+    out: path.join(listed.dir, 'o'),
+    themeDir: THEME,
+    patchesDir: PATCHES
+  })
+  const next = JSON.parse(readFileSync(path.join(listed.dir, 'o', 'design-system-roles.json'), 'utf8'))
+  assert.deepEqual({ ...next, version: '0.5.6' }, old)
+  assert.equal(next.version, '0.5.7')
+  assert.equal((sumsOf(path.join(listed.dir, 'o')).match(/design-system-roles\.json/g) ?? []).length, 1)
+  // a scan on the tag that SHA256SUMS does not list: compared, written, still unlisted
+  const unlisted = publishedRelease()
+  writeFileSync(path.join(unlisted.pub, 'design-system-roles.json'), `${JSON.stringify(old, null, 2)}\n`)
+  cut({
+    from: unlisted.pub,
+    version: '0.5.7',
+    out: path.join(unlisted.dir, 'o'),
+    themeDir: THEME,
+    patchesDir: PATCHES
+  })
+  assert.ok(existsSync(path.join(unlisted.dir, 'o', 'design-system-roles.json')))
+  assert.doesNotMatch(sumsOf(path.join(unlisted.dir, 'o')), /design-system-roles/)
+  // a scan that finds another declared stops the cut
+  writeFileSync(
+    path.join(unlisted.pub, 'design-system-roles.json'),
+    JSON.stringify({ ...old, declared: ['--ds-y'] })
+  )
+  assert.throws(
+    () =>
+      cut({
+        from: unlisted.pub,
+        version: '0.5.7',
+        out: path.join(unlisted.dir, 'p'),
+        themeDir: THEME,
+        patchesDir: PATCHES
+      }),
+    /another declared/
+  )
+})
+
+test('scanOwnVersion with no published scan writes what the scan finds, blockers counted, where a published scan would stop the cut', () => {
+  const scan = (/** @type {any} */ o) => {
+    const r = fakeScan(o)
+    return { ...r, report: { ...r.report, unresolved: 2 }, blockers: ['a.css:1 (x)', 'missing: --ds-y'] }
+  }
+  const w = () => path.join(temp(), 'w')
+  const r = scanOwnVersion({
+    tree: THEME,
+    published: null,
+    product: 'tracy-saas',
+    to: '1.4.18',
+    work: w(),
+    scan
+  })
+  assert.equal(r.summary.blockers, 2)
+  assert.equal(r.summary.unresolved, 2)
+  const published = {
+    template: 'tracy-saas',
+    platform: 'emdash',
+    version: '1.4.17',
+    scannedAt: '2026-10-01T00:00:00.000Z'
+  }
+  assert.throws(
+    () => scanOwnVersion({ tree: THEME, published, product: 'tracy-saas', to: '1.4.18', work: w(), scan }),
+    /holds 2 item/
+  )
 })
