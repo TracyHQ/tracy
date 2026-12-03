@@ -1500,5 +1500,10 @@
   "workspace.wait.brief": "Listo para redactar. Inícialo en Progreso, arriba.",
   "workspace.wait.build": "Listo para crear. Inícialo en Progreso, arriba.",
   "workspace.wait.research": "En investigación. El progreso se muestra arriba.",
-  "workspace.wait.site": "Después del site content brief"
+  "workspace.wait.site": "Después del site content brief",
+  "find.buildFailed": "No se pudo iniciar la creación para {name}: {reason}",
+  "reason.research_not_done": "Su investigación no ha terminado. Abre el negocio para reanudarla o investigarlo de nuevo.",
+  "reason.research_required": "Primero necesita una investigación. Abre el negocio para investigarlo.",
+  "reason.demo_build_daily_limit": "Se alcanzó el límite de creaciones de hoy. Inténtalo de nuevo después de las 00:00 UTC.",
+  "reason.build_exists": "Este negocio ya tiene un site de este template. Abre el negocio para verlo, o elimínalo primero."
 }

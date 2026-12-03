@@ -22,6 +22,7 @@ import { type FindMode, ModeSwitch } from '@tracy/wo-views/link-rows'
 import { rowsOf, spreadPaste } from '@tracy/wo-views/link-rows-model'
 import { FindLinks } from './find-links.tsx'
 import { PageHeader } from './page-header.tsx'
+import { refusalReason } from './status.ts'
 import { CUISINES } from 'website-opportunities/domain/place-kinds.mjs'
 import { AdvancedPanel, DEFAULT_ADVANCED, DEFAULT_FILTERS } from './find-advanced.tsx'
 import {
@@ -193,6 +194,14 @@ export function FindView({
   const [lastArea, setLastArea] = useState<SearchArea | null>(null)
   const [sending, setSending] = useState(false)
   const [failedNames, setFailedNames] = useState<string[] | null>(null)
+  /** A row's Build refused after its card was made: why, and the way to that card (dev 02/12/2026). */
+  const [buildRefused, setBuildRefused] = useState<{
+    name: string
+    code: string
+    next?: string
+    id: string
+  } | null>(null)
+  const refusedLine = useRef<HTMLDivElement | null>(null)
   const [mode, setMode] = useState<FindMode>('search')
   const [linkRows, setLinkRows] = useState<string[]>(() => rowsOf())
   const [linkName, setLinkName] = useState('')
@@ -364,6 +373,11 @@ export function FindView({
     if (row?.findAction?.kind === 'build') void act(row)
   }, [handedBuild, flow.search])
 
+  // The row pressed may sit far below this line, or on the map: bring the refusal into view.
+  useEffect(() => {
+    if (buildRefused !== null) refusedLine.current?.scrollIntoView?.({ block: 'nearest' })
+  }, [buildRefused])
+
   const locate = async (): Promise<void> => {
     const version = ++inputVersion.current
     setLocation({ state: 'asking' })
@@ -470,6 +484,7 @@ export function FindView({
     const followChat = beginDemoChat()
     setSending(true)
     setFailedNames(null)
+    setBuildRefused(null)
     let selection
     try {
       // A place already saved is ranked by its trade; a new one is saved only after the pick, so it opens ungrouped.
@@ -502,7 +517,14 @@ export function FindView({
       } else dispatch({ type: 'open', view: { name: 'detail', id: made } })
     } else {
       ids.fail(key)
-      setFailedNames([row.name])
+      // The card now stands in Added businesses: the refusal says why (a research not finished there, a day's limit)
+      // and leads to it, rather than a bare "Could not start" above the results.
+      setBuildRefused({
+        name: row.name,
+        code: answer.code,
+        ...(answer.next ? { next: answer.next } : {}),
+        id: made
+      })
     }
   }
 
@@ -510,6 +532,7 @@ export function FindView({
     if (sending || rows.length === 0) return
     setSending(true)
     setFailedNames(null)
+    setBuildRefused(null)
     const outcome = await sendPicks(api, rows, ids)
     setSending(false)
     if (outcome.failed.length > 0) setFailedNames(outcome.failed)
@@ -709,6 +732,24 @@ export function FindView({
         <p className="tracy-wo-error" role="alert">
           {t('find.sentFailed', { names: failedNames.join(', ') })}
         </p>
+      )}
+      {buildRefused !== null && (
+        <div ref={refusedLine}>
+          <p className="tracy-wo-error" role="alert">
+            {t('find.buildFailed', {
+              name: buildRefused.name,
+              reason: refusalReason(t, buildRefused.code, buildRefused.next)
+            })}
+          </p>
+          <Button
+            type="button"
+            variant="outline"
+            size="sm"
+            onClick={() => dispatch({ type: 'open', view: { name: 'detail', id: buildRefused.id } })}
+          >
+            {t('build.openPlace')}
+          </Button>
+        </div>
       )}
       {logoWait ? (
         <p className="tracy-wo-note" role="status">
