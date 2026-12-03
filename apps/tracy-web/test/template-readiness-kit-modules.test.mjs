@@ -185,7 +185,7 @@ const EMDASH_CONTRACTS = [
   ['tracy-restaurant', '1.0.5'],
   ['tracy-diner', '0.1.5'],
   ['tracy-essence', '0.1.1'],
-  ['tracy-fresco', '0.1.0'],
+  ['tracy-fresco', '0.1.1'],
   ['tracy-base', '0.5.10'],
   ['tracy-business', '1.7.27']
 ]

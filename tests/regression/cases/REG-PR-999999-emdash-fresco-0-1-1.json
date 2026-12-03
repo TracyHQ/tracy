@@ -1,0 +1,33 @@
+{
+  "id": "REG-PR-999999-emdash-fresco-0-1-1",
+  "kind": "fix",
+  "title": "JA Fresco EmDash 0.1.1: the round 35% OFF badge draws its ring white as the source does (D43), the tags heading under a post reads \"Tags in:\" (D44), the cross-spawn 7.1.0 fix is in the lock, and contracts/0.1.1 and the road rows name the version",
+  "pr": 999999,
+  "area": "templates/emdash/fresco",
+  "cms": ["em"],
+  "needs": [],
+  "flaky_model": false,
+  "steps": [
+    "S1: In the TCH checkout run `node tests/regression/scripts/REG-PR-999999-emdash-fresco-0-1-1.mjs` (no database, no stand, no network, no model).",
+    "S2: Read one `ok -`/`not ok -` line per expect; the script exits 0 only when every line is ok."
+  ],
+  "expect": [
+    "The two round badge rules of the offer blocks (style 1 and 2 in src/styles/blocks/happyhours.css) draw `border: 2px solid #fff` with a ds-keep reason, no ring follows --color-accent-on, and the badge text keeps the dark ink of D13.",
+    "Every `tags_label` of seed/seed.json and seed/site-model.json, the ingest default and the content map sample read \"Tags in:\", and D43 and D44 of DECISIONS.md say the port now matches the source.",
+    "The version is 0.1.1 in package.json, template.config.json, artifact.json (twice), docs/generated/inventory.json and the Dockerfile label.",
+    "The package lock holds cross-spawn 7.1.0 only and the workspace override is present.",
+    "contracts/0.1.1 holds a content map that the theme files generate again (`emdash-content-map.mjs --check` exits 0), a content-coverage.json that names that map by its sha256 with no hole without a reason, and a design-system-measurement.json of version 0.1.1; contracts/0.1.0 is untouched.",
+    "The repo side of the version is in place: the ds-slot template's maxVersion is 0.1.1, template-profiles.json has the 0.1.1 row, and EMDASH_CONTRACTS of the readiness kit test names tracy-fresco 0.1.1."
+  ],
+  "selectors": {
+    "ring": "src/styles/blocks/happyhours.css .fr-hh.hh-1/.hh-2 .fr-hh-badge-text",
+    "tags heading": "chrome.tags_label (src/views/Post.astro)",
+    "grader": "tests/regression/scripts/REG-PR-999999-emdash-fresco-0-1-1.mjs (one ok line per expect)"
+  },
+  "fence": "D43 and D44 of the package's DECISIONS.md; the release chain's version fields; the road rows of a new EmDash version",
+  "run": {
+    "cmd": ["node", "tests/regression/scripts/REG-PR-999999-emdash-fresco-0-1-1.mjs"],
+    "needs": [],
+    "timeout_s": 120
+  }
+}
