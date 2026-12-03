@@ -112,6 +112,77 @@ c.check(
   existsSync(join(ROOT, `${PKG}/contracts/0.1.0/template-kit.json`))
 )
 
+// S7: the kit's limits and the findings of the kit capture are fixed in the package.
+const limits = json(`${PKG}/seed/slot-limits.json`).limits
+c.eq(
+  'S7 slot-limits: declarations without a reason',
+  limits.filter((l) => !String(l.from ?? '').trim()).length,
+  0
+)
+c.eq(
+  'S7 slot-limits: declarations that are neither nonVisual nor a number',
+  limits.filter((l) => l.nonVisual !== true && !Number.isInteger(l.maxCharacters)).length,
+  0
+)
+const bySlot = new Map(map.slots.map((s) => [s.key, s]))
+c.eq(
+  'S7 About description limit (demo 421 characters)',
+  bySlot.get('features_intro.about-intro.desc')?.maxCharacters,
+  424
+)
+c.eq(
+  'S7 testimonial quote limit (longest demo 166)',
+  bySlot.get('testimonials.home-testimonials.items[1].desc')?.maxCharacters,
+  169
+)
+c.eq(
+  'S7 an unprinted menu field is nonVisual',
+  bySlot.get('menu.home-desserts.items[2].description')?.nonVisual,
+  true
+)
+const about = text(`${PKG}/src/components/blocks/FeaturesAbout.astro`)
+c.check('S7 a card title is a link only with a link', /\{it\.link && live\(it\.link\) \?/.test(about))
+const mast = text(`${PKG}/src/components/blocks/Masthead.astro`)
+c.check(
+  'S7 Masthead prints the title with the stamp it is given',
+  /titleStamp/.test(mast) && /<h1 class="fr-masthead-title" \{\.\.\.titleStamp\}>/.test(mast)
+)
+for (const v of ['About', 'Chiefs'])
+  c.check(
+    `S7 ${v} prints its page title in the masthead`,
+    /<Masthead entry=\{masthead\} title=\{page\.title \?\? masthead\?\.title\} titleStamp=\{\$page\('title'\)\} describe \/>/.test(
+      text(`${PKG}/src/views/${v}.astro`)
+    )
+  )
+
+// S9: the kit of 0.1.1 adds no error beyond the 0.1.0 approved set, is complete, and is not approved here.
+const kit = json(`${PKG}/contracts/0.1.1/template-kit.json`)
+const kit0 = json(`${PKG}/contracts/0.1.0/template-kit.json`)
+const norm = (f) => String(f).replace(/blocks\[[^\]]*\]/, 'B')
+const approved = new Set(kit0.errors.map((e) => norm(e.field)))
+c.eq('S9 kit names the contract of this version', kit.contract, 'tracy-fresco/emdash-0.x/0.1.1')
+c.eq(
+  'S9 kit errors outside the approved 0.1.0 set',
+  kit.errors
+    .filter((e) => !approved.has(norm(e.field)))
+    .map((e) => e.field)
+    .join(', '),
+  ''
+)
+c.check('S9 kit has no more errors than the approved kit', kit.errors.length <= kit0.errors.length)
+c.eq('S9 kit coverage gate failures', kit.coverage?.failures?.length, 0)
+c.eq(
+  'S9 kit self-check counters that are not 0',
+  Object.entries(kit.checks ?? {}).filter(([, n]) => n !== 0).length,
+  0
+)
+c.eq('S9 every kit page has a look', kit.pages.filter((p) => !p.look).length, 0)
+c.eq('S9 the approval is not written here (the owner approves)', kit.approval, null)
+c.check(
+  'S9 the 0.1.0 approval stays on the 0.1.0 images',
+  kit0.approval?.by === 'hano-xbt' && kit0.approval?.imagesSha256 === kit0.imagesSha256
+)
+
 // S6: the repo side of a new EmDash version.
 const slot = json('packages/design/tracy-ds-slot/templates/emdash-tracy-fresco.json')
 c.eq('S6 ds-slot maxVersion', slot.maxVersion?.['tracy-fresco/emdash-0.x'], '0.1.1')

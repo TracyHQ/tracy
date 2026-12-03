@@ -85,6 +85,361 @@
       "slot": "chrome.chrome.footer_links_text",
       "maxCharacters": 119,
       "from": "three plain lines, one list row each in the footer's About column; filled with running text until a row gains a line (perf/slot-measure.mjs): 39 characters per line at 1440 px (290 px box), 40 at 768 px, 44 at 390 px, so 3 × 39 plus the 2 line breaks"
+    },
+    {
+      "slot": "menu.home-explore.items[*].title",
+      "nonVisual": true,
+      "from": "`items.title` of a row is read by MenuCards.astro, FeaturesTiles.astro; `home-explore` is drawn by MenuList.astro (Home.astro), which prints `dish_name`, `dish_description`, `dish_price` and not this field (the captured page carries no stamp of it for this entry), so no page draws it and no box limits it"
+    },
+    {
+      "slot": "menu.home-explore.items[*].description",
+      "nonVisual": true,
+      "from": "`items.description` of a row is read by MenuCards.astro, FeaturesTiles.astro; `home-explore` is drawn by MenuList.astro (Home.astro), which prints `dish_name`, `dish_description`, `dish_price` and not this field (the captured page carries no stamp of it for this entry), so no page draws it and no box limits it"
+    },
+    {
+      "slot": "menu.home-explore.items[*].price",
+      "nonVisual": true,
+      "from": "`items.price` of a row is read by MenuCards.astro; `home-explore` is drawn by MenuList.astro (Home.astro), which prints `dish_name`, `dish_description`, `dish_price` and not this field (the captured page carries no stamp of it for this entry), so no page draws it and no box limits it"
+    },
+    {
+      "slot": "menu.home-sea.items[*].title",
+      "nonVisual": true,
+      "from": "`items.title` of a row is read by MenuCards.astro, FeaturesTiles.astro; `home-sea` is drawn by MenuList.astro (Home.astro), which prints `dish_name`, `dish_description`, `dish_price` and not this field (the captured page carries no stamp of it for this entry), so no page draws it and no box limits it"
+    },
+    {
+      "slot": "menu.home-sea.items[*].description",
+      "nonVisual": true,
+      "from": "`items.description` of a row is read by MenuCards.astro, FeaturesTiles.astro; `home-sea` is drawn by MenuList.astro (Home.astro), which prints `dish_name`, `dish_description`, `dish_price` and not this field (the captured page carries no stamp of it for this entry), so no page draws it and no box limits it"
+    },
+    {
+      "slot": "menu.home-sea.items[*].price",
+      "nonVisual": true,
+      "from": "`items.price` of a row is read by MenuCards.astro; `home-sea` is drawn by MenuList.astro (Home.astro), which prints `dish_name`, `dish_description`, `dish_price` and not this field (the captured page carries no stamp of it for this entry), so no page draws it and no box limits it"
+    },
+    {
+      "slot": "menu.home-land.items[*].title",
+      "nonVisual": true,
+      "from": "`items.title` of a row is read by MenuCards.astro, FeaturesTiles.astro; `home-land` is drawn by MenuList.astro (Home.astro), which prints `dish_name`, `dish_description`, `dish_price` and not this field (the captured page carries no stamp of it for this entry), so no page draws it and no box limits it"
+    },
+    {
+      "slot": "menu.home-land.items[*].description",
+      "nonVisual": true,
+      "from": "`items.description` of a row is read by MenuCards.astro, FeaturesTiles.astro; `home-land` is drawn by MenuList.astro (Home.astro), which prints `dish_name`, `dish_description`, `dish_price` and not this field (the captured page carries no stamp of it for this entry), so no page draws it and no box limits it"
+    },
+    {
+      "slot": "menu.home-land.items[*].price",
+      "nonVisual": true,
+      "from": "`items.price` of a row is read by MenuCards.astro; `home-land` is drawn by MenuList.astro (Home.astro), which prints `dish_name`, `dish_description`, `dish_price` and not this field (the captured page carries no stamp of it for this entry), so no page draws it and no box limits it"
+    },
+    {
+      "slot": "menu.home-sky.items[*].title",
+      "nonVisual": true,
+      "from": "`items.title` of a row is read by MenuCards.astro, FeaturesTiles.astro; `home-sky` is drawn by MenuList.astro (Home.astro), which prints `dish_name`, `dish_description`, `dish_price` and not this field (the captured page carries no stamp of it for this entry), so no page draws it and no box limits it"
+    },
+    {
+      "slot": "menu.home-sky.items[*].description",
+      "nonVisual": true,
+      "from": "`items.description` of a row is read by MenuCards.astro, FeaturesTiles.astro; `home-sky` is drawn by MenuList.astro (Home.astro), which prints `dish_name`, `dish_description`, `dish_price` and not this field (the captured page carries no stamp of it for this entry), so no page draws it and no box limits it"
+    },
+    {
+      "slot": "menu.home-sky.items[*].price",
+      "nonVisual": true,
+      "from": "`items.price` of a row is read by MenuCards.astro; `home-sky` is drawn by MenuList.astro (Home.astro), which prints `dish_name`, `dish_description`, `dish_price` and not this field (the captured page carries no stamp of it for this entry), so no page draws it and no box limits it"
+    },
+    {
+      "slot": "menu.home-desserts.items[*].title",
+      "nonVisual": true,
+      "from": "`items.title` of a row is read by MenuCards.astro, FeaturesTiles.astro; `home-desserts` is drawn by MenuList.astro (Home.astro), which prints `dish_name`, `dish_description`, `dish_price` and not this field (the captured page carries no stamp of it for this entry), so no page draws it and no box limits it"
+    },
+    {
+      "slot": "menu.home-desserts.items[*].description",
+      "nonVisual": true,
+      "from": "`items.description` of a row is read by MenuCards.astro, FeaturesTiles.astro; `home-desserts` is drawn by MenuList.astro (Home.astro), which prints `dish_name`, `dish_description`, `dish_price` and not this field (the captured page carries no stamp of it for this entry), so no page draws it and no box limits it"
+    },
+    {
+      "slot": "menu.home-desserts.items[*].price",
+      "nonVisual": true,
+      "from": "`items.price` of a row is read by MenuCards.astro; `home-desserts` is drawn by MenuList.astro (Home.astro), which prints `dish_name`, `dish_description`, `dish_price` and not this field (the captured page carries no stamp of it for this entry), so no page draws it and no box limits it"
+    },
+    {
+      "slot": "menu.home-tea.items[*].title",
+      "nonVisual": true,
+      "from": "`items.title` of a row is read by MenuCards.astro, FeaturesTiles.astro; `home-tea` is drawn by MenuList.astro (Home.astro), which prints `dish_name`, `dish_description`, `dish_price` and not this field (the captured page carries no stamp of it for this entry), so no page draws it and no box limits it"
+    },
+    {
+      "slot": "menu.home-tea.items[*].description",
+      "nonVisual": true,
+      "from": "`items.description` of a row is read by MenuCards.astro, FeaturesTiles.astro; `home-tea` is drawn by MenuList.astro (Home.astro), which prints `dish_name`, `dish_description`, `dish_price` and not this field (the captured page carries no stamp of it for this entry), so no page draws it and no box limits it"
+    },
+    {
+      "slot": "menu.home-tea.items[*].price",
+      "nonVisual": true,
+      "from": "`items.price` of a row is read by MenuCards.astro; `home-tea` is drawn by MenuList.astro (Home.astro), which prints `dish_name`, `dish_description`, `dish_price` and not this field (the captured page carries no stamp of it for this entry), so no page draws it and no box limits it"
+    },
+    {
+      "slot": "menu.menu-columns.items[*].title",
+      "nonVisual": true,
+      "from": "`items.title` of a row is read by MenuCards.astro, FeaturesTiles.astro; `menu-columns` is drawn by MenuList.astro (MenuPage.astro), which prints `dish_name`, `dish_description`, `dish_price` and not this field (the captured page carries no stamp of it for this entry), so no page draws it and no box limits it"
+    },
+    {
+      "slot": "menu.menu-columns.items[*].description",
+      "nonVisual": true,
+      "from": "`items.description` of a row is read by MenuCards.astro, FeaturesTiles.astro; `menu-columns` is drawn by MenuList.astro (MenuPage.astro), which prints `dish_name`, `dish_description`, `dish_price` and not this field (the captured page carries no stamp of it for this entry), so no page draws it and no box limits it"
+    },
+    {
+      "slot": "menu.menu-columns.items[*].price",
+      "nonVisual": true,
+      "from": "`items.price` of a row is read by MenuCards.astro; `menu-columns` is drawn by MenuList.astro (MenuPage.astro), which prints `dish_name`, `dish_description`, `dish_price` and not this field (the captured page carries no stamp of it for this entry), so no page draws it and no box limits it"
+    },
+    {
+      "slot": "menu.menu-list-1.items[*].title",
+      "nonVisual": true,
+      "from": "`items.title` of a row is read by MenuCards.astro, FeaturesTiles.astro; `menu-list-1` is drawn by MenuImageList.astro (MenuPage.astro), which prints `dish_name`, `dish_description`, `dish_price` and not this field (the captured page carries no stamp of it for this entry), so no page draws it and no box limits it"
+    },
+    {
+      "slot": "menu.menu-list-1.items[*].description",
+      "nonVisual": true,
+      "from": "`items.description` of a row is read by MenuCards.astro, FeaturesTiles.astro; `menu-list-1` is drawn by MenuImageList.astro (MenuPage.astro), which prints `dish_name`, `dish_description`, `dish_price` and not this field (the captured page carries no stamp of it for this entry), so no page draws it and no box limits it"
+    },
+    {
+      "slot": "menu.menu-list-1.items[*].price",
+      "nonVisual": true,
+      "from": "`items.price` of a row is read by MenuCards.astro; `menu-list-1` is drawn by MenuImageList.astro (MenuPage.astro), which prints `dish_name`, `dish_description`, `dish_price` and not this field (the captured page carries no stamp of it for this entry), so no page draws it and no box limits it"
+    },
+    {
+      "slot": "menu.menu-list-2.items[*].title",
+      "nonVisual": true,
+      "from": "`items.title` of a row is read by MenuCards.astro, FeaturesTiles.astro; `menu-list-2` is drawn by MenuImageList.astro (MenuPage.astro), which prints `dish_name`, `dish_description`, `dish_price` and not this field (the captured page carries no stamp of it for this entry), so no page draws it and no box limits it"
+    },
+    {
+      "slot": "menu.menu-list-2.items[*].description",
+      "nonVisual": true,
+      "from": "`items.description` of a row is read by MenuCards.astro, FeaturesTiles.astro; `menu-list-2` is drawn by MenuImageList.astro (MenuPage.astro), which prints `dish_name`, `dish_description`, `dish_price` and not this field (the captured page carries no stamp of it for this entry), so no page draws it and no box limits it"
+    },
+    {
+      "slot": "menu.menu-list-2.items[*].price",
+      "nonVisual": true,
+      "from": "`items.price` of a row is read by MenuCards.astro; `menu-list-2` is drawn by MenuImageList.astro (MenuPage.astro), which prints `dish_name`, `dish_description`, `dish_price` and not this field (the captured page carries no stamp of it for this entry), so no page draws it and no box limits it"
+    },
+    {
+      "slot": "menu.menu-grid.items[*].dish_name",
+      "nonVisual": true,
+      "from": "`items.dish_name` of a row is read by MenuList.astro, MenuImageList.astro; `menu-grid` is drawn by MenuCards.astro (MenuPage.astro), which prints `title`, `description`, `price` and not this field (the captured page carries no stamp of it for this entry), so no page draws it and no box limits it"
+    },
+    {
+      "slot": "menu.menu-grid.items[*].dish_description",
+      "nonVisual": true,
+      "from": "`items.dish_description` of a row is read by MenuList.astro, MenuImageList.astro; `menu-grid` is drawn by MenuCards.astro (MenuPage.astro), which prints `title`, `description`, `price` and not this field (the captured page carries no stamp of it for this entry), so no page draws it and no box limits it"
+    },
+    {
+      "slot": "menu.menu-grid.items[*].dish_price",
+      "nonVisual": true,
+      "from": "`items.dish_price` of a row is read by MenuList.astro, MenuImageList.astro; `menu-grid` is drawn by MenuCards.astro (MenuPage.astro), which prints `title`, `description`, `price` and not this field (the captured page carries no stamp of it for this entry), so no page draws it and no box limits it"
+    },
+    {
+      "slot": "features_intro.home-services.items[*].action_title",
+      "nonVisual": true,
+      "from": "`items.action_title` of a row is read by FeaturesTiles.astro; `home-services` is drawn by FeaturesTiles.astro (Home.astro, style 1), which prints `title`, `description` and not this field (the captured page carries no stamp of it for this entry), so no page draws it and no box limits it"
+    },
+    {
+      "slot": "features_intro.home-services.items[*].bg_color",
+      "nonVisual": true,
+      "from": "`items.bg_color` of a row is read by FeaturesTiles.astro; `home-services` is drawn by FeaturesTiles.astro (Home.astro, style 1), which prints `title`, `description` and not this field (the captured page carries no stamp of it for this entry), so no page draws it and no box limits it"
+    },
+    {
+      "slot": "features_intro.home-services.items[*].font_icon",
+      "nonVisual": true,
+      "from": "`items.font_icon` of a row is an icon font class that no component of this template reads (the tiles print a picture, `img_icon`), so no page draws it and no box limits it"
+    },
+    {
+      "slot": "features_intro.home-visit.items[*].action_title",
+      "nonVisual": true,
+      "from": "`items.action_title` of a row is read by FeaturesTiles.astro; `home-visit` is drawn by FeaturesTiles.astro (Home.astro, style 1), which prints `title`, `description` and not this field (the captured page carries no stamp of it for this entry), so no page draws it and no box limits it"
+    },
+    {
+      "slot": "features_intro.home-visit.items[*].bg_color",
+      "nonVisual": true,
+      "from": "`items.bg_color` of a row is read by FeaturesTiles.astro; `home-visit` is drawn by FeaturesTiles.astro (Home.astro, style 1), which prints `title`, `description` and not this field (the captured page carries no stamp of it for this entry), so no page draws it and no box limits it"
+    },
+    {
+      "slot": "features_intro.home-visit.items[*].font_icon",
+      "nonVisual": true,
+      "from": "`items.font_icon` of a row is an icon font class that no component of this template reads (the tiles print a picture, `img_icon`), so no page draws it and no box limits it"
+    },
+    {
+      "slot": "features_intro.home-events.items[*].description",
+      "nonVisual": true,
+      "from": "`items.description` of a row is read by MenuCards.astro, FeaturesTiles.astro; `home-events` is drawn by FeaturesTiles.astro (Home.astro, style 2), which prints `title`, `action_title`, `bg_color` and not this field (the captured page carries no stamp of it for this entry), so no page draws it and no box limits it"
+    },
+    {
+      "slot": "features_intro.home-events.items[*].font_icon",
+      "nonVisual": true,
+      "from": "`items.font_icon` of a row is an icon font class that no component of this template reads (the tiles print a picture, `img_icon`), so no page draws it and no box limits it"
+    },
+    {
+      "slot": "features_intro.home-events.items[*].bg_color",
+      "nonVisual": true,
+      "from": "`items.bg_color` of a row is a choice (`primary` or `dark`) that picks the colour of the tile in FeaturesTiles.astro (style 2) and prints no words: no box holds it, so it has no limit"
+    },
+    {
+      "slot": "features_intro.about-features.items[*].action_title",
+      "nonVisual": true,
+      "from": "`items.action_title` of a row is not read by FeaturesAbout.astro (style 5 prints the picture, the title and the description of a card), so no page draws it and no box limits it"
+    },
+    {
+      "slot": "features_intro.about-features.items[*].bg_color",
+      "nonVisual": true,
+      "from": "`items.bg_color` of a row is not read by FeaturesAbout.astro (style 5 prints the picture, the title and the description of a card), so no page draws it and no box limits it"
+    },
+    {
+      "slot": "features_intro.about-features.items[*].font_icon",
+      "nonVisual": true,
+      "from": "`items.font_icon` of a row is not read by FeaturesAbout.astro (style 5 prints the picture, the title and the description of a card), so no page draws it and no box limits it"
+    },
+    {
+      "slot": "testimonials.home-testimonials.items[*].title",
+      "nonVisual": true,
+      "from": "`items.title` of a row is not read by Testimonials.astro (a slide prints `desc` and `author`), so no page draws it and no box limits it"
+    },
+    {
+      "slot": "testimonials.home-testimonials.items[*].name",
+      "nonVisual": true,
+      "from": "`items.name` of a row is not read by Testimonials.astro (a slide prints `desc` and `author`), so no page draws it and no box limits it"
+    },
+    {
+      "slot": "testimonials.home-testimonials.items[*].member_description",
+      "nonVisual": true,
+      "from": "`items.member_description` of a row is not read by Testimonials.astro (a slide prints `desc` and `author`), so no page draws it and no box limits it"
+    },
+    {
+      "slot": "testimonials.home-testimonials.items[*].member_position",
+      "nonVisual": true,
+      "from": "`items.member_position` of a row is not read by Testimonials.astro (a slide prints `desc` and `author`), so no page draws it and no box limits it"
+    },
+    {
+      "slot": "testimonials.home-testimonials.items[*].star",
+      "nonVisual": true,
+      "from": "`items.star` of a row is not read by Testimonials.astro (a slide prints `desc` and `author`), so no page draws it and no box limits it"
+    },
+    {
+      "slot": "testimonials.home-testimonials.items[*].desc",
+      "maxCharacters": 169,
+      "from": "a quote grows its slide downwards, so no box caps it; the limit is the longest demo quote (166 characters) plus a margin of three; the kit frame reading (154 at 390 px, 181 at 1440 px) is of the shortest quote and is below the longest demo, which shows fine"
+    },
+    {
+      "slot": "testimonials.about-testimonials.items[*].title",
+      "nonVisual": true,
+      "from": "`items.title` of a row is not read by Testimonials.astro (a slide prints `desc` and `author`), so no page draws it and no box limits it"
+    },
+    {
+      "slot": "testimonials.about-testimonials.items[*].name",
+      "nonVisual": true,
+      "from": "`items.name` of a row is not read by Testimonials.astro (a slide prints `desc` and `author`), so no page draws it and no box limits it"
+    },
+    {
+      "slot": "testimonials.about-testimonials.items[*].member_description",
+      "nonVisual": true,
+      "from": "`items.member_description` of a row is not read by Testimonials.astro (a slide prints `desc` and `author`), so no page draws it and no box limits it"
+    },
+    {
+      "slot": "testimonials.about-testimonials.items[*].member_position",
+      "nonVisual": true,
+      "from": "`items.member_position` of a row is not read by Testimonials.astro (a slide prints `desc` and `author`), so no page draws it and no box limits it"
+    },
+    {
+      "slot": "testimonials.about-testimonials.items[*].star",
+      "nonVisual": true,
+      "from": "`items.star` of a row is not read by Testimonials.astro (a slide prints `desc` and `author`), so no page draws it and no box limits it"
+    },
+    {
+      "slot": "testimonials.about-testimonials.items[*].desc",
+      "maxCharacters": 169,
+      "from": "a quote grows its slide downwards, so no box caps it; the limit is the longest demo quote (166 characters) plus a margin of three; the kit frame reading (154 at 390 px, 181 at 1440 px) is of the shortest quote and is below the longest demo, which shows fine"
+    },
+    {
+      "slot": "gallery.gallery-one.items[*].gallery_alt",
+      "nonVisual": true,
+      "from": "the alt text of a picture of the lightbox grid (GalleryGrid.astro): no page draws it in a box"
+    },
+    {
+      "slot": "gallery.gallery-one.items[*].alt",
+      "nonVisual": true,
+      "from": "`items.alt` of a row is not read by GalleryGrid.astro (the picture's alt text is `gallery_alt`), so no page draws it and no box limits it"
+    },
+    {
+      "slot": "gallery.gallery-one.items[*].selectitem",
+      "nonVisual": true,
+      "from": "`items.selectitem` of a row is a picker value of the Joomla module that no component of this template reads, so no page draws it and no box limits it"
+    },
+    {
+      "slot": "gallery.gallery-two.items[*].gallery_alt",
+      "nonVisual": true,
+      "from": "the alt text of a picture of the lightbox grid (GalleryGrid.astro): no page draws it in a box"
+    },
+    {
+      "slot": "gallery.gallery-two.items[*].alt",
+      "nonVisual": true,
+      "from": "`items.alt` of a row is not read by GalleryGrid.astro (the picture's alt text is `gallery_alt`), so no page draws it and no box limits it"
+    },
+    {
+      "slot": "gallery.gallery-two.items[*].selectitem",
+      "nonVisual": true,
+      "from": "`items.selectitem` of a row is a picker value of the Joomla module that no component of this template reads, so no page draws it and no box limits it"
+    },
+    {
+      "slot": "gallery.home-gallery-1.items[*].alt",
+      "nonVisual": true,
+      "from": "`items.alt` of a row is not read by GalleryCarousel.astro (the picture's alt text is `gallery_alt`), so no page draws it and no box limits it"
+    },
+    {
+      "slot": "gallery.home-gallery-1.items[*].selectitem",
+      "nonVisual": true,
+      "from": "`items.selectitem` of a row is a picker value of the Joomla module that no component of this template reads, so no page draws it and no box limits it"
+    },
+    {
+      "slot": "gallery.home-gallery-2.items[*].alt",
+      "nonVisual": true,
+      "from": "`items.alt` of a row is not read by GalleryCarousel.astro (the picture's alt text is `gallery_alt`), so no page draws it and no box limits it"
+    },
+    {
+      "slot": "gallery.home-gallery-2.items[*].selectitem",
+      "nonVisual": true,
+      "from": "`items.selectitem` of a row is a picker value of the Joomla module that no component of this template reads, so no page draws it and no box limits it"
+    },
+    {
+      "slot": "hero.home-hero.items[*].btn_type",
+      "nonVisual": true,
+      "from": "`items.btn_type` of a slide is a choice that picks a button style and prints no words: Hero.astro draws one button style, so no box holds it and it has no limit"
+    },
+    {
+      "slot": "hero.home-hero.items[*].btn_type_2",
+      "nonVisual": true,
+      "from": "`items.btn_type_2` of a slide is a choice that picks a button style and prints no words: Hero.astro draws one button style, so no box holds it and it has no limit"
+    },
+    {
+      "slot": "contact.contact-info.email_field_label",
+      "nonVisual": true,
+      "from": "used only as the accessible name of the Email field of the contact form: the template draws it visually hidden (a box 1 px wide, as the other form labels), so no box limits it"
+    },
+    {
+      "slot": "masthead.about.title",
+      "nonVisual": true,
+      "from": "the About page prints its own title (`pages.about.title`) in the masthead heading (Masthead.astro `title` and `titleStamp`), so this field is not drawn and no box limits it; the masthead's description and picture are still its own"
+    },
+    {
+      "slot": "masthead.chiefs.title",
+      "nonVisual": true,
+      "from": "the Chiefs page prints its own title (`pages.chiefs.title`) in the masthead heading (Masthead.astro `title` and `titleStamp`), so this field is not drawn and no box limits it; the masthead's description and picture are still its own"
+    },
+    {
+      "slot": "pages.menu.title",
+      "nonVisual": true,
+      "from": "the Menu page prints its title as a visually hidden heading (MenuPage.astro, `sr-only`): no box draws it, so no box limits it"
+    },
+    {
+      "slot": "features_intro.about-intro.desc",
+      "maxCharacters": 424,
+      "from": "the description grows the text column beside the picture downwards, so no box caps it; the limit counts the words of the demo (421 characters as stored, the paragraph and its three bullets) plus a margin of three"
     }
   ]
 }

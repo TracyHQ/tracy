@@ -201,6 +201,9 @@ for (const [template, version] of EMDASH_CONTRACTS) {
     const release = roadRow(template, version, contracts)
     const kit = kitOfRelease(release, contracts)
     if (kit.state !== 'read') return // no kit committed for this template: nothing to judge (base, business)
+    // A kit made after `sectionsOfPage` was recorded (JA Fresco 0.1.1) has nothing unrecorded to warn about: its own
+    // road test and the kit-step dry run judge it.
+    if (kit.doc.sectionsOfPage) return
     // The committed kit predates `sectionsOfPage`: the step warns that it is unrecorded rather than guess the page of
     // a section, and the warn does not hold the release.
     const unrecorded = KIT_MODULES_CHECK.judge(release, { contracts })

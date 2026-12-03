@@ -1,47 +1,47 @@
 {
-  "source": "/w/packages/cms/tracy-emdash-theme-fresco/source/snapshot",
-  "generatedAt": "2026-11-19T10:49:10.991Z",
+  "source": "source/snapshot",
+  "generatedAt": "2026-12-03T04:36:22.137Z",
   "files": [
     {
       "path": "about/index.html",
       "bytes": 28630,
-      "sha256": "dd665e5f98135da94e34ce211e673b50ee82cfd6d8c83fd25bc1631e66fa5fa2",
+      "sha256": "316b18e2f0f9eb45cf9dc4ba8cd16c22386315f11664ebf035884033442d3d7c",
       "ext": ".html"
     },
     {
       "path": "chiefs/index.html",
       "bytes": 23528,
-      "sha256": "15e8f2da7cc4b1538d934cd004d7d14c2a6366cc6a819ba10d9f3cd2dc993eee",
+      "sha256": "6d3cca2b0a1936a926436cf6fb57eb64fe49a9ab07f8451a46f86c2141dff160",
       "ext": ".html"
     },
     {
       "path": "contact/index.html",
       "bytes": 26237,
-      "sha256": "a9fccc8e4bfa0dbd543b507ebcb5b69f6e171c89522b8221f33f9940d4fddb49",
+      "sha256": "b99369786eda4fb15182d8cebf7cfec827ce8aaf76d13f16a78f56f561af762d",
       "ext": ".html"
     },
     {
       "path": "crawl.json",
-      "bytes": 21703,
-      "sha256": "006a679286d7972f8e81b3894be960c4e6b3ccb978264768189fca6046a2f188",
+      "bytes": 22595,
+      "sha256": "a3d11a4cf248d6eb152dd3c0b0108900229dd81c842aa92d4bf5fc28e782a7e2",
       "ext": ".json"
     },
     {
       "path": "gallery/index.html",
       "bytes": 25518,
-      "sha256": "515bcd37042e49a3ce8f753928d6102dfe34144bbf92e843d4a80288ca00a09e",
+      "sha256": "9f4e18845403d7ece93e3a1ec008ee0401c018f48db7c95c21df53e81f3b4778",
       "ext": ".html"
     },
     {
       "path": "home/home-2/index.html",
       "bytes": 24439,
-      "sha256": "91ba942073b7de45e8dff75836a87ee4a545b14071b47a7bb4342757e586ab3e",
+      "sha256": "e538cc55c8e35a8a566b1ee1f71a526c76425158a3dbdb7a40bfb1d7efd6402f",
       "ext": ".html"
     },
     {
       "path": "home/home-3/index.html",
       "bytes": 38970,
-      "sha256": "f6f5f274c9b4b1232bec55862d1e928043553044be7784c0fe9ca2bd406cbce7",
+      "sha256": "e056a71ccbaecd421f13c6c192330847ebfd1b21533abc9b223889a29d6e0a00",
       "ext": ".html"
     },
     {
@@ -347,7 +347,7 @@
     {
       "path": "index.html",
       "bytes": 52988,
-      "sha256": "7073ca8acbd658019afc27af4c133202f4e848d6e0afaca8b5803cdf78de8f85",
+      "sha256": "dbe8ad3a983e210dfcf4e59741cf7d117143398c3b2d78137930528ebb917fbf",
       "ext": ".html"
     },
     {
@@ -551,7 +551,7 @@
     {
       "path": "menu/index.html",
       "bytes": 31835,
-      "sha256": "631edb6bd028c6903a58791776701cdee991a5194a5ba97a84cb78bc91f9a4ec",
+      "sha256": "fcb94c023b5c49fd506933a6f9d2472f5a39aa53accaa26fe14e18544a7b7395",
       "ext": ".html"
     },
     {
@@ -563,79 +563,79 @@
     {
       "path": "offer/index.html",
       "bytes": 21170,
-      "sha256": "a81a8c803808e53dcd1d091928ee98131bbd34414f5399a551c74bc9aa422b14",
+      "sha256": "4f01fd54d4dd9d94b50dcc2e20d8c2235a25c40c84e49444c5557fafc7ba68e2",
       "ext": ".html"
     },
     {
       "path": "pages/j-content/author-listing/author/Bruce%20Crawford/index.html",
-      "bytes": 24673,
-      "sha256": "00138808c3c909d7d3edd221ee651454a8ab83055b570092d44231480cae82b3",
+      "bytes": 24820,
+      "sha256": "944b734c002ec06ffcc43a082f502d2da53584fadd4c1a246a4c6d4dabab21fe",
       "ext": ".html"
     },
     {
       "path": "pages/j-content/author-listing/author/Debra%20Ramsey/index.html",
-      "bytes": 23144,
-      "sha256": "d87ea9caabb199425dc643dd95c3ebe2bbeb804405eed96140af2ea973e32f71",
+      "bytes": 23291,
+      "sha256": "a6794e46db1ca13dcbb824022d76fb76573a19c10dd2bcd6719598643ed0da4f",
       "ext": ".html"
     },
     {
       "path": "pages/j-content/author-listing/author/admin/index.html",
-      "bytes": 25454,
-      "sha256": "03c7af70843085c1d66fcff0c87b894556592134196eb5583a2305591a4483f9",
+      "bytes": 25599,
+      "sha256": "74ec816154ff728d621d1b3e4e2d12e94203a10157d56425bc37bd378ca270db",
       "ext": ".html"
     },
     {
       "path": "pages/j-content/blog-detail/index.html",
-      "bytes": 31988,
-      "sha256": "a6b63aa0a34e084ccc38b7951b90f79b72f1b3769fe9315d27858c6cab1e2f23",
+      "bytes": 32135,
+      "sha256": "89c33216e4885927ecb42b0811ca2a0c2d338fd03af694c610c4883473a19d01",
       "ext": ".html"
     },
     {
       "path": "pages/j-content/category-blog/an-interview-with-chef-milo-ferndandes/index.html",
-      "bytes": 31453,
-      "sha256": "ba40e18d651c2c06b9450b79961fb6a1f8ba1a7c643b83b9eb091e2f7da569e8",
+      "bytes": 31600,
+      "sha256": "ebf347186ead50baac7248eaa18367325e88b2cb82abe2dd5a7e601f5d2924a0",
       "ext": ".html"
     },
     {
       "path": "pages/j-content/category-blog/culinary-journeys-around-the-world/index.html",
-      "bytes": 31458,
-      "sha256": "b6a2a7daa97be7f405cbf04cd20f80539b0e47d867df3ab875f14a0b8ea51aa1",
+      "bytes": 31605,
+      "sha256": "5474096f8d7e716221c05f6f94e644bc262b81a2c7a8d3ccb0086f75a0f33b1f",
       "ext": ".html"
     },
     {
       "path": "pages/j-content/category-blog/farm-to-fork-sustainable-eating/index.html",
-      "bytes": 31415,
-      "sha256": "3ae8f57f88243efba5ce70636a9574c142ea4ff6e1d5db92ca383ce80581d9e7",
+      "bytes": 31562,
+      "sha256": "60871e1ca044422fd49bb9ebe28a6da765e02768e49dd2f10f52a3084fc5f24d",
       "ext": ".html"
     },
     {
       "path": "pages/j-content/category-blog/index.html",
-      "bytes": 37507,
-      "sha256": "cec960cec87a9204e14b21fe7eece61b036e030a983c62cc7d234beb37469e9a",
+      "bytes": 37654,
+      "sha256": "31cad7fb5b4a3b9dfb3db7770f6ae22895ac8e2dd170d17c4fdb2c951810c642",
       "ext": ".html"
     },
     {
       "path": "pages/j-content/category-blog/mother-s-day-lunch-special/index.html",
-      "bytes": 31313,
-      "sha256": "7e039fc6fb90e2fc607c40b85b5f4949d8d7874dfd20b9e79299048ce7e85ed3",
+      "bytes": 31460,
+      "sha256": "472e609e600e74182d088492caa8d6e6d118e4b09127e4db1fcee624f92a52d4",
       "ext": ".html"
     },
     {
       "path": "pages/j-content/category-blog/savoring-the-art-of-cooking/index.html",
-      "bytes": 31395,
-      "sha256": "587de99255a7d317eff1f3f2500fe09cfb5e2c5cd9aba48d51e3d66fda281521",
+      "bytes": 31542,
+      "sha256": "587c01959ed7f439093cc44e0bd431769ac27d4f780b3ad93e277f1844a21002",
       "ext": ".html"
     },
     {
       "path": "pages/j-content/category-blog/valentines-day-at-soul-kitchen/index.html",
-      "bytes": 30952,
-      "sha256": "38c5da1d9793e7cf05904de5b37a8025f1c37aa29a83ac6cce8462668b108557",
+      "bytes": 31099,
+      "sha256": "353e5875c6ca555eafb87ecd44c005b838f15fa450466037920e17c7dde3545b",
       "ext": ".html"
     },
     {
       "path": "pages/j-pages/smart-search/index.html",
-      "bytes": 21513,
-      "sha256": "67c5a2593bf25a204a56ec9cea6bf8c70a5c7c947f3960b8888be116bc0541ed",
+      "bytes": 21660,
+      "sha256": "8ba5bc2d3245905234a1631d1580cd113424fa831a733464231dd578c3f60f37",
       "ext": ".html"
     },
     {
@@ -804,7 +804,7 @@
   "pages": [
     {
       "file": "about/index.html",
-      "sha256": "dd665e5f98135da94e34ce211e673b50ee82cfd6d8c83fd25bc1631e66fa5fa2",
+      "sha256": "316b18e2f0f9eb45cf9dc4ba8cd16c22386315f11664ebf035884033442d3d7c",
       "kind": "html",
       "locale": "en-gb",
       "page": "index",
@@ -812,7 +812,7 @@
     },
     {
       "file": "chiefs/index.html",
-      "sha256": "15e8f2da7cc4b1538d934cd004d7d14c2a6366cc6a819ba10d9f3cd2dc993eee",
+      "sha256": "6d3cca2b0a1936a926436cf6fb57eb64fe49a9ab07f8451a46f86c2141dff160",
       "kind": "html",
       "locale": "en-gb",
       "page": "index",
@@ -820,7 +820,7 @@
     },
     {
       "file": "contact/index.html",
-      "sha256": "a9fccc8e4bfa0dbd543b507ebcb5b69f6e171c89522b8221f33f9940d4fddb49",
+      "sha256": "b99369786eda4fb15182d8cebf7cfec827ce8aaf76d13f16a78f56f561af762d",
       "kind": "html",
       "locale": "en-gb",
       "page": "index",
@@ -828,7 +828,7 @@
     },
     {
       "file": "gallery/index.html",
-      "sha256": "515bcd37042e49a3ce8f753928d6102dfe34144bbf92e843d4a80288ca00a09e",
+      "sha256": "9f4e18845403d7ece93e3a1ec008ee0401c018f48db7c95c21df53e81f3b4778",
       "kind": "html",
       "locale": "en-gb",
       "page": "index",
@@ -836,7 +836,7 @@
     },
     {
       "file": "home/home-2/index.html",
-      "sha256": "91ba942073b7de45e8dff75836a87ee4a545b14071b47a7bb4342757e586ab3e",
+      "sha256": "e538cc55c8e35a8a566b1ee1f71a526c76425158a3dbdb7a40bfb1d7efd6402f",
       "kind": "html",
       "locale": "en-gb",
       "page": "index",
@@ -844,7 +844,7 @@
     },
     {
       "file": "home/home-3/index.html",
-      "sha256": "f6f5f274c9b4b1232bec55862d1e928043553044be7784c0fe9ca2bd406cbce7",
+      "sha256": "e056a71ccbaecd421f13c6c192330847ebfd1b21533abc9b223889a29d6e0a00",
       "kind": "html",
       "locale": "en-gb",
       "page": "index",
@@ -852,7 +852,7 @@
     },
     {
       "file": "index.html",
-      "sha256": "7073ca8acbd658019afc27af4c133202f4e848d6e0afaca8b5803cdf78de8f85",
+      "sha256": "dbe8ad3a983e210dfcf4e59741cf7d117143398c3b2d78137930528ebb917fbf",
       "kind": "html",
       "locale": "en-gb",
       "page": "index",
@@ -860,7 +860,7 @@
     },
     {
       "file": "menu/index.html",
-      "sha256": "631edb6bd028c6903a58791776701cdee991a5194a5ba97a84cb78bc91f9a4ec",
+      "sha256": "fcb94c023b5c49fd506933a6f9d2472f5a39aa53accaa26fe14e18544a7b7395",
       "kind": "html",
       "locale": "en-gb",
       "page": "index",
@@ -876,7 +876,7 @@
     },
     {
       "file": "offer/index.html",
-      "sha256": "a81a8c803808e53dcd1d091928ee98131bbd34414f5399a551c74bc9aa422b14",
+      "sha256": "4f01fd54d4dd9d94b50dcc2e20d8c2235a25c40c84e49444c5557fafc7ba68e2",
       "kind": "html",
       "locale": "en-gb",
       "page": "index",
@@ -884,7 +884,7 @@
     },
     {
       "file": "pages/j-content/author-listing/author/Bruce%20Crawford/index.html",
-      "sha256": "00138808c3c909d7d3edd221ee651454a8ab83055b570092d44231480cae82b3",
+      "sha256": "944b734c002ec06ffcc43a082f502d2da53584fadd4c1a246a4c6d4dabab21fe",
       "kind": "html",
       "locale": "en-gb",
       "page": "index",
@@ -892,7 +892,7 @@
     },
     {
       "file": "pages/j-content/author-listing/author/Debra%20Ramsey/index.html",
-      "sha256": "d87ea9caabb199425dc643dd95c3ebe2bbeb804405eed96140af2ea973e32f71",
+      "sha256": "a6794e46db1ca13dcbb824022d76fb76573a19c10dd2bcd6719598643ed0da4f",
       "kind": "html",
       "locale": "en-gb",
       "page": "index",
@@ -900,7 +900,7 @@
     },
     {
       "file": "pages/j-content/author-listing/author/admin/index.html",
-      "sha256": "03c7af70843085c1d66fcff0c87b894556592134196eb5583a2305591a4483f9",
+      "sha256": "74ec816154ff728d621d1b3e4e2d12e94203a10157d56425bc37bd378ca270db",
       "kind": "html",
       "locale": "en-gb",
       "page": "index",
@@ -908,7 +908,7 @@
     },
     {
       "file": "pages/j-content/blog-detail/index.html",
-      "sha256": "a6b63aa0a34e084ccc38b7951b90f79b72f1b3769fe9315d27858c6cab1e2f23",
+      "sha256": "89c33216e4885927ecb42b0811ca2a0c2d338fd03af694c610c4883473a19d01",
       "kind": "html",
       "locale": "en-gb",
       "page": "index",
@@ -916,7 +916,7 @@
     },
     {
       "file": "pages/j-content/category-blog/an-interview-with-chef-milo-ferndandes/index.html",
-      "sha256": "ba40e18d651c2c06b9450b79961fb6a1f8ba1a7c643b83b9eb091e2f7da569e8",
+      "sha256": "ebf347186ead50baac7248eaa18367325e88b2cb82abe2dd5a7e601f5d2924a0",
       "kind": "html",
       "locale": "en-gb",
       "page": "index",
@@ -924,7 +924,7 @@
     },
     {
       "file": "pages/j-content/category-blog/culinary-journeys-around-the-world/index.html",
-      "sha256": "b6a2a7daa97be7f405cbf04cd20f80539b0e47d867df3ab875f14a0b8ea51aa1",
+      "sha256": "5474096f8d7e716221c05f6f94e644bc262b81a2c7a8d3ccb0086f75a0f33b1f",
       "kind": "html",
       "locale": "en-gb",
       "page": "index",
@@ -932,7 +932,7 @@
     },
     {
       "file": "pages/j-content/category-blog/farm-to-fork-sustainable-eating/index.html",
-      "sha256": "3ae8f57f88243efba5ce70636a9574c142ea4ff6e1d5db92ca383ce80581d9e7",
+      "sha256": "60871e1ca044422fd49bb9ebe28a6da765e02768e49dd2f10f52a3084fc5f24d",
       "kind": "html",
       "locale": "en-gb",
       "page": "index",
@@ -940,7 +940,7 @@
     },
     {
       "file": "pages/j-content/category-blog/index.html",
-      "sha256": "cec960cec87a9204e14b21fe7eece61b036e030a983c62cc7d234beb37469e9a",
+      "sha256": "31cad7fb5b4a3b9dfb3db7770f6ae22895ac8e2dd170d17c4fdb2c951810c642",
       "kind": "html",
       "locale": "en-gb",
       "page": "index",
@@ -948,7 +948,7 @@
     },
     {
       "file": "pages/j-content/category-blog/mother-s-day-lunch-special/index.html",
-      "sha256": "7e039fc6fb90e2fc607c40b85b5f4949d8d7874dfd20b9e79299048ce7e85ed3",
+      "sha256": "472e609e600e74182d088492caa8d6e6d118e4b09127e4db1fcee624f92a52d4",
       "kind": "html",
       "locale": "en-gb",
       "page": "index",
@@ -956,7 +956,7 @@
     },
     {
       "file": "pages/j-content/category-blog/savoring-the-art-of-cooking/index.html",
-      "sha256": "587de99255a7d317eff1f3f2500fe09cfb5e2c5cd9aba48d51e3d66fda281521",
+      "sha256": "587c01959ed7f439093cc44e0bd431769ac27d4f780b3ad93e277f1844a21002",
       "kind": "html",
       "locale": "en-gb",
       "page": "index",
@@ -964,7 +964,7 @@
     },
     {
       "file": "pages/j-content/category-blog/valentines-day-at-soul-kitchen/index.html",
-      "sha256": "38c5da1d9793e7cf05904de5b37a8025f1c37aa29a83ac6cce8462668b108557",
+      "sha256": "353e5875c6ca555eafb87ecd44c005b838f15fa450466037920e17c7dde3545b",
       "kind": "html",
       "locale": "en-gb",
       "page": "index",
@@ -972,7 +972,7 @@
     },
     {
       "file": "pages/j-pages/smart-search/index.html",
-      "sha256": "67c5a2593bf25a204a56ec9cea6bf8c70a5c7c947f3960b8888be116bc0541ed",
+      "sha256": "8ba5bc2d3245905234a1631d1580cd113424fa831a733464231dd578c3f60f37",
       "kind": "html",
       "locale": "en-gb",
       "page": "index",
@@ -981,7 +981,7 @@
   ],
   "totals": {
     "files": 133,
-    "bytes": 18906750,
+    "bytes": 18909404,
     "html": 22,
     "byExt": {
       ".html": 22,

@@ -752,7 +752,28 @@
       "label": "Title",
       "role": "editorial.heading",
       "fit": {
-        "measured": false
+        "measured": true,
+        "boxes": {
+          "desktop": {
+            "width": 916,
+            "height": 60
+          },
+          "phone": {
+            "width": 342,
+            "height": 34
+          }
+        },
+        "lines": {
+          "desktop": 1,
+          "phone": 1
+        },
+        "maxChars": {
+          "desktop": 37,
+          "phone": 24
+        },
+        "maxCharacters": 24,
+        "casing": "none",
+        "overflow": "rewrite"
       }
     },
     {
@@ -799,7 +820,28 @@
       "label": "Title",
       "role": "editorial.heading",
       "fit": {
-        "measured": false
+        "measured": true,
+        "boxes": {
+          "desktop": {
+            "width": 82,
+            "height": 80
+          },
+          "phone": {
+            "width": 342,
+            "height": 34
+          }
+        },
+        "lines": {
+          "desktop": 1,
+          "phone": 1
+        },
+        "maxChars": {
+          "desktop": 6,
+          "phone": 27
+        },
+        "maxCharacters": 6,
+        "casing": "upper",
+        "overflow": "rewrite"
       }
     },
     {
@@ -814,6 +856,8 @@
       "sample": "Menu",
       "label": "Title",
       "role": "editorial.heading",
+      "nonVisual": true,
+      "nonVisualFrom": "the Menu page prints its title as a visually hidden heading (MenuPage.astro, `sr-only`): no box draws it, so no box limits it",
       "fit": {
         "measured": true,
         "boxes": {
@@ -3285,6 +3329,8 @@
       "label": "Items 1 \u2014 Btn type",
       "role": "editorial.design_element",
       "customize": "keep",
+      "nonVisual": true,
+      "nonVisualFrom": "`items.btn_type` of a slide is a choice that picks a button style and prints no words: Hero.astro draws one button style, so no box holds it and it has no limit",
       "fit": {
         "measured": false
       }
@@ -3359,6 +3405,8 @@
       "label": "Items 1 \u2014 Btn type 2",
       "role": "editorial.design_element",
       "customize": "keep",
+      "nonVisual": true,
+      "nonVisualFrom": "`items.btn_type_2` of a slide is a choice that picks a button style and prints no words: Hero.astro draws one button style, so no box holds it and it has no limit",
       "fit": {
         "measured": false
       }
@@ -3542,6 +3590,8 @@
       "label": "Items 1 \u2014 Bg color",
       "role": "editorial.design_element",
       "customize": "keep",
+      "nonVisual": true,
+      "nonVisualFrom": "`items.bg_color` of a row is read by FeaturesTiles.astro; `home-services` is drawn by FeaturesTiles.astro (Home.astro, style 1), which prints `title`, `description` and not this field (the captured page carries no stamp of it for this entry), so no page draws it and no box limits it",
       "fit": {
         "measured": false
       }
@@ -3582,6 +3632,8 @@
       "sample": "",
       "label": "Items 1 \u2014 Action title",
       "role": "editorial.button_label",
+      "nonVisual": true,
+      "nonVisualFrom": "`items.action_title` of a row is read by FeaturesTiles.astro; `home-services` is drawn by FeaturesTiles.astro (Home.astro, style 1), which prints `title`, `description` and not this field (the captured page carries no stamp of it for this entry), so no page draws it and no box limits it",
       "fit": {
         "measured": false
       }
@@ -3601,6 +3653,8 @@
       "label": "Items 1 \u2014 Font icon",
       "role": "editorial.design_element",
       "customize": "keep",
+      "nonVisual": true,
+      "nonVisualFrom": "`items.font_icon` of a row is an icon font class that no component of this template reads (the tiles print a picture, `img_icon`), so no page draws it and no box limits it",
       "fit": {
         "measured": false
       }
@@ -3734,6 +3788,8 @@
       "label": "Items 2 \u2014 Bg color",
       "role": "editorial.design_element",
       "customize": "keep",
+      "nonVisual": true,
+      "nonVisualFrom": "`items.bg_color` of a row is read by FeaturesTiles.astro; `home-services` is drawn by FeaturesTiles.astro (Home.astro, style 1), which prints `title`, `description` and not this field (the captured page carries no stamp of it for this entry), so no page draws it and no box limits it",
       "fit": {
         "measured": false
       }
@@ -3774,6 +3830,8 @@
       "sample": "",
       "label": "Items 2 \u2014 Action title",
       "role": "editorial.button_label",
+      "nonVisual": true,
+      "nonVisualFrom": "`items.action_title` of a row is read by FeaturesTiles.astro; `home-services` is drawn by FeaturesTiles.astro (Home.astro, style 1), which prints `title`, `description` and not this field (the captured page carries no stamp of it for this entry), so no page draws it and no box limits it",
       "fit": {
         "measured": false
       }
@@ -3793,6 +3851,8 @@
       "label": "Items 2 \u2014 Font icon",
       "role": "editorial.design_element",
       "customize": "keep",
+      "nonVisual": true,
+      "nonVisualFrom": "`items.font_icon` of a row is an icon font class that no component of this template reads (the tiles print a picture, `img_icon`), so no page draws it and no box limits it",
       "fit": {
         "measured": false
       }
@@ -3926,6 +3986,8 @@
       "label": "Items 3 \u2014 Bg color",
       "role": "editorial.design_element",
       "customize": "keep",
+      "nonVisual": true,
+      "nonVisualFrom": "`items.bg_color` of a row is read by FeaturesTiles.astro; `home-services` is drawn by FeaturesTiles.astro (Home.astro, style 1), which prints `title`, `description` and not this field (the captured page carries no stamp of it for this entry), so no page draws it and no box limits it",
       "fit": {
         "measured": false
       }
@@ -3966,6 +4028,8 @@
       "sample": "",
       "label": "Items 3 \u2014 Action title",
       "role": "editorial.button_label",
+      "nonVisual": true,
+      "nonVisualFrom": "`items.action_title` of a row is read by FeaturesTiles.astro; `home-services` is drawn by FeaturesTiles.astro (Home.astro, style 1), which prints `title`, `description` and not this field (the captured page carries no stamp of it for this entry), so no page draws it and no box limits it",
       "fit": {
         "measured": false
       }
@@ -3985,6 +4049,8 @@
       "label": "Items 3 \u2014 Font icon",
       "role": "editorial.design_element",
       "customize": "keep",
+      "nonVisual": true,
+      "nonVisualFrom": "`items.font_icon` of a row is an icon font class that no component of this template reads (the tiles print a picture, `img_icon`), so no page draws it and no box limits it",
       "fit": {
         "measured": false
       }
@@ -4163,6 +4229,8 @@
       "sample": "",
       "label": "Items 1 \u2014 Description",
       "role": "editorial.paragraph",
+      "nonVisual": true,
+      "nonVisualFrom": "`items.description` of a row is read by MenuCards.astro, FeaturesTiles.astro; `home-events` is drawn by FeaturesTiles.astro (Home.astro, style 2), which prints `title`, `action_title`, `bg_color` and not this field (the captured page carries no stamp of it for this entry), so no page draws it and no box limits it",
       "fit": {
         "measured": false
       }
@@ -4182,6 +4250,8 @@
       "label": "Items 1 \u2014 Bg color",
       "role": "editorial.design_element",
       "customize": "keep",
+      "nonVisual": true,
+      "nonVisualFrom": "`items.bg_color` of a row is a choice (`primary` or `dark`) that picks the colour of the tile in FeaturesTiles.astro (style 2) and prints no words: no box holds it, so it has no limit",
       "fit": {
         "measured": false
       }
@@ -4264,6 +4334,8 @@
       "label": "Items 1 \u2014 Font icon",
       "role": "editorial.design_element",
       "customize": "keep",
+      "nonVisual": true,
+      "nonVisualFrom": "`items.font_icon` of a row is an icon font class that no component of this template reads (the tiles print a picture, `img_icon`), so no page draws it and no box limits it",
       "fit": {
         "measured": false
       }
@@ -4343,6 +4415,8 @@
       "sample": "",
       "label": "Items 2 \u2014 Description",
       "role": "editorial.paragraph",
+      "nonVisual": true,
+      "nonVisualFrom": "`items.description` of a row is read by MenuCards.astro, FeaturesTiles.astro; `home-events` is drawn by FeaturesTiles.astro (Home.astro, style 2), which prints `title`, `action_title`, `bg_color` and not this field (the captured page carries no stamp of it for this entry), so no page draws it and no box limits it",
       "fit": {
         "measured": false
       }
@@ -4362,6 +4436,8 @@
       "label": "Items 2 \u2014 Bg color",
       "role": "editorial.design_element",
       "customize": "keep",
+      "nonVisual": true,
+      "nonVisualFrom": "`items.bg_color` of a row is a choice (`primary` or `dark`) that picks the colour of the tile in FeaturesTiles.astro (style 2) and prints no words: no box holds it, so it has no limit",
       "fit": {
         "measured": false
       }
@@ -4444,6 +4520,8 @@
       "label": "Items 2 \u2014 Font icon",
       "role": "editorial.design_element",
       "customize": "keep",
+      "nonVisual": true,
+      "nonVisualFrom": "`items.font_icon` of a row is an icon font class that no component of this template reads (the tiles print a picture, `img_icon`), so no page draws it and no box limits it",
       "fit": {
         "measured": false
       }
@@ -4680,6 +4758,8 @@
       "label": "Items 1 \u2014 Bg color",
       "role": "editorial.design_element",
       "customize": "keep",
+      "nonVisual": true,
+      "nonVisualFrom": "`items.bg_color` of a row is read by FeaturesTiles.astro; `home-visit` is drawn by FeaturesTiles.astro (Home.astro, style 1), which prints `title`, `description` and not this field (the captured page carries no stamp of it for this entry), so no page draws it and no box limits it",
       "fit": {
         "measured": false
       }
@@ -4720,6 +4800,8 @@
       "sample": "",
       "label": "Items 1 \u2014 Action title",
       "role": "editorial.button_label",
+      "nonVisual": true,
+      "nonVisualFrom": "`items.action_title` of a row is read by FeaturesTiles.astro; `home-visit` is drawn by FeaturesTiles.astro (Home.astro, style 1), which prints `title`, `description` and not this field (the captured page carries no stamp of it for this entry), so no page draws it and no box limits it",
       "fit": {
         "measured": false
       }
@@ -4739,6 +4821,8 @@
       "label": "Items 1 \u2014 Font icon",
       "role": "editorial.design_element",
       "customize": "keep",
+      "nonVisual": true,
+      "nonVisualFrom": "`items.font_icon` of a row is an icon font class that no component of this template reads (the tiles print a picture, `img_icon`), so no page draws it and no box limits it",
       "fit": {
         "measured": false
       }
@@ -4877,6 +4961,8 @@
       "label": "Items 2 \u2014 Bg color",
       "role": "editorial.design_element",
       "customize": "keep",
+      "nonVisual": true,
+      "nonVisualFrom": "`items.bg_color` of a row is read by FeaturesTiles.astro; `home-visit` is drawn by FeaturesTiles.astro (Home.astro, style 1), which prints `title`, `description` and not this field (the captured page carries no stamp of it for this entry), so no page draws it and no box limits it",
       "fit": {
         "measured": false
       }
@@ -4917,6 +5003,8 @@
       "sample": "",
       "label": "Items 2 \u2014 Action title",
       "role": "editorial.button_label",
+      "nonVisual": true,
+      "nonVisualFrom": "`items.action_title` of a row is read by FeaturesTiles.astro; `home-visit` is drawn by FeaturesTiles.astro (Home.astro, style 1), which prints `title`, `description` and not this field (the captured page carries no stamp of it for this entry), so no page draws it and no box limits it",
       "fit": {
         "measured": false
       }
@@ -4936,6 +5024,8 @@
       "label": "Items 2 \u2014 Font icon",
       "role": "editorial.design_element",
       "customize": "keep",
+      "nonVisual": true,
+      "nonVisualFrom": "`items.font_icon` of a row is an icon font class that no component of this template reads (the tiles print a picture, `img_icon`), so no page draws it and no box limits it",
       "fit": {
         "measured": false
       }
@@ -5205,6 +5295,8 @@
       "sample": "Get started with the list of our best recipes. Narrow down those great options using our customised recipe filters. One you find the perfect dish, print & share your finds with friends. Sure you can make your meal planning a success.\n<ul class=\"list-special\">\n<li>Real he me fond show gave shot plan</li>\n<li>So insisted received is occasion</li>\n<li>Oh smiling amiable am so visited cordial in offices hearted</li>\n</ul>",
       "label": "Desc",
       "role": "editorial.paragraph",
+      "maxCharacters": 424,
+      "maxCharactersFrom": "declared by the theme: the description grows the text column beside the picture downwards, so no box caps it; the limit counts the words of the demo (421 characters as stored, the paragraph and its three bullets) plus a margin of three",
       "fit": {
         "measured": false
       }
@@ -5396,23 +5488,23 @@
         "measured": true,
         "boxes": {
           "desktop": {
-            "width": 271,
-            "height": 63
+            "width": 312,
+            "height": 62
           },
           "phone": {
-            "width": 244,
-            "height": 59
+            "width": 310,
+            "height": 57
           }
         },
         "lines": {
-          "desktop": 1,
-          "phone": 1
+          "desktop": 2,
+          "phone": 2
         },
         "maxChars": {
-          "desktop": 33,
-          "phone": 33
+          "desktop": 58,
+          "phone": 64
         },
-        "maxCharacters": 33,
+        "maxCharacters": 58,
         "casing": "none",
         "overflow": "rewrite"
       }
@@ -5471,6 +5563,8 @@
       "label": "Items 1 \u2014 Bg color",
       "role": "editorial.design_element",
       "customize": "keep",
+      "nonVisual": true,
+      "nonVisualFrom": "`items.bg_color` of a row is not read by FeaturesAbout.astro (style 5 prints the picture, the title and the description of a card), so no page draws it and no box limits it",
       "fit": {
         "measured": false
       }
@@ -5511,6 +5605,8 @@
       "sample": "",
       "label": "Items 1 \u2014 Action title",
       "role": "editorial.button_label",
+      "nonVisual": true,
+      "nonVisualFrom": "`items.action_title` of a row is not read by FeaturesAbout.astro (style 5 prints the picture, the title and the description of a card), so no page draws it and no box limits it",
       "fit": {
         "measured": false
       }
@@ -5530,6 +5626,8 @@
       "label": "Items 1 \u2014 Font icon",
       "role": "editorial.design_element",
       "customize": "keep",
+      "nonVisual": true,
+      "nonVisualFrom": "`items.font_icon` of a row is not read by FeaturesAbout.astro (style 5 prints the picture, the title and the description of a card), so no page draws it and no box limits it",
       "fit": {
         "measured": false
       }
@@ -5592,23 +5690,23 @@
         "measured": true,
         "boxes": {
           "desktop": {
-            "width": 251,
-            "height": 63
+            "width": 312,
+            "height": 62
           },
           "phone": {
-            "width": 309,
-            "height": 59
+            "width": 310,
+            "height": 57
           }
         },
         "lines": {
-          "desktop": 1,
-          "phone": 1
+          "desktop": 2,
+          "phone": 2
         },
         "maxChars": {
-          "desktop": 36,
-          "phone": 36
+          "desktop": 54,
+          "phone": 60
         },
-        "maxCharacters": 36,
+        "maxCharacters": 54,
         "casing": "none",
         "overflow": "rewrite"
       }
@@ -5667,6 +5765,8 @@
       "label": "Items 2 \u2014 Bg color",
       "role": "editorial.design_element",
       "customize": "keep",
+      "nonVisual": true,
+      "nonVisualFrom": "`items.bg_color` of a row is not read by FeaturesAbout.astro (style 5 prints the picture, the title and the description of a card), so no page draws it and no box limits it",
       "fit": {
         "measured": false
       }
@@ -5707,6 +5807,8 @@
       "sample": "",
       "label": "Items 2 \u2014 Action title",
       "role": "editorial.button_label",
+      "nonVisual": true,
+      "nonVisualFrom": "`items.action_title` of a row is not read by FeaturesAbout.astro (style 5 prints the picture, the title and the description of a card), so no page draws it and no box limits it",
       "fit": {
         "measured": false
       }
@@ -5726,6 +5828,8 @@
       "label": "Items 2 \u2014 Font icon",
       "role": "editorial.design_element",
       "customize": "keep",
+      "nonVisual": true,
+      "nonVisualFrom": "`items.font_icon` of a row is not read by FeaturesAbout.astro (style 5 prints the picture, the title and the description of a card), so no page draws it and no box limits it",
       "fit": {
         "measured": false
       }
@@ -5788,23 +5892,23 @@
         "measured": true,
         "boxes": {
           "desktop": {
-            "width": 273,
-            "height": 63
+            "width": 312,
+            "height": 62
           },
           "phone": {
-            "width": 248,
-            "height": 59
+            "width": 310,
+            "height": 57
           }
         },
         "lines": {
-          "desktop": 1,
-          "phone": 1
+          "desktop": 2,
+          "phone": 2
         },
         "maxChars": {
-          "desktop": 33,
-          "phone": 33
+          "desktop": 52,
+          "phone": 56
         },
-        "maxCharacters": 33,
+        "maxCharacters": 52,
         "casing": "none",
         "overflow": "rewrite"
       }
@@ -5863,6 +5967,8 @@
       "label": "Items 3 \u2014 Bg color",
       "role": "editorial.design_element",
       "customize": "keep",
+      "nonVisual": true,
+      "nonVisualFrom": "`items.bg_color` of a row is not read by FeaturesAbout.astro (style 5 prints the picture, the title and the description of a card), so no page draws it and no box limits it",
       "fit": {
         "measured": false
       }
@@ -5903,6 +6009,8 @@
       "sample": "",
       "label": "Items 3 \u2014 Action title",
       "role": "editorial.button_label",
+      "nonVisual": true,
+      "nonVisualFrom": "`items.action_title` of a row is not read by FeaturesAbout.astro (style 5 prints the picture, the title and the description of a card), so no page draws it and no box limits it",
       "fit": {
         "measured": false
       }
@@ -5922,6 +6030,8 @@
       "label": "Items 3 \u2014 Font icon",
       "role": "editorial.design_element",
       "customize": "keep",
+      "nonVisual": true,
+      "nonVisualFrom": "`items.font_icon` of a row is not read by FeaturesAbout.astro (style 5 prints the picture, the title and the description of a card), so no page draws it and no box limits it",
       "fit": {
         "measured": false
       }
@@ -5984,20 +6094,20 @@
         "measured": true,
         "boxes": {
           "desktop": {
-            "width": 277,
-            "height": 63
+            "width": 312,
+            "height": 62
           },
           "phone": {
             "width": 310,
-            "height": 30
+            "height": 29
           }
         },
         "lines": {
-          "desktop": 1,
+          "desktop": 2,
           "phone": 1
         },
         "maxChars": {
-          "desktop": 31,
+          "desktop": 56,
           "phone": 31
         },
         "maxCharacters": 31,
@@ -6059,6 +6169,8 @@
       "label": "Items 4 \u2014 Bg color",
       "role": "editorial.design_element",
       "customize": "keep",
+      "nonVisual": true,
+      "nonVisualFrom": "`items.bg_color` of a row is not read by FeaturesAbout.astro (style 5 prints the picture, the title and the description of a card), so no page draws it and no box limits it",
       "fit": {
         "measured": false
       }
@@ -6099,6 +6211,8 @@
       "sample": "",
       "label": "Items 4 \u2014 Action title",
       "role": "editorial.button_label",
+      "nonVisual": true,
+      "nonVisualFrom": "`items.action_title` of a row is not read by FeaturesAbout.astro (style 5 prints the picture, the title and the description of a card), so no page draws it and no box limits it",
       "fit": {
         "measured": false
       }
@@ -6118,6 +6232,8 @@
       "label": "Items 4 \u2014 Font icon",
       "role": "editorial.design_element",
       "customize": "keep",
+      "nonVisual": true,
+      "nonVisualFrom": "`items.font_icon` of a row is not read by FeaturesAbout.astro (style 5 prints the picture, the title and the description of a card), so no page draws it and no box limits it",
       "fit": {
         "measured": false
       }
@@ -6180,23 +6296,23 @@
         "measured": true,
         "boxes": {
           "desktop": {
-            "width": 267,
-            "height": 63
+            "width": 312,
+            "height": 62
           },
           "phone": {
-            "width": 243,
-            "height": 59
+            "width": 310,
+            "height": 57
           }
         },
         "lines": {
-          "desktop": 1,
-          "phone": 1
+          "desktop": 2,
+          "phone": 2
         },
         "maxChars": {
-          "desktop": 32,
-          "phone": 32
+          "desktop": 56,
+          "phone": 62
         },
-        "maxCharacters": 32,
+        "maxCharacters": 56,
         "casing": "none",
         "overflow": "rewrite"
       }
@@ -6255,6 +6371,8 @@
       "label": "Items 5 \u2014 Bg color",
       "role": "editorial.design_element",
       "customize": "keep",
+      "nonVisual": true,
+      "nonVisualFrom": "`items.bg_color` of a row is not read by FeaturesAbout.astro (style 5 prints the picture, the title and the description of a card), so no page draws it and no box limits it",
       "fit": {
         "measured": false
       }
@@ -6295,6 +6413,8 @@
       "sample": "",
       "label": "Items 5 \u2014 Action title",
       "role": "editorial.button_label",
+      "nonVisual": true,
+      "nonVisualFrom": "`items.action_title` of a row is not read by FeaturesAbout.astro (style 5 prints the picture, the title and the description of a card), so no page draws it and no box limits it",
       "fit": {
         "measured": false
       }
@@ -6314,6 +6434,8 @@
       "label": "Items 5 \u2014 Font icon",
       "role": "editorial.design_element",
       "customize": "keep",
+      "nonVisual": true,
+      "nonVisualFrom": "`items.font_icon` of a row is not read by FeaturesAbout.astro (style 5 prints the picture, the title and the description of a card), so no page draws it and no box limits it",
       "fit": {
         "measured": false
       }
@@ -6376,12 +6498,12 @@
         "measured": true,
         "boxes": {
           "desktop": {
-            "width": 310,
-            "height": 32
+            "width": 312,
+            "height": 31
           },
           "phone": {
-            "width": 282,
-            "height": 30
+            "width": 310,
+            "height": 29
           }
         },
         "lines": {
@@ -6451,6 +6573,8 @@
       "label": "Items 6 \u2014 Bg color",
       "role": "editorial.design_element",
       "customize": "keep",
+      "nonVisual": true,
+      "nonVisualFrom": "`items.bg_color` of a row is not read by FeaturesAbout.astro (style 5 prints the picture, the title and the description of a card), so no page draws it and no box limits it",
       "fit": {
         "measured": false
       }
@@ -6491,6 +6615,8 @@
       "sample": "",
       "label": "Items 6 \u2014 Action title",
       "role": "editorial.button_label",
+      "nonVisual": true,
+      "nonVisualFrom": "`items.action_title` of a row is not read by FeaturesAbout.astro (style 5 prints the picture, the title and the description of a card), so no page draws it and no box limits it",
       "fit": {
         "measured": false
       }
@@ -6510,6 +6636,8 @@
       "label": "Items 6 \u2014 Font icon",
       "role": "editorial.design_element",
       "customize": "keep",
+      "nonVisual": true,
+      "nonVisualFrom": "`items.font_icon` of a row is not read by FeaturesAbout.astro (style 5 prints the picture, the title and the description of a card), so no page draws it and no box limits it",
       "fit": {
         "measured": false
       }
@@ -6827,6 +6955,8 @@
         "item": 0,
         "kind": "menu_item"
       },
+      "nonVisual": true,
+      "nonVisualFrom": "`items.title` of a row is read by MenuCards.astro, FeaturesTiles.astro; `home-explore` is drawn by MenuList.astro (Home.astro), which prints `dish_name`, `dish_description`, `dish_price` and not this field (the captured page carries no stamp of it for this entry), so no page draws it and no box limits it",
       "fit": {
         "measured": false
       }
@@ -6850,6 +6980,8 @@
         "item": 0,
         "kind": "menu_item"
       },
+      "nonVisual": true,
+      "nonVisualFrom": "`items.description` of a row is read by MenuCards.astro, FeaturesTiles.astro; `home-explore` is drawn by MenuList.astro (Home.astro), which prints `dish_name`, `dish_description`, `dish_price` and not this field (the captured page carries no stamp of it for this entry), so no page draws it and no box limits it",
       "fit": {
         "measured": false
       }
@@ -6873,6 +7005,8 @@
         "item": 0,
         "kind": "menu_item"
       },
+      "nonVisual": true,
+      "nonVisualFrom": "`items.price` of a row is read by MenuCards.astro; `home-explore` is drawn by MenuList.astro (Home.astro), which prints `dish_name`, `dish_description`, `dish_price` and not this field (the captured page carries no stamp of it for this entry), so no page draws it and no box limits it",
       "fit": {
         "measured": false
       }
@@ -7050,6 +7184,8 @@
         "item": 1,
         "kind": "menu_item"
       },
+      "nonVisual": true,
+      "nonVisualFrom": "`items.title` of a row is read by MenuCards.astro, FeaturesTiles.astro; `home-explore` is drawn by MenuList.astro (Home.astro), which prints `dish_name`, `dish_description`, `dish_price` and not this field (the captured page carries no stamp of it for this entry), so no page draws it and no box limits it",
       "fit": {
         "measured": false
       }
@@ -7073,6 +7209,8 @@
         "item": 1,
         "kind": "menu_item"
       },
+      "nonVisual": true,
+      "nonVisualFrom": "`items.description` of a row is read by MenuCards.astro, FeaturesTiles.astro; `home-explore` is drawn by MenuList.astro (Home.astro), which prints `dish_name`, `dish_description`, `dish_price` and not this field (the captured page carries no stamp of it for this entry), so no page draws it and no box limits it",
       "fit": {
         "measured": false
       }
@@ -7096,6 +7234,8 @@
         "item": 1,
         "kind": "menu_item"
       },
+      "nonVisual": true,
+      "nonVisualFrom": "`items.price` of a row is read by MenuCards.astro; `home-explore` is drawn by MenuList.astro (Home.astro), which prints `dish_name`, `dish_description`, `dish_price` and not this field (the captured page carries no stamp of it for this entry), so no page draws it and no box limits it",
       "fit": {
         "measured": false
       }
@@ -7273,6 +7413,8 @@
         "item": 2,
         "kind": "menu_item"
       },
+      "nonVisual": true,
+      "nonVisualFrom": "`items.title` of a row is read by MenuCards.astro, FeaturesTiles.astro; `home-explore` is drawn by MenuList.astro (Home.astro), which prints `dish_name`, `dish_description`, `dish_price` and not this field (the captured page carries no stamp of it for this entry), so no page draws it and no box limits it",
       "fit": {
         "measured": false
       }
@@ -7296,6 +7438,8 @@
         "item": 2,
         "kind": "menu_item"
       },
+      "nonVisual": true,
+      "nonVisualFrom": "`items.description` of a row is read by MenuCards.astro, FeaturesTiles.astro; `home-explore` is drawn by MenuList.astro (Home.astro), which prints `dish_name`, `dish_description`, `dish_price` and not this field (the captured page carries no stamp of it for this entry), so no page draws it and no box limits it",
       "fit": {
         "measured": false
       }
@@ -7319,6 +7463,8 @@
         "item": 2,
         "kind": "menu_item"
       },
+      "nonVisual": true,
+      "nonVisualFrom": "`items.price` of a row is read by MenuCards.astro; `home-explore` is drawn by MenuList.astro (Home.astro), which prints `dish_name`, `dish_description`, `dish_price` and not this field (the captured page carries no stamp of it for this entry), so no page draws it and no box limits it",
       "fit": {
         "measured": false
       }
@@ -7496,6 +7642,8 @@
         "item": 3,
         "kind": "menu_item"
       },
+      "nonVisual": true,
+      "nonVisualFrom": "`items.title` of a row is read by MenuCards.astro, FeaturesTiles.astro; `home-explore` is drawn by MenuList.astro (Home.astro), which prints `dish_name`, `dish_description`, `dish_price` and not this field (the captured page carries no stamp of it for this entry), so no page draws it and no box limits it",
       "fit": {
         "measured": false
       }
@@ -7519,6 +7667,8 @@
         "item": 3,
         "kind": "menu_item"
       },
+      "nonVisual": true,
+      "nonVisualFrom": "`items.description` of a row is read by MenuCards.astro, FeaturesTiles.astro; `home-explore` is drawn by MenuList.astro (Home.astro), which prints `dish_name`, `dish_description`, `dish_price` and not this field (the captured page carries no stamp of it for this entry), so no page draws it and no box limits it",
       "fit": {
         "measured": false
       }
@@ -7542,6 +7692,8 @@
         "item": 3,
         "kind": "menu_item"
       },
+      "nonVisual": true,
+      "nonVisualFrom": "`items.price` of a row is read by MenuCards.astro; `home-explore` is drawn by MenuList.astro (Home.astro), which prints `dish_name`, `dish_description`, `dish_price` and not this field (the captured page carries no stamp of it for this entry), so no page draws it and no box limits it",
       "fit": {
         "measured": false
       }
@@ -7719,6 +7871,8 @@
         "item": 4,
         "kind": "menu_item"
       },
+      "nonVisual": true,
+      "nonVisualFrom": "`items.title` of a row is read by MenuCards.astro, FeaturesTiles.astro; `home-explore` is drawn by MenuList.astro (Home.astro), which prints `dish_name`, `dish_description`, `dish_price` and not this field (the captured page carries no stamp of it for this entry), so no page draws it and no box limits it",
       "fit": {
         "measured": false
       }
@@ -7742,6 +7896,8 @@
         "item": 4,
         "kind": "menu_item"
       },
+      "nonVisual": true,
+      "nonVisualFrom": "`items.description` of a row is read by MenuCards.astro, FeaturesTiles.astro; `home-explore` is drawn by MenuList.astro (Home.astro), which prints `dish_name`, `dish_description`, `dish_price` and not this field (the captured page carries no stamp of it for this entry), so no page draws it and no box limits it",
       "fit": {
         "measured": false
       }
@@ -7765,6 +7921,8 @@
         "item": 4,
         "kind": "menu_item"
       },
+      "nonVisual": true,
+      "nonVisualFrom": "`items.price` of a row is read by MenuCards.astro; `home-explore` is drawn by MenuList.astro (Home.astro), which prints `dish_name`, `dish_description`, `dish_price` and not this field (the captured page carries no stamp of it for this entry), so no page draws it and no box limits it",
       "fit": {
         "measured": false
       }
@@ -7942,6 +8100,8 @@
         "item": 5,
         "kind": "menu_item"
       },
+      "nonVisual": true,
+      "nonVisualFrom": "`items.title` of a row is read by MenuCards.astro, FeaturesTiles.astro; `home-explore` is drawn by MenuList.astro (Home.astro), which prints `dish_name`, `dish_description`, `dish_price` and not this field (the captured page carries no stamp of it for this entry), so no page draws it and no box limits it",
       "fit": {
         "measured": false
       }
@@ -7965,6 +8125,8 @@
         "item": 5,
         "kind": "menu_item"
       },
+      "nonVisual": true,
+      "nonVisualFrom": "`items.description` of a row is read by MenuCards.astro, FeaturesTiles.astro; `home-explore` is drawn by MenuList.astro (Home.astro), which prints `dish_name`, `dish_description`, `dish_price` and not this field (the captured page carries no stamp of it for this entry), so no page draws it and no box limits it",
       "fit": {
         "measured": false
       }
@@ -7988,6 +8150,8 @@
         "item": 5,
         "kind": "menu_item"
       },
+      "nonVisual": true,
+      "nonVisualFrom": "`items.price` of a row is read by MenuCards.astro; `home-explore` is drawn by MenuList.astro (Home.astro), which prints `dish_name`, `dish_description`, `dish_price` and not this field (the captured page carries no stamp of it for this entry), so no page draws it and no box limits it",
       "fit": {
         "measured": false
       }
@@ -8165,6 +8329,8 @@
         "item": 6,
         "kind": "menu_item"
       },
+      "nonVisual": true,
+      "nonVisualFrom": "`items.title` of a row is read by MenuCards.astro, FeaturesTiles.astro; `home-explore` is drawn by MenuList.astro (Home.astro), which prints `dish_name`, `dish_description`, `dish_price` and not this field (the captured page carries no stamp of it for this entry), so no page draws it and no box limits it",
       "fit": {
         "measured": false
       }
@@ -8188,6 +8354,8 @@
         "item": 6,
         "kind": "menu_item"
       },
+      "nonVisual": true,
+      "nonVisualFrom": "`items.description` of a row is read by MenuCards.astro, FeaturesTiles.astro; `home-explore` is drawn by MenuList.astro (Home.astro), which prints `dish_name`, `dish_description`, `dish_price` and not this field (the captured page carries no stamp of it for this entry), so no page draws it and no box limits it",
       "fit": {
         "measured": false
       }
@@ -8211,6 +8379,8 @@
         "item": 6,
         "kind": "menu_item"
       },
+      "nonVisual": true,
+      "nonVisualFrom": "`items.price` of a row is read by MenuCards.astro; `home-explore` is drawn by MenuList.astro (Home.astro), which prints `dish_name`, `dish_description`, `dish_price` and not this field (the captured page carries no stamp of it for this entry), so no page draws it and no box limits it",
       "fit": {
         "measured": false
       }
@@ -8388,6 +8558,8 @@
         "item": 7,
         "kind": "menu_item"
       },
+      "nonVisual": true,
+      "nonVisualFrom": "`items.title` of a row is read by MenuCards.astro, FeaturesTiles.astro; `home-explore` is drawn by MenuList.astro (Home.astro), which prints `dish_name`, `dish_description`, `dish_price` and not this field (the captured page carries no stamp of it for this entry), so no page draws it and no box limits it",
       "fit": {
         "measured": false
       }
@@ -8411,6 +8583,8 @@
         "item": 7,
         "kind": "menu_item"
       },
+      "nonVisual": true,
+      "nonVisualFrom": "`items.description` of a row is read by MenuCards.astro, FeaturesTiles.astro; `home-explore` is drawn by MenuList.astro (Home.astro), which prints `dish_name`, `dish_description`, `dish_price` and not this field (the captured page carries no stamp of it for this entry), so no page draws it and no box limits it",
       "fit": {
         "measured": false
       }
@@ -8434,6 +8608,8 @@
         "item": 7,
         "kind": "menu_item"
       },
+      "nonVisual": true,
+      "nonVisualFrom": "`items.price` of a row is read by MenuCards.astro; `home-explore` is drawn by MenuList.astro (Home.astro), which prints `dish_name`, `dish_description`, `dish_price` and not this field (the captured page carries no stamp of it for this entry), so no page draws it and no box limits it",
       "fit": {
         "measured": false
       }
@@ -8611,6 +8787,8 @@
         "item": 8,
         "kind": "menu_item"
       },
+      "nonVisual": true,
+      "nonVisualFrom": "`items.title` of a row is read by MenuCards.astro, FeaturesTiles.astro; `home-explore` is drawn by MenuList.astro (Home.astro), which prints `dish_name`, `dish_description`, `dish_price` and not this field (the captured page carries no stamp of it for this entry), so no page draws it and no box limits it",
       "fit": {
         "measured": false
       }
@@ -8634,6 +8812,8 @@
         "item": 8,
         "kind": "menu_item"
       },
+      "nonVisual": true,
+      "nonVisualFrom": "`items.description` of a row is read by MenuCards.astro, FeaturesTiles.astro; `home-explore` is drawn by MenuList.astro (Home.astro), which prints `dish_name`, `dish_description`, `dish_price` and not this field (the captured page carries no stamp of it for this entry), so no page draws it and no box limits it",
       "fit": {
         "measured": false
       }
@@ -8657,6 +8837,8 @@
         "item": 8,
         "kind": "menu_item"
       },
+      "nonVisual": true,
+      "nonVisualFrom": "`items.price` of a row is read by MenuCards.astro; `home-explore` is drawn by MenuList.astro (Home.astro), which prints `dish_name`, `dish_description`, `dish_price` and not this field (the captured page carries no stamp of it for this entry), so no page draws it and no box limits it",
       "fit": {
         "measured": false
       }
@@ -8834,6 +9016,8 @@
         "item": 9,
         "kind": "menu_item"
       },
+      "nonVisual": true,
+      "nonVisualFrom": "`items.title` of a row is read by MenuCards.astro, FeaturesTiles.astro; `home-explore` is drawn by MenuList.astro (Home.astro), which prints `dish_name`, `dish_description`, `dish_price` and not this field (the captured page carries no stamp of it for this entry), so no page draws it and no box limits it",
       "fit": {
         "measured": false
       }
@@ -8857,6 +9041,8 @@
         "item": 9,
         "kind": "menu_item"
       },
+      "nonVisual": true,
+      "nonVisualFrom": "`items.description` of a row is read by MenuCards.astro, FeaturesTiles.astro; `home-explore` is drawn by MenuList.astro (Home.astro), which prints `dish_name`, `dish_description`, `dish_price` and not this field (the captured page carries no stamp of it for this entry), so no page draws it and no box limits it",
       "fit": {
         "measured": false
       }
@@ -8880,6 +9066,8 @@
         "item": 9,
         "kind": "menu_item"
       },
+      "nonVisual": true,
+      "nonVisualFrom": "`items.price` of a row is read by MenuCards.astro; `home-explore` is drawn by MenuList.astro (Home.astro), which prints `dish_name`, `dish_description`, `dish_price` and not this field (the captured page carries no stamp of it for this entry), so no page draws it and no box limits it",
       "fit": {
         "measured": false
       }
@@ -9239,6 +9427,8 @@
         "item": 0,
         "kind": "menu_item"
       },
+      "nonVisual": true,
+      "nonVisualFrom": "`items.title` of a row is read by MenuCards.astro, FeaturesTiles.astro; `home-sea` is drawn by MenuList.astro (Home.astro), which prints `dish_name`, `dish_description`, `dish_price` and not this field (the captured page carries no stamp of it for this entry), so no page draws it and no box limits it",
       "fit": {
         "measured": false
       }
@@ -9262,6 +9452,8 @@
         "item": 0,
         "kind": "menu_item"
       },
+      "nonVisual": true,
+      "nonVisualFrom": "`items.description` of a row is read by MenuCards.astro, FeaturesTiles.astro; `home-sea` is drawn by MenuList.astro (Home.astro), which prints `dish_name`, `dish_description`, `dish_price` and not this field (the captured page carries no stamp of it for this entry), so no page draws it and no box limits it",
       "fit": {
         "measured": false
       }
@@ -9285,6 +9477,8 @@
         "item": 0,
         "kind": "menu_item"
       },
+      "nonVisual": true,
+      "nonVisualFrom": "`items.price` of a row is read by MenuCards.astro; `home-sea` is drawn by MenuList.astro (Home.astro), which prints `dish_name`, `dish_description`, `dish_price` and not this field (the captured page carries no stamp of it for this entry), so no page draws it and no box limits it",
       "fit": {
         "measured": false
       }
@@ -9462,6 +9656,8 @@
         "item": 1,
         "kind": "menu_item"
       },
+      "nonVisual": true,
+      "nonVisualFrom": "`items.title` of a row is read by MenuCards.astro, FeaturesTiles.astro; `home-sea` is drawn by MenuList.astro (Home.astro), which prints `dish_name`, `dish_description`, `dish_price` and not this field (the captured page carries no stamp of it for this entry), so no page draws it and no box limits it",
       "fit": {
         "measured": false
       }
@@ -9485,6 +9681,8 @@
         "item": 1,
         "kind": "menu_item"
       },
+      "nonVisual": true,
+      "nonVisualFrom": "`items.description` of a row is read by MenuCards.astro, FeaturesTiles.astro; `home-sea` is drawn by MenuList.astro (Home.astro), which prints `dish_name`, `dish_description`, `dish_price` and not this field (the captured page carries no stamp of it for this entry), so no page draws it and no box limits it",
       "fit": {
         "measured": false
       }
@@ -9508,6 +9706,8 @@
         "item": 1,
         "kind": "menu_item"
       },
+      "nonVisual": true,
+      "nonVisualFrom": "`items.price` of a row is read by MenuCards.astro; `home-sea` is drawn by MenuList.astro (Home.astro), which prints `dish_name`, `dish_description`, `dish_price` and not this field (the captured page carries no stamp of it for this entry), so no page draws it and no box limits it",
       "fit": {
         "measured": false
       }
@@ -9685,6 +9885,8 @@
         "item": 2,
         "kind": "menu_item"
       },
+      "nonVisual": true,
+      "nonVisualFrom": "`items.title` of a row is read by MenuCards.astro, FeaturesTiles.astro; `home-sea` is drawn by MenuList.astro (Home.astro), which prints `dish_name`, `dish_description`, `dish_price` and not this field (the captured page carries no stamp of it for this entry), so no page draws it and no box limits it",
       "fit": {
         "measured": false
       }
@@ -9708,6 +9910,8 @@
         "item": 2,
         "kind": "menu_item"
       },
+      "nonVisual": true,
+      "nonVisualFrom": "`items.description` of a row is read by MenuCards.astro, FeaturesTiles.astro; `home-sea` is drawn by MenuList.astro (Home.astro), which prints `dish_name`, `dish_description`, `dish_price` and not this field (the captured page carries no stamp of it for this entry), so no page draws it and no box limits it",
       "fit": {
         "measured": false
       }
@@ -9731,6 +9935,8 @@
         "item": 2,
         "kind": "menu_item"
       },
+      "nonVisual": true,
+      "nonVisualFrom": "`items.price` of a row is read by MenuCards.astro; `home-sea` is drawn by MenuList.astro (Home.astro), which prints `dish_name`, `dish_description`, `dish_price` and not this field (the captured page carries no stamp of it for this entry), so no page draws it and no box limits it",
       "fit": {
         "measured": false
       }
@@ -9908,6 +10114,8 @@
         "item": 3,
         "kind": "menu_item"
       },
+      "nonVisual": true,
+      "nonVisualFrom": "`items.title` of a row is read by MenuCards.astro, FeaturesTiles.astro; `home-sea` is drawn by MenuList.astro (Home.astro), which prints `dish_name`, `dish_description`, `dish_price` and not this field (the captured page carries no stamp of it for this entry), so no page draws it and no box limits it",
       "fit": {
         "measured": false
       }
@@ -9931,6 +10139,8 @@
         "item": 3,
         "kind": "menu_item"
       },
+      "nonVisual": true,
+      "nonVisualFrom": "`items.description` of a row is read by MenuCards.astro, FeaturesTiles.astro; `home-sea` is drawn by MenuList.astro (Home.astro), which prints `dish_name`, `dish_description`, `dish_price` and not this field (the captured page carries no stamp of it for this entry), so no page draws it and no box limits it",
       "fit": {
         "measured": false
       }
@@ -9954,6 +10164,8 @@
         "item": 3,
         "kind": "menu_item"
       },
+      "nonVisual": true,
+      "nonVisualFrom": "`items.price` of a row is read by MenuCards.astro; `home-sea` is drawn by MenuList.astro (Home.astro), which prints `dish_name`, `dish_description`, `dish_price` and not this field (the captured page carries no stamp of it for this entry), so no page draws it and no box limits it",
       "fit": {
         "measured": false
       }
@@ -10131,6 +10343,8 @@
         "item": 4,
         "kind": "menu_item"
       },
+      "nonVisual": true,
+      "nonVisualFrom": "`items.title` of a row is read by MenuCards.astro, FeaturesTiles.astro; `home-sea` is drawn by MenuList.astro (Home.astro), which prints `dish_name`, `dish_description`, `dish_price` and not this field (the captured page carries no stamp of it for this entry), so no page draws it and no box limits it",
       "fit": {
         "measured": false
       }
@@ -10154,6 +10368,8 @@
         "item": 4,
         "kind": "menu_item"
       },
+      "nonVisual": true,
+      "nonVisualFrom": "`items.description` of a row is read by MenuCards.astro, FeaturesTiles.astro; `home-sea` is drawn by MenuList.astro (Home.astro), which prints `dish_name`, `dish_description`, `dish_price` and not this field (the captured page carries no stamp of it for this entry), so no page draws it and no box limits it",
       "fit": {
         "measured": false
       }
@@ -10177,6 +10393,8 @@
         "item": 4,
         "kind": "menu_item"
       },
+      "nonVisual": true,
+      "nonVisualFrom": "`items.price` of a row is read by MenuCards.astro; `home-sea` is drawn by MenuList.astro (Home.astro), which prints `dish_name`, `dish_description`, `dish_price` and not this field (the captured page carries no stamp of it for this entry), so no page draws it and no box limits it",
       "fit": {
         "measured": false
       }
@@ -10354,6 +10572,8 @@
         "item": 5,
         "kind": "menu_item"
       },
+      "nonVisual": true,
+      "nonVisualFrom": "`items.title` of a row is read by MenuCards.astro, FeaturesTiles.astro; `home-sea` is drawn by MenuList.astro (Home.astro), which prints `dish_name`, `dish_description`, `dish_price` and not this field (the captured page carries no stamp of it for this entry), so no page draws it and no box limits it",
       "fit": {
         "measured": false
       }
@@ -10377,6 +10597,8 @@
         "item": 5,
         "kind": "menu_item"
       },
+      "nonVisual": true,
+      "nonVisualFrom": "`items.description` of a row is read by MenuCards.astro, FeaturesTiles.astro; `home-sea` is drawn by MenuList.astro (Home.astro), which prints `dish_name`, `dish_description`, `dish_price` and not this field (the captured page carries no stamp of it for this entry), so no page draws it and no box limits it",
       "fit": {
         "measured": false
       }
@@ -10400,6 +10622,8 @@
         "item": 5,
         "kind": "menu_item"
       },
+      "nonVisual": true,
+      "nonVisualFrom": "`items.price` of a row is read by MenuCards.astro; `home-sea` is drawn by MenuList.astro (Home.astro), which prints `dish_name`, `dish_description`, `dish_price` and not this field (the captured page carries no stamp of it for this entry), so no page draws it and no box limits it",
       "fit": {
         "measured": false
       }
@@ -10696,6 +10920,8 @@
         "item": 0,
         "kind": "menu_item"
       },
+      "nonVisual": true,
+      "nonVisualFrom": "`items.title` of a row is read by MenuCards.astro, FeaturesTiles.astro; `home-land` is drawn by MenuList.astro (Home.astro), which prints `dish_name`, `dish_description`, `dish_price` and not this field (the captured page carries no stamp of it for this entry), so no page draws it and no box limits it",
       "fit": {
         "measured": false
       }
@@ -10719,6 +10945,8 @@
         "item": 0,
         "kind": "menu_item"
       },
+      "nonVisual": true,
+      "nonVisualFrom": "`items.description` of a row is read by MenuCards.astro, FeaturesTiles.astro; `home-land` is drawn by MenuList.astro (Home.astro), which prints `dish_name`, `dish_description`, `dish_price` and not this field (the captured page carries no stamp of it for this entry), so no page draws it and no box limits it",
       "fit": {
         "measured": false
       }
@@ -10742,6 +10970,8 @@
         "item": 0,
         "kind": "menu_item"
       },
+      "nonVisual": true,
+      "nonVisualFrom": "`items.price` of a row is read by MenuCards.astro; `home-land` is drawn by MenuList.astro (Home.astro), which prints `dish_name`, `dish_description`, `dish_price` and not this field (the captured page carries no stamp of it for this entry), so no page draws it and no box limits it",
       "fit": {
         "measured": false
       }
@@ -10919,6 +11149,8 @@
         "item": 1,
         "kind": "menu_item"
       },
+      "nonVisual": true,
+      "nonVisualFrom": "`items.title` of a row is read by MenuCards.astro, FeaturesTiles.astro; `home-land` is drawn by MenuList.astro (Home.astro), which prints `dish_name`, `dish_description`, `dish_price` and not this field (the captured page carries no stamp of it for this entry), so no page draws it and no box limits it",
       "fit": {
         "measured": false
       }
@@ -10942,6 +11174,8 @@
         "item": 1,
         "kind": "menu_item"
       },
+      "nonVisual": true,
+      "nonVisualFrom": "`items.description` of a row is read by MenuCards.astro, FeaturesTiles.astro; `home-land` is drawn by MenuList.astro (Home.astro), which prints `dish_name`, `dish_description`, `dish_price` and not this field (the captured page carries no stamp of it for this entry), so no page draws it and no box limits it",
       "fit": {
         "measured": false
       }
@@ -10965,6 +11199,8 @@
         "item": 1,
         "kind": "menu_item"
       },
+      "nonVisual": true,
+      "nonVisualFrom": "`items.price` of a row is read by MenuCards.astro; `home-land` is drawn by MenuList.astro (Home.astro), which prints `dish_name`, `dish_description`, `dish_price` and not this field (the captured page carries no stamp of it for this entry), so no page draws it and no box limits it",
       "fit": {
         "measured": false
       }
@@ -11142,6 +11378,8 @@
         "item": 2,
         "kind": "menu_item"
       },
+      "nonVisual": true,
+      "nonVisualFrom": "`items.title` of a row is read by MenuCards.astro, FeaturesTiles.astro; `home-land` is drawn by MenuList.astro (Home.astro), which prints `dish_name`, `dish_description`, `dish_price` and not this field (the captured page carries no stamp of it for this entry), so no page draws it and no box limits it",
       "fit": {
         "measured": false
       }
@@ -11165,6 +11403,8 @@
         "item": 2,
         "kind": "menu_item"
       },
+      "nonVisual": true,
+      "nonVisualFrom": "`items.description` of a row is read by MenuCards.astro, FeaturesTiles.astro; `home-land` is drawn by MenuList.astro (Home.astro), which prints `dish_name`, `dish_description`, `dish_price` and not this field (the captured page carries no stamp of it for this entry), so no page draws it and no box limits it",
       "fit": {
         "measured": false
       }
@@ -11188,6 +11428,8 @@
         "item": 2,
         "kind": "menu_item"
       },
+      "nonVisual": true,
+      "nonVisualFrom": "`items.price` of a row is read by MenuCards.astro; `home-land` is drawn by MenuList.astro (Home.astro), which prints `dish_name`, `dish_description`, `dish_price` and not this field (the captured page carries no stamp of it for this entry), so no page draws it and no box limits it",
       "fit": {
         "measured": false
       }
@@ -11365,6 +11607,8 @@
         "item": 3,
         "kind": "menu_item"
       },
+      "nonVisual": true,
+      "nonVisualFrom": "`items.title` of a row is read by MenuCards.astro, FeaturesTiles.astro; `home-land` is drawn by MenuList.astro (Home.astro), which prints `dish_name`, `dish_description`, `dish_price` and not this field (the captured page carries no stamp of it for this entry), so no page draws it and no box limits it",
       "fit": {
         "measured": false
       }
@@ -11388,6 +11632,8 @@
         "item": 3,
         "kind": "menu_item"
       },
+      "nonVisual": true,
+      "nonVisualFrom": "`items.description` of a row is read by MenuCards.astro, FeaturesTiles.astro; `home-land` is drawn by MenuList.astro (Home.astro), which prints `dish_name`, `dish_description`, `dish_price` and not this field (the captured page carries no stamp of it for this entry), so no page draws it and no box limits it",
       "fit": {
         "measured": false
       }
@@ -11411,6 +11657,8 @@
         "item": 3,
         "kind": "menu_item"
       },
+      "nonVisual": true,
+      "nonVisualFrom": "`items.price` of a row is read by MenuCards.astro; `home-land` is drawn by MenuList.astro (Home.astro), which prints `dish_name`, `dish_description`, `dish_price` and not this field (the captured page carries no stamp of it for this entry), so no page draws it and no box limits it",
       "fit": {
         "measured": false
       }
@@ -11588,6 +11836,8 @@
         "item": 4,
         "kind": "menu_item"
       },
+      "nonVisual": true,
+      "nonVisualFrom": "`items.title` of a row is read by MenuCards.astro, FeaturesTiles.astro; `home-land` is drawn by MenuList.astro (Home.astro), which prints `dish_name`, `dish_description`, `dish_price` and not this field (the captured page carries no stamp of it for this entry), so no page draws it and no box limits it",
       "fit": {
         "measured": false
       }
@@ -11611,6 +11861,8 @@
         "item": 4,
         "kind": "menu_item"
       },
+      "nonVisual": true,
+      "nonVisualFrom": "`items.description` of a row is read by MenuCards.astro, FeaturesTiles.astro; `home-land` is drawn by MenuList.astro (Home.astro), which prints `dish_name`, `dish_description`, `dish_price` and not this field (the captured page carries no stamp of it for this entry), so no page draws it and no box limits it",
       "fit": {
         "measured": false
       }
@@ -11634,6 +11886,8 @@
         "item": 4,
         "kind": "menu_item"
       },
+      "nonVisual": true,
+      "nonVisualFrom": "`items.price` of a row is read by MenuCards.astro; `home-land` is drawn by MenuList.astro (Home.astro), which prints `dish_name`, `dish_description`, `dish_price` and not this field (the captured page carries no stamp of it for this entry), so no page draws it and no box limits it",
       "fit": {
         "measured": false
       }
@@ -11811,6 +12065,8 @@
         "item": 5,
         "kind": "menu_item"
       },
+      "nonVisual": true,
+      "nonVisualFrom": "`items.title` of a row is read by MenuCards.astro, FeaturesTiles.astro; `home-land` is drawn by MenuList.astro (Home.astro), which prints `dish_name`, `dish_description`, `dish_price` and not this field (the captured page carries no stamp of it for this entry), so no page draws it and no box limits it",
       "fit": {
         "measured": false
       }
@@ -11834,6 +12090,8 @@
         "item": 5,
         "kind": "menu_item"
       },
+      "nonVisual": true,
+      "nonVisualFrom": "`items.description` of a row is read by MenuCards.astro, FeaturesTiles.astro; `home-land` is drawn by MenuList.astro (Home.astro), which prints `dish_name`, `dish_description`, `dish_price` and not this field (the captured page carries no stamp of it for this entry), so no page draws it and no box limits it",
       "fit": {
         "measured": false
       }
@@ -11857,6 +12115,8 @@
         "item": 5,
         "kind": "menu_item"
       },
+      "nonVisual": true,
+      "nonVisualFrom": "`items.price` of a row is read by MenuCards.astro; `home-land` is drawn by MenuList.astro (Home.astro), which prints `dish_name`, `dish_description`, `dish_price` and not this field (the captured page carries no stamp of it for this entry), so no page draws it and no box limits it",
       "fit": {
         "measured": false
       }
@@ -12153,6 +12413,8 @@
         "item": 0,
         "kind": "menu_item"
       },
+      "nonVisual": true,
+      "nonVisualFrom": "`items.title` of a row is read by MenuCards.astro, FeaturesTiles.astro; `home-sky` is drawn by MenuList.astro (Home.astro), which prints `dish_name`, `dish_description`, `dish_price` and not this field (the captured page carries no stamp of it for this entry), so no page draws it and no box limits it",
       "fit": {
         "measured": false
       }
@@ -12176,6 +12438,8 @@
         "item": 0,
         "kind": "menu_item"
       },
+      "nonVisual": true,
+      "nonVisualFrom": "`items.description` of a row is read by MenuCards.astro, FeaturesTiles.astro; `home-sky` is drawn by MenuList.astro (Home.astro), which prints `dish_name`, `dish_description`, `dish_price` and not this field (the captured page carries no stamp of it for this entry), so no page draws it and no box limits it",
       "fit": {
         "measured": false
       }
@@ -12199,6 +12463,8 @@
         "item": 0,
         "kind": "menu_item"
       },
+      "nonVisual": true,
+      "nonVisualFrom": "`items.price` of a row is read by MenuCards.astro; `home-sky` is drawn by MenuList.astro (Home.astro), which prints `dish_name`, `dish_description`, `dish_price` and not this field (the captured page carries no stamp of it for this entry), so no page draws it and no box limits it",
       "fit": {
         "measured": false
       }
@@ -12376,6 +12642,8 @@
         "item": 1,
         "kind": "menu_item"
       },
+      "nonVisual": true,
+      "nonVisualFrom": "`items.title` of a row is read by MenuCards.astro, FeaturesTiles.astro; `home-sky` is drawn by MenuList.astro (Home.astro), which prints `dish_name`, `dish_description`, `dish_price` and not this field (the captured page carries no stamp of it for this entry), so no page draws it and no box limits it",
       "fit": {
         "measured": false
       }
@@ -12399,6 +12667,8 @@
         "item": 1,
         "kind": "menu_item"
       },
+      "nonVisual": true,
+      "nonVisualFrom": "`items.description` of a row is read by MenuCards.astro, FeaturesTiles.astro; `home-sky` is drawn by MenuList.astro (Home.astro), which prints `dish_name`, `dish_description`, `dish_price` and not this field (the captured page carries no stamp of it for this entry), so no page draws it and no box limits it",
       "fit": {
         "measured": false
       }
@@ -12422,6 +12692,8 @@
         "item": 1,
         "kind": "menu_item"
       },
+      "nonVisual": true,
+      "nonVisualFrom": "`items.price` of a row is read by MenuCards.astro; `home-sky` is drawn by MenuList.astro (Home.astro), which prints `dish_name`, `dish_description`, `dish_price` and not this field (the captured page carries no stamp of it for this entry), so no page draws it and no box limits it",
       "fit": {
         "measured": false
       }
@@ -12599,6 +12871,8 @@
         "item": 2,
         "kind": "menu_item"
       },
+      "nonVisual": true,
+      "nonVisualFrom": "`items.title` of a row is read by MenuCards.astro, FeaturesTiles.astro; `home-sky` is drawn by MenuList.astro (Home.astro), which prints `dish_name`, `dish_description`, `dish_price` and not this field (the captured page carries no stamp of it for this entry), so no page draws it and no box limits it",
       "fit": {
         "measured": false
       }
@@ -12622,6 +12896,8 @@
         "item": 2,
         "kind": "menu_item"
       },
+      "nonVisual": true,
+      "nonVisualFrom": "`items.description` of a row is read by MenuCards.astro, FeaturesTiles.astro; `home-sky` is drawn by MenuList.astro (Home.astro), which prints `dish_name`, `dish_description`, `dish_price` and not this field (the captured page carries no stamp of it for this entry), so no page draws it and no box limits it",
       "fit": {
         "measured": false
       }
@@ -12645,6 +12921,8 @@
         "item": 2,
         "kind": "menu_item"
       },
+      "nonVisual": true,
+      "nonVisualFrom": "`items.price` of a row is read by MenuCards.astro; `home-sky` is drawn by MenuList.astro (Home.astro), which prints `dish_name`, `dish_description`, `dish_price` and not this field (the captured page carries no stamp of it for this entry), so no page draws it and no box limits it",
       "fit": {
         "measured": false
       }
@@ -12822,6 +13100,8 @@
         "item": 3,
         "kind": "menu_item"
       },
+      "nonVisual": true,
+      "nonVisualFrom": "`items.title` of a row is read by MenuCards.astro, FeaturesTiles.astro; `home-sky` is drawn by MenuList.astro (Home.astro), which prints `dish_name`, `dish_description`, `dish_price` and not this field (the captured page carries no stamp of it for this entry), so no page draws it and no box limits it",
       "fit": {
         "measured": false
       }
@@ -12845,6 +13125,8 @@
         "item": 3,
         "kind": "menu_item"
       },
+      "nonVisual": true,
+      "nonVisualFrom": "`items.description` of a row is read by MenuCards.astro, FeaturesTiles.astro; `home-sky` is drawn by MenuList.astro (Home.astro), which prints `dish_name`, `dish_description`, `dish_price` and not this field (the captured page carries no stamp of it for this entry), so no page draws it and no box limits it",
       "fit": {
         "measured": false
       }
@@ -12868,6 +13150,8 @@
         "item": 3,
         "kind": "menu_item"
       },
+      "nonVisual": true,
+      "nonVisualFrom": "`items.price` of a row is read by MenuCards.astro; `home-sky` is drawn by MenuList.astro (Home.astro), which prints `dish_name`, `dish_description`, `dish_price` and not this field (the captured page carries no stamp of it for this entry), so no page draws it and no box limits it",
       "fit": {
         "measured": false
       }
@@ -13045,6 +13329,8 @@
         "item": 4,
         "kind": "menu_item"
       },
+      "nonVisual": true,
+      "nonVisualFrom": "`items.title` of a row is read by MenuCards.astro, FeaturesTiles.astro; `home-sky` is drawn by MenuList.astro (Home.astro), which prints `dish_name`, `dish_description`, `dish_price` and not this field (the captured page carries no stamp of it for this entry), so no page draws it and no box limits it",
       "fit": {
         "measured": false
       }
@@ -13068,6 +13354,8 @@
         "item": 4,
         "kind": "menu_item"
       },
+      "nonVisual": true,
+      "nonVisualFrom": "`items.description` of a row is read by MenuCards.astro, FeaturesTiles.astro; `home-sky` is drawn by MenuList.astro (Home.astro), which prints `dish_name`, `dish_description`, `dish_price` and not this field (the captured page carries no stamp of it for this entry), so no page draws it and no box limits it",
       "fit": {
         "measured": false
       }
@@ -13091,6 +13379,8 @@
         "item": 4,
         "kind": "menu_item"
       },
+      "nonVisual": true,
+      "nonVisualFrom": "`items.price` of a row is read by MenuCards.astro; `home-sky` is drawn by MenuList.astro (Home.astro), which prints `dish_name`, `dish_description`, `dish_price` and not this field (the captured page carries no stamp of it for this entry), so no page draws it and no box limits it",
       "fit": {
         "measured": false
       }
@@ -13268,6 +13558,8 @@
         "item": 5,
         "kind": "menu_item"
       },
+      "nonVisual": true,
+      "nonVisualFrom": "`items.title` of a row is read by MenuCards.astro, FeaturesTiles.astro; `home-sky` is drawn by MenuList.astro (Home.astro), which prints `dish_name`, `dish_description`, `dish_price` and not this field (the captured page carries no stamp of it for this entry), so no page draws it and no box limits it",
       "fit": {
         "measured": false
       }
@@ -13291,6 +13583,8 @@
         "item": 5,
         "kind": "menu_item"
       },
+      "nonVisual": true,
+      "nonVisualFrom": "`items.description` of a row is read by MenuCards.astro, FeaturesTiles.astro; `home-sky` is drawn by MenuList.astro (Home.astro), which prints `dish_name`, `dish_description`, `dish_price` and not this field (the captured page carries no stamp of it for this entry), so no page draws it and no box limits it",
       "fit": {
         "measured": false
       }
@@ -13314,6 +13608,8 @@
         "item": 5,
         "kind": "menu_item"
       },
+      "nonVisual": true,
+      "nonVisualFrom": "`items.price` of a row is read by MenuCards.astro; `home-sky` is drawn by MenuList.astro (Home.astro), which prints `dish_name`, `dish_description`, `dish_price` and not this field (the captured page carries no stamp of it for this entry), so no page draws it and no box limits it",
       "fit": {
         "measured": false
       }
@@ -13610,6 +13906,8 @@
         "item": 0,
         "kind": "menu_item"
       },
+      "nonVisual": true,
+      "nonVisualFrom": "`items.title` of a row is read by MenuCards.astro, FeaturesTiles.astro; `home-desserts` is drawn by MenuList.astro (Home.astro), which prints `dish_name`, `dish_description`, `dish_price` and not this field (the captured page carries no stamp of it for this entry), so no page draws it and no box limits it",
       "fit": {
         "measured": false
       }
@@ -13633,6 +13931,8 @@
         "item": 0,
         "kind": "menu_item"
       },
+      "nonVisual": true,
+      "nonVisualFrom": "`items.description` of a row is read by MenuCards.astro, FeaturesTiles.astro; `home-desserts` is drawn by MenuList.astro (Home.astro), which prints `dish_name`, `dish_description`, `dish_price` and not this field (the captured page carries no stamp of it for this entry), so no page draws it and no box limits it",
       "fit": {
         "measured": false
       }
@@ -13656,6 +13956,8 @@
         "item": 0,
         "kind": "menu_item"
       },
+      "nonVisual": true,
+      "nonVisualFrom": "`items.price` of a row is read by MenuCards.astro; `home-desserts` is drawn by MenuList.astro (Home.astro), which prints `dish_name`, `dish_description`, `dish_price` and not this field (the captured page carries no stamp of it for this entry), so no page draws it and no box limits it",
       "fit": {
         "measured": false
       }
@@ -13833,6 +14135,8 @@
         "item": 1,
         "kind": "menu_item"
       },
+      "nonVisual": true,
+      "nonVisualFrom": "`items.title` of a row is read by MenuCards.astro, FeaturesTiles.astro; `home-desserts` is drawn by MenuList.astro (Home.astro), which prints `dish_name`, `dish_description`, `dish_price` and not this field (the captured page carries no stamp of it for this entry), so no page draws it and no box limits it",
       "fit": {
         "measured": false
       }
@@ -13856,6 +14160,8 @@
         "item": 1,
         "kind": "menu_item"
       },
+      "nonVisual": true,
+      "nonVisualFrom": "`items.description` of a row is read by MenuCards.astro, FeaturesTiles.astro; `home-desserts` is drawn by MenuList.astro (Home.astro), which prints `dish_name`, `dish_description`, `dish_price` and not this field (the captured page carries no stamp of it for this entry), so no page draws it and no box limits it",
       "fit": {
         "measured": false
       }
@@ -13879,6 +14185,8 @@
         "item": 1,
         "kind": "menu_item"
       },
+      "nonVisual": true,
+      "nonVisualFrom": "`items.price` of a row is read by MenuCards.astro; `home-desserts` is drawn by MenuList.astro (Home.astro), which prints `dish_name`, `dish_description`, `dish_price` and not this field (the captured page carries no stamp of it for this entry), so no page draws it and no box limits it",
       "fit": {
         "measured": false
       }
@@ -14056,6 +14364,8 @@
         "item": 2,
         "kind": "menu_item"
       },
+      "nonVisual": true,
+      "nonVisualFrom": "`items.title` of a row is read by MenuCards.astro, FeaturesTiles.astro; `home-desserts` is drawn by MenuList.astro (Home.astro), which prints `dish_name`, `dish_description`, `dish_price` and not this field (the captured page carries no stamp of it for this entry), so no page draws it and no box limits it",
       "fit": {
         "measured": false
       }
@@ -14079,6 +14389,8 @@
         "item": 2,
         "kind": "menu_item"
       },
+      "nonVisual": true,
+      "nonVisualFrom": "`items.description` of a row is read by MenuCards.astro, FeaturesTiles.astro; `home-desserts` is drawn by MenuList.astro (Home.astro), which prints `dish_name`, `dish_description`, `dish_price` and not this field (the captured page carries no stamp of it for this entry), so no page draws it and no box limits it",
       "fit": {
         "measured": false
       }
@@ -14102,6 +14414,8 @@
         "item": 2,
         "kind": "menu_item"
       },
+      "nonVisual": true,
+      "nonVisualFrom": "`items.price` of a row is read by MenuCards.astro; `home-desserts` is drawn by MenuList.astro (Home.astro), which prints `dish_name`, `dish_description`, `dish_price` and not this field (the captured page carries no stamp of it for this entry), so no page draws it and no box limits it",
       "fit": {
         "measured": false
       }
@@ -14279,6 +14593,8 @@
         "item": 3,
         "kind": "menu_item"
       },
+      "nonVisual": true,
+      "nonVisualFrom": "`items.title` of a row is read by MenuCards.astro, FeaturesTiles.astro; `home-desserts` is drawn by MenuList.astro (Home.astro), which prints `dish_name`, `dish_description`, `dish_price` and not this field (the captured page carries no stamp of it for this entry), so no page draws it and no box limits it",
       "fit": {
         "measured": false
       }
@@ -14302,6 +14618,8 @@
         "item": 3,
         "kind": "menu_item"
       },
+      "nonVisual": true,
+      "nonVisualFrom": "`items.description` of a row is read by MenuCards.astro, FeaturesTiles.astro; `home-desserts` is drawn by MenuList.astro (Home.astro), which prints `dish_name`, `dish_description`, `dish_price` and not this field (the captured page carries no stamp of it for this entry), so no page draws it and no box limits it",
       "fit": {
         "measured": false
       }
@@ -14325,6 +14643,8 @@
         "item": 3,
         "kind": "menu_item"
       },
+      "nonVisual": true,
+      "nonVisualFrom": "`items.price` of a row is read by MenuCards.astro; `home-desserts` is drawn by MenuList.astro (Home.astro), which prints `dish_name`, `dish_description`, `dish_price` and not this field (the captured page carries no stamp of it for this entry), so no page draws it and no box limits it",
       "fit": {
         "measured": false
       }
@@ -14502,6 +14822,8 @@
         "item": 4,
         "kind": "menu_item"
       },
+      "nonVisual": true,
+      "nonVisualFrom": "`items.title` of a row is read by MenuCards.astro, FeaturesTiles.astro; `home-desserts` is drawn by MenuList.astro (Home.astro), which prints `dish_name`, `dish_description`, `dish_price` and not this field (the captured page carries no stamp of it for this entry), so no page draws it and no box limits it",
       "fit": {
         "measured": false
       }
@@ -14525,6 +14847,8 @@
         "item": 4,
         "kind": "menu_item"
       },
+      "nonVisual": true,
+      "nonVisualFrom": "`items.description` of a row is read by MenuCards.astro, FeaturesTiles.astro; `home-desserts` is drawn by MenuList.astro (Home.astro), which prints `dish_name`, `dish_description`, `dish_price` and not this field (the captured page carries no stamp of it for this entry), so no page draws it and no box limits it",
       "fit": {
         "measured": false
       }
@@ -14548,6 +14872,8 @@
         "item": 4,
         "kind": "menu_item"
       },
+      "nonVisual": true,
+      "nonVisualFrom": "`items.price` of a row is read by MenuCards.astro; `home-desserts` is drawn by MenuList.astro (Home.astro), which prints `dish_name`, `dish_description`, `dish_price` and not this field (the captured page carries no stamp of it for this entry), so no page draws it and no box limits it",
       "fit": {
         "measured": false
       }
@@ -14725,6 +15051,8 @@
         "item": 5,
         "kind": "menu_item"
       },
+      "nonVisual": true,
+      "nonVisualFrom": "`items.title` of a row is read by MenuCards.astro, FeaturesTiles.astro; `home-desserts` is drawn by MenuList.astro (Home.astro), which prints `dish_name`, `dish_description`, `dish_price` and not this field (the captured page carries no stamp of it for this entry), so no page draws it and no box limits it",
       "fit": {
         "measured": false
       }
@@ -14748,6 +15076,8 @@
         "item": 5,
         "kind": "menu_item"
       },
+      "nonVisual": true,
+      "nonVisualFrom": "`items.description` of a row is read by MenuCards.astro, FeaturesTiles.astro; `home-desserts` is drawn by MenuList.astro (Home.astro), which prints `dish_name`, `dish_description`, `dish_price` and not this field (the captured page carries no stamp of it for this entry), so no page draws it and no box limits it",
       "fit": {
         "measured": false
       }
@@ -14771,6 +15101,8 @@
         "item": 5,
         "kind": "menu_item"
       },
+      "nonVisual": true,
+      "nonVisualFrom": "`items.price` of a row is read by MenuCards.astro; `home-desserts` is drawn by MenuList.astro (Home.astro), which prints `dish_name`, `dish_description`, `dish_price` and not this field (the captured page carries no stamp of it for this entry), so no page draws it and no box limits it",
       "fit": {
         "measured": false
       }
@@ -15067,6 +15399,8 @@
         "item": 0,
         "kind": "menu_item"
       },
+      "nonVisual": true,
+      "nonVisualFrom": "`items.title` of a row is read by MenuCards.astro, FeaturesTiles.astro; `home-tea` is drawn by MenuList.astro (Home.astro), which prints `dish_name`, `dish_description`, `dish_price` and not this field (the captured page carries no stamp of it for this entry), so no page draws it and no box limits it",
       "fit": {
         "measured": false
       }
@@ -15090,6 +15424,8 @@
         "item": 0,
         "kind": "menu_item"
       },
+      "nonVisual": true,
+      "nonVisualFrom": "`items.description` of a row is read by MenuCards.astro, FeaturesTiles.astro; `home-tea` is drawn by MenuList.astro (Home.astro), which prints `dish_name`, `dish_description`, `dish_price` and not this field (the captured page carries no stamp of it for this entry), so no page draws it and no box limits it",
       "fit": {
         "measured": false
       }
@@ -15113,6 +15449,8 @@
         "item": 0,
         "kind": "menu_item"
       },
+      "nonVisual": true,
+      "nonVisualFrom": "`items.price` of a row is read by MenuCards.astro; `home-tea` is drawn by MenuList.astro (Home.astro), which prints `dish_name`, `dish_description`, `dish_price` and not this field (the captured page carries no stamp of it for this entry), so no page draws it and no box limits it",
       "fit": {
         "measured": false
       }
@@ -15290,6 +15628,8 @@
         "item": 1,
         "kind": "menu_item"
       },
+      "nonVisual": true,
+      "nonVisualFrom": "`items.title` of a row is read by MenuCards.astro, FeaturesTiles.astro; `home-tea` is drawn by MenuList.astro (Home.astro), which prints `dish_name`, `dish_description`, `dish_price` and not this field (the captured page carries no stamp of it for this entry), so no page draws it and no box limits it",
       "fit": {
         "measured": false
       }
@@ -15313,6 +15653,8 @@
         "item": 1,
         "kind": "menu_item"
       },
+      "nonVisual": true,
+      "nonVisualFrom": "`items.description` of a row is read by MenuCards.astro, FeaturesTiles.astro; `home-tea` is drawn by MenuList.astro (Home.astro), which prints `dish_name`, `dish_description`, `dish_price` and not this field (the captured page carries no stamp of it for this entry), so no page draws it and no box limits it",
       "fit": {
         "measured": false
       }
@@ -15336,6 +15678,8 @@
         "item": 1,
         "kind": "menu_item"
       },
+      "nonVisual": true,
+      "nonVisualFrom": "`items.price` of a row is read by MenuCards.astro; `home-tea` is drawn by MenuList.astro (Home.astro), which prints `dish_name`, `dish_description`, `dish_price` and not this field (the captured page carries no stamp of it for this entry), so no page draws it and no box limits it",
       "fit": {
         "measured": false
       }
@@ -15513,6 +15857,8 @@
         "item": 2,
         "kind": "menu_item"
       },
+      "nonVisual": true,
+      "nonVisualFrom": "`items.title` of a row is read by MenuCards.astro, FeaturesTiles.astro; `home-tea` is drawn by MenuList.astro (Home.astro), which prints `dish_name`, `dish_description`, `dish_price` and not this field (the captured page carries no stamp of it for this entry), so no page draws it and no box limits it",
       "fit": {
         "measured": false
       }
@@ -15536,6 +15882,8 @@
         "item": 2,
         "kind": "menu_item"
       },
+      "nonVisual": true,
+      "nonVisualFrom": "`items.description` of a row is read by MenuCards.astro, FeaturesTiles.astro; `home-tea` is drawn by MenuList.astro (Home.astro), which prints `dish_name`, `dish_description`, `dish_price` and not this field (the captured page carries no stamp of it for this entry), so no page draws it and no box limits it",
       "fit": {
         "measured": false
       }
@@ -15559,6 +15907,8 @@
         "item": 2,
         "kind": "menu_item"
       },
+      "nonVisual": true,
+      "nonVisualFrom": "`items.price` of a row is read by MenuCards.astro; `home-tea` is drawn by MenuList.astro (Home.astro), which prints `dish_name`, `dish_description`, `dish_price` and not this field (the captured page carries no stamp of it for this entry), so no page draws it and no box limits it",
       "fit": {
         "measured": false
       }
@@ -15736,6 +16086,8 @@
         "item": 3,
         "kind": "menu_item"
       },
+      "nonVisual": true,
+      "nonVisualFrom": "`items.title` of a row is read by MenuCards.astro, FeaturesTiles.astro; `home-tea` is drawn by MenuList.astro (Home.astro), which prints `dish_name`, `dish_description`, `dish_price` and not this field (the captured page carries no stamp of it for this entry), so no page draws it and no box limits it",
       "fit": {
         "measured": false
       }
@@ -15759,6 +16111,8 @@
         "item": 3,
         "kind": "menu_item"
       },
+      "nonVisual": true,
+      "nonVisualFrom": "`items.description` of a row is read by MenuCards.astro, FeaturesTiles.astro; `home-tea` is drawn by MenuList.astro (Home.astro), which prints `dish_name`, `dish_description`, `dish_price` and not this field (the captured page carries no stamp of it for this entry), so no page draws it and no box limits it",
       "fit": {
         "measured": false
       }
@@ -15782,6 +16136,8 @@
         "item": 3,
         "kind": "menu_item"
       },
+      "nonVisual": true,
+      "nonVisualFrom": "`items.price` of a row is read by MenuCards.astro; `home-tea` is drawn by MenuList.astro (Home.astro), which prints `dish_name`, `dish_description`, `dish_price` and not this field (the captured page carries no stamp of it for this entry), so no page draws it and no box limits it",
       "fit": {
         "measured": false
       }
@@ -15959,6 +16315,8 @@
         "item": 4,
         "kind": "menu_item"
       },
+      "nonVisual": true,
+      "nonVisualFrom": "`items.title` of a row is read by MenuCards.astro, FeaturesTiles.astro; `home-tea` is drawn by MenuList.astro (Home.astro), which prints `dish_name`, `dish_description`, `dish_price` and not this field (the captured page carries no stamp of it for this entry), so no page draws it and no box limits it",
       "fit": {
         "measured": false
       }
@@ -15982,6 +16340,8 @@
         "item": 4,
         "kind": "menu_item"
       },
+      "nonVisual": true,
+      "nonVisualFrom": "`items.description` of a row is read by MenuCards.astro, FeaturesTiles.astro; `home-tea` is drawn by MenuList.astro (Home.astro), which prints `dish_name`, `dish_description`, `dish_price` and not this field (the captured page carries no stamp of it for this entry), so no page draws it and no box limits it",
       "fit": {
         "measured": false
       }
@@ -16005,6 +16365,8 @@
         "item": 4,
         "kind": "menu_item"
       },
+      "nonVisual": true,
+      "nonVisualFrom": "`items.price` of a row is read by MenuCards.astro; `home-tea` is drawn by MenuList.astro (Home.astro), which prints `dish_name`, `dish_description`, `dish_price` and not this field (the captured page carries no stamp of it for this entry), so no page draws it and no box limits it",
       "fit": {
         "measured": false
       }
@@ -16182,6 +16544,8 @@
         "item": 5,
         "kind": "menu_item"
       },
+      "nonVisual": true,
+      "nonVisualFrom": "`items.title` of a row is read by MenuCards.astro, FeaturesTiles.astro; `home-tea` is drawn by MenuList.astro (Home.astro), which prints `dish_name`, `dish_description`, `dish_price` and not this field (the captured page carries no stamp of it for this entry), so no page draws it and no box limits it",
       "fit": {
         "measured": false
       }
@@ -16205,6 +16569,8 @@
         "item": 5,
         "kind": "menu_item"
       },
+      "nonVisual": true,
+      "nonVisualFrom": "`items.description` of a row is read by MenuCards.astro, FeaturesTiles.astro; `home-tea` is drawn by MenuList.astro (Home.astro), which prints `dish_name`, `dish_description`, `dish_price` and not this field (the captured page carries no stamp of it for this entry), so no page draws it and no box limits it",
       "fit": {
         "measured": false
       }
@@ -16228,6 +16594,8 @@
         "item": 5,
         "kind": "menu_item"
       },
+      "nonVisual": true,
+      "nonVisualFrom": "`items.price` of a row is read by MenuCards.astro; `home-tea` is drawn by MenuList.astro (Home.astro), which prints `dish_name`, `dish_description`, `dish_price` and not this field (the captured page carries no stamp of it for this entry), so no page draws it and no box limits it",
       "fit": {
         "measured": false
       }
@@ -16405,6 +16773,8 @@
         "item": 6,
         "kind": "menu_item"
       },
+      "nonVisual": true,
+      "nonVisualFrom": "`items.title` of a row is read by MenuCards.astro, FeaturesTiles.astro; `home-tea` is drawn by MenuList.astro (Home.astro), which prints `dish_name`, `dish_description`, `dish_price` and not this field (the captured page carries no stamp of it for this entry), so no page draws it and no box limits it",
       "fit": {
         "measured": false
       }
@@ -16428,6 +16798,8 @@
         "item": 6,
         "kind": "menu_item"
       },
+      "nonVisual": true,
+      "nonVisualFrom": "`items.description` of a row is read by MenuCards.astro, FeaturesTiles.astro; `home-tea` is drawn by MenuList.astro (Home.astro), which prints `dish_name`, `dish_description`, `dish_price` and not this field (the captured page carries no stamp of it for this entry), so no page draws it and no box limits it",
       "fit": {
         "measured": false
       }
@@ -16451,6 +16823,8 @@
         "item": 6,
         "kind": "menu_item"
       },
+      "nonVisual": true,
+      "nonVisualFrom": "`items.price` of a row is read by MenuCards.astro; `home-tea` is drawn by MenuList.astro (Home.astro), which prints `dish_name`, `dish_description`, `dish_price` and not this field (the captured page carries no stamp of it for this entry), so no page draws it and no box limits it",
       "fit": {
         "measured": false
       }
@@ -16628,6 +17002,8 @@
         "item": 7,
         "kind": "menu_item"
       },
+      "nonVisual": true,
+      "nonVisualFrom": "`items.title` of a row is read by MenuCards.astro, FeaturesTiles.astro; `home-tea` is drawn by MenuList.astro (Home.astro), which prints `dish_name`, `dish_description`, `dish_price` and not this field (the captured page carries no stamp of it for this entry), so no page draws it and no box limits it",
       "fit": {
         "measured": false
       }
@@ -16651,6 +17027,8 @@
         "item": 7,
         "kind": "menu_item"
       },
+      "nonVisual": true,
+      "nonVisualFrom": "`items.description` of a row is read by MenuCards.astro, FeaturesTiles.astro; `home-tea` is drawn by MenuList.astro (Home.astro), which prints `dish_name`, `dish_description`, `dish_price` and not this field (the captured page carries no stamp of it for this entry), so no page draws it and no box limits it",
       "fit": {
         "measured": false
       }
@@ -16674,6 +17052,8 @@
         "item": 7,
         "kind": "menu_item"
       },
+      "nonVisual": true,
+      "nonVisualFrom": "`items.price` of a row is read by MenuCards.astro; `home-tea` is drawn by MenuList.astro (Home.astro), which prints `dish_name`, `dish_description`, `dish_price` and not this field (the captured page carries no stamp of it for this entry), so no page draws it and no box limits it",
       "fit": {
         "measured": false
       }
@@ -16851,6 +17231,8 @@
         "item": 8,
         "kind": "menu_item"
       },
+      "nonVisual": true,
+      "nonVisualFrom": "`items.title` of a row is read by MenuCards.astro, FeaturesTiles.astro; `home-tea` is drawn by MenuList.astro (Home.astro), which prints `dish_name`, `dish_description`, `dish_price` and not this field (the captured page carries no stamp of it for this entry), so no page draws it and no box limits it",
       "fit": {
         "measured": false
       }
@@ -16874,6 +17256,8 @@
         "item": 8,
         "kind": "menu_item"
       },
+      "nonVisual": true,
+      "nonVisualFrom": "`items.description` of a row is read by MenuCards.astro, FeaturesTiles.astro; `home-tea` is drawn by MenuList.astro (Home.astro), which prints `dish_name`, `dish_description`, `dish_price` and not this field (the captured page carries no stamp of it for this entry), so no page draws it and no box limits it",
       "fit": {
         "measured": false
       }
@@ -16897,6 +17281,8 @@
         "item": 8,
         "kind": "menu_item"
       },
+      "nonVisual": true,
+      "nonVisualFrom": "`items.price` of a row is read by MenuCards.astro; `home-tea` is drawn by MenuList.astro (Home.astro), which prints `dish_name`, `dish_description`, `dish_price` and not this field (the captured page carries no stamp of it for this entry), so no page draws it and no box limits it",
       "fit": {
         "measured": false
       }
@@ -17172,6 +17558,8 @@
         "item": 0,
         "kind": "menu_item"
       },
+      "nonVisual": true,
+      "nonVisualFrom": "`items.title` of a row is read by MenuCards.astro, FeaturesTiles.astro; `menu-columns` is drawn by MenuList.astro (MenuPage.astro), which prints `dish_name`, `dish_description`, `dish_price` and not this field (the captured page carries no stamp of it for this entry), so no page draws it and no box limits it",
       "fit": {
         "measured": false
       }
@@ -17195,6 +17583,8 @@
         "item": 0,
         "kind": "menu_item"
       },
+      "nonVisual": true,
+      "nonVisualFrom": "`items.description` of a row is read by MenuCards.astro, FeaturesTiles.astro; `menu-columns` is drawn by MenuList.astro (MenuPage.astro), which prints `dish_name`, `dish_description`, `dish_price` and not this field (the captured page carries no stamp of it for this entry), so no page draws it and no box limits it",
       "fit": {
         "measured": false
       }
@@ -17218,6 +17608,8 @@
         "item": 0,
         "kind": "menu_item"
       },
+      "nonVisual": true,
+      "nonVisualFrom": "`items.price` of a row is read by MenuCards.astro; `menu-columns` is drawn by MenuList.astro (MenuPage.astro), which prints `dish_name`, `dish_description`, `dish_price` and not this field (the captured page carries no stamp of it for this entry), so no page draws it and no box limits it",
       "fit": {
         "measured": false
       }
@@ -17395,6 +17787,8 @@
         "item": 1,
         "kind": "menu_item"
       },
+      "nonVisual": true,
+      "nonVisualFrom": "`items.title` of a row is read by MenuCards.astro, FeaturesTiles.astro; `menu-columns` is drawn by MenuList.astro (MenuPage.astro), which prints `dish_name`, `dish_description`, `dish_price` and not this field (the captured page carries no stamp of it for this entry), so no page draws it and no box limits it",
       "fit": {
         "measured": false
       }
@@ -17418,6 +17812,8 @@
         "item": 1,
         "kind": "menu_item"
       },
+      "nonVisual": true,
+      "nonVisualFrom": "`items.description` of a row is read by MenuCards.astro, FeaturesTiles.astro; `menu-columns` is drawn by MenuList.astro (MenuPage.astro), which prints `dish_name`, `dish_description`, `dish_price` and not this field (the captured page carries no stamp of it for this entry), so no page draws it and no box limits it",
       "fit": {
         "measured": false
       }
@@ -17441,6 +17837,8 @@
         "item": 1,
         "kind": "menu_item"
       },
+      "nonVisual": true,
+      "nonVisualFrom": "`items.price` of a row is read by MenuCards.astro; `menu-columns` is drawn by MenuList.astro (MenuPage.astro), which prints `dish_name`, `dish_description`, `dish_price` and not this field (the captured page carries no stamp of it for this entry), so no page draws it and no box limits it",
       "fit": {
         "measured": false
       }
@@ -17618,6 +18016,8 @@
         "item": 2,
         "kind": "menu_item"
       },
+      "nonVisual": true,
+      "nonVisualFrom": "`items.title` of a row is read by MenuCards.astro, FeaturesTiles.astro; `menu-columns` is drawn by MenuList.astro (MenuPage.astro), which prints `dish_name`, `dish_description`, `dish_price` and not this field (the captured page carries no stamp of it for this entry), so no page draws it and no box limits it",
       "fit": {
         "measured": false
       }
@@ -17641,6 +18041,8 @@
         "item": 2,
         "kind": "menu_item"
       },
+      "nonVisual": true,
+      "nonVisualFrom": "`items.description` of a row is read by MenuCards.astro, FeaturesTiles.astro; `menu-columns` is drawn by MenuList.astro (MenuPage.astro), which prints `dish_name`, `dish_description`, `dish_price` and not this field (the captured page carries no stamp of it for this entry), so no page draws it and no box limits it",
       "fit": {
         "measured": false
       }
@@ -17664,6 +18066,8 @@
         "item": 2,
         "kind": "menu_item"
       },
+      "nonVisual": true,
+      "nonVisualFrom": "`items.price` of a row is read by MenuCards.astro; `menu-columns` is drawn by MenuList.astro (MenuPage.astro), which prints `dish_name`, `dish_description`, `dish_price` and not this field (the captured page carries no stamp of it for this entry), so no page draws it and no box limits it",
       "fit": {
         "measured": false
       }
@@ -17841,6 +18245,8 @@
         "item": 3,
         "kind": "menu_item"
       },
+      "nonVisual": true,
+      "nonVisualFrom": "`items.title` of a row is read by MenuCards.astro, FeaturesTiles.astro; `menu-columns` is drawn by MenuList.astro (MenuPage.astro), which prints `dish_name`, `dish_description`, `dish_price` and not this field (the captured page carries no stamp of it for this entry), so no page draws it and no box limits it",
       "fit": {
         "measured": false
       }
@@ -17864,6 +18270,8 @@
         "item": 3,
         "kind": "menu_item"
       },
+      "nonVisual": true,
+      "nonVisualFrom": "`items.description` of a row is read by MenuCards.astro, FeaturesTiles.astro; `menu-columns` is drawn by MenuList.astro (MenuPage.astro), which prints `dish_name`, `dish_description`, `dish_price` and not this field (the captured page carries no stamp of it for this entry), so no page draws it and no box limits it",
       "fit": {
         "measured": false
       }
@@ -17887,6 +18295,8 @@
         "item": 3,
         "kind": "menu_item"
       },
+      "nonVisual": true,
+      "nonVisualFrom": "`items.price` of a row is read by MenuCards.astro; `menu-columns` is drawn by MenuList.astro (MenuPage.astro), which prints `dish_name`, `dish_description`, `dish_price` and not this field (the captured page carries no stamp of it for this entry), so no page draws it and no box limits it",
       "fit": {
         "measured": false
       }
@@ -18064,6 +18474,8 @@
         "item": 4,
         "kind": "menu_item"
       },
+      "nonVisual": true,
+      "nonVisualFrom": "`items.title` of a row is read by MenuCards.astro, FeaturesTiles.astro; `menu-columns` is drawn by MenuList.astro (MenuPage.astro), which prints `dish_name`, `dish_description`, `dish_price` and not this field (the captured page carries no stamp of it for this entry), so no page draws it and no box limits it",
       "fit": {
         "measured": false
       }
@@ -18087,6 +18499,8 @@
         "item": 4,
         "kind": "menu_item"
       },
+      "nonVisual": true,
+      "nonVisualFrom": "`items.description` of a row is read by MenuCards.astro, FeaturesTiles.astro; `menu-columns` is drawn by MenuList.astro (MenuPage.astro), which prints `dish_name`, `dish_description`, `dish_price` and not this field (the captured page carries no stamp of it for this entry), so no page draws it and no box limits it",
       "fit": {
         "measured": false
       }
@@ -18110,6 +18524,8 @@
         "item": 4,
         "kind": "menu_item"
       },
+      "nonVisual": true,
+      "nonVisualFrom": "`items.price` of a row is read by MenuCards.astro; `menu-columns` is drawn by MenuList.astro (MenuPage.astro), which prints `dish_name`, `dish_description`, `dish_price` and not this field (the captured page carries no stamp of it for this entry), so no page draws it and no box limits it",
       "fit": {
         "measured": false
       }
@@ -18287,6 +18703,8 @@
         "item": 5,
         "kind": "menu_item"
       },
+      "nonVisual": true,
+      "nonVisualFrom": "`items.title` of a row is read by MenuCards.astro, FeaturesTiles.astro; `menu-columns` is drawn by MenuList.astro (MenuPage.astro), which prints `dish_name`, `dish_description`, `dish_price` and not this field (the captured page carries no stamp of it for this entry), so no page draws it and no box limits it",
       "fit": {
         "measured": false
       }
@@ -18310,6 +18728,8 @@
         "item": 5,
         "kind": "menu_item"
       },
+      "nonVisual": true,
+      "nonVisualFrom": "`items.description` of a row is read by MenuCards.astro, FeaturesTiles.astro; `menu-columns` is drawn by MenuList.astro (MenuPage.astro), which prints `dish_name`, `dish_description`, `dish_price` and not this field (the captured page carries no stamp of it for this entry), so no page draws it and no box limits it",
       "fit": {
         "measured": false
       }
@@ -18333,6 +18753,8 @@
         "item": 5,
         "kind": "menu_item"
       },
+      "nonVisual": true,
+      "nonVisualFrom": "`items.price` of a row is read by MenuCards.astro; `menu-columns` is drawn by MenuList.astro (MenuPage.astro), which prints `dish_name`, `dish_description`, `dish_price` and not this field (the captured page carries no stamp of it for this entry), so no page draws it and no box limits it",
       "fit": {
         "measured": false
       }
@@ -18510,6 +18932,8 @@
         "item": 6,
         "kind": "menu_item"
       },
+      "nonVisual": true,
+      "nonVisualFrom": "`items.title` of a row is read by MenuCards.astro, FeaturesTiles.astro; `menu-columns` is drawn by MenuList.astro (MenuPage.astro), which prints `dish_name`, `dish_description`, `dish_price` and not this field (the captured page carries no stamp of it for this entry), so no page draws it and no box limits it",
       "fit": {
         "measured": false
       }
@@ -18533,6 +18957,8 @@
         "item": 6,
         "kind": "menu_item"
       },
+      "nonVisual": true,
+      "nonVisualFrom": "`items.description` of a row is read by MenuCards.astro, FeaturesTiles.astro; `menu-columns` is drawn by MenuList.astro (MenuPage.astro), which prints `dish_name`, `dish_description`, `dish_price` and not this field (the captured page carries no stamp of it for this entry), so no page draws it and no box limits it",
       "fit": {
         "measured": false
       }
@@ -18556,6 +18982,8 @@
         "item": 6,
         "kind": "menu_item"
       },
+      "nonVisual": true,
+      "nonVisualFrom": "`items.price` of a row is read by MenuCards.astro; `menu-columns` is drawn by MenuList.astro (MenuPage.astro), which prints `dish_name`, `dish_description`, `dish_price` and not this field (the captured page carries no stamp of it for this entry), so no page draws it and no box limits it",
       "fit": {
         "measured": false
       }
@@ -18733,6 +19161,8 @@
         "item": 7,
         "kind": "menu_item"
       },
+      "nonVisual": true,
+      "nonVisualFrom": "`items.title` of a row is read by MenuCards.astro, FeaturesTiles.astro; `menu-columns` is drawn by MenuList.astro (MenuPage.astro), which prints `dish_name`, `dish_description`, `dish_price` and not this field (the captured page carries no stamp of it for this entry), so no page draws it and no box limits it",
       "fit": {
         "measured": false
       }
@@ -18756,6 +19186,8 @@
         "item": 7,
         "kind": "menu_item"
       },
+      "nonVisual": true,
+      "nonVisualFrom": "`items.description` of a row is read by MenuCards.astro, FeaturesTiles.astro; `menu-columns` is drawn by MenuList.astro (MenuPage.astro), which prints `dish_name`, `dish_description`, `dish_price` and not this field (the captured page carries no stamp of it for this entry), so no page draws it and no box limits it",
       "fit": {
         "measured": false
       }
@@ -18779,6 +19211,8 @@
         "item": 7,
         "kind": "menu_item"
       },
+      "nonVisual": true,
+      "nonVisualFrom": "`items.price` of a row is read by MenuCards.astro; `menu-columns` is drawn by MenuList.astro (MenuPage.astro), which prints `dish_name`, `dish_description`, `dish_price` and not this field (the captured page carries no stamp of it for this entry), so no page draws it and no box limits it",
       "fit": {
         "measured": false
       }
@@ -18956,6 +19390,8 @@
         "item": 8,
         "kind": "menu_item"
       },
+      "nonVisual": true,
+      "nonVisualFrom": "`items.title` of a row is read by MenuCards.astro, FeaturesTiles.astro; `menu-columns` is drawn by MenuList.astro (MenuPage.astro), which prints `dish_name`, `dish_description`, `dish_price` and not this field (the captured page carries no stamp of it for this entry), so no page draws it and no box limits it",
       "fit": {
         "measured": false
       }
@@ -18979,6 +19415,8 @@
         "item": 8,
         "kind": "menu_item"
       },
+      "nonVisual": true,
+      "nonVisualFrom": "`items.description` of a row is read by MenuCards.astro, FeaturesTiles.astro; `menu-columns` is drawn by MenuList.astro (MenuPage.astro), which prints `dish_name`, `dish_description`, `dish_price` and not this field (the captured page carries no stamp of it for this entry), so no page draws it and no box limits it",
       "fit": {
         "measured": false
       }
@@ -19002,6 +19440,8 @@
         "item": 8,
         "kind": "menu_item"
       },
+      "nonVisual": true,
+      "nonVisualFrom": "`items.price` of a row is read by MenuCards.astro; `menu-columns` is drawn by MenuList.astro (MenuPage.astro), which prints `dish_name`, `dish_description`, `dish_price` and not this field (the captured page carries no stamp of it for this entry), so no page draws it and no box limits it",
       "fit": {
         "measured": false
       }
@@ -19378,6 +19818,8 @@
         "item": 0,
         "kind": "menu_item"
       },
+      "nonVisual": true,
+      "nonVisualFrom": "`items.title` of a row is read by MenuCards.astro, FeaturesTiles.astro; `menu-list-1` is drawn by MenuImageList.astro (MenuPage.astro), which prints `dish_name`, `dish_description`, `dish_price` and not this field (the captured page carries no stamp of it for this entry), so no page draws it and no box limits it",
       "fit": {
         "measured": false
       }
@@ -19401,6 +19843,8 @@
         "item": 0,
         "kind": "menu_item"
       },
+      "nonVisual": true,
+      "nonVisualFrom": "`items.description` of a row is read by MenuCards.astro, FeaturesTiles.astro; `menu-list-1` is drawn by MenuImageList.astro (MenuPage.astro), which prints `dish_name`, `dish_description`, `dish_price` and not this field (the captured page carries no stamp of it for this entry), so no page draws it and no box limits it",
       "fit": {
         "measured": false
       }
@@ -19424,6 +19868,8 @@
         "item": 0,
         "kind": "menu_item"
       },
+      "nonVisual": true,
+      "nonVisualFrom": "`items.price` of a row is read by MenuCards.astro; `menu-list-1` is drawn by MenuImageList.astro (MenuPage.astro), which prints `dish_name`, `dish_description`, `dish_price` and not this field (the captured page carries no stamp of it for this entry), so no page draws it and no box limits it",
       "fit": {
         "measured": false
       }
@@ -19601,6 +20047,8 @@
         "item": 1,
         "kind": "menu_item"
       },
+      "nonVisual": true,
+      "nonVisualFrom": "`items.title` of a row is read by MenuCards.astro, FeaturesTiles.astro; `menu-list-1` is drawn by MenuImageList.astro (MenuPage.astro), which prints `dish_name`, `dish_description`, `dish_price` and not this field (the captured page carries no stamp of it for this entry), so no page draws it and no box limits it",
       "fit": {
         "measured": false
       }
@@ -19624,6 +20072,8 @@
         "item": 1,
         "kind": "menu_item"
       },
+      "nonVisual": true,
+      "nonVisualFrom": "`items.description` of a row is read by MenuCards.astro, FeaturesTiles.astro; `menu-list-1` is drawn by MenuImageList.astro (MenuPage.astro), which prints `dish_name`, `dish_description`, `dish_price` and not this field (the captured page carries no stamp of it for this entry), so no page draws it and no box limits it",
       "fit": {
         "measured": false
       }
@@ -19647,6 +20097,8 @@
         "item": 1,
         "kind": "menu_item"
       },
+      "nonVisual": true,
+      "nonVisualFrom": "`items.price` of a row is read by MenuCards.astro; `menu-list-1` is drawn by MenuImageList.astro (MenuPage.astro), which prints `dish_name`, `dish_description`, `dish_price` and not this field (the captured page carries no stamp of it for this entry), so no page draws it and no box limits it",
       "fit": {
         "measured": false
       }
@@ -19824,6 +20276,8 @@
         "item": 2,
         "kind": "menu_item"
       },
+      "nonVisual": true,
+      "nonVisualFrom": "`items.title` of a row is read by MenuCards.astro, FeaturesTiles.astro; `menu-list-1` is drawn by MenuImageList.astro (MenuPage.astro), which prints `dish_name`, `dish_description`, `dish_price` and not this field (the captured page carries no stamp of it for this entry), so no page draws it and no box limits it",
       "fit": {
         "measured": false
       }
@@ -19847,6 +20301,8 @@
         "item": 2,
         "kind": "menu_item"
       },
+      "nonVisual": true,
+      "nonVisualFrom": "`items.description` of a row is read by MenuCards.astro, FeaturesTiles.astro; `menu-list-1` is drawn by MenuImageList.astro (MenuPage.astro), which prints `dish_name`, `dish_description`, `dish_price` and not this field (the captured page carries no stamp of it for this entry), so no page draws it and no box limits it",
       "fit": {
         "measured": false
       }
@@ -19870,6 +20326,8 @@
         "item": 2,
         "kind": "menu_item"
       },
+      "nonVisual": true,
+      "nonVisualFrom": "`items.price` of a row is read by MenuCards.astro; `menu-list-1` is drawn by MenuImageList.astro (MenuPage.astro), which prints `dish_name`, `dish_description`, `dish_price` and not this field (the captured page carries no stamp of it for this entry), so no page draws it and no box limits it",
       "fit": {
         "measured": false
       }
@@ -20047,6 +20505,8 @@
         "item": 3,
         "kind": "menu_item"
       },
+      "nonVisual": true,
+      "nonVisualFrom": "`items.title` of a row is read by MenuCards.astro, FeaturesTiles.astro; `menu-list-1` is drawn by MenuImageList.astro (MenuPage.astro), which prints `dish_name`, `dish_description`, `dish_price` and not this field (the captured page carries no stamp of it for this entry), so no page draws it and no box limits it",
       "fit": {
         "measured": false
       }
@@ -20070,6 +20530,8 @@
         "item": 3,
         "kind": "menu_item"
       },
+      "nonVisual": true,
+      "nonVisualFrom": "`items.description` of a row is read by MenuCards.astro, FeaturesTiles.astro; `menu-list-1` is drawn by MenuImageList.astro (MenuPage.astro), which prints `dish_name`, `dish_description`, `dish_price` and not this field (the captured page carries no stamp of it for this entry), so no page draws it and no box limits it",
       "fit": {
         "measured": false
       }
@@ -20093,6 +20555,8 @@
         "item": 3,
         "kind": "menu_item"
       },
+      "nonVisual": true,
+      "nonVisualFrom": "`items.price` of a row is read by MenuCards.astro; `menu-list-1` is drawn by MenuImageList.astro (MenuPage.astro), which prints `dish_name`, `dish_description`, `dish_price` and not this field (the captured page carries no stamp of it for this entry), so no page draws it and no box limits it",
       "fit": {
         "measured": false
       }
@@ -20270,6 +20734,8 @@
         "item": 4,
         "kind": "menu_item"
       },
+      "nonVisual": true,
+      "nonVisualFrom": "`items.title` of a row is read by MenuCards.astro, FeaturesTiles.astro; `menu-list-1` is drawn by MenuImageList.astro (MenuPage.astro), which prints `dish_name`, `dish_description`, `dish_price` and not this field (the captured page carries no stamp of it for this entry), so no page draws it and no box limits it",
       "fit": {
         "measured": false
       }
@@ -20293,6 +20759,8 @@
         "item": 4,
         "kind": "menu_item"
       },
+      "nonVisual": true,
+      "nonVisualFrom": "`items.description` of a row is read by MenuCards.astro, FeaturesTiles.astro; `menu-list-1` is drawn by MenuImageList.astro (MenuPage.astro), which prints `dish_name`, `dish_description`, `dish_price` and not this field (the captured page carries no stamp of it for this entry), so no page draws it and no box limits it",
       "fit": {
         "measured": false
       }
@@ -20316,6 +20784,8 @@
         "item": 4,
         "kind": "menu_item"
       },
+      "nonVisual": true,
+      "nonVisualFrom": "`items.price` of a row is read by MenuCards.astro; `menu-list-1` is drawn by MenuImageList.astro (MenuPage.astro), which prints `dish_name`, `dish_description`, `dish_price` and not this field (the captured page carries no stamp of it for this entry), so no page draws it and no box limits it",
       "fit": {
         "measured": false
       }
@@ -20629,6 +21099,8 @@
         "item": 0,
         "kind": "menu_item"
       },
+      "nonVisual": true,
+      "nonVisualFrom": "`items.title` of a row is read by MenuCards.astro, FeaturesTiles.astro; `menu-list-2` is drawn by MenuImageList.astro (MenuPage.astro), which prints `dish_name`, `dish_description`, `dish_price` and not this field (the captured page carries no stamp of it for this entry), so no page draws it and no box limits it",
       "fit": {
         "measured": false
       }
@@ -20652,6 +21124,8 @@
         "item": 0,
         "kind": "menu_item"
       },
+      "nonVisual": true,
+      "nonVisualFrom": "`items.description` of a row is read by MenuCards.astro, FeaturesTiles.astro; `menu-list-2` is drawn by MenuImageList.astro (MenuPage.astro), which prints `dish_name`, `dish_description`, `dish_price` and not this field (the captured page carries no stamp of it for this entry), so no page draws it and no box limits it",
       "fit": {
         "measured": false
       }
@@ -20675,6 +21149,8 @@
         "item": 0,
         "kind": "menu_item"
       },
+      "nonVisual": true,
+      "nonVisualFrom": "`items.price` of a row is read by MenuCards.astro; `menu-list-2` is drawn by MenuImageList.astro (MenuPage.astro), which prints `dish_name`, `dish_description`, `dish_price` and not this field (the captured page carries no stamp of it for this entry), so no page draws it and no box limits it",
       "fit": {
         "measured": false
       }
@@ -20852,6 +21328,8 @@
         "item": 1,
         "kind": "menu_item"
       },
+      "nonVisual": true,
+      "nonVisualFrom": "`items.title` of a row is read by MenuCards.astro, FeaturesTiles.astro; `menu-list-2` is drawn by MenuImageList.astro (MenuPage.astro), which prints `dish_name`, `dish_description`, `dish_price` and not this field (the captured page carries no stamp of it for this entry), so no page draws it and no box limits it",
       "fit": {
         "measured": false
       }
@@ -20875,6 +21353,8 @@
         "item": 1,
         "kind": "menu_item"
       },
+      "nonVisual": true,
+      "nonVisualFrom": "`items.description` of a row is read by MenuCards.astro, FeaturesTiles.astro; `menu-list-2` is drawn by MenuImageList.astro (MenuPage.astro), which prints `dish_name`, `dish_description`, `dish_price` and not this field (the captured page carries no stamp of it for this entry), so no page draws it and no box limits it",
       "fit": {
         "measured": false
       }
@@ -20898,6 +21378,8 @@
         "item": 1,
         "kind": "menu_item"
       },
+      "nonVisual": true,
+      "nonVisualFrom": "`items.price` of a row is read by MenuCards.astro; `menu-list-2` is drawn by MenuImageList.astro (MenuPage.astro), which prints `dish_name`, `dish_description`, `dish_price` and not this field (the captured page carries no stamp of it for this entry), so no page draws it and no box limits it",
       "fit": {
         "measured": false
       }
@@ -21075,6 +21557,8 @@
         "item": 2,
         "kind": "menu_item"
       },
+      "nonVisual": true,
+      "nonVisualFrom": "`items.title` of a row is read by MenuCards.astro, FeaturesTiles.astro; `menu-list-2` is drawn by MenuImageList.astro (MenuPage.astro), which prints `dish_name`, `dish_description`, `dish_price` and not this field (the captured page carries no stamp of it for this entry), so no page draws it and no box limits it",
       "fit": {
         "measured": false
       }
@@ -21098,6 +21582,8 @@
         "item": 2,
         "kind": "menu_item"
       },
+      "nonVisual": true,
+      "nonVisualFrom": "`items.description` of a row is read by MenuCards.astro, FeaturesTiles.astro; `menu-list-2` is drawn by MenuImageList.astro (MenuPage.astro), which prints `dish_name`, `dish_description`, `dish_price` and not this field (the captured page carries no stamp of it for this entry), so no page draws it and no box limits it",
       "fit": {
         "measured": false
       }
@@ -21121,6 +21607,8 @@
         "item": 2,
         "kind": "menu_item"
       },
+      "nonVisual": true,
+      "nonVisualFrom": "`items.price` of a row is read by MenuCards.astro; `menu-list-2` is drawn by MenuImageList.astro (MenuPage.astro), which prints `dish_name`, `dish_description`, `dish_price` and not this field (the captured page carries no stamp of it for this entry), so no page draws it and no box limits it",
       "fit": {
         "measured": false
       }
@@ -21298,6 +21786,8 @@
         "item": 3,
         "kind": "menu_item"
       },
+      "nonVisual": true,
+      "nonVisualFrom": "`items.title` of a row is read by MenuCards.astro, FeaturesTiles.astro; `menu-list-2` is drawn by MenuImageList.astro (MenuPage.astro), which prints `dish_name`, `dish_description`, `dish_price` and not this field (the captured page carries no stamp of it for this entry), so no page draws it and no box limits it",
       "fit": {
         "measured": false
       }
@@ -21321,6 +21811,8 @@
         "item": 3,
         "kind": "menu_item"
       },
+      "nonVisual": true,
+      "nonVisualFrom": "`items.description` of a row is read by MenuCards.astro, FeaturesTiles.astro; `menu-list-2` is drawn by MenuImageList.astro (MenuPage.astro), which prints `dish_name`, `dish_description`, `dish_price` and not this field (the captured page carries no stamp of it for this entry), so no page draws it and no box limits it",
       "fit": {
         "measured": false
       }
@@ -21344,6 +21836,8 @@
         "item": 3,
         "kind": "menu_item"
       },
+      "nonVisual": true,
+      "nonVisualFrom": "`items.price` of a row is read by MenuCards.astro; `menu-list-2` is drawn by MenuImageList.astro (MenuPage.astro), which prints `dish_name`, `dish_description`, `dish_price` and not this field (the captured page carries no stamp of it for this entry), so no page draws it and no box limits it",
       "fit": {
         "measured": false
       }
@@ -21521,6 +22015,8 @@
         "item": 4,
         "kind": "menu_item"
       },
+      "nonVisual": true,
+      "nonVisualFrom": "`items.title` of a row is read by MenuCards.astro, FeaturesTiles.astro; `menu-list-2` is drawn by MenuImageList.astro (MenuPage.astro), which prints `dish_name`, `dish_description`, `dish_price` and not this field (the captured page carries no stamp of it for this entry), so no page draws it and no box limits it",
       "fit": {
         "measured": false
       }
@@ -21544,6 +22040,8 @@
         "item": 4,
         "kind": "menu_item"
       },
+      "nonVisual": true,
+      "nonVisualFrom": "`items.description` of a row is read by MenuCards.astro, FeaturesTiles.astro; `menu-list-2` is drawn by MenuImageList.astro (MenuPage.astro), which prints `dish_name`, `dish_description`, `dish_price` and not this field (the captured page carries no stamp of it for this entry), so no page draws it and no box limits it",
       "fit": {
         "measured": false
       }
@@ -21567,6 +22065,8 @@
         "item": 4,
         "kind": "menu_item"
       },
+      "nonVisual": true,
+      "nonVisualFrom": "`items.price` of a row is read by MenuCards.astro; `menu-list-2` is drawn by MenuImageList.astro (MenuPage.astro), which prints `dish_name`, `dish_description`, `dish_price` and not this field (the captured page carries no stamp of it for this entry), so no page draws it and no box limits it",
       "fit": {
         "measured": false
       }
@@ -21688,6 +22188,8 @@
         "item": 0,
         "kind": "menu_item"
       },
+      "nonVisual": true,
+      "nonVisualFrom": "`items.dish_name` of a row is read by MenuList.astro, MenuImageList.astro; `menu-grid` is drawn by MenuCards.astro (MenuPage.astro), which prints `title`, `description`, `price` and not this field (the captured page carries no stamp of it for this entry), so no page draws it and no box limits it",
       "fit": {
         "measured": false
       }
@@ -21711,6 +22213,8 @@
         "item": 0,
         "kind": "menu_item"
       },
+      "nonVisual": true,
+      "nonVisualFrom": "`items.dish_description` of a row is read by MenuList.astro, MenuImageList.astro; `menu-grid` is drawn by MenuCards.astro (MenuPage.astro), which prints `title`, `description`, `price` and not this field (the captured page carries no stamp of it for this entry), so no page draws it and no box limits it",
       "fit": {
         "measured": false
       }
@@ -21734,6 +22238,8 @@
         "item": 0,
         "kind": "menu_item"
       },
+      "nonVisual": true,
+      "nonVisualFrom": "`items.dish_price` of a row is read by MenuList.astro, MenuImageList.astro; `menu-grid` is drawn by MenuCards.astro (MenuPage.astro), which prints `title`, `description`, `price` and not this field (the captured page carries no stamp of it for this entry), so no page draws it and no box limits it",
       "fit": {
         "measured": false
       }
@@ -21929,6 +22435,8 @@
         "item": 1,
         "kind": "menu_item"
       },
+      "nonVisual": true,
+      "nonVisualFrom": "`items.dish_name` of a row is read by MenuList.astro, MenuImageList.astro; `menu-grid` is drawn by MenuCards.astro (MenuPage.astro), which prints `title`, `description`, `price` and not this field (the captured page carries no stamp of it for this entry), so no page draws it and no box limits it",
       "fit": {
         "measured": false
       }
@@ -21952,6 +22460,8 @@
         "item": 1,
         "kind": "menu_item"
       },
+      "nonVisual": true,
+      "nonVisualFrom": "`items.dish_description` of a row is read by MenuList.astro, MenuImageList.astro; `menu-grid` is drawn by MenuCards.astro (MenuPage.astro), which prints `title`, `description`, `price` and not this field (the captured page carries no stamp of it for this entry), so no page draws it and no box limits it",
       "fit": {
         "measured": false
       }
@@ -21975,6 +22485,8 @@
         "item": 1,
         "kind": "menu_item"
       },
+      "nonVisual": true,
+      "nonVisualFrom": "`items.dish_price` of a row is read by MenuList.astro, MenuImageList.astro; `menu-grid` is drawn by MenuCards.astro (MenuPage.astro), which prints `title`, `description`, `price` and not this field (the captured page carries no stamp of it for this entry), so no page draws it and no box limits it",
       "fit": {
         "measured": false
       }
@@ -22170,6 +22682,8 @@
         "item": 2,
         "kind": "menu_item"
       },
+      "nonVisual": true,
+      "nonVisualFrom": "`items.dish_name` of a row is read by MenuList.astro, MenuImageList.astro; `menu-grid` is drawn by MenuCards.astro (MenuPage.astro), which prints `title`, `description`, `price` and not this field (the captured page carries no stamp of it for this entry), so no page draws it and no box limits it",
       "fit": {
         "measured": false
       }
@@ -22193,6 +22707,8 @@
         "item": 2,
         "kind": "menu_item"
       },
+      "nonVisual": true,
+      "nonVisualFrom": "`items.dish_description` of a row is read by MenuList.astro, MenuImageList.astro; `menu-grid` is drawn by MenuCards.astro (MenuPage.astro), which prints `title`, `description`, `price` and not this field (the captured page carries no stamp of it for this entry), so no page draws it and no box limits it",
       "fit": {
         "measured": false
       }
@@ -22216,6 +22732,8 @@
         "item": 2,
         "kind": "menu_item"
       },
+      "nonVisual": true,
+      "nonVisualFrom": "`items.dish_price` of a row is read by MenuList.astro, MenuImageList.astro; `menu-grid` is drawn by MenuCards.astro (MenuPage.astro), which prints `title`, `description`, `price` and not this field (the captured page carries no stamp of it for this entry), so no page draws it and no box limits it",
       "fit": {
         "measured": false
       }
@@ -22411,6 +22929,8 @@
         "item": 3,
         "kind": "menu_item"
       },
+      "nonVisual": true,
+      "nonVisualFrom": "`items.dish_name` of a row is read by MenuList.astro, MenuImageList.astro; `menu-grid` is drawn by MenuCards.astro (MenuPage.astro), which prints `title`, `description`, `price` and not this field (the captured page carries no stamp of it for this entry), so no page draws it and no box limits it",
       "fit": {
         "measured": false
       }
@@ -22434,6 +22954,8 @@
         "item": 3,
         "kind": "menu_item"
       },
+      "nonVisual": true,
+      "nonVisualFrom": "`items.dish_description` of a row is read by MenuList.astro, MenuImageList.astro; `menu-grid` is drawn by MenuCards.astro (MenuPage.astro), which prints `title`, `description`, `price` and not this field (the captured page carries no stamp of it for this entry), so no page draws it and no box limits it",
       "fit": {
         "measured": false
       }
@@ -22457,6 +22979,8 @@
         "item": 3,
         "kind": "menu_item"
       },
+      "nonVisual": true,
+      "nonVisualFrom": "`items.dish_price` of a row is read by MenuList.astro, MenuImageList.astro; `menu-grid` is drawn by MenuCards.astro (MenuPage.astro), which prints `title`, `description`, `price` and not this field (the captured page carries no stamp of it for this entry), so no page draws it and no box limits it",
       "fit": {
         "measured": false
       }
@@ -22652,6 +23176,8 @@
         "item": 4,
         "kind": "menu_item"
       },
+      "nonVisual": true,
+      "nonVisualFrom": "`items.dish_name` of a row is read by MenuList.astro, MenuImageList.astro; `menu-grid` is drawn by MenuCards.astro (MenuPage.astro), which prints `title`, `description`, `price` and not this field (the captured page carries no stamp of it for this entry), so no page draws it and no box limits it",
       "fit": {
         "measured": false
       }
@@ -22675,6 +23201,8 @@
         "item": 4,
         "kind": "menu_item"
       },
+      "nonVisual": true,
+      "nonVisualFrom": "`items.dish_description` of a row is read by MenuList.astro, MenuImageList.astro; `menu-grid` is drawn by MenuCards.astro (MenuPage.astro), which prints `title`, `description`, `price` and not this field (the captured page carries no stamp of it for this entry), so no page draws it and no box limits it",
       "fit": {
         "measured": false
       }
@@ -22698,6 +23226,8 @@
         "item": 4,
         "kind": "menu_item"
       },
+      "nonVisual": true,
+      "nonVisualFrom": "`items.dish_price` of a row is read by MenuList.astro, MenuImageList.astro; `menu-grid` is drawn by MenuCards.astro (MenuPage.astro), which prints `title`, `description`, `price` and not this field (the captured page carries no stamp of it for this entry), so no page draws it and no box limits it",
       "fit": {
         "measured": false
       }
@@ -22893,6 +23423,8 @@
         "item": 5,
         "kind": "menu_item"
       },
+      "nonVisual": true,
+      "nonVisualFrom": "`items.dish_name` of a row is read by MenuList.astro, MenuImageList.astro; `menu-grid` is drawn by MenuCards.astro (MenuPage.astro), which prints `title`, `description`, `price` and not this field (the captured page carries no stamp of it for this entry), so no page draws it and no box limits it",
       "fit": {
         "measured": false
       }
@@ -22916,6 +23448,8 @@
         "item": 5,
         "kind": "menu_item"
       },
+      "nonVisual": true,
+      "nonVisualFrom": "`items.dish_description` of a row is read by MenuList.astro, MenuImageList.astro; `menu-grid` is drawn by MenuCards.astro (MenuPage.astro), which prints `title`, `description`, `price` and not this field (the captured page carries no stamp of it for this entry), so no page draws it and no box limits it",
       "fit": {
         "measured": false
       }
@@ -22939,6 +23473,8 @@
         "item": 5,
         "kind": "menu_item"
       },
+      "nonVisual": true,
+      "nonVisualFrom": "`items.dish_price` of a row is read by MenuList.astro, MenuImageList.astro; `menu-grid` is drawn by MenuCards.astro (MenuPage.astro), which prints `title`, `description`, `price` and not this field (the captured page carries no stamp of it for this entry), so no page draws it and no box limits it",
       "fit": {
         "measured": false
       }
@@ -23323,6 +23859,8 @@
       "sample": "",
       "label": "Items 1 \u2014 Selectitem",
       "role": "editorial.paragraph",
+      "nonVisual": true,
+      "nonVisualFrom": "`items.selectitem` of a row is a picker value of the Joomla module that no component of this template reads, so no page draws it and no box limits it",
       "fit": {
         "measured": false
       }
@@ -23363,6 +23901,8 @@
       "sample": "",
       "label": "Items 1 \u2014 Alt",
       "role": "editorial.paragraph",
+      "nonVisual": true,
+      "nonVisualFrom": "`items.alt` of a row is not read by GalleryCarousel.astro (the picture's alt text is `gallery_alt`), so no page draws it and no box limits it",
       "fit": {
         "measured": false
       }
@@ -23439,6 +23979,8 @@
       "sample": "",
       "label": "Items 2 \u2014 Selectitem",
       "role": "editorial.paragraph",
+      "nonVisual": true,
+      "nonVisualFrom": "`items.selectitem` of a row is a picker value of the Joomla module that no component of this template reads, so no page draws it and no box limits it",
       "fit": {
         "measured": false
       }
@@ -23479,6 +24021,8 @@
       "sample": "",
       "label": "Items 2 \u2014 Alt",
       "role": "editorial.paragraph",
+      "nonVisual": true,
+      "nonVisualFrom": "`items.alt` of a row is not read by GalleryCarousel.astro (the picture's alt text is `gallery_alt`), so no page draws it and no box limits it",
       "fit": {
         "measured": false
       }
@@ -23555,6 +24099,8 @@
       "sample": "",
       "label": "Items 3 \u2014 Selectitem",
       "role": "editorial.paragraph",
+      "nonVisual": true,
+      "nonVisualFrom": "`items.selectitem` of a row is a picker value of the Joomla module that no component of this template reads, so no page draws it and no box limits it",
       "fit": {
         "measured": false
       }
@@ -23595,6 +24141,8 @@
       "sample": "",
       "label": "Items 3 \u2014 Alt",
       "role": "editorial.paragraph",
+      "nonVisual": true,
+      "nonVisualFrom": "`items.alt` of a row is not read by GalleryCarousel.astro (the picture's alt text is `gallery_alt`), so no page draws it and no box limits it",
       "fit": {
         "measured": false
       }
@@ -23671,6 +24219,8 @@
       "sample": "",
       "label": "Items 4 \u2014 Selectitem",
       "role": "editorial.paragraph",
+      "nonVisual": true,
+      "nonVisualFrom": "`items.selectitem` of a row is a picker value of the Joomla module that no component of this template reads, so no page draws it and no box limits it",
       "fit": {
         "measured": false
       }
@@ -23711,6 +24261,8 @@
       "sample": "",
       "label": "Items 4 \u2014 Alt",
       "role": "editorial.paragraph",
+      "nonVisual": true,
+      "nonVisualFrom": "`items.alt` of a row is not read by GalleryCarousel.astro (the picture's alt text is `gallery_alt`), so no page draws it and no box limits it",
       "fit": {
         "measured": false
       }
@@ -23789,6 +24341,8 @@
       "sample": "",
       "label": "Items 5 \u2014 Selectitem",
       "role": "editorial.paragraph",
+      "nonVisual": true,
+      "nonVisualFrom": "`items.selectitem` of a row is a picker value of the Joomla module that no component of this template reads, so no page draws it and no box limits it",
       "fit": {
         "measured": false
       }
@@ -23829,6 +24383,8 @@
       "sample": "",
       "label": "Items 5 \u2014 Alt",
       "role": "editorial.paragraph",
+      "nonVisual": true,
+      "nonVisualFrom": "`items.alt` of a row is not read by GalleryCarousel.astro (the picture's alt text is `gallery_alt`), so no page draws it and no box limits it",
       "fit": {
         "measured": false
       }
@@ -23907,6 +24463,8 @@
       "sample": "",
       "label": "Items 6 \u2014 Selectitem",
       "role": "editorial.paragraph",
+      "nonVisual": true,
+      "nonVisualFrom": "`items.selectitem` of a row is a picker value of the Joomla module that no component of this template reads, so no page draws it and no box limits it",
       "fit": {
         "measured": false
       }
@@ -23947,6 +24505,8 @@
       "sample": "",
       "label": "Items 6 \u2014 Alt",
       "role": "editorial.paragraph",
+      "nonVisual": true,
+      "nonVisualFrom": "`items.alt` of a row is not read by GalleryCarousel.astro (the picture's alt text is `gallery_alt`), so no page draws it and no box limits it",
       "fit": {
         "measured": false
       }
@@ -24138,6 +24698,8 @@
       "sample": "",
       "label": "Items 1 \u2014 Selectitem",
       "role": "editorial.paragraph",
+      "nonVisual": true,
+      "nonVisualFrom": "`items.selectitem` of a row is a picker value of the Joomla module that no component of this template reads, so no page draws it and no box limits it",
       "fit": {
         "measured": false
       }
@@ -24178,6 +24740,8 @@
       "sample": "",
       "label": "Items 1 \u2014 Alt",
       "role": "editorial.paragraph",
+      "nonVisual": true,
+      "nonVisualFrom": "`items.alt` of a row is not read by GalleryCarousel.astro (the picture's alt text is `gallery_alt`), so no page draws it and no box limits it",
       "fit": {
         "measured": false
       }
@@ -24254,6 +24818,8 @@
       "sample": "",
       "label": "Items 2 \u2014 Selectitem",
       "role": "editorial.paragraph",
+      "nonVisual": true,
+      "nonVisualFrom": "`items.selectitem` of a row is a picker value of the Joomla module that no component of this template reads, so no page draws it and no box limits it",
       "fit": {
         "measured": false
       }
@@ -24294,6 +24860,8 @@
       "sample": "",
       "label": "Items 2 \u2014 Alt",
       "role": "editorial.paragraph",
+      "nonVisual": true,
+      "nonVisualFrom": "`items.alt` of a row is not read by GalleryCarousel.astro (the picture's alt text is `gallery_alt`), so no page draws it and no box limits it",
       "fit": {
         "measured": false
       }
@@ -24370,6 +24938,8 @@
       "sample": "",
       "label": "Items 3 \u2014 Selectitem",
       "role": "editorial.paragraph",
+      "nonVisual": true,
+      "nonVisualFrom": "`items.selectitem` of a row is a picker value of the Joomla module that no component of this template reads, so no page draws it and no box limits it",
       "fit": {
         "measured": false
       }
@@ -24410,6 +24980,8 @@
       "sample": "",
       "label": "Items 3 \u2014 Alt",
       "role": "editorial.paragraph",
+      "nonVisual": true,
+      "nonVisualFrom": "`items.alt` of a row is not read by GalleryCarousel.astro (the picture's alt text is `gallery_alt`), so no page draws it and no box limits it",
       "fit": {
         "measured": false
       }
@@ -24486,6 +25058,8 @@
       "sample": "",
       "label": "Items 4 \u2014 Selectitem",
       "role": "editorial.paragraph",
+      "nonVisual": true,
+      "nonVisualFrom": "`items.selectitem` of a row is a picker value of the Joomla module that no component of this template reads, so no page draws it and no box limits it",
       "fit": {
         "measured": false
       }
@@ -24526,6 +25100,8 @@
       "sample": "",
       "label": "Items 4 \u2014 Alt",
       "role": "editorial.paragraph",
+      "nonVisual": true,
+      "nonVisualFrom": "`items.alt` of a row is not read by GalleryCarousel.astro (the picture's alt text is `gallery_alt`), so no page draws it and no box limits it",
       "fit": {
         "measured": false
       }
@@ -24602,6 +25178,8 @@
       "sample": "",
       "label": "Items 5 \u2014 Selectitem",
       "role": "editorial.paragraph",
+      "nonVisual": true,
+      "nonVisualFrom": "`items.selectitem` of a row is a picker value of the Joomla module that no component of this template reads, so no page draws it and no box limits it",
       "fit": {
         "measured": false
       }
@@ -24642,6 +25220,8 @@
       "sample": "",
       "label": "Items 5 \u2014 Alt",
       "role": "editorial.paragraph",
+      "nonVisual": true,
+      "nonVisualFrom": "`items.alt` of a row is not read by GalleryCarousel.astro (the picture's alt text is `gallery_alt`), so no page draws it and no box limits it",
       "fit": {
         "measured": false
       }
@@ -24718,6 +25298,8 @@
       "sample": "",
       "label": "Items 6 \u2014 Selectitem",
       "role": "editorial.paragraph",
+      "nonVisual": true,
+      "nonVisualFrom": "`items.selectitem` of a row is a picker value of the Joomla module that no component of this template reads, so no page draws it and no box limits it",
       "fit": {
         "measured": false
       }
@@ -24758,6 +25340,8 @@
       "sample": "",
       "label": "Items 6 \u2014 Alt",
       "role": "editorial.paragraph",
+      "nonVisual": true,
+      "nonVisualFrom": "`items.alt` of a row is not read by GalleryCarousel.astro (the picture's alt text is `gallery_alt`), so no page draws it and no box limits it",
       "fit": {
         "measured": false
       }
@@ -24914,6 +25498,8 @@
       "sample": "picture 1",
       "label": "Items 1 \u2014 Gallery alt",
       "role": "editorial.paragraph",
+      "nonVisual": true,
+      "nonVisualFrom": "the alt text of a picture of the lightbox grid (GalleryGrid.astro): no page draws it in a box",
       "fit": {
         "measured": false
       }
@@ -24932,6 +25518,8 @@
       "sample": "",
       "label": "Items 1 \u2014 Selectitem",
       "role": "editorial.paragraph",
+      "nonVisual": true,
+      "nonVisualFrom": "`items.selectitem` of a row is a picker value of the Joomla module that no component of this template reads, so no page draws it and no box limits it",
       "fit": {
         "measured": false
       }
@@ -24972,6 +25560,8 @@
       "sample": "",
       "label": "Items 1 \u2014 Alt",
       "role": "editorial.paragraph",
+      "nonVisual": true,
+      "nonVisualFrom": "`items.alt` of a row is not read by GalleryGrid.astro (the picture's alt text is `gallery_alt`), so no page draws it and no box limits it",
       "fit": {
         "measured": false
       }
@@ -25030,6 +25620,8 @@
       "sample": "picture 2",
       "label": "Items 2 \u2014 Gallery alt",
       "role": "editorial.paragraph",
+      "nonVisual": true,
+      "nonVisualFrom": "the alt text of a picture of the lightbox grid (GalleryGrid.astro): no page draws it in a box",
       "fit": {
         "measured": false
       }
@@ -25048,6 +25640,8 @@
       "sample": "",
       "label": "Items 2 \u2014 Selectitem",
       "role": "editorial.paragraph",
+      "nonVisual": true,
+      "nonVisualFrom": "`items.selectitem` of a row is a picker value of the Joomla module that no component of this template reads, so no page draws it and no box limits it",
       "fit": {
         "measured": false
       }
@@ -25088,6 +25682,8 @@
       "sample": "",
       "label": "Items 2 \u2014 Alt",
       "role": "editorial.paragraph",
+      "nonVisual": true,
+      "nonVisualFrom": "`items.alt` of a row is not read by GalleryGrid.astro (the picture's alt text is `gallery_alt`), so no page draws it and no box limits it",
       "fit": {
         "measured": false
       }
@@ -25146,6 +25742,8 @@
       "sample": "picture 3",
       "label": "Items 3 \u2014 Gallery alt",
       "role": "editorial.paragraph",
+      "nonVisual": true,
+      "nonVisualFrom": "the alt text of a picture of the lightbox grid (GalleryGrid.astro): no page draws it in a box",
       "fit": {
         "measured": false
       }
@@ -25164,6 +25762,8 @@
       "sample": "",
       "label": "Items 3 \u2014 Selectitem",
       "role": "editorial.paragraph",
+      "nonVisual": true,
+      "nonVisualFrom": "`items.selectitem` of a row is a picker value of the Joomla module that no component of this template reads, so no page draws it and no box limits it",
       "fit": {
         "measured": false
       }
@@ -25204,6 +25804,8 @@
       "sample": "",
       "label": "Items 3 \u2014 Alt",
       "role": "editorial.paragraph",
+      "nonVisual": true,
+      "nonVisualFrom": "`items.alt` of a row is not read by GalleryGrid.astro (the picture's alt text is `gallery_alt`), so no page draws it and no box limits it",
       "fit": {
         "measured": false
       }
@@ -25262,6 +25864,8 @@
       "sample": "picture 4",
       "label": "Items 4 \u2014 Gallery alt",
       "role": "editorial.paragraph",
+      "nonVisual": true,
+      "nonVisualFrom": "the alt text of a picture of the lightbox grid (GalleryGrid.astro): no page draws it in a box",
       "fit": {
         "measured": false
       }
@@ -25280,6 +25884,8 @@
       "sample": "",
       "label": "Items 4 \u2014 Selectitem",
       "role": "editorial.paragraph",
+      "nonVisual": true,
+      "nonVisualFrom": "`items.selectitem` of a row is a picker value of the Joomla module that no component of this template reads, so no page draws it and no box limits it",
       "fit": {
         "measured": false
       }
@@ -25320,6 +25926,8 @@
       "sample": "",
       "label": "Items 4 \u2014 Alt",
       "role": "editorial.paragraph",
+      "nonVisual": true,
+      "nonVisualFrom": "`items.alt` of a row is not read by GalleryGrid.astro (the picture's alt text is `gallery_alt`), so no page draws it and no box limits it",
       "fit": {
         "measured": false
       }
@@ -25378,6 +25986,8 @@
       "sample": "picture 5",
       "label": "Items 5 \u2014 Gallery alt",
       "role": "editorial.paragraph",
+      "nonVisual": true,
+      "nonVisualFrom": "the alt text of a picture of the lightbox grid (GalleryGrid.astro): no page draws it in a box",
       "fit": {
         "measured": false
       }
@@ -25396,6 +26006,8 @@
       "sample": "",
       "label": "Items 5 \u2014 Selectitem",
       "role": "editorial.paragraph",
+      "nonVisual": true,
+      "nonVisualFrom": "`items.selectitem` of a row is a picker value of the Joomla module that no component of this template reads, so no page draws it and no box limits it",
       "fit": {
         "measured": false
       }
@@ -25436,6 +26048,8 @@
       "sample": "",
       "label": "Items 5 \u2014 Alt",
       "role": "editorial.paragraph",
+      "nonVisual": true,
+      "nonVisualFrom": "`items.alt` of a row is not read by GalleryGrid.astro (the picture's alt text is `gallery_alt`), so no page draws it and no box limits it",
       "fit": {
         "measured": false
       }
@@ -25494,6 +26108,8 @@
       "sample": "picture 6",
       "label": "Items 6 \u2014 Gallery alt",
       "role": "editorial.paragraph",
+      "nonVisual": true,
+      "nonVisualFrom": "the alt text of a picture of the lightbox grid (GalleryGrid.astro): no page draws it in a box",
       "fit": {
         "measured": false
       }
@@ -25512,6 +26128,8 @@
       "sample": "",
       "label": "Items 6 \u2014 Selectitem",
       "role": "editorial.paragraph",
+      "nonVisual": true,
+      "nonVisualFrom": "`items.selectitem` of a row is a picker value of the Joomla module that no component of this template reads, so no page draws it and no box limits it",
       "fit": {
         "measured": false
       }
@@ -25552,6 +26170,8 @@
       "sample": "",
       "label": "Items 6 \u2014 Alt",
       "role": "editorial.paragraph",
+      "nonVisual": true,
+      "nonVisualFrom": "`items.alt` of a row is not read by GalleryGrid.astro (the picture's alt text is `gallery_alt`), so no page draws it and no box limits it",
       "fit": {
         "measured": false
       }
@@ -25610,6 +26230,8 @@
       "sample": "picture 7",
       "label": "Items 7 \u2014 Gallery alt",
       "role": "editorial.paragraph",
+      "nonVisual": true,
+      "nonVisualFrom": "the alt text of a picture of the lightbox grid (GalleryGrid.astro): no page draws it in a box",
       "fit": {
         "measured": false
       }
@@ -25628,6 +26250,8 @@
       "sample": "",
       "label": "Items 7 \u2014 Selectitem",
       "role": "editorial.paragraph",
+      "nonVisual": true,
+      "nonVisualFrom": "`items.selectitem` of a row is a picker value of the Joomla module that no component of this template reads, so no page draws it and no box limits it",
       "fit": {
         "measured": false
       }
@@ -25668,6 +26292,8 @@
       "sample": "",
       "label": "Items 7 \u2014 Alt",
       "role": "editorial.paragraph",
+      "nonVisual": true,
+      "nonVisualFrom": "`items.alt` of a row is not read by GalleryGrid.astro (the picture's alt text is `gallery_alt`), so no page draws it and no box limits it",
       "fit": {
         "measured": false
       }
@@ -25726,6 +26352,8 @@
       "sample": "picture 8",
       "label": "Items 8 \u2014 Gallery alt",
       "role": "editorial.paragraph",
+      "nonVisual": true,
+      "nonVisualFrom": "the alt text of a picture of the lightbox grid (GalleryGrid.astro): no page draws it in a box",
       "fit": {
         "measured": false
       }
@@ -25744,6 +26372,8 @@
       "sample": "",
       "label": "Items 8 \u2014 Selectitem",
       "role": "editorial.paragraph",
+      "nonVisual": true,
+      "nonVisualFrom": "`items.selectitem` of a row is a picker value of the Joomla module that no component of this template reads, so no page draws it and no box limits it",
       "fit": {
         "measured": false
       }
@@ -25784,6 +26414,8 @@
       "sample": "",
       "label": "Items 8 \u2014 Alt",
       "role": "editorial.paragraph",
+      "nonVisual": true,
+      "nonVisualFrom": "`items.alt` of a row is not read by GalleryGrid.astro (the picture's alt text is `gallery_alt`), so no page draws it and no box limits it",
       "fit": {
         "measured": false
       }
@@ -25842,6 +26474,8 @@
       "sample": "picture 9",
       "label": "Items 9 \u2014 Gallery alt",
       "role": "editorial.paragraph",
+      "nonVisual": true,
+      "nonVisualFrom": "the alt text of a picture of the lightbox grid (GalleryGrid.astro): no page draws it in a box",
       "fit": {
         "measured": false
       }
@@ -25860,6 +26494,8 @@
       "sample": "",
       "label": "Items 9 \u2014 Selectitem",
       "role": "editorial.paragraph",
+      "nonVisual": true,
+      "nonVisualFrom": "`items.selectitem` of a row is a picker value of the Joomla module that no component of this template reads, so no page draws it and no box limits it",
       "fit": {
         "measured": false
       }
@@ -25900,6 +26536,8 @@
       "sample": "",
       "label": "Items 9 \u2014 Alt",
       "role": "editorial.paragraph",
+      "nonVisual": true,
+      "nonVisualFrom": "`items.alt` of a row is not read by GalleryGrid.astro (the picture's alt text is `gallery_alt`), so no page draws it and no box limits it",
       "fit": {
         "measured": false
       }
@@ -26077,6 +26715,8 @@
       "sample": "picture 1",
       "label": "Items 1 \u2014 Gallery alt",
       "role": "editorial.paragraph",
+      "nonVisual": true,
+      "nonVisualFrom": "the alt text of a picture of the lightbox grid (GalleryGrid.astro): no page draws it in a box",
       "fit": {
         "measured": false
       }
@@ -26095,6 +26735,8 @@
       "sample": "",
       "label": "Items 1 \u2014 Selectitem",
       "role": "editorial.paragraph",
+      "nonVisual": true,
+      "nonVisualFrom": "`items.selectitem` of a row is a picker value of the Joomla module that no component of this template reads, so no page draws it and no box limits it",
       "fit": {
         "measured": false
       }
@@ -26135,6 +26777,8 @@
       "sample": "",
       "label": "Items 1 \u2014 Alt",
       "role": "editorial.paragraph",
+      "nonVisual": true,
+      "nonVisualFrom": "`items.alt` of a row is not read by GalleryGrid.astro (the picture's alt text is `gallery_alt`), so no page draws it and no box limits it",
       "fit": {
         "measured": false
       }
@@ -26193,6 +26837,8 @@
       "sample": "picture 2",
       "label": "Items 2 \u2014 Gallery alt",
       "role": "editorial.paragraph",
+      "nonVisual": true,
+      "nonVisualFrom": "the alt text of a picture of the lightbox grid (GalleryGrid.astro): no page draws it in a box",
       "fit": {
         "measured": false
       }
@@ -26211,6 +26857,8 @@
       "sample": "",
       "label": "Items 2 \u2014 Selectitem",
       "role": "editorial.paragraph",
+      "nonVisual": true,
+      "nonVisualFrom": "`items.selectitem` of a row is a picker value of the Joomla module that no component of this template reads, so no page draws it and no box limits it",
       "fit": {
         "measured": false
       }
@@ -26251,6 +26899,8 @@
       "sample": "",
       "label": "Items 2 \u2014 Alt",
       "role": "editorial.paragraph",
+      "nonVisual": true,
+      "nonVisualFrom": "`items.alt` of a row is not read by GalleryGrid.astro (the picture's alt text is `gallery_alt`), so no page draws it and no box limits it",
       "fit": {
         "measured": false
       }
@@ -26309,6 +26959,8 @@
       "sample": "picture 3",
       "label": "Items 3 \u2014 Gallery alt",
       "role": "editorial.paragraph",
+      "nonVisual": true,
+      "nonVisualFrom": "the alt text of a picture of the lightbox grid (GalleryGrid.astro): no page draws it in a box",
       "fit": {
         "measured": false
       }
@@ -26327,6 +26979,8 @@
       "sample": "",
       "label": "Items 3 \u2014 Selectitem",
       "role": "editorial.paragraph",
+      "nonVisual": true,
+      "nonVisualFrom": "`items.selectitem` of a row is a picker value of the Joomla module that no component of this template reads, so no page draws it and no box limits it",
       "fit": {
         "measured": false
       }
@@ -26367,6 +27021,8 @@
       "sample": "",
       "label": "Items 3 \u2014 Alt",
       "role": "editorial.paragraph",
+      "nonVisual": true,
+      "nonVisualFrom": "`items.alt` of a row is not read by GalleryGrid.astro (the picture's alt text is `gallery_alt`), so no page draws it and no box limits it",
       "fit": {
         "measured": false
       }
@@ -26425,6 +27081,8 @@
       "sample": "picture 4",
       "label": "Items 4 \u2014 Gallery alt",
       "role": "editorial.paragraph",
+      "nonVisual": true,
+      "nonVisualFrom": "the alt text of a picture of the lightbox grid (GalleryGrid.astro): no page draws it in a box",
       "fit": {
         "measured": false
       }
@@ -26443,6 +27101,8 @@
       "sample": "",
       "label": "Items 4 \u2014 Selectitem",
       "role": "editorial.paragraph",
+      "nonVisual": true,
+      "nonVisualFrom": "`items.selectitem` of a row is a picker value of the Joomla module that no component of this template reads, so no page draws it and no box limits it",
       "fit": {
         "measured": false
       }
@@ -26483,6 +27143,8 @@
       "sample": "",
       "label": "Items 4 \u2014 Alt",
       "role": "editorial.paragraph",
+      "nonVisual": true,
+      "nonVisualFrom": "`items.alt` of a row is not read by GalleryGrid.astro (the picture's alt text is `gallery_alt`), so no page draws it and no box limits it",
       "fit": {
         "measured": false
       }
@@ -26541,6 +27203,8 @@
       "sample": "picture 5",
       "label": "Items 5 \u2014 Gallery alt",
       "role": "editorial.paragraph",
+      "nonVisual": true,
+      "nonVisualFrom": "the alt text of a picture of the lightbox grid (GalleryGrid.astro): no page draws it in a box",
       "fit": {
         "measured": false
       }
@@ -26559,6 +27223,8 @@
       "sample": "",
       "label": "Items 5 \u2014 Selectitem",
       "role": "editorial.paragraph",
+      "nonVisual": true,
+      "nonVisualFrom": "`items.selectitem` of a row is a picker value of the Joomla module that no component of this template reads, so no page draws it and no box limits it",
       "fit": {
         "measured": false
       }
@@ -26599,6 +27265,8 @@
       "sample": "",
       "label": "Items 5 \u2014 Alt",
       "role": "editorial.paragraph",
+      "nonVisual": true,
+      "nonVisualFrom": "`items.alt` of a row is not read by GalleryGrid.astro (the picture's alt text is `gallery_alt`), so no page draws it and no box limits it",
       "fit": {
         "measured": false
       }
@@ -26657,6 +27325,8 @@
       "sample": "picture 6",
       "label": "Items 6 \u2014 Gallery alt",
       "role": "editorial.paragraph",
+      "nonVisual": true,
+      "nonVisualFrom": "the alt text of a picture of the lightbox grid (GalleryGrid.astro): no page draws it in a box",
       "fit": {
         "measured": false
       }
@@ -26675,6 +27345,8 @@
       "sample": "",
       "label": "Items 6 \u2014 Selectitem",
       "role": "editorial.paragraph",
+      "nonVisual": true,
+      "nonVisualFrom": "`items.selectitem` of a row is a picker value of the Joomla module that no component of this template reads, so no page draws it and no box limits it",
       "fit": {
         "measured": false
       }
@@ -26715,6 +27387,8 @@
       "sample": "",
       "label": "Items 6 \u2014 Alt",
       "role": "editorial.paragraph",
+      "nonVisual": true,
+      "nonVisualFrom": "`items.alt` of a row is not read by GalleryGrid.astro (the picture's alt text is `gallery_alt`), so no page draws it and no box limits it",
       "fit": {
         "measured": false
       }
@@ -26773,6 +27447,8 @@
       "sample": "picture 7",
       "label": "Items 7 \u2014 Gallery alt",
       "role": "editorial.paragraph",
+      "nonVisual": true,
+      "nonVisualFrom": "the alt text of a picture of the lightbox grid (GalleryGrid.astro): no page draws it in a box",
       "fit": {
         "measured": false
       }
@@ -26791,6 +27467,8 @@
       "sample": "",
       "label": "Items 7 \u2014 Selectitem",
       "role": "editorial.paragraph",
+      "nonVisual": true,
+      "nonVisualFrom": "`items.selectitem` of a row is a picker value of the Joomla module that no component of this template reads, so no page draws it and no box limits it",
       "fit": {
         "measured": false
       }
@@ -26831,6 +27509,8 @@
       "sample": "",
       "label": "Items 7 \u2014 Alt",
       "role": "editorial.paragraph",
+      "nonVisual": true,
+      "nonVisualFrom": "`items.alt` of a row is not read by GalleryGrid.astro (the picture's alt text is `gallery_alt`), so no page draws it and no box limits it",
       "fit": {
         "measured": false
       }
@@ -26889,6 +27569,8 @@
       "sample": "picture 8",
       "label": "Items 8 \u2014 Gallery alt",
       "role": "editorial.paragraph",
+      "nonVisual": true,
+      "nonVisualFrom": "the alt text of a picture of the lightbox grid (GalleryGrid.astro): no page draws it in a box",
       "fit": {
         "measured": false
       }
@@ -26907,6 +27589,8 @@
       "sample": "",
       "label": "Items 8 \u2014 Selectitem",
       "role": "editorial.paragraph",
+      "nonVisual": true,
+      "nonVisualFrom": "`items.selectitem` of a row is a picker value of the Joomla module that no component of this template reads, so no page draws it and no box limits it",
       "fit": {
         "measured": false
       }
@@ -26947,6 +27631,8 @@
       "sample": "",
       "label": "Items 8 \u2014 Alt",
       "role": "editorial.paragraph",
+      "nonVisual": true,
+      "nonVisualFrom": "`items.alt` of a row is not read by GalleryGrid.astro (the picture's alt text is `gallery_alt`), so no page draws it and no box limits it",
       "fit": {
         "measured": false
       }
@@ -27005,6 +27691,8 @@
       "sample": "picture 9",
       "label": "Items 9 \u2014 Gallery alt",
       "role": "editorial.paragraph",
+      "nonVisual": true,
+      "nonVisualFrom": "the alt text of a picture of the lightbox grid (GalleryGrid.astro): no page draws it in a box",
       "fit": {
         "measured": false
       }
@@ -27023,6 +27711,8 @@
       "sample": "",
       "label": "Items 9 \u2014 Selectitem",
       "role": "editorial.paragraph",
+      "nonVisual": true,
+      "nonVisualFrom": "`items.selectitem` of a row is a picker value of the Joomla module that no component of this template reads, so no page draws it and no box limits it",
       "fit": {
         "measured": false
       }
@@ -27063,6 +27753,8 @@
       "sample": "",
       "label": "Items 9 \u2014 Alt",
       "role": "editorial.paragraph",
+      "nonVisual": true,
+      "nonVisualFrom": "`items.alt` of a row is not read by GalleryGrid.astro (the picture's alt text is `gallery_alt`), so no page draws it and no box limits it",
       "fit": {
         "measured": false
       }
@@ -27121,6 +27813,8 @@
       "sample": "picture 10",
       "label": "Items 10 \u2014 Gallery alt",
       "role": "editorial.paragraph",
+      "nonVisual": true,
+      "nonVisualFrom": "the alt text of a picture of the lightbox grid (GalleryGrid.astro): no page draws it in a box",
       "fit": {
         "measured": false
       }
@@ -27139,6 +27833,8 @@
       "sample": "",
       "label": "Items 10 \u2014 Selectitem",
       "role": "editorial.paragraph",
+      "nonVisual": true,
+      "nonVisualFrom": "`items.selectitem` of a row is a picker value of the Joomla module that no component of this template reads, so no page draws it and no box limits it",
       "fit": {
         "measured": false
       }
@@ -27179,6 +27875,8 @@
       "sample": "",
       "label": "Items 10 \u2014 Alt",
       "role": "editorial.paragraph",
+      "nonVisual": true,
+      "nonVisualFrom": "`items.alt` of a row is not read by GalleryGrid.astro (the picture's alt text is `gallery_alt`), so no page draws it and no box limits it",
       "fit": {
         "measured": false
       }
@@ -27287,6 +27985,8 @@
         "item": 0,
         "kind": "quote"
       },
+      "maxCharacters": 169,
+      "maxCharactersFrom": "declared by the theme: a quote grows its slide downwards, so no box caps it; the limit is the longest demo quote (166 characters) plus a margin of three; the kit frame reading (154 at 390 px, 181 at 1440 px) is of the shortest quote and is below the longest demo, which shows fine",
       "fit": {
         "measured": true,
         "boxes": {
@@ -27370,6 +28070,8 @@
       "sample": "",
       "label": "Items 1 \u2014 Title",
       "role": "editorial.heading",
+      "nonVisual": true,
+      "nonVisualFrom": "`items.title` of a row is not read by Testimonials.astro (a slide prints `desc` and `author`), so no page draws it and no box limits it",
       "fit": {
         "measured": false
       }
@@ -27388,6 +28090,8 @@
       "sample": "",
       "label": "Items 1 \u2014 Star",
       "role": "editorial.paragraph",
+      "nonVisual": true,
+      "nonVisualFrom": "`items.star` of a row is not read by Testimonials.astro (a slide prints `desc` and `author`), so no page draws it and no box limits it",
       "fit": {
         "measured": false
       }
@@ -27428,6 +28132,8 @@
       "sample": "",
       "label": "Items 1 \u2014 Name",
       "role": "editorial.heading",
+      "nonVisual": true,
+      "nonVisualFrom": "`items.name` of a row is not read by Testimonials.astro (a slide prints `desc` and `author`), so no page draws it and no box limits it",
       "fit": {
         "measured": false
       }
@@ -27446,6 +28152,8 @@
       "sample": "",
       "label": "Items 1 \u2014 Member position",
       "role": "editorial.paragraph",
+      "nonVisual": true,
+      "nonVisualFrom": "`items.member_position` of a row is not read by Testimonials.astro (a slide prints `desc` and `author`), so no page draws it and no box limits it",
       "fit": {
         "measured": false
       }
@@ -27464,6 +28172,8 @@
       "sample": "",
       "label": "Items 1 \u2014 Member description",
       "role": "editorial.paragraph",
+      "nonVisual": true,
+      "nonVisualFrom": "`items.member_description` of a row is not read by Testimonials.astro (a slide prints `desc` and `author`), so no page draws it and no box limits it",
       "fit": {
         "measured": false
       }
@@ -27487,6 +28197,8 @@
         "item": 1,
         "kind": "quote"
       },
+      "maxCharacters": 169,
+      "maxCharactersFrom": "declared by the theme: a quote grows its slide downwards, so no box caps it; the limit is the longest demo quote (166 characters) plus a margin of three; the kit frame reading (154 at 390 px, 181 at 1440 px) is of the shortest quote and is below the longest demo, which shows fine",
       "fit": {
         "measured": false
       }
@@ -27528,6 +28240,8 @@
       "sample": "",
       "label": "Items 2 \u2014 Title",
       "role": "editorial.heading",
+      "nonVisual": true,
+      "nonVisualFrom": "`items.title` of a row is not read by Testimonials.astro (a slide prints `desc` and `author`), so no page draws it and no box limits it",
       "fit": {
         "measured": false
       }
@@ -27546,6 +28260,8 @@
       "sample": "",
       "label": "Items 2 \u2014 Star",
       "role": "editorial.paragraph",
+      "nonVisual": true,
+      "nonVisualFrom": "`items.star` of a row is not read by Testimonials.astro (a slide prints `desc` and `author`), so no page draws it and no box limits it",
       "fit": {
         "measured": false
       }
@@ -27586,6 +28302,8 @@
       "sample": "",
       "label": "Items 2 \u2014 Name",
       "role": "editorial.heading",
+      "nonVisual": true,
+      "nonVisualFrom": "`items.name` of a row is not read by Testimonials.astro (a slide prints `desc` and `author`), so no page draws it and no box limits it",
       "fit": {
         "measured": false
       }
@@ -27604,6 +28322,8 @@
       "sample": "",
       "label": "Items 2 \u2014 Member position",
       "role": "editorial.paragraph",
+      "nonVisual": true,
+      "nonVisualFrom": "`items.member_position` of a row is not read by Testimonials.astro (a slide prints `desc` and `author`), so no page draws it and no box limits it",
       "fit": {
         "measured": false
       }
@@ -27622,6 +28342,8 @@
       "sample": "",
       "label": "Items 2 \u2014 Member description",
       "role": "editorial.paragraph",
+      "nonVisual": true,
+      "nonVisualFrom": "`items.member_description` of a row is not read by Testimonials.astro (a slide prints `desc` and `author`), so no page draws it and no box limits it",
       "fit": {
         "measured": false
       }
@@ -27645,6 +28367,8 @@
         "item": 2,
         "kind": "quote"
       },
+      "maxCharacters": 169,
+      "maxCharactersFrom": "declared by the theme: a quote grows its slide downwards, so no box caps it; the limit is the longest demo quote (166 characters) plus a margin of three; the kit frame reading (154 at 390 px, 181 at 1440 px) is of the shortest quote and is below the longest demo, which shows fine",
       "fit": {
         "measured": false
       }
@@ -27686,6 +28410,8 @@
       "sample": "",
       "label": "Items 3 \u2014 Title",
       "role": "editorial.heading",
+      "nonVisual": true,
+      "nonVisualFrom": "`items.title` of a row is not read by Testimonials.astro (a slide prints `desc` and `author`), so no page draws it and no box limits it",
       "fit": {
         "measured": false
       }
@@ -27704,6 +28430,8 @@
       "sample": "",
       "label": "Items 3 \u2014 Star",
       "role": "editorial.paragraph",
+      "nonVisual": true,
+      "nonVisualFrom": "`items.star` of a row is not read by Testimonials.astro (a slide prints `desc` and `author`), so no page draws it and no box limits it",
       "fit": {
         "measured": false
       }
@@ -27744,6 +28472,8 @@
       "sample": "",
       "label": "Items 3 \u2014 Name",
       "role": "editorial.heading",
+      "nonVisual": true,
+      "nonVisualFrom": "`items.name` of a row is not read by Testimonials.astro (a slide prints `desc` and `author`), so no page draws it and no box limits it",
       "fit": {
         "measured": false
       }
@@ -27762,6 +28492,8 @@
       "sample": "",
       "label": "Items 3 \u2014 Member position",
       "role": "editorial.paragraph",
+      "nonVisual": true,
+      "nonVisualFrom": "`items.member_position` of a row is not read by Testimonials.astro (a slide prints `desc` and `author`), so no page draws it and no box limits it",
       "fit": {
         "measured": false
       }
@@ -27780,6 +28512,8 @@
       "sample": "",
       "label": "Items 3 \u2014 Member description",
       "role": "editorial.paragraph",
+      "nonVisual": true,
+      "nonVisualFrom": "`items.member_description` of a row is not read by Testimonials.astro (a slide prints `desc` and `author`), so no page draws it and no box limits it",
       "fit": {
         "measured": false
       }
@@ -27867,6 +28601,8 @@
         "item": 0,
         "kind": "quote"
       },
+      "maxCharacters": 169,
+      "maxCharactersFrom": "declared by the theme: a quote grows its slide downwards, so no box caps it; the limit is the longest demo quote (166 characters) plus a margin of three; the kit frame reading (154 at 390 px, 181 at 1440 px) is of the shortest quote and is below the longest demo, which shows fine",
       "fit": {
         "measured": true,
         "boxes": {
@@ -27950,6 +28686,8 @@
       "sample": "",
       "label": "Items 1 \u2014 Title",
       "role": "editorial.heading",
+      "nonVisual": true,
+      "nonVisualFrom": "`items.title` of a row is not read by Testimonials.astro (a slide prints `desc` and `author`), so no page draws it and no box limits it",
       "fit": {
         "measured": false
       }
@@ -27968,6 +28706,8 @@
       "sample": "",
       "label": "Items 1 \u2014 Star",
       "role": "editorial.paragraph",
+      "nonVisual": true,
+      "nonVisualFrom": "`items.star` of a row is not read by Testimonials.astro (a slide prints `desc` and `author`), so no page draws it and no box limits it",
       "fit": {
         "measured": false
       }
@@ -28008,6 +28748,8 @@
       "sample": "",
       "label": "Items 1 \u2014 Name",
       "role": "editorial.heading",
+      "nonVisual": true,
+      "nonVisualFrom": "`items.name` of a row is not read by Testimonials.astro (a slide prints `desc` and `author`), so no page draws it and no box limits it",
       "fit": {
         "measured": false
       }
@@ -28026,6 +28768,8 @@
       "sample": "",
       "label": "Items 1 \u2014 Member position",
       "role": "editorial.paragraph",
+      "nonVisual": true,
+      "nonVisualFrom": "`items.member_position` of a row is not read by Testimonials.astro (a slide prints `desc` and `author`), so no page draws it and no box limits it",
       "fit": {
         "measured": false
       }
@@ -28044,6 +28788,8 @@
       "sample": "",
       "label": "Items 1 \u2014 Member description",
       "role": "editorial.paragraph",
+      "nonVisual": true,
+      "nonVisualFrom": "`items.member_description` of a row is not read by Testimonials.astro (a slide prints `desc` and `author`), so no page draws it and no box limits it",
       "fit": {
         "measured": false
       }
@@ -28067,6 +28813,8 @@
         "item": 1,
         "kind": "quote"
       },
+      "maxCharacters": 169,
+      "maxCharactersFrom": "declared by the theme: a quote grows its slide downwards, so no box caps it; the limit is the longest demo quote (166 characters) plus a margin of three; the kit frame reading (154 at 390 px, 181 at 1440 px) is of the shortest quote and is below the longest demo, which shows fine",
       "fit": {
         "measured": false
       }
@@ -28108,6 +28856,8 @@
       "sample": "",
       "label": "Items 2 \u2014 Title",
       "role": "editorial.heading",
+      "nonVisual": true,
+      "nonVisualFrom": "`items.title` of a row is not read by Testimonials.astro (a slide prints `desc` and `author`), so no page draws it and no box limits it",
       "fit": {
         "measured": false
       }
@@ -28126,6 +28876,8 @@
       "sample": "",
       "label": "Items 2 \u2014 Star",
       "role": "editorial.paragraph",
+      "nonVisual": true,
+      "nonVisualFrom": "`items.star` of a row is not read by Testimonials.astro (a slide prints `desc` and `author`), so no page draws it and no box limits it",
       "fit": {
         "measured": false
       }
@@ -28166,6 +28918,8 @@
       "sample": "",
       "label": "Items 2 \u2014 Name",
       "role": "editorial.heading",
+      "nonVisual": true,
+      "nonVisualFrom": "`items.name` of a row is not read by Testimonials.astro (a slide prints `desc` and `author`), so no page draws it and no box limits it",
       "fit": {
         "measured": false
       }
@@ -28184,6 +28938,8 @@
       "sample": "",
       "label": "Items 2 \u2014 Member position",
       "role": "editorial.paragraph",
+      "nonVisual": true,
+      "nonVisualFrom": "`items.member_position` of a row is not read by Testimonials.astro (a slide prints `desc` and `author`), so no page draws it and no box limits it",
       "fit": {
         "measured": false
       }
@@ -28202,6 +28958,8 @@
       "sample": "",
       "label": "Items 2 \u2014 Member description",
       "role": "editorial.paragraph",
+      "nonVisual": true,
+      "nonVisualFrom": "`items.member_description` of a row is not read by Testimonials.astro (a slide prints `desc` and `author`), so no page draws it and no box limits it",
       "fit": {
         "measured": false
       }
@@ -28225,6 +28983,8 @@
         "item": 2,
         "kind": "quote"
       },
+      "maxCharacters": 169,
+      "maxCharactersFrom": "declared by the theme: a quote grows its slide downwards, so no box caps it; the limit is the longest demo quote (166 characters) plus a margin of three; the kit frame reading (154 at 390 px, 181 at 1440 px) is of the shortest quote and is below the longest demo, which shows fine",
       "fit": {
         "measured": false
       }
@@ -28266,6 +29026,8 @@
       "sample": "",
       "label": "Items 3 \u2014 Title",
       "role": "editorial.heading",
+      "nonVisual": true,
+      "nonVisualFrom": "`items.title` of a row is not read by Testimonials.astro (a slide prints `desc` and `author`), so no page draws it and no box limits it",
       "fit": {
         "measured": false
       }
@@ -28284,6 +29046,8 @@
       "sample": "",
       "label": "Items 3 \u2014 Star",
       "role": "editorial.paragraph",
+      "nonVisual": true,
+      "nonVisualFrom": "`items.star` of a row is not read by Testimonials.astro (a slide prints `desc` and `author`), so no page draws it and no box limits it",
       "fit": {
         "measured": false
       }
@@ -28324,6 +29088,8 @@
       "sample": "",
       "label": "Items 3 \u2014 Name",
       "role": "editorial.heading",
+      "nonVisual": true,
+      "nonVisualFrom": "`items.name` of a row is not read by Testimonials.astro (a slide prints `desc` and `author`), so no page draws it and no box limits it",
       "fit": {
         "measured": false
       }
@@ -28342,6 +29108,8 @@
       "sample": "",
       "label": "Items 3 \u2014 Member position",
       "role": "editorial.paragraph",
+      "nonVisual": true,
+      "nonVisualFrom": "`items.member_position` of a row is not read by Testimonials.astro (a slide prints `desc` and `author`), so no page draws it and no box limits it",
       "fit": {
         "measured": false
       }
@@ -28360,6 +29128,8 @@
       "sample": "",
       "label": "Items 3 \u2014 Member description",
       "role": "editorial.paragraph",
+      "nonVisual": true,
+      "nonVisualFrom": "`items.member_description` of a row is not read by Testimonials.astro (a slide prints `desc` and `author`), so no page draws it and no box limits it",
       "fit": {
         "measured": false
       }
@@ -28531,8 +29301,8 @@
             "height": 408
           },
           "phone": {
-            "width": 358,
-            "height": 358
+            "width": 359,
+            "height": 359
           }
         },
         "aspect": 1,
@@ -31806,29 +32576,10 @@
       "sample": "Chiefs",
       "label": "Title",
       "role": "editorial.heading",
+      "nonVisual": true,
+      "nonVisualFrom": "the Chiefs page prints its own title (`pages.chiefs.title`) in the masthead heading (Masthead.astro `title` and `titleStamp`), so this field is not drawn and no box limits it; the masthead's description and picture are still its own",
       "fit": {
-        "measured": true,
-        "boxes": {
-          "desktop": {
-            "width": 82,
-            "height": 80
-          },
-          "phone": {
-            "width": 342,
-            "height": 34
-          }
-        },
-        "lines": {
-          "desktop": 1,
-          "phone": 1
-        },
-        "maxChars": {
-          "desktop": 6,
-          "phone": 27
-        },
-        "maxCharacters": 6,
-        "casing": "upper",
-        "overflow": "rewrite"
+        "measured": false
       }
     },
     {
@@ -31914,29 +32665,10 @@
       "sample": "About",
       "label": "Title",
       "role": "editorial.heading",
+      "nonVisual": true,
+      "nonVisualFrom": "the About page prints its own title (`pages.about.title`) in the masthead heading (Masthead.astro `title` and `titleStamp`), so this field is not drawn and no box limits it; the masthead's description and picture are still its own",
       "fit": {
-        "measured": true,
-        "boxes": {
-          "desktop": {
-            "width": 916,
-            "height": 60
-          },
-          "phone": {
-            "width": 342,
-            "height": 34
-          }
-        },
-        "lines": {
-          "desktop": 1,
-          "phone": 1
-        },
-        "maxChars": {
-          "desktop": 37,
-          "phone": 24
-        },
-        "maxCharacters": 24,
-        "casing": "none",
-        "overflow": "rewrite"
+        "measured": false
       }
     },
     {
@@ -33611,6 +34343,8 @@
       "sample": "Email address",
       "label": "Email field label",
       "role": "editorial.button_label",
+      "nonVisual": true,
+      "nonVisualFrom": "used only as the accessible name of the Email field of the contact form: the template draws it visually hidden (a box 1 px wide, as the other form labels), so no box limits it",
       "fit": {
         "measured": false
       }
