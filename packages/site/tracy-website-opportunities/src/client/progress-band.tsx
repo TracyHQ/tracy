@@ -20,7 +20,14 @@ import type { JSX, ReactNode } from 'react'
 
 import { SubSteps } from './progress-band-subs.tsx'
 import { type PillState, StatusPill } from './status-pill.tsx'
-import type { BandSubStep, StepAction, StepId, StepperView, StepView } from './stepper-model.ts'
+import {
+  stepLineText,
+  type BandSubStep,
+  type StepAction,
+  type StepId,
+  type StepperView,
+  type StepView
+} from './stepper-model.ts'
 import type { Translate } from './strings.ts'
 
 const shortDate = (iso: unknown, locale: string): string | null => {
@@ -165,8 +172,12 @@ export function ProgressBand({
               ) : null}
             </div>
             {view.lineKey !== null && view.errorKey === null ? (
-              <p className="tracy-wo-band-line" title={t(view.lineKey)}>
-                {t(view.lineKey)}
+              <p
+                className="tracy-wo-band-line"
+                title={`${stepLineText(view, t)}${view.lineMore?.code ? ` (${view.lineMore.code})` : ''}`}
+              >
+                {stepLineText(view, t)}
+                {view.lineMore?.code ? <span className="tracy-wo-muted"> ({view.lineMore.code})</span> : null}
               </p>
             ) : null}
             {view.errorKey !== null ? (

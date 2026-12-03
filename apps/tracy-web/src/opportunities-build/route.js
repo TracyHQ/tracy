@@ -9,6 +9,7 @@
 import { withChainRuns, withTemplateEstimates } from './chain-progress.js'
 import { json } from '../lib/http.js'
 import { bornSiteAddress } from '../lib/site-address.js'
+import { chainStopOf } from '../lib/wo-chain-builds.js'
 import {
   demoLinkUrl,
   ensureDemoLinks,
@@ -46,6 +47,7 @@ import { siteLabelRoutes } from './site-label-route.js'
 import {
   acceptDemoActions,
   templateRankingOf,
+  BUILD_WORKFLOW_SQL,
   demoActionShape,
   demoActionOf,
   demoActionsOf,
@@ -239,7 +241,8 @@ export function createWebsiteBuilder(deps) {
     if (!accountId || !ids.length) return new Map()
     const { rows } = await pool.query(
       `select o.id,
-       (select to_jsonb(a) from wo_demo_action a where a.opportunity_id = o.id and a.account_id = $1
+       (select to_jsonb(a) || jsonb_build_object('build_workflow', ${BUILD_WORKFLOW_SQL})
+          from wo_demo_action a where a.opportunity_id = o.id and a.account_id = $1
           order by a.accepted_at desc, a.id desc limit 1) as demo_action,
        (${LATEST_BRIEF_AT_SQL.replaceAll('$1', 'o.id')}) as brief_at,
        (select jsonb_build_object('id', r.id, 'n', r.n, 'createdAt', r.created_at,
@@ -254,6 +257,8 @@ export function createWebsiteBuilder(deps) {
                  'address', st.address, 'label', b.label, 'qa', b.qa->>'state', 'createdAt', b.created_at,
                  'expiresAt', b.demo_expires_at, 'frozenAt', b.demo_frozen_at,
                  'deletedAt', b.demo_deleted_at, 'built', b.built,
+                 'stopped', case when b.qa->>'state' = 'failed' and jsonb_typeof(b.qa->'chain') = 'object'
+                   then b.qa->'chain' end,
                  'chain', (select jsonb_build_object('at', sb.created_at, 'minutes', sb.timings->'chain'->'totalMinutes',
                              'usd', sb.timings->'chain'->'totalUsd', 'ending', sb.timings->'chain'->>'ending')
                              from site_brief sb left join site s on s.site_key = sb.site_key
@@ -1277,6 +1282,7 @@ function listedDemo(b, graceDays, config, action = null, opportunityId = null, o
   const failed = action?.state === 'failed'
   const status = running ? 'building' : failed && own === 'building' ? 'failed' : own
   const startedAt = (running ? action.acceptedAt : null) ?? b.createdAt
+  const stopped = b.qa === 'failed' ? chainStopOf(b.stopped) : null
   return {
     siteKey: b.siteKey ?? null,
     url: b.address ?? (b.label && config?.siteDomain ? bornSiteAddress(b.label, config) : null),
@@ -1296,6 +1302,8 @@ function listedDemo(b, graceDays, config, action = null, opportunityId = null, o
     // else `{reason}` (`not_measured` while none is kept).
     pagespeed: demoPageSpeedOf(b.built && typeof b.built === 'object' ? b.built.pagespeed : null),
     findings: Array.isArray(b.findings) ? b.findings.slice(0, 10) : [],
+    // A failed step chain build: where it stopped, in bounded codes only (`chainStopOf`); absent on every other build.
+    ...(stopped ? { stopped } : {}),
     preview:
       b.previewAt && opportunityId
         ? {
@@ -1320,6 +1328,7 @@ function latestBuildShape(b) {
     built: _built,
     chain: _chain,
     findings: _findings,
+    stopped: _stopped,
     previewAt: _previewAt,
     shareToken: _shareToken,
     opens: _opens,

@@ -272,7 +272,9 @@ export function FromBusiness({
       onState: (business) => {
         if (business.phase === 'build') {
           const action = business.action
-          const serverOwned = action?.workflow === 'agent-demo/1' && !action.chatMode
+          // A step chain build (`step-chain/1`) has no chat either: the server writes the site itself.
+          const serverOwned =
+            (action?.workflow === 'agent-demo/1' || action?.workflow === 'step-chain/1') && !action.chatMode
           if (
             serverOwned &&
             action.state === 'failed' &&

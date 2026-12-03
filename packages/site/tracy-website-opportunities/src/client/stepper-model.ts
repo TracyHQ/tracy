@@ -69,6 +69,8 @@ export interface StepperInput {
   demoAt?: string | null
   /** The code a failed demo action carries (`demoAction.error`), when known. */
   demoError?: string | null
+  /** Where a failed step chain build stopped (`demo.stopped`), when the server names it. */
+  demoStopped?: { step?: unknown; code?: unknown; writeCode?: unknown } | null
   /** The seller's approvals (#537); absent: the steps read without review states. */
   approval?: ApprovalInput | null
 }
@@ -97,6 +99,11 @@ export interface StepperView {
   current: StepId | null
   /** The one status line of the current step. */
   lineKey: string | null
+  /**
+   * More of the same line: the sentences said after it (`keys`) and a code shown after them as a secondary detail. Set
+   * only when a step chain build stopped (`demoStopped`); null otherwise.
+   */
+  lineMore: { keys: string[]; code: string | null } | null
   /** A job of the current step is running: the button reads Running, disabled, with a spinner. */
   running: boolean
   /** The duration estimate tag of the current step (`stepper.estimate.*`), or null when none is known. */
@@ -119,6 +126,59 @@ const ESTIMATE_OF: Record<string, string> = {
 const MOVING = new Set(['queued', 'running'])
 const STOPPED = new Set(['paused', 'blocked'])
 const BUILDING = new Set<DemoState>(['queued', 'building'])
+
+/** The chain's steps the server names where a build stopped (`wo-chain-builds.js` `chainStopOf`). */
+const STOP_STEPS = new Set(['kit', 'brand', 'plan', 'copy', 'pictures', 'write', 'site', 'unknown'])
+const STOP_CODE = /^[A-Z][A-Z0-9_]{2,63}$/
+/**
+ * The write's own causes that stop it before the content is written (`write-step/hide-stage.js`, `input-files.js`,
+ * `brief/compile.js`): only these say template text was not replaced. `STEP_NINE_BASELINE_UNPROVEN` ends the write before
+ * its final check runs (`write-step-nine.js`), so it says that check could not be run. Any other code,
+ * `STEP_NINE_CHECK_FAILED` first, may follow a write that landed, so it says the final check did not pass.
+ */
+const WRITE_REFUSED = new Set([
+  'CONTRACT_MISMATCH',
+  'TOO_MANY_SLOTS',
+  'BAD_FILE',
+  'MISSING_FILE',
+  'INSPECT_REFUSED'
+])
+
+/** Where a failed step chain build stopped, as the line of step 3: which step, and the write's own failure. */
+function chainStopLine(
+  stopped: StepperInput['demoStopped']
+): { lineKey: string; lineMore: NonNullable<StepperView['lineMore']> } | null {
+  if (stopped === null || typeof stopped !== 'object') return null
+  const step = typeof stopped.step === 'string' && STOP_STEPS.has(stopped.step) ? stopped.step : null
+  if (step === null) return null
+  const codeOf = (v: unknown): string | null => (typeof v === 'string' && STOP_CODE.test(v) ? v : null)
+  const writeCode = codeOf(stopped.writeCode)
+  return {
+    lineKey: `stepper.build.stopped.${step}`,
+    lineMore: {
+      keys: [
+        ...(writeCode === null
+          ? []
+          : WRITE_REFUSED.has(writeCode)
+            ? ['stepper.build.stopped.textNotReplaced']
+            : writeCode === 'STEP_NINE_BASELINE_UNPROVEN'
+              ? ['stepper.build.stopped.checkNotRun']
+              : ['stepper.build.stopped.checkFailed']),
+        'stepper.build.stopped.next'
+      ],
+      code: codeOf(stopped.code) ?? writeCode
+    }
+  }
+}
+
+/** The status line of the current step as one text: its line, then what `lineMore` adds. */
+export function stepLineText(
+  view: Pick<StepperView, 'lineKey' | 'lineMore'>,
+  t: (key: string) => string
+): string {
+  if (view.lineKey === null) return ''
+  return [view.lineKey, ...(view.lineMore?.keys ?? [])].map((key) => t(key)).join(' ')
+}
 
 const hasBrief = (brief: StepperInput['brief']): boolean => typeof brief?.id === 'string' && brief.id !== ''
 
@@ -190,6 +250,7 @@ export function stepperView(raw: StepperInput): StepperView {
   let lineKey: string | null = null
   let running = false
   let errorKey: string | null = null
+  let lineMore: StepperView['lineMore'] = null
   let action: StepperView['action'] = null
   let review = false
   const jobState = input.researchJob?.state ?? null
@@ -276,6 +337,9 @@ export function stepperView(raw: StepperInput): StepperView {
           review = true
           lineKey = 'stepper.build.needsReview'
           action = { kind: 'retry-build', labelKey: 'action.tryAgain' }
+          // A step chain build has no QA findings to review: its line says where the chain stopped instead.
+          const stop = chainStopLine(input.demoStopped)
+          if (stop !== null) ({ lineKey, lineMore } = stop)
         } else if (input.demo === 'failed') {
           lineKey = 'stepper.stopped'
           // A demo whose agent stopped on a question says so (client-demo `endedOnQuestion`); any other, that it stopped.
@@ -332,7 +396,7 @@ export function stepperView(raw: StepperInput): StepperView {
     }
   })
   const estimateKey = errorKey === null && lineKey !== null ? (ESTIMATE_OF[lineKey] ?? null) : null
-  return { steps, current, lineKey, estimateKey, running, errorKey, action, review }
+  return { steps, current, lineKey, lineMore, estimateKey, running, errorKey, action, review }
 }
 
 /**
