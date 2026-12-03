@@ -729,6 +729,54 @@
       ],
       "keep": []
     },
+    "ja-essence/j6/1.0.11": {
+      "hide": [
+        {
+          "key": "menuItem-136",
+          "path": "detail/layout-1",
+          "menutype": "mainmenu",
+          "reason": "\"Layout 1\" opens one fixed demo article to show an article-detail layout of the template, a sample detail screen under the \"Detail\" showcase heading, not a page of the customer's business (the 25/10/2026 product decision that removes sample entries from customer menus, as for JA Kinetic 1.0.12 menuItem-254); the article stays published and reachable from every list and module that shows it"
+        },
+        {
+          "key": "menuItem-137",
+          "path": "detail/layout-2",
+          "menutype": "mainmenu",
+          "reason": "\"Layout 2\" opens one fixed demo article to show an article-detail layout of the template, a sample detail screen under the \"Detail\" showcase heading, not a page of the customer's business (the 25/10/2026 product decision that removes sample entries from customer menus, as for JA Kinetic 1.0.12 menuItem-254); the article stays published and reachable from every list and module that shows it"
+        },
+        {
+          "key": "menuItem-138",
+          "path": "detail/layout-3",
+          "menutype": "mainmenu",
+          "reason": "\"Layout 3\" opens one fixed demo article to show an article-detail layout of the template, a sample detail screen under the \"Detail\" showcase heading, not a page of the customer's business (the 25/10/2026 product decision that removes sample entries from customer menus, as for JA Kinetic 1.0.12 menuItem-254); the article stays published and reachable from every list and module that shows it"
+        }
+      ],
+      "keep": [
+        {
+          "key": "menuItem-142",
+          "path": "category/category-style-1",
+          "menutype": "mainmenu",
+          "reason": "\"Category Style 1\" opens the Health category, one of the four news sections of the site (categories 9-12) and the only menu route to it; its label is a menu-label slot Tracy rewrites, so the entry stays as a section link of the customer site"
+        },
+        {
+          "key": "menuItem-144",
+          "path": "category/category-style-2",
+          "menutype": "mainmenu",
+          "reason": "\"Category Style 2\" opens the Design category, one of the four news sections of the site (categories 9-12) and the only menu route to it; its label is a menu-label slot Tracy rewrites, so the entry stays as a section link of the customer site"
+        },
+        {
+          "key": "menuItem-145",
+          "path": "category/category-style-3",
+          "menutype": "mainmenu",
+          "reason": "\"Category Style 3\" opens the Fashion category, one of the four news sections of the site (categories 9-12) and the only menu route to it; its label is a menu-label slot Tracy rewrites, so the entry stays as a section link of the customer site"
+        },
+        {
+          "key": "menuItem-147",
+          "path": "category/category-style-4",
+          "menutype": "mainmenu",
+          "reason": "\"Category Style 4\" opens the Blog category, one of the four news sections of the site (categories 9-12) and the only menu route to it; its label is a menu-label slot Tracy rewrites, so the entry stays as a section link of the customer site"
+        }
+      ]
+    },
     "ja-essence/j6/1.0.9": {
       "hide": [
         {

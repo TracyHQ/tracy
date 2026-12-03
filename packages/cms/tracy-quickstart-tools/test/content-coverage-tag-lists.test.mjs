@@ -130,6 +130,31 @@ test('a heading whose first slot is another item ("Tagged: Reefs" beside a featu
   assert.deepEqual(Object.keys(tagListsOf({ map, findings }).itemLists), ['tag-7.items'])
 })
 
+test('a category page whose alias is a tag alias is not that tag page, whatever its cards', () => {
+  const { map, findings } = fixture()
+  // A category menu page, and a child category named like the tag ("tides"), its heading the same word: the path
+  // continues the category page's route, so it is a category view, never the tag's own page.
+  map.pages.push({
+    entity: 'menuItem-9',
+    route: 'news/blog',
+    link: 'index.php?option=com_content&view=category&id=3'
+  })
+  map.slots.push(slot('category-4.0', 'title', 'text', 'tides', 'taxonomy.category'))
+  findings.pages.push(
+    tagPage2('http://site.invalid/news/blog/tides', 'category-4', [
+      text('tides', ['category-4.0'], at(0, 20, 300, 40), { tag: 'h1' }),
+      ...['article-41.0', 'article-42.0', 'article-43.0'].map((k, i) =>
+        text(map.slots.find((s) => s.key === k).sample, [k], at(0, 100 + 60 * i, 300, 30), {
+          href: `/news/a-${i}`
+        })
+      )
+    ])
+  )
+  const list = tagListsOf({ map, findings }).itemLists['tag-7.items']
+  assert.equal(list.pagePath, '/component/tags/tag/tides')
+  assert.deepEqual(list.shown, ['article-42', 'article-41'])
+})
+
 function tagPage2(url, entity, items) {
   return { url, mapPages: [], rendersEntity: { entity }, items }
 }

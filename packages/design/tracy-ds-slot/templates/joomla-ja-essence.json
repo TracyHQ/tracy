@@ -6,9 +6,9 @@
     "quickstart/ja-essence/j6": "1.0.6"
   },
   "maxVersion": {
-    "quickstart/ja-essence/j6": "1.0.10"
+    "quickstart/ja-essence/j6": "1.0.11"
   },
-  "maxVersionNote": "1.0.10 21/10/2026 (TEXT-1 batch 2): built from 1.0.9 (release-batch.mjs --overlay); only css/template.css differ: text read a ground role (TEXT-1), now reads its text role with its own colour as the fallback; unworn the page is the release's own (VERIFICATION.json). 1.0.8 16/10/2026 (#1375): re-cut of 1.0.7 with --move-only: a status colour set as text reads the slot's readable shade (--ds-c-<status>-text); nothing else moved, and unworn the page is the release's own (VERIFICATION.json).",
+  "maxVersionNote": "1.0.11 30/11/2026 (Road to live): built from the 1.0.10 webroot with an overlay of the template source (9 template files differ from 1.0.10, 1 is new: html/com_tags/tag/default.php); checked on the local pack before release: CSS-1 8 of 8 stylesheets read the slot (1083 reads), CSS-2 every palette colour reads it, DEF-1 all 1170 reads keep their fallback, role scan clean (96 files, 0 unresolved). 1.0.10 21/10/2026 (TEXT-1 batch 2): built from 1.0.9 (release-batch.mjs --overlay); only css/template.css differ: text read a ground role (TEXT-1), now reads its text role with its own colour as the fallback; unworn the page is the release's own (VERIFICATION.json). 1.0.8 16/10/2026 (#1375): re-cut of 1.0.7 with --move-only: a status colour set as text reads the slot's readable shade (--ds-c-<status>-text); nothing else moved, and unworn the page is the release's own (VERIFICATION.json).",
   "minVersionNote": "1.0.5 was released by another line (TCH #1013/#1161: template ja_essence 1.3.4, Vietnamese heading fonts) untokenized, after round 2 had built and measured its own 1.0.5; the tokenized build was redone from that released 1.0.5 and ships as 1.0.6 (RELEASE-DS-REBUILD.sh, TCH #1180)",
   "release": "quickstart/ja-essence/j6@1.0.6",
   "roles": {
