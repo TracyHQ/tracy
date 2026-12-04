@@ -32628,6 +32628,42 @@
       "reason": "Demo dish text with accented letters recorded as a slot sample of the template kit, copied from the seed; localized demo data, not contributor prose."
     },
     {
+      "path": "packages/cms/tracy-emdash-theme-fresco/contracts/0.1.1/template-kit.json",
+      "sha256": "a0514b452b012352d3439930dc1377f15429d07bc0c1d52745155f162fdab6d6",
+      "count": 3,
+      "reason": "Demo text with accented letters recorded as a slot sample or a look of the JA Fresco 0.1.1 template kit, copied from the seed and the source design (dish names, a cafe); localized demo data, not contributor prose."
+    },
+    {
+      "path": "packages/cms/tracy-emdash-theme-fresco/contracts/0.1.1/template-kit.json",
+      "sha256": "faf3dfc8f9ca67bd001b3de63ddd66583973b8f2efaa590f7d36d49f1f6ed240",
+      "count": 5,
+      "reason": "Demo text with accented letters recorded as a slot sample or a look of the JA Fresco 0.1.1 template kit, copied from the seed and the source design (dish names, a cafe); localized demo data, not contributor prose."
+    },
+    {
+      "path": "packages/cms/tracy-emdash-theme-fresco/contracts/0.1.1/template-kit.json",
+      "sha256": "05b017b76dcec68d2784ff0a2c05db79975409a4d06d3b5d78dd434ecf71b182",
+      "count": 5,
+      "reason": "Demo text with accented letters recorded as a slot sample or a look of the JA Fresco 0.1.1 template kit, copied from the seed and the source design (dish names, a cafe); localized demo data, not contributor prose."
+    },
+    {
+      "path": "packages/cms/tracy-emdash-theme-fresco/contracts/0.1.1/template-kit.json",
+      "sha256": "57cf570b869da89fd751e783ea0bfcc4e195570514fc713877c6cfdac83b5420",
+      "count": 2,
+      "reason": "Demo text with accented letters recorded as a slot sample or a look of the JA Fresco 0.1.1 template kit, copied from the seed and the source design (dish names, a cafe); localized demo data, not contributor prose."
+    },
+    {
+      "path": "packages/cms/tracy-emdash-theme-fresco/contracts/0.1.1/template-kit.json",
+      "sha256": "65f6ae051a6d349da7f45d1729ca0fb559db9c5d331847e7f3ff66a19de3127b",
+      "count": 5,
+      "reason": "Demo text with accented letters recorded as a slot sample or a look of the JA Fresco 0.1.1 template kit, copied from the seed and the source design (dish names, a cafe); localized demo data, not contributor prose."
+    },
+    {
+      "path": "packages/cms/tracy-emdash-theme-fresco/contracts/0.1.1/template-kit.json",
+      "sha256": "7074dd9d42c68e91acb7ceba9d909394795749b13f0a0d89ce4a7c9b235ca3f4",
+      "count": 2,
+      "reason": "Demo text with accented letters recorded as a slot sample or a look of the JA Fresco 0.1.1 template kit, copied from the seed and the source design (dish names, a cafe); localized demo data, not contributor prose."
+    },
+    {
       "path": "packages/cms/tracy-emdash-theme-nova/contract/validate.mjs",
       "sha256": "b516c59bbba1be674862706a56103067252b40ed87f65b7077c97f596408e3d3",
       "count": 1,
