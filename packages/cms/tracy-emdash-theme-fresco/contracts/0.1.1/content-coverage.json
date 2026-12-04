@@ -10,7 +10,7 @@
     "contentMapSha256": "544da6e2b8ec7d78a5fb58d69878c68bdea963d887729529b9b86f0fa203a70a",
     "presentationLockSha256": null
   },
-  "measuredAt": "2026-12-03T05:32:18.720Z",
+  "measuredAt": "2026-12-04T13:07:33.696Z",
   "viewports": [
     "desktop",
     "phone"
@@ -89,7 +89,7 @@
     },
     {
       "kind": "link",
-      "value": "https://twitter.com/intent/tweet?url=http%3A%2F%2F127.0.0.1%3A4480%2Fblog%2Fan-interview-with-chef-milo-ferndandes&text=An%20Interview%20with%20Chef%20Milo%20Ferndandes",
+      "value": "https://twitter.com/intent/tweet?url=http%3A%2F%2F127.0.0.1%3A4470%2Fblog%2Fan-interview-with-chef-milo-ferndandes&text=An%20Interview%20with%20Chef%20Milo%20Ferndandes",
       "class": "unknown",
       "cause": "an address no link slot, menu, page, term or source holds",
       "evidence": "div.fr-share > ul > li.is-twitter > a",
@@ -99,7 +99,7 @@
     },
     {
       "kind": "link",
-      "value": "https://twitter.com/intent/tweet?url=http%3A%2F%2F127.0.0.1%3A4480%2Fblog%2Fculinary-journeys-around-the-world&text=Culinary%20Journeys%20Around%20the%20World",
+      "value": "https://twitter.com/intent/tweet?url=http%3A%2F%2F127.0.0.1%3A4470%2Fblog%2Fculinary-journeys-around-the-world&text=Culinary%20Journeys%20Around%20the%20World",
       "class": "unknown",
       "cause": "an address no link slot, menu, page, term or source holds",
       "evidence": "div.fr-share > ul > li.is-twitter > a",
@@ -109,7 +109,7 @@
     },
     {
       "kind": "link",
-      "value": "https://twitter.com/intent/tweet?url=http%3A%2F%2F127.0.0.1%3A4480%2Fblog%2Ffarm-to-fork-sustainable-eating&text=Farm%20to%20Fork%20Sustainable%20Eating",
+      "value": "https://twitter.com/intent/tweet?url=http%3A%2F%2F127.0.0.1%3A4470%2Fblog%2Ffarm-to-fork-sustainable-eating&text=Farm%20to%20Fork%20Sustainable%20Eating",
       "class": "unknown",
       "cause": "an address no link slot, menu, page, term or source holds",
       "evidence": "div.fr-share > ul > li.is-twitter > a",
@@ -119,7 +119,7 @@
     },
     {
       "kind": "link",
-      "value": "https://twitter.com/intent/tweet?url=http%3A%2F%2F127.0.0.1%3A4480%2Fblog%2Fgastronomic-adventures-with-exotic-dishes&text=Gastronomic%20Adventures%20with%20Exotic%20Dishes",
+      "value": "https://twitter.com/intent/tweet?url=http%3A%2F%2F127.0.0.1%3A4470%2Fblog%2Fgastronomic-adventures-with-exotic-dishes&text=Gastronomic%20Adventures%20with%20Exotic%20Dishes",
       "class": "unknown",
       "cause": "an address no link slot, menu, page, term or source holds",
       "evidence": "div.fr-share > ul > li.is-twitter > a",
@@ -129,7 +129,7 @@
     },
     {
       "kind": "link",
-      "value": "https://twitter.com/intent/tweet?url=http%3A%2F%2F127.0.0.1%3A4480%2Fblog%2Fhealthy-eating-for-body-and-soul&text=Healthy%20Eating%20for%20Body%20and%20Soul",
+      "value": "https://twitter.com/intent/tweet?url=http%3A%2F%2F127.0.0.1%3A4470%2Fblog%2Fhealthy-eating-for-body-and-soul&text=Healthy%20Eating%20for%20Body%20and%20Soul",
       "class": "unknown",
       "cause": "an address no link slot, menu, page, term or source holds",
       "evidence": "div.fr-share > ul > li.is-twitter > a",
@@ -139,7 +139,7 @@
     },
     {
       "kind": "link",
-      "value": "https://twitter.com/intent/tweet?url=http%3A%2F%2F127.0.0.1%3A4480%2Fblog%2Fmother-s-day-lunch-special&text=Mother%E2%80%99s%20Day%20Lunch%20Special",
+      "value": "https://twitter.com/intent/tweet?url=http%3A%2F%2F127.0.0.1%3A4470%2Fblog%2Fmother-s-day-lunch-special&text=Mother%E2%80%99s%20Day%20Lunch%20Special",
       "class": "unknown",
       "cause": "an address no link slot, menu, page, term or source holds",
       "evidence": "div.fr-share > ul > li.is-twitter > a",
@@ -149,7 +149,7 @@
     },
     {
       "kind": "link",
-      "value": "https://twitter.com/intent/tweet?url=http%3A%2F%2F127.0.0.1%3A4480%2Fblog%2Frediscovering-heirloom-recipes&text=Rediscovering%20Heirloom%20Recipes",
+      "value": "https://twitter.com/intent/tweet?url=http%3A%2F%2F127.0.0.1%3A4470%2Fblog%2Frediscovering-heirloom-recipes&text=Rediscovering%20Heirloom%20Recipes",
       "class": "unknown",
       "cause": "an address no link slot, menu, page, term or source holds",
       "evidence": "div.fr-share > ul > li.is-twitter > a",
@@ -159,7 +159,7 @@
     },
     {
       "kind": "link",
-      "value": "https://twitter.com/intent/tweet?url=http%3A%2F%2F127.0.0.1%3A4480%2Fblog%2Fsavoring-the-art-of-cooking&text=Savoring%20the%20Art%20of%20Cooking",
+      "value": "https://twitter.com/intent/tweet?url=http%3A%2F%2F127.0.0.1%3A4470%2Fblog%2Fsavoring-the-art-of-cooking&text=Savoring%20the%20Art%20of%20Cooking",
       "class": "unknown",
       "cause": "an address no link slot, menu, page, term or source holds",
       "evidence": "div.fr-share > ul > li.is-twitter > a",
@@ -169,7 +169,7 @@
     },
     {
       "kind": "link",
-      "value": "https://twitter.com/intent/tweet?url=http%3A%2F%2F127.0.0.1%3A4480%2Fblog%2Fsoul-kitchen-kumquat-thyme-cocktail&text=Soul%20Kitchen%20Kumquat%20%26%20Thyme%20Cocktail",
+      "value": "https://twitter.com/intent/tweet?url=http%3A%2F%2F127.0.0.1%3A4470%2Fblog%2Fsoul-kitchen-kumquat-thyme-cocktail&text=Soul%20Kitchen%20Kumquat%20%26%20Thyme%20Cocktail",
       "class": "unknown",
       "cause": "an address no link slot, menu, page, term or source holds",
       "evidence": "div.fr-share > ul > li.is-twitter > a",
@@ -179,7 +179,7 @@
     },
     {
       "kind": "link",
-      "value": "https://twitter.com/intent/tweet?url=http%3A%2F%2F127.0.0.1%3A4480%2Fblog%2Fvalentines-day-at-soul-kitchen&text=Valentines%20Day%20at%20Soul%20Kitchen",
+      "value": "https://twitter.com/intent/tweet?url=http%3A%2F%2F127.0.0.1%3A4470%2Fblog%2Fvalentines-day-at-soul-kitchen&text=Valentines%20Day%20at%20Soul%20Kitchen",
       "class": "unknown",
       "cause": "an address no link slot, menu, page, term or source holds",
       "evidence": "div.fr-share > ul > li.is-twitter > a",
@@ -189,7 +189,7 @@
     },
     {
       "kind": "link",
-      "value": "https://www.facebook.com/sharer/sharer.php?u=http%3A%2F%2F127.0.0.1%3A4480%2Fblog%2Fan-interview-with-chef-milo-ferndandes",
+      "value": "https://www.facebook.com/sharer/sharer.php?u=http%3A%2F%2F127.0.0.1%3A4470%2Fblog%2Fan-interview-with-chef-milo-ferndandes",
       "class": "unknown",
       "cause": "an address no link slot, menu, page, term or source holds",
       "evidence": "div.fr-share > ul > li.is-facebook > a",
@@ -199,7 +199,7 @@
     },
     {
       "kind": "link",
-      "value": "https://www.facebook.com/sharer/sharer.php?u=http%3A%2F%2F127.0.0.1%3A4480%2Fblog%2Fculinary-journeys-around-the-world",
+      "value": "https://www.facebook.com/sharer/sharer.php?u=http%3A%2F%2F127.0.0.1%3A4470%2Fblog%2Fculinary-journeys-around-the-world",
       "class": "unknown",
       "cause": "an address no link slot, menu, page, term or source holds",
       "evidence": "div.fr-share > ul > li.is-facebook > a",
@@ -209,7 +209,7 @@
     },
     {
       "kind": "link",
-      "value": "https://www.facebook.com/sharer/sharer.php?u=http%3A%2F%2F127.0.0.1%3A4480%2Fblog%2Ffarm-to-fork-sustainable-eating",
+      "value": "https://www.facebook.com/sharer/sharer.php?u=http%3A%2F%2F127.0.0.1%3A4470%2Fblog%2Ffarm-to-fork-sustainable-eating",
       "class": "unknown",
       "cause": "an address no link slot, menu, page, term or source holds",
       "evidence": "div.fr-share > ul > li.is-facebook > a",
@@ -219,7 +219,7 @@
     },
     {
       "kind": "link",
-      "value": "https://www.facebook.com/sharer/sharer.php?u=http%3A%2F%2F127.0.0.1%3A4480%2Fblog%2Fgastronomic-adventures-with-exotic-dishes",
+      "value": "https://www.facebook.com/sharer/sharer.php?u=http%3A%2F%2F127.0.0.1%3A4470%2Fblog%2Fgastronomic-adventures-with-exotic-dishes",
       "class": "unknown",
       "cause": "an address no link slot, menu, page, term or source holds",
       "evidence": "div.fr-share > ul > li.is-facebook > a",
@@ -229,7 +229,7 @@
     },
     {
       "kind": "link",
-      "value": "https://www.facebook.com/sharer/sharer.php?u=http%3A%2F%2F127.0.0.1%3A4480%2Fblog%2Fhealthy-eating-for-body-and-soul",
+      "value": "https://www.facebook.com/sharer/sharer.php?u=http%3A%2F%2F127.0.0.1%3A4470%2Fblog%2Fhealthy-eating-for-body-and-soul",
       "class": "unknown",
       "cause": "an address no link slot, menu, page, term or source holds",
       "evidence": "div.fr-share > ul > li.is-facebook > a",
@@ -239,7 +239,7 @@
     },
     {
       "kind": "link",
-      "value": "https://www.facebook.com/sharer/sharer.php?u=http%3A%2F%2F127.0.0.1%3A4480%2Fblog%2Fmother-s-day-lunch-special",
+      "value": "https://www.facebook.com/sharer/sharer.php?u=http%3A%2F%2F127.0.0.1%3A4470%2Fblog%2Fmother-s-day-lunch-special",
       "class": "unknown",
       "cause": "an address no link slot, menu, page, term or source holds",
       "evidence": "div.fr-share > ul > li.is-facebook > a",
@@ -249,7 +249,7 @@
     },
     {
       "kind": "link",
-      "value": "https://www.facebook.com/sharer/sharer.php?u=http%3A%2F%2F127.0.0.1%3A4480%2Fblog%2Frediscovering-heirloom-recipes",
+      "value": "https://www.facebook.com/sharer/sharer.php?u=http%3A%2F%2F127.0.0.1%3A4470%2Fblog%2Frediscovering-heirloom-recipes",
       "class": "unknown",
       "cause": "an address no link slot, menu, page, term or source holds",
       "evidence": "div.fr-share > ul > li.is-facebook > a",
@@ -259,7 +259,7 @@
     },
     {
       "kind": "link",
-      "value": "https://www.facebook.com/sharer/sharer.php?u=http%3A%2F%2F127.0.0.1%3A4480%2Fblog%2Fsavoring-the-art-of-cooking",
+      "value": "https://www.facebook.com/sharer/sharer.php?u=http%3A%2F%2F127.0.0.1%3A4470%2Fblog%2Fsavoring-the-art-of-cooking",
       "class": "unknown",
       "cause": "an address no link slot, menu, page, term or source holds",
       "evidence": "div.fr-share > ul > li.is-facebook > a",
@@ -269,7 +269,7 @@
     },
     {
       "kind": "link",
-      "value": "https://www.facebook.com/sharer/sharer.php?u=http%3A%2F%2F127.0.0.1%3A4480%2Fblog%2Fsoul-kitchen-kumquat-thyme-cocktail",
+      "value": "https://www.facebook.com/sharer/sharer.php?u=http%3A%2F%2F127.0.0.1%3A4470%2Fblog%2Fsoul-kitchen-kumquat-thyme-cocktail",
       "class": "unknown",
       "cause": "an address no link slot, menu, page, term or source holds",
       "evidence": "div.fr-share > ul > li.is-facebook > a",
@@ -279,7 +279,7 @@
     },
     {
       "kind": "link",
-      "value": "https://www.facebook.com/sharer/sharer.php?u=http%3A%2F%2F127.0.0.1%3A4480%2Fblog%2Fvalentines-day-at-soul-kitchen",
+      "value": "https://www.facebook.com/sharer/sharer.php?u=http%3A%2F%2F127.0.0.1%3A4470%2Fblog%2Fvalentines-day-at-soul-kitchen",
       "class": "unknown",
       "cause": "an address no link slot, menu, page, term or source holds",
       "evidence": "div.fr-share > ul > li.is-facebook > a",
@@ -289,7 +289,7 @@
     },
     {
       "kind": "link",
-      "value": "https://www.linkedin.com/sharing/share-offsite/?url=http%3A%2F%2F127.0.0.1%3A4480%2Fblog%2Fan-interview-with-chef-milo-ferndandes",
+      "value": "https://www.linkedin.com/sharing/share-offsite/?url=http%3A%2F%2F127.0.0.1%3A4470%2Fblog%2Fan-interview-with-chef-milo-ferndandes",
       "class": "unknown",
       "cause": "an address no link slot, menu, page, term or source holds",
       "evidence": "div.fr-share > ul > li.is-linkedin > a",
@@ -299,7 +299,7 @@
     },
     {
       "kind": "link",
-      "value": "https://www.linkedin.com/sharing/share-offsite/?url=http%3A%2F%2F127.0.0.1%3A4480%2Fblog%2Fculinary-journeys-around-the-world",
+      "value": "https://www.linkedin.com/sharing/share-offsite/?url=http%3A%2F%2F127.0.0.1%3A4470%2Fblog%2Fculinary-journeys-around-the-world",
       "class": "unknown",
       "cause": "an address no link slot, menu, page, term or source holds",
       "evidence": "div.fr-share > ul > li.is-linkedin > a",
@@ -309,7 +309,7 @@
     },
     {
       "kind": "link",
-      "value": "https://www.linkedin.com/sharing/share-offsite/?url=http%3A%2F%2F127.0.0.1%3A4480%2Fblog%2Ffarm-to-fork-sustainable-eating",
+      "value": "https://www.linkedin.com/sharing/share-offsite/?url=http%3A%2F%2F127.0.0.1%3A4470%2Fblog%2Ffarm-to-fork-sustainable-eating",
       "class": "unknown",
       "cause": "an address no link slot, menu, page, term or source holds",
       "evidence": "div.fr-share > ul > li.is-linkedin > a",
@@ -319,7 +319,7 @@
     },
     {
       "kind": "link",
-      "value": "https://www.linkedin.com/sharing/share-offsite/?url=http%3A%2F%2F127.0.0.1%3A4480%2Fblog%2Fgastronomic-adventures-with-exotic-dishes",
+      "value": "https://www.linkedin.com/sharing/share-offsite/?url=http%3A%2F%2F127.0.0.1%3A4470%2Fblog%2Fgastronomic-adventures-with-exotic-dishes",
       "class": "unknown",
       "cause": "an address no link slot, menu, page, term or source holds",
       "evidence": "div.fr-share > ul > li.is-linkedin > a",
@@ -329,7 +329,7 @@
     },
     {
       "kind": "link",
-      "value": "https://www.linkedin.com/sharing/share-offsite/?url=http%3A%2F%2F127.0.0.1%3A4480%2Fblog%2Fhealthy-eating-for-body-and-soul",
+      "value": "https://www.linkedin.com/sharing/share-offsite/?url=http%3A%2F%2F127.0.0.1%3A4470%2Fblog%2Fhealthy-eating-for-body-and-soul",
       "class": "unknown",
       "cause": "an address no link slot, menu, page, term or source holds",
       "evidence": "div.fr-share > ul > li.is-linkedin > a",
@@ -339,7 +339,7 @@
     },
     {
       "kind": "link",
-      "value": "https://www.linkedin.com/sharing/share-offsite/?url=http%3A%2F%2F127.0.0.1%3A4480%2Fblog%2Fmother-s-day-lunch-special",
+      "value": "https://www.linkedin.com/sharing/share-offsite/?url=http%3A%2F%2F127.0.0.1%3A4470%2Fblog%2Fmother-s-day-lunch-special",
       "class": "unknown",
       "cause": "an address no link slot, menu, page, term or source holds",
       "evidence": "div.fr-share > ul > li.is-linkedin > a",
@@ -349,7 +349,7 @@
     },
     {
       "kind": "link",
-      "value": "https://www.linkedin.com/sharing/share-offsite/?url=http%3A%2F%2F127.0.0.1%3A4480%2Fblog%2Frediscovering-heirloom-recipes",
+      "value": "https://www.linkedin.com/sharing/share-offsite/?url=http%3A%2F%2F127.0.0.1%3A4470%2Fblog%2Frediscovering-heirloom-recipes",
       "class": "unknown",
       "cause": "an address no link slot, menu, page, term or source holds",
       "evidence": "div.fr-share > ul > li.is-linkedin > a",
@@ -359,7 +359,7 @@
     },
     {
       "kind": "link",
-      "value": "https://www.linkedin.com/sharing/share-offsite/?url=http%3A%2F%2F127.0.0.1%3A4480%2Fblog%2Fsavoring-the-art-of-cooking",
+      "value": "https://www.linkedin.com/sharing/share-offsite/?url=http%3A%2F%2F127.0.0.1%3A4470%2Fblog%2Fsavoring-the-art-of-cooking",
       "class": "unknown",
       "cause": "an address no link slot, menu, page, term or source holds",
       "evidence": "div.fr-share > ul > li.is-linkedin > a",
@@ -369,7 +369,7 @@
     },
     {
       "kind": "link",
-      "value": "https://www.linkedin.com/sharing/share-offsite/?url=http%3A%2F%2F127.0.0.1%3A4480%2Fblog%2Fsoul-kitchen-kumquat-thyme-cocktail",
+      "value": "https://www.linkedin.com/sharing/share-offsite/?url=http%3A%2F%2F127.0.0.1%3A4470%2Fblog%2Fsoul-kitchen-kumquat-thyme-cocktail",
       "class": "unknown",
       "cause": "an address no link slot, menu, page, term or source holds",
       "evidence": "div.fr-share > ul > li.is-linkedin > a",
@@ -379,7 +379,7 @@
     },
     {
       "kind": "link",
-      "value": "https://www.linkedin.com/sharing/share-offsite/?url=http%3A%2F%2F127.0.0.1%3A4480%2Fblog%2Fvalentines-day-at-soul-kitchen",
+      "value": "https://www.linkedin.com/sharing/share-offsite/?url=http%3A%2F%2F127.0.0.1%3A4470%2Fblog%2Fvalentines-day-at-soul-kitchen",
       "class": "unknown",
       "cause": "an address no link slot, menu, page, term or source holds",
       "evidence": "div.fr-share > ul > li.is-linkedin > a",
@@ -569,10 +569,8 @@
       },
       "R8": {
         "title": "adjacent short slots on one line (a cut heading)",
-        "count": 1,
-        "keys": [
-          "hero.home-hero.items[0].sub_title + hero.home-hero.items[0].title"
-        ]
+        "count": 0,
+        "keys": []
       },
       "R9": {
         "title": "fact-like hole",
