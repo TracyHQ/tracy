@@ -1,0 +1,42 @@
+{
+  "id": "REG-PR-803-wo-find-build-research-first",
+  "kind": "fix",
+  "title": "Find 'Build your site' on a place whose earlier card was deleted builds from the place's published research, refuses research that froze no source, and shows every refusal with its reason and a way to the new card",
+  "pr": 803,
+  "area": "website-opportunities/find",
+  "cms": ["any"],
+  "needs": ["postgres"],
+  "flaky_model": false,
+  "steps": [
+    "S1: From the TCH checkout run the command in `run.cmd` with TEST_DATABASE_URL set to a scratch Postgres.",
+    "S2: Read the result of each test named in `run.tests`."
+  ],
+  "expect": ["0 failures.", "Every test named in run.tests reports ok."],
+  "selectors": {
+    "door": "POST /api/website-opportunities/:id/demo/build (fromFind, workflow agent-demo/1)",
+    "function": "apps/tracy-web/src/opportunities-build/route.js researchFromPlace; demo-actions.js readsASource check after freezeDemoResearchInput; packages/site/tracy-website-opportunities/src/client/find.tsx buildRefused; status.ts refusalReason",
+    "test": "apps/tracy-web/test/website-opportunities-doors.test.mjs; packages/site/tracy-website-opportunities/test/client-find-build-refused.test.mjs"
+  },
+  "evidence": "dev 02/12/2026: re-adding Ca-men (Nha Trang) from Find after its card was deleted: POST demo/build answered 409 RESEARCH_NOT_DONE with research null and Find showed only 'Could not start'",
+  "fence": "The build door accepts a Find agent build of a card with no research job of its own only when the research frozen at acceptance holds a source it read (a Google-search-only snapshot stays RESEARCH_NOT_DONE); a build from Details and a card whose own research is paused stay refused; the Find client shows each refusal (RESEARCH_NOT_DONE, daily limit, BUILD_EXISTS, any other code through the server's next line) with Go to the business. Throwaway Postgres and jsdom, no network.",
+  "run": {
+    "cmd": [
+      "node",
+      "--test",
+      "--test-reporter=tap",
+      "--test-name-pattern=card was deleted reuses its published research|only the Google search seed is refused|an agent build waits for its research|RESEARCH_NOT_DONE after the card was made|any other refusal of the build|BUILD_EXISTS \\(another build|a code with no reason of its own",
+      "apps/tracy-web/test/website-opportunities-doors.test.mjs",
+      "packages/site/tracy-website-opportunities/test/client-find-build-refused.test.mjs"
+    ],
+    "needs": ["postgres"],
+    "tests": [
+      "a Find agent build of a place whose card was deleted reuses its published research; a card's own unfinished research still holds it (dev 02/12/2026)",
+      "a Find agent build of a place whose published research read only the Google search seed is refused: it would freeze no source",
+      "an agent build waits for its research: none or a paused one is refused, nothing accepted",
+      "RESEARCH_NOT_DONE after the card was made: the press says the research is not finished and opens the business",
+      "any other refusal of the build is shown with its reason, not swallowed",
+      "BUILD_EXISTS (another build started after the row loaded) names that site and leads to the business",
+      "a code with no reason of its own shows the server's next line, and \"Not available\" only when there is none"
+    ]
+  }
+}
