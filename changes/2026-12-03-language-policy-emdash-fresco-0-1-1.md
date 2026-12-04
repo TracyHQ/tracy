@@ -1,0 +1,3 @@
+- **The language policy lists the kit lines of the JA Fresco 0.1.1 EmDash release** — hano-xbt (with Claude) · #804 · `chore/language-policy-emdash-fresco-0-1-1` · 2026-12-03
+  **Affects:** nobody else. The JA Fresco 0.1.1 pull request has a `language-policy` gate that reads the policy from the base branch, so these rows must reach `develop` first.
+  **Why / Measured:** the re-captured template kit `contracts/0.1.1/template-kit.json` carries two demo slot samples (dish names) with accented letters on 22 lines. This adds 6 rows (the line's sha256 and its count in the file, per indentation). On the 0.1.1 commit, develop's policy gives 22 findings in that file; with these rows it gives 0.
