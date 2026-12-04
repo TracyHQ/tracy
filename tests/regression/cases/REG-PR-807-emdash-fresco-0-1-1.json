@@ -1,14 +1,14 @@
 {
-  "id": "REG-PR-999999-emdash-fresco-0-1-1",
+  "id": "REG-PR-807-emdash-fresco-0-1-1",
   "kind": "fix",
   "title": "JA Fresco EmDash 0.1.1: the round 35% OFF badge draws its ring white as the source does (D43), the tags heading reads \"Tags in:\" (D44), the cross-spawn 7.1.0 fix is in the lock, the kit findings are fixed in the package, and contracts/0.1.1 and the road rows name the version",
-  "pr": 999999,
+  "pr": 807,
   "area": "templates/emdash/fresco",
   "cms": ["em"],
   "needs": [],
   "flaky_model": false,
   "steps": [
-    "S1: In the TCH checkout run `node tests/regression/scripts/REG-PR-999999-emdash-fresco-0-1-1.mjs` (no database, no stand, no network, no model).",
+    "S1: In the TCH checkout run `node tests/regression/scripts/REG-PR-807-emdash-fresco-0-1-1.mjs` (no database, no stand, no network, no model).",
     "S2: Read one `ok -`/`not ok -` line per expect; the script exits 0 only when every line is ok."
   ],
   "expect": [
@@ -25,11 +25,11 @@
   "selectors": {
     "ring": "src/styles/blocks/happyhours.css .fr-hh.hh-1/.hh-2 .fr-hh-badge-text",
     "tags heading": "chrome.tags_label (src/views/Post.astro)",
-    "grader": "tests/regression/scripts/REG-PR-999999-emdash-fresco-0-1-1.mjs (one ok line per expect)"
+    "grader": "tests/regression/scripts/REG-PR-807-emdash-fresco-0-1-1.mjs (one ok line per expect)"
   },
   "fence": "D43 and D44 of the package's DECISIONS.md; the release chain's version fields; the road rows of a new EmDash version",
   "run": {
-    "cmd": ["node", "tests/regression/scripts/REG-PR-999999-emdash-fresco-0-1-1.mjs"],
+    "cmd": ["node", "tests/regression/scripts/REG-PR-807-emdash-fresco-0-1-1.mjs"],
     "needs": [],
     "timeout_s": 120
   }
