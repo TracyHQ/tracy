@@ -1,7 +1,7 @@
 {
   "schemaVersion": "tracy-wo-model-prices/v1",
-  "verifiedAt": "2026-11-09T16:41:00Z",
-  "validUntil": "2026-12-09T16:41:00Z",
+  "verifiedAt": "2026-12-04T10:50:00Z",
+  "validUntil": "2027-01-03T10:50:00Z",
   "source": "https://api-docs.deepseek.com/quick_start/pricing/",
   "visionSource": "https://api-docs.deepseek.com/guides/vision/",
   "endpointHost": "api.deepseek.com",
