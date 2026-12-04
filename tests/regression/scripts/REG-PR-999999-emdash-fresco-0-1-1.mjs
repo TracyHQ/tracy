@@ -155,7 +155,7 @@ for (const v of ['About', 'Chiefs'])
     )
   )
 
-// S9: the kit of 0.1.1 adds no error beyond the 0.1.0 approved set, is complete, and is not approved here.
+// S9: the kit of 0.1.1 adds no error beyond the 0.1.0 approved set, is complete, has its 12 gaps accepted (D61) and is approved by hano-xbt.
 const kit = json(`${PKG}/contracts/0.1.1/template-kit.json`)
 const kit0 = json(`${PKG}/contracts/0.1.0/template-kit.json`)
 const norm = (f) => String(f).replace(/blocks\[[^\]]*\]/, 'B')
@@ -177,7 +177,20 @@ c.eq(
   0
 )
 c.eq('S9 every kit page has a look', kit.pages.filter((p) => !p.look).length, 0)
-c.eq('S9 the approval is not written here (the owner approves)', kit.approval, null)
+c.eq('S9 the approval is by hano-xbt', kit.approval?.by, 'hano-xbt')
+c.eq('S9 the approval is on the image set the kit lists', kit.approval?.imagesSha256, kit.imagesSha256)
+c.eq(
+  'S9 template gaps not accepted by hano-xbt with a reason',
+  (kit.templateGaps ?? []).filter(
+    (g) => g.accepted?.by !== 'hano-xbt' || !String(g.accepted?.reason ?? '').trim()
+  ).length,
+  0
+)
+c.eq(
+  'S9 the sparse-row gaps (12, D61)',
+  (kit.templateGaps ?? []).filter((g) => g.kind === 'sparse-row-left-packed').length,
+  12
+)
 c.check(
   'S9 the 0.1.0 approval stays on the 0.1.0 images',
   kit0.approval?.by === 'hano-xbt' && kit0.approval?.imagesSha256 === kit0.imagesSha256

@@ -10,38 +10,38 @@
     "files": [
       {
         "path": "about/index.html",
-        "sha256": "sha256:316b18e2f0f9eb45cf9dc4ba8cd16c22386315f11664ebf035884033442d3d7c",
+        "sha256": "sha256:134a1212e91efaa1d216b12c3202fbaadaae3b267e95b944e361a542cc4d4235",
         "disposition": "converted"
       },
       {
         "path": "chiefs/index.html",
-        "sha256": "sha256:6d3cca2b0a1936a926436cf6fb57eb64fe49a9ab07f8451a46f86c2141dff160",
+        "sha256": "sha256:8f484a14174108f52ab534ee6a32bde2587c57c5190adf9ea066b8f752ab36ae",
         "disposition": "converted"
       },
       {
         "path": "contact/index.html",
-        "sha256": "sha256:b99369786eda4fb15182d8cebf7cfec827ce8aaf76d13f16a78f56f561af762d",
+        "sha256": "sha256:424cd3091571fde6cc5cf3b793b8510b2c257cfda49c7cf9c12bdd1600c94e74",
         "disposition": "converted"
       },
       {
         "path": "crawl.json",
-        "sha256": "sha256:a3d11a4cf248d6eb152dd3c0b0108900229dd81c842aa92d4bf5fc28e782a7e2",
+        "sha256": "sha256:fbd36bdd45e95636a370167b9960f98d05f325c370c2baafc63b585252b1998b",
         "disposition": "asset"
       },
       {
         "path": "gallery/index.html",
-        "sha256": "sha256:9f4e18845403d7ece93e3a1ec008ee0401c018f48db7c95c21df53e81f3b4778",
+        "sha256": "sha256:d9d65728bab3e28d7bb01063432d848fb1094ff1e3329386e472ffcac2393850",
         "disposition": "converted"
       },
       {
         "path": "home/home-2/index.html",
-        "sha256": "sha256:e538cc55c8e35a8a566b1ee1f71a526c76425158a3dbdb7a40bfb1d7efd6402f",
+        "sha256": "sha256:e8835f03ac18b050a4421370648d3f2228a22f180327268501e9f8c3c10cda4e",
         "disposition": "excluded",
         "reason": "Home 2 and Home 3 are not ported (DECISIONS D6)"
       },
       {
         "path": "home/home-3/index.html",
-        "sha256": "sha256:e056a71ccbaecd421f13c6c192330847ebfd1b21533abc9b223889a29d6e0a00",
+        "sha256": "sha256:9b2cfa8cf506d4f98560b2bffc1c1ac0f3d771afcc61736ede0a6136011b5dad",
         "disposition": "excluded",
         "reason": "Home 2 and Home 3 are not ported (DECISIONS D6)"
       },
@@ -297,7 +297,7 @@
       },
       {
         "path": "index.html",
-        "sha256": "sha256:dbe8ad3a983e210dfcf4e59741cf7d117143398c3b2d78137930528ebb917fbf",
+        "sha256": "sha256:1bddc53d3b4884bfafe3ac5d182b08543409d977cd5ea53c7f5902678e25dcaf",
         "disposition": "converted"
       },
       {
@@ -467,7 +467,7 @@
       },
       {
         "path": "menu/index.html",
-        "sha256": "sha256:fcb94c023b5c49fd506933a6f9d2472f5a39aa53accaa26fe14e18544a7b7395",
+        "sha256": "sha256:9f8c0c0fbeee814649da5be7e5842cdd6051490fb4a9e3db755280be67d25198",
         "disposition": "converted"
       },
       {
@@ -477,71 +477,71 @@
       },
       {
         "path": "offer/index.html",
-        "sha256": "sha256:4f01fd54d4dd9d94b50dcc2e20d8c2235a25c40c84e49444c5557fafc7ba68e2",
+        "sha256": "sha256:2c49970dedcb00f663d7e878e06fe454bf62397a6769cefa58af7954b488f0ce",
         "disposition": "converted"
       },
       {
         "path": "pages/j-content/author-listing/author/Bruce%20Crawford/index.html",
-        "sha256": "sha256:944b734c002ec06ffcc43a082f502d2da53584fadd4c1a246a4c6d4dabab21fe",
+        "sha256": "sha256:f37f2be26aa29dc77d5db89727579fa264413644d1bb12f5f0e4bfec1b09febe",
         "disposition": "excluded",
         "reason": "Joomla utility pages (authors, accounts, demo pages) are not ported (DECISIONS D7)"
       },
       {
         "path": "pages/j-content/author-listing/author/Debra%20Ramsey/index.html",
-        "sha256": "sha256:a6794e46db1ca13dcbb824022d76fb76573a19c10dd2bcd6719598643ed0da4f",
+        "sha256": "sha256:d971e5488b4aa74c6dad7c75cece7ae192188c3c431035264b6d6ec6d7e9301e",
         "disposition": "excluded",
         "reason": "Joomla utility pages (authors, accounts, demo pages) are not ported (DECISIONS D7)"
       },
       {
         "path": "pages/j-content/author-listing/author/admin/index.html",
-        "sha256": "sha256:74ec816154ff728d621d1b3e4e2d12e94203a10157d56425bc37bd378ca270db",
+        "sha256": "sha256:47ffb49e83a08d8de7396fbae719f6d2be954577083889039c4ea0b7f84e75ac",
         "disposition": "excluded",
         "reason": "Joomla utility pages (authors, accounts, demo pages) are not ported (DECISIONS D7)"
       },
       {
         "path": "pages/j-content/blog-detail/index.html",
-        "sha256": "sha256:89c33216e4885927ecb42b0811ca2a0c2d338fd03af694c610c4883473a19d01",
+        "sha256": "sha256:1f9f6f0fba912abad06a170f765da9a983b00545e726402a6be382ff9fd4c2bd",
         "disposition": "excluded",
         "reason": "no built page reads this file (see DECISIONS)"
       },
       {
         "path": "pages/j-content/category-blog/an-interview-with-chef-milo-ferndandes/index.html",
-        "sha256": "sha256:ebf347186ead50baac7248eaa18367325e88b2cb82abe2dd5a7e601f5d2924a0",
+        "sha256": "sha256:d45c4a2ea6be82ca0dbffad505fc4cb3ce26117e9c08892a792c1c6acdf17044",
         "disposition": "converted"
       },
       {
         "path": "pages/j-content/category-blog/culinary-journeys-around-the-world/index.html",
-        "sha256": "sha256:5474096f8d7e716221c05f6f94e644bc262b81a2c7a8d3ccb0086f75a0f33b1f",
+        "sha256": "sha256:40b01f48d8b10ea135eb4b112a8ef3c75cf39ac70ba190a9a89c5e7bfc03d156",
         "disposition": "converted"
       },
       {
         "path": "pages/j-content/category-blog/farm-to-fork-sustainable-eating/index.html",
-        "sha256": "sha256:60871e1ca044422fd49bb9ebe28a6da765e02768e49dd2f10f52a3084fc5f24d",
+        "sha256": "sha256:670f2957ac13e4845d32b9f6874b6eee6247589f40dacf85ad86ebee4aeb8326",
         "disposition": "converted"
       },
       {
         "path": "pages/j-content/category-blog/index.html",
-        "sha256": "sha256:31cad7fb5b4a3b9dfb3db7770f6ae22895ac8e2dd170d17c4fdb2c951810c642",
+        "sha256": "sha256:3ce0bf6961cda8e63c561fa47918adcab601076ac52967840604e750daf2a86d",
         "disposition": "converted"
       },
       {
         "path": "pages/j-content/category-blog/mother-s-day-lunch-special/index.html",
-        "sha256": "sha256:472e609e600e74182d088492caa8d6e6d118e4b09127e4db1fcee624f92a52d4",
+        "sha256": "sha256:bc82c128fe1e55c8aa666c0ce0a1527b70b72d1e7b6e3d471d2ee7667b5d7234",
         "disposition": "converted"
       },
       {
         "path": "pages/j-content/category-blog/savoring-the-art-of-cooking/index.html",
-        "sha256": "sha256:587c01959ed7f439093cc44e0bd431769ac27d4f780b3ad93e277f1844a21002",
+        "sha256": "sha256:81f32946bed3f390f07f8ff1dbc81c106ed37ee60b72f4fb32794926e67f6773",
         "disposition": "converted"
       },
       {
         "path": "pages/j-content/category-blog/valentines-day-at-soul-kitchen/index.html",
-        "sha256": "sha256:353e5875c6ca555eafb87ecd44c005b838f15fa450466037920e17c7dde3545b",
+        "sha256": "sha256:f5a4aa1383b73f95b5f85040ee2c78aca3d59521e95d64bbd875b8f572158faf",
         "disposition": "converted"
       },
       {
         "path": "pages/j-pages/smart-search/index.html",
-        "sha256": "sha256:8ba5bc2d3245905234a1631d1580cd113424fa831a733464231dd578c3f60f37",
+        "sha256": "sha256:79ddfcf77a60511f289a0f1b348d5f000903f82f63d3b2c462df88f6d1c72d90",
         "disposition": "converted"
       },
       {
