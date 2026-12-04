@@ -10,38 +10,38 @@
     "files": [
       {
         "path": "about/index.html",
-        "sha256": "sha256:dd665e5f98135da94e34ce211e673b50ee82cfd6d8c83fd25bc1631e66fa5fa2",
+        "sha256": "sha256:134a1212e91efaa1d216b12c3202fbaadaae3b267e95b944e361a542cc4d4235",
         "disposition": "converted"
       },
       {
         "path": "chiefs/index.html",
-        "sha256": "sha256:15e8f2da7cc4b1538d934cd004d7d14c2a6366cc6a819ba10d9f3cd2dc993eee",
+        "sha256": "sha256:8f484a14174108f52ab534ee6a32bde2587c57c5190adf9ea066b8f752ab36ae",
         "disposition": "converted"
       },
       {
         "path": "contact/index.html",
-        "sha256": "sha256:a9fccc8e4bfa0dbd543b507ebcb5b69f6e171c89522b8221f33f9940d4fddb49",
+        "sha256": "sha256:424cd3091571fde6cc5cf3b793b8510b2c257cfda49c7cf9c12bdd1600c94e74",
         "disposition": "converted"
       },
       {
         "path": "crawl.json",
-        "sha256": "sha256:006a679286d7972f8e81b3894be960c4e6b3ccb978264768189fca6046a2f188",
+        "sha256": "sha256:fbd36bdd45e95636a370167b9960f98d05f325c370c2baafc63b585252b1998b",
         "disposition": "asset"
       },
       {
         "path": "gallery/index.html",
-        "sha256": "sha256:515bcd37042e49a3ce8f753928d6102dfe34144bbf92e843d4a80288ca00a09e",
+        "sha256": "sha256:d9d65728bab3e28d7bb01063432d848fb1094ff1e3329386e472ffcac2393850",
         "disposition": "converted"
       },
       {
         "path": "home/home-2/index.html",
-        "sha256": "sha256:91ba942073b7de45e8dff75836a87ee4a545b14071b47a7bb4342757e586ab3e",
+        "sha256": "sha256:e8835f03ac18b050a4421370648d3f2228a22f180327268501e9f8c3c10cda4e",
         "disposition": "excluded",
         "reason": "Home 2 and Home 3 are not ported (DECISIONS D6)"
       },
       {
         "path": "home/home-3/index.html",
-        "sha256": "sha256:f6f5f274c9b4b1232bec55862d1e928043553044be7784c0fe9ca2bd406cbce7",
+        "sha256": "sha256:9b2cfa8cf506d4f98560b2bffc1c1ac0f3d771afcc61736ede0a6136011b5dad",
         "disposition": "excluded",
         "reason": "Home 2 and Home 3 are not ported (DECISIONS D6)"
       },
@@ -297,7 +297,7 @@
       },
       {
         "path": "index.html",
-        "sha256": "sha256:7073ca8acbd658019afc27af4c133202f4e848d6e0afaca8b5803cdf78de8f85",
+        "sha256": "sha256:1bddc53d3b4884bfafe3ac5d182b08543409d977cd5ea53c7f5902678e25dcaf",
         "disposition": "converted"
       },
       {
@@ -467,7 +467,7 @@
       },
       {
         "path": "menu/index.html",
-        "sha256": "sha256:631edb6bd028c6903a58791776701cdee991a5194a5ba97a84cb78bc91f9a4ec",
+        "sha256": "sha256:9f8c0c0fbeee814649da5be7e5842cdd6051490fb4a9e3db755280be67d25198",
         "disposition": "converted"
       },
       {
@@ -477,71 +477,71 @@
       },
       {
         "path": "offer/index.html",
-        "sha256": "sha256:a81a8c803808e53dcd1d091928ee98131bbd34414f5399a551c74bc9aa422b14",
+        "sha256": "sha256:2c49970dedcb00f663d7e878e06fe454bf62397a6769cefa58af7954b488f0ce",
         "disposition": "converted"
       },
       {
         "path": "pages/j-content/author-listing/author/Bruce%20Crawford/index.html",
-        "sha256": "sha256:00138808c3c909d7d3edd221ee651454a8ab83055b570092d44231480cae82b3",
+        "sha256": "sha256:f37f2be26aa29dc77d5db89727579fa264413644d1bb12f5f0e4bfec1b09febe",
         "disposition": "excluded",
         "reason": "Joomla utility pages (authors, accounts, demo pages) are not ported (DECISIONS D7)"
       },
       {
         "path": "pages/j-content/author-listing/author/Debra%20Ramsey/index.html",
-        "sha256": "sha256:d87ea9caabb199425dc643dd95c3ebe2bbeb804405eed96140af2ea973e32f71",
+        "sha256": "sha256:d971e5488b4aa74c6dad7c75cece7ae192188c3c431035264b6d6ec6d7e9301e",
         "disposition": "excluded",
         "reason": "Joomla utility pages (authors, accounts, demo pages) are not ported (DECISIONS D7)"
       },
       {
         "path": "pages/j-content/author-listing/author/admin/index.html",
-        "sha256": "sha256:03c7af70843085c1d66fcff0c87b894556592134196eb5583a2305591a4483f9",
+        "sha256": "sha256:47ffb49e83a08d8de7396fbae719f6d2be954577083889039c4ea0b7f84e75ac",
         "disposition": "excluded",
         "reason": "Joomla utility pages (authors, accounts, demo pages) are not ported (DECISIONS D7)"
       },
       {
         "path": "pages/j-content/blog-detail/index.html",
-        "sha256": "sha256:a6b63aa0a34e084ccc38b7951b90f79b72f1b3769fe9315d27858c6cab1e2f23",
+        "sha256": "sha256:1f9f6f0fba912abad06a170f765da9a983b00545e726402a6be382ff9fd4c2bd",
         "disposition": "excluded",
         "reason": "no built page reads this file (see DECISIONS)"
       },
       {
         "path": "pages/j-content/category-blog/an-interview-with-chef-milo-ferndandes/index.html",
-        "sha256": "sha256:ba40e18d651c2c06b9450b79961fb6a1f8ba1a7c643b83b9eb091e2f7da569e8",
+        "sha256": "sha256:d45c4a2ea6be82ca0dbffad505fc4cb3ce26117e9c08892a792c1c6acdf17044",
         "disposition": "converted"
       },
       {
         "path": "pages/j-content/category-blog/culinary-journeys-around-the-world/index.html",
-        "sha256": "sha256:b6a2a7daa97be7f405cbf04cd20f80539b0e47d867df3ab875f14a0b8ea51aa1",
+        "sha256": "sha256:40b01f48d8b10ea135eb4b112a8ef3c75cf39ac70ba190a9a89c5e7bfc03d156",
         "disposition": "converted"
       },
       {
         "path": "pages/j-content/category-blog/farm-to-fork-sustainable-eating/index.html",
-        "sha256": "sha256:3ae8f57f88243efba5ce70636a9574c142ea4ff6e1d5db92ca383ce80581d9e7",
+        "sha256": "sha256:670f2957ac13e4845d32b9f6874b6eee6247589f40dacf85ad86ebee4aeb8326",
         "disposition": "converted"
       },
       {
         "path": "pages/j-content/category-blog/index.html",
-        "sha256": "sha256:cec960cec87a9204e14b21fe7eece61b036e030a983c62cc7d234beb37469e9a",
+        "sha256": "sha256:3ce0bf6961cda8e63c561fa47918adcab601076ac52967840604e750daf2a86d",
         "disposition": "converted"
       },
       {
         "path": "pages/j-content/category-blog/mother-s-day-lunch-special/index.html",
-        "sha256": "sha256:7e039fc6fb90e2fc607c40b85b5f4949d8d7874dfd20b9e79299048ce7e85ed3",
+        "sha256": "sha256:bc82c128fe1e55c8aa666c0ce0a1527b70b72d1e7b6e3d471d2ee7667b5d7234",
         "disposition": "converted"
       },
       {
         "path": "pages/j-content/category-blog/savoring-the-art-of-cooking/index.html",
-        "sha256": "sha256:587de99255a7d317eff1f3f2500fe09cfb5e2c5cd9aba48d51e3d66fda281521",
+        "sha256": "sha256:81f32946bed3f390f07f8ff1dbc81c106ed37ee60b72f4fb32794926e67f6773",
         "disposition": "converted"
       },
       {
         "path": "pages/j-content/category-blog/valentines-day-at-soul-kitchen/index.html",
-        "sha256": "sha256:38c5da1d9793e7cf05904de5b37a8025f1c37aa29a83ac6cce8462668b108557",
+        "sha256": "sha256:f5a4aa1383b73f95b5f85040ee2c78aca3d59521e95d64bbd875b8f572158faf",
         "disposition": "converted"
       },
       {
         "path": "pages/j-pages/smart-search/index.html",
-        "sha256": "sha256:67c5a2593bf25a204a56ec9cea6bf8c70a5c7c947f3960b8888be116bc0541ed",
+        "sha256": "sha256:79ddfcf77a60511f289a0f1b348d5f000903f82f63d3b2c462df88f6d1c72d90",
         "disposition": "converted"
       },
       {
@@ -3473,6 +3473,12 @@
         "match": "^div\\.fr-hh-info",
         "reason": "The Happy Hours info box has the 1 px light frame the source draws (acm happyhours style-1 `.hp-info`)",
         "decision": "DECISIONS D19"
+      },
+      {
+        "kind": "scan:bright-border",
+        "match": "^span\\.fr-hh-badge-text$",
+        "reason": "The round 35% OFF badge of the Happy Hours blocks draws a 2 px white ring, as the source does (acm happyhours style-1 and style-2 `.hp-badge .text`); the badge text keeps the dark ink of D13",
+        "decision": "DECISIONS D43"
       },
       {
         "kind": "scan:dark-on-dark",

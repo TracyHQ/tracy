@@ -78,7 +78,7 @@ const desc = aboutDesc(entry.desc)
 								{type !== 'number' && pic && <div class="fr-fa5-icon"><img src={pic} alt="" width="100" height="100" loading="lazy" {...$f(`items[${i}].img_icon`)} /></div>}
 								{it.title && (
 									<h3 class="fr-fa5-title" {...$f(`items[${i}].title`)}>
-										{live(it.link) ? <a href={link(it.link)!}>{it.title}</a> : it.title}
+										{it.link && live(it.link) ? <a href={link(it.link)!}>{it.title}</a> : it.title}
 									</h3>
 								)}
 								{it.description && <div class="fr-fa5-desc" {...$f(`items[${i}].description`)}>{it.description}</div>}

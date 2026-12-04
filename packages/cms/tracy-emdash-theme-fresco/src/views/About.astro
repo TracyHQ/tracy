@@ -32,7 +32,7 @@ const $page = stampFor(Astro.request, 'pages', pageEntry ? { id: page.id, slug: 
 <Base chrome={chrome} title={page.title ?? masthead?.title ?? chrome.site.brand_name} currentPath="/about" content={pageEntry ? { collection: 'pages', id: page.id, slug: 'about', toPath: () => '/about' } : null}>
 	<main id="main">
 		<PageOwner stamp={$page} />
-		<Masthead entry={masthead} />
+		<Masthead entry={masthead} title={page.title ?? masthead?.title} titleStamp={$page('title')} describe />
 		{intro && <FeaturesAbout entry={intro} chrome={chrome} style="style-4" />}
 		{features && <FeaturesAbout entry={features} chrome={chrome} style="style-5" />}
 		{testimonials && <Testimonials entry={testimonials} chrome={chrome} />}
