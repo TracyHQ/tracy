@@ -47,7 +47,7 @@ test('reads go to the root door with the session cookie', async () => {
   assert.equal(calls[0].init.credentials, 'same-origin')
 })
 
-test('a refusal is its code; a broken network is NETWORK; a body without code is HTTP_<status>', async () => {
+test('a refusal is its code and its next line; a broken network is NETWORK; a body without code is HTTP_<status>', async () => {
   const api = createApi(
     door((url) =>
       url.endsWith('/search')
@@ -60,13 +60,14 @@ test('a refusal is its code; a broken network is NETWORK; a body without code is
   assert.deepEqual(await api.search({ query: 'x', radiusM: 1000 }), {
     ok: false,
     status: 404,
-    code: 'FEATURE_OFF'
+    code: 'FEATURE_OFF',
+    next: 'Ask an admin'
   })
   assert.deepEqual(await api.settings(), { ok: false, status: 0, code: 'NETWORK' })
   assert.deepEqual(await api.list(), { ok: false, status: 500, code: 'HTTP_500' })
 })
 
-test('a pending logo research keeps the time the server named for asking again', async () => {
+test('a pending logo research keeps the time the server named for asking again, and its next line', async () => {
   const api = createApi(
     door(() => ({
       status: 409,
@@ -77,6 +78,7 @@ test('a pending logo research keeps the time the server named for asking again',
     ok: false,
     status: 409,
     code: 'DEMO_LOGO_RESEARCH_PENDING',
+    next: 'x',
     retryAt: '2026-10-24T10:01:00.000Z'
   })
 })

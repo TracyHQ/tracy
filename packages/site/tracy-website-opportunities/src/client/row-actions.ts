@@ -14,7 +14,7 @@ export type ActionOutcome =
   | { kind: 'done' }
   | { kind: 'demo-chat'; actions: DemoAction[] }
   | { kind: 'send-demo' }
-  | { kind: 'failed'; code: string }
+  | { kind: 'failed'; code: string; next?: string }
   | { kind: 'open-brief'; revisionId: string }
   | { kind: 'navigate'; href: string }
 
@@ -38,8 +38,10 @@ export async function rankingFor(
   }
 }
 
-const settled = (answer: { ok: boolean; code?: string }): ActionOutcome =>
-  answer.ok ? { kind: 'done' } : { kind: 'failed', code: answer.code ?? 'HTTP_500' }
+const settled = (answer: { ok: boolean; code?: string; next?: string }): ActionOutcome =>
+  answer.ok
+    ? { kind: 'done' }
+    : { kind: 'failed', code: answer.code ?? 'HTTP_500', ...(answer.next ? { next: answer.next } : {}) }
 
 const missing: ActionOutcome = { kind: 'failed', code: 'NOT_FOUND' }
 

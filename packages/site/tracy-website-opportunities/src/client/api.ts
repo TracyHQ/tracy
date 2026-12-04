@@ -23,6 +23,8 @@ export type Answer<T> =
       ok: false
       status: number
       code: string
+      /** The server's own line on what to do, shown when the code has no reason of its own (`refusalReason`). */
+      next?: string
       usage?: DemoUsage
       /** When to ask again (`DEMO_LOGO_RESEARCH_PENDING`). */
       retryAt?: string
@@ -398,6 +400,7 @@ export function createApi(fetchImpl: FetchLike): Api {
     if (!res.ok) {
       const refusal = (parsed ?? {}) as {
         code?: unknown
+        next?: unknown
         usage?: DemoUsage
         candidates?: unknown
         links?: unknown
@@ -412,6 +415,7 @@ export function createApi(fetchImpl: FetchLike): Api {
         ok: false,
         status: res.status,
         code: typeof code === 'string' && code !== '' ? code : `HTTP_${res.status}`,
+        ...(typeof refusal.next === 'string' && refusal.next.trim() !== '' ? { next: refusal.next } : {}),
         ...(refusal.usage ? { usage: refusal.usage } : {}),
         ...(Array.isArray(refusal.candidates) ? { candidates: refusal.candidates as LinkCandidate[] } : {}),
         ...(Array.isArray(refusal.links) ? { links: refusal.links as ServerLink[] } : {}),

@@ -3840,6 +3840,143 @@ test(
   }
 )
 
+test(
+  "a Find agent build of a place whose card was deleted reuses its published research; a card's own unfinished research still holds it (dev 02/12/2026)",
+  opts,
+  async () => {
+    const w = await findWorld()
+    const first = await opportunity(w.call, A)
+    const at = '2026-11-30T10:00:00.000Z'
+    const placeId = (await w.pool.query('select place_id from wo_opportunity where id=$1', [first.id]))
+      .rows[0].place_id
+    const {
+      rows: [snapshot]
+    } = await w.pool.query(
+      "insert into wo_place_snapshot(place_id,state,published_at) values($1,'preparing',$2) returning id",
+      [placeId, at]
+    )
+    await w.pool.query('update wo_place set current_snapshot_id=$1 where id=$2', [snapshot.id, placeId])
+    await w.pool.query('insert into wo_place_snapshot_profile(snapshot_id,profile) values($1,$2)', [
+      snapshot.id,
+      { name: 'Pho Ba', website: 'https://phoba.example/' }
+    ])
+    await w.pool.query(
+      "insert into wo_place_snapshot_source(snapshot_id,source,ref,status,collected_at) values($1,'website',$2,'complete',$3)",
+      [snapshot.id, 'https://phoba.example/', at]
+    )
+    await w.pool.query("update wo_place_snapshot set state='published' where id=$1", [snapshot.id])
+    // The seller deletes the card; the place keeps its published research.
+    assert.equal((await w.call(A, 'DELETE', `${BASE}/${first.id}`)).status, 200)
+    w.state.candidates = [{ provider: 'osm', providerId: 'node/1', name: 'Pho Ba', socials: {} }]
+    const row = (await w.call(A, 'POST', `${BASE}/search`, { query: 'Hoi An', radiusM: 2000 })).body
+      .candidates[0]
+    assert.equal(row.research.researchedAt, at)
+    assert.equal(row.findAction.kind, 'build')
+    assert.equal(row.findAction.opportunityId, undefined)
+    // Build your site on that row: a new card, then the build exactly as the Find client sends it.
+    const made = await opportunity(w.call, A)
+    assert.notEqual(made.id, first.id)
+    const selection = { cms: 'joomla', design: 'ja-restaurant', quickstart: 'ja-restaurant/j6' }
+    const built = await w.call(A, 'POST', `${BASE}/${made.id}/demo/build`, {
+      requestId: 'find-after-delete',
+      workflow: 'agent-demo/1',
+      chatMode: 'client-send/1',
+      fromFind: true,
+      selection
+    })
+    assert.equal(built.status, 202, JSON.stringify(built.body))
+    assert.equal(built.body.actions.length, 1)
+    // What the agent reads is what was frozen at acceptance: the place's read website, not an empty catalogue.
+    const frozen = (
+      await w.pool.query("select selection->'researchInput' as input from wo_demo_action where id=$1", [
+        built.body.actions[0].id
+      ])
+    ).rows[0].input
+    assert.deepEqual(
+      frozen.rawSources.map((s) => [s.source, s.status]),
+      [['website', 'complete']]
+    )
+    // Outside Find the guard is unchanged: no research of its own, no agent build.
+    const fromDetails = await w.call(A, 'POST', `${BASE}/${made.id}/demo/build`, {
+      requestId: 'details-no-research',
+      workflow: 'agent-demo/1',
+      chatMode: 'client-send/1',
+      selection
+    })
+    assert.equal(fromDetails.status, 409)
+    assert.equal(fromDetails.body.code, 'RESEARCH_NOT_DONE')
+    // A card whose own research stands paused is resumed first, even from Find (24/10/2026).
+    const other = await w.call(B, 'POST', BASE, {
+      candidate: {
+        provider: 'osm',
+        providerId: 'node/1',
+        name: 'Pho Ba',
+        lat: 15.88,
+        lon: 108.33,
+        socials: {}
+      }
+    })
+    const account = (
+      await w.pool.query('select account_id from wo_opportunity where id=$1', [other.body.opportunity.id])
+    ).rows[0].account_id
+    await w.pool.query(
+      `insert into wo_job (account_id, opportunity_id, kind, request_id, state) values ($1, $2, 'research', 'r-paused', 'paused')`,
+      [account, other.body.opportunity.id]
+    )
+    const paused = await w.call(B, 'POST', `${BASE}/${other.body.opportunity.id}/demo/build`, {
+      requestId: 'find-paused',
+      workflow: 'agent-demo/1',
+      chatMode: 'client-send/1',
+      fromFind: true,
+      selection
+    })
+    assert.equal(paused.status, 409)
+    assert.equal(paused.body.code, 'RESEARCH_NOT_DONE')
+    assert.equal(paused.body.research.state, 'paused')
+  }
+)
+
+test(
+  'a Find agent build of a place whose published research read only the Google search seed is refused: it would freeze no source',
+  opts,
+  async () => {
+    const w = await findWorld()
+    const made = await opportunity(w.call, A)
+    const at = '2026-11-30T10:00:00.000Z'
+    const placeId = (await w.pool.query('select place_id from wo_opportunity where id=$1', [made.id])).rows[0]
+      .place_id
+    const {
+      rows: [snapshot]
+    } = await w.pool.query(
+      "insert into wo_place_snapshot(place_id,state,published_at) values($1,'preparing',$2) returning id",
+      [placeId, at]
+    )
+    await w.pool.query('update wo_place set current_snapshot_id=$1 where id=$2', [snapshot.id, placeId])
+    await w.pool.query('insert into wo_place_snapshot_profile(snapshot_id,profile) values($1,$2)', [
+      snapshot.id,
+      { name: 'Pho Ba' }
+    ])
+    await w.pool.query(
+      "insert into wo_place_snapshot_source(snapshot_id,source,ref,status,collected_at,collected) values($1,'google-places-search',$2,'complete',$3,$4)",
+      [snapshot.id, 'ChIJphoba', at, { externalId: 'ChIJphoba', name: 'Pho Ba' }]
+    )
+    await w.pool.query("update wo_place_snapshot set state='published' where id=$1", [snapshot.id])
+    const refused = await w.call(A, 'POST', `${BASE}/${made.id}/demo/build`, {
+      requestId: 'find-search-only',
+      workflow: 'agent-demo/1',
+      chatMode: 'client-send/1',
+      fromFind: true,
+      selection: { cms: 'joomla', design: 'ja-restaurant', quickstart: 'ja-restaurant/j6' }
+    })
+    assert.equal(refused.status, 409, JSON.stringify(refused.body))
+    assert.equal(refused.body.code, 'RESEARCH_NOT_DONE')
+    assert.equal(
+      (await w.pool.query('select id from wo_demo_action where opportunity_id=$1', [made.id])).rowCount,
+      0
+    )
+  }
+)
+
 const OWN = '/api/sites/from-business'
 const setSwitches = (pool, overrides) =>
   pool.query(

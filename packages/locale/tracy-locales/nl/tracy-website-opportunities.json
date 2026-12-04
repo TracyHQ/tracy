@@ -1500,5 +1500,10 @@
   "workspace.wait.brief": "Klaar om te schrijven. Start het bij Voortgang hierboven.",
   "workspace.wait.build": "Klaar om te bouwen. Start het bij Voortgang hierboven.",
   "workspace.wait.research": "Wordt onderzocht. De voortgang staat hierboven.",
-  "workspace.wait.site": "Na de site-briefing"
+  "workspace.wait.site": "Na de site-briefing",
+  "find.buildFailed": "Kon de bouw voor {name} niet starten: {reason}",
+  "reason.research_not_done": "Het onderzoek is nog niet klaar. Open het bedrijf om het te hervatten of opnieuw te onderzoeken.",
+  "reason.research_required": "Eerst is onderzoek nodig. Open het bedrijf om het te onderzoeken.",
+  "reason.demo_build_daily_limit": "De bouwlimiet van vandaag is bereikt. Probeer het opnieuw na 00:00 UTC.",
+  "reason.build_exists": "Dit bedrijf heeft al een site van deze template. Open het bedrijf om die te bekijken, of verwijder die eerst."
 }

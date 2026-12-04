@@ -225,6 +225,8 @@ export const en = {
   'find.send': 'Research {count} selected',
   'find.sending': 'Starting…',
   'find.sentFailed': 'Could not start: {names}',
+  /** A Find row's Build refused once its card was made; {reason} is one of the `reason.*` lines. */
+  'find.buildFailed': 'Could not start the build for {name}: {reason}',
   /** The bottom bar while places are picked: "2 selected · research uses …", then Clear and the Research button. */
   'find.selected': '{count} selected · research uses the place’s website, Google and social pages',
   'find.clear': 'Clear',
@@ -593,6 +595,12 @@ export const en = {
   'reason.not_found': 'Not found',
   'reason.timeout': 'Took too long. Resume to continue.',
   'reason.quota': 'Quota reached. Resume later.',
+  'reason.research_not_done':
+    'Its research is not finished. Open the business to resume it or research it again.',
+  'reason.research_required': 'It needs research first. Open the business to research it.',
+  'reason.demo_build_daily_limit': 'Today’s build limit is reached. Try again after 00:00 UTC.',
+  'reason.build_exists':
+    'This business already has a site from this template. Open the business to see it, or remove it first.',
   'reason.url_blocked': 'This address cannot be fetched',
   'reason.feature_off': 'Paused because the feature was turned off',
   'reason.template_unselected': 'Choose a template first',

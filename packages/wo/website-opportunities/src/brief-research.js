@@ -32,6 +32,9 @@ export const EVIDENCE = new Set(['complete', 'partial', 'blocked', 'failed'])
 /** Sources whose `collected` holds what was read (posts included). */
 export const COLLECTED = new Set(['complete', 'partial'])
 
+/** A research read (`fromPlace`, `fromOpportunity`, or a build's frozen copy of one) holding at least one source it read. */
+export const readsASource = (read) => (read?.rawSources ?? []).some((s) => COLLECTED.has(s?.status))
+
 const mediaOfBrief = (m) => ({
   id: m.id,
   ...(m.origin ? { origin: m.origin } : {}),
