@@ -1,0 +1,31 @@
+{
+  "id": "REG-PR-806-wo-quality-prices-renew-dec",
+  "kind": "fix",
+  "title": "The model price table is valid for at least 7 more days after the 2026-12-04 renewal, so the expiry guard no longer turns tests web red",
+  "pr": 806,
+  "area": "website-opportunities/quality",
+  "cms": ["any"],
+  "needs": [],
+  "flaky_model": false,
+  "steps": [
+    "S1: From the TCH checkout run the command in `run.cmd`.",
+    "S2: Read the result of the test named in `run.tests`."
+  ],
+  "expect": ["0 failures.", "The test named in run.tests reports ok."],
+  "selectors": {
+    "function": "apps/tracy-web/src/opportunities-build/quality-prices.json validUntil",
+    "test": "apps/tracy-web/test/wo-quality-prices-expiry-guard.test.mjs"
+  },
+  "evidence": "CI 02/12/2026 to 04/12/2026: build check (tests web 1/3) failed on PRs into develop with quality-prices.json expires 2026-12-09T16:41:00Z",
+  "fence": "quality-prices.json keeps the peak DeepSeek rates re-verified on 2026-12-04 and is valid until 2027-01-03; the guard fails a week before that. No network, no database.",
+  "run": {
+    "cmd": [
+      "node",
+      "--test",
+      "--test-reporter=tap",
+      "apps/tracy-web/test/wo-quality-prices-expiry-guard.test.mjs"
+    ],
+    "needs": [],
+    "tests": ["quality-prices.json is valid for at least 7 more days"]
+  }
+}
