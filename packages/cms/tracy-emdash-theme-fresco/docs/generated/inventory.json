@@ -1378,7 +1378,7 @@
     "src/views/Offer.astro": "sha256:2f04e1b152088da24dc53708236dd78f30341274924d17387845224d0b713a90",
     "src/views/Post.astro": "sha256:a837aeb30af1c6ae35db8740efda1a1035855f9975ed43617a23dca8629718a3",
     "src/views/Search.astro": "sha256:aa5f18ddbc32af9d573a5f40cc546b9dab9005558c663fd3497a050d775446db",
-    "template.config.json": "sha256:df2b8dda5ea809f6d8486d6731902c6849807cb20c77e8a7a8976f15f380cc26",
+    "template.config.json": "sha256:c13b1660875d584c997a48752fa1f816cda1f2ddc4aa02ffd804857e8f84a22f",
     "tools/forms.json": "sha256:1556e5870494f7795f554ee336b37a7674d78ed1f1b904a308e4785dee1195f9",
     "tools/generate-docs.mjs": "sha256:71c09e89379bec8f70ebbf9d1adf3dc280df819a16281d1742fcef09ba13c867"
   }

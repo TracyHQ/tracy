@@ -6,7 +6,7 @@
 import { createHash } from 'node:crypto'
 import { existsSync, readFileSync } from 'node:fs'
 import { join } from 'node:path'
-import { run, checks, ROOT } from './lib.mjs'
+import { run, checks, nodeTest, ROOT } from './lib.mjs'
 
 const PKG = 'packages/cms/tracy-emdash-theme-fresco'
 const c = checks()
@@ -194,6 +194,29 @@ c.eq(
 c.check(
   'S9 the 0.1.0 approval stays on the 0.1.0 images',
   kit0.approval?.by === 'hano-xbt' && kit0.approval?.imagesSha256 === kit0.imagesSha256
+)
+
+// S10: the findings of the independent review (D62): the tools the guidance names exist, and the audit is seeded with every route.
+for (const f of [
+  'tools/forms-check.mjs',
+  'tools/audit-site.mjs',
+  'tests/audit-site.test.mjs',
+  'tests/docs-tools.test.mjs'
+])
+  c.check(`S10 ${f} is in the package`, existsSync(join(ROOT, PKG, f)))
+c.check(
+  'S10 the contact form check covers the confirmation, Submissions and Mailpit',
+  /confirmation message is shown/.test(text(`${PKG}/tools/forms-check.mjs`)) &&
+    /listed in admin/.test(text(`${PKG}/tools/forms-check.mjs`)) &&
+    /Mailpit/.test(text(`${PKG}/tools/forms-check.mjs`))
+)
+c.eq('S10 audit.extraRoots', json(`${PKG}/template.config.json`).audit?.extraRoots?.join(','), '/search')
+const t10 = nodeTest(['tests/audit-site.test.mjs', 'tests/docs-tools.test.mjs'], { cwd: join(ROOT, PKG) })
+if (Array.isArray(t10.passed)) c.tapClean('S10 audit-site and docs-tools tests', t10)
+else c.check('S10 the package tests ran', false, t10.output)
+c.check(
+  'S10 the shipped guidance no longer says an empty destination folder',
+  !/an empty destination folder/.test(text(`${PKG}/docs/install.md`))
 )
 
 // S6: the repo side of a new EmDash version.

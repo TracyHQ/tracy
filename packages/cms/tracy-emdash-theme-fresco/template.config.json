@@ -48,6 +48,7 @@
     "notFound": ["^/404$"],
     "canonicalQuery": ["page"],
     "unknownProbes": ["/blog/nope"],
+    "extraRoots": ["/search"],
     "alternates": "all-locales"
   },
   "qa": {
