@@ -1,8 +1,8 @@
 {
-  "id": "REG-PR-999997-emdash-fresco-0-1-2",
+  "id": "REG-PR-808-emdash-fresco-0-1-2",
   "kind": "fix",
   "title": "JA Fresco 0.1.1 content coverage: the label rule R8 no longer reads the vertical hero label as half of a heading, and the contract measured again shows 0 failing label rules with the map unchanged",
-  "pr": 999997,
+  "pr": 808,
   "area": "templates/emdash/fresco",
   "cms": ["em"],
   "needs": [],
