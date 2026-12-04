@@ -10,7 +10,7 @@ import { Check } from 'lucide-react'
 import { Button, Spinner } from '@tracy/ui'
 
 import { StatusPill } from './status-pill.tsx'
-import type { StepAction, StepperView } from './stepper-model.ts'
+import { stepLineText, type StepAction, type StepperView } from './stepper-model.ts'
 import type { Translate } from './strings.ts'
 
 const shortDate = (iso: string | null, locale: string): string | null => {
@@ -65,7 +65,7 @@ export function Stepper({
   disabled?: boolean
   onAction: (action: StepAction) => void
 }): JSX.Element {
-  const line = view.lineKey === null ? null : t(view.lineKey)
+  const line = view.lineKey === null ? null : stepLineText(view, t)
   const button = <StepButton t={t} view={view} busy={busy} disabled={disabled} onAction={onAction} />
   const dot = (state: string, i: number): JSX.Element => (
     <span className="tracy-wo-step-dot" aria-hidden="true">
