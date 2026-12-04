@@ -442,6 +442,27 @@ test('R8: adjacent short slots of one entity on one line are flagged as a cut he
   assert.deepEqual(rule(res, 'R8').keys, ['h.a + h.b'])
 })
 
+test('R8: a vertical label beside a title at its height is not a cut heading (JA Fresco hero: "Welcome to Fresco" turned on its side)', () => {
+  const map = cleanMap()
+  map.slots.push(
+    text('hero.label', 'Welcome to fresco', 'editorial.heading', { entity: 'hero.home' }),
+    text('hero.title', 'Restaurant & Fresco', 'editorial.heading', { entity: 'hero.home' })
+  )
+  const pages = [
+    {
+      url: 'https://site.example/',
+      items: [
+        item('Welcome to fresco', 'hero.label', { x: 48, y: 405, w: 24, h: 231 }),
+        item('Restaurant & Fresco', 'hero.title', { x: 306, y: 374, w: 829, h: 117 })
+      ]
+    }
+  ]
+  assert.deepEqual(fails(labelRulesOf({ map, pages })), [])
+  // the same two boxes laid flat are still one line of a cut heading
+  pages[0].items[0] = item('Welcome to fresco', 'hero.label', { x: 48, y: 374, w: 231, h: 24 })
+  assert.deepEqual(fails(labelRulesOf({ map, pages })), ['R8'])
+})
+
 test('R8: the terms of a tag cloud on one line are whole labels, never a cut heading (JA Restaurant EmDash)', () => {
   // An EmDash content map writes every term of a taxonomy as its own `term` slot of the entity `taxonomy.<name>`; the
   // tags of a post sit side by side on one line, and each is a whole label of its own (1.0.2: "fish + menus").

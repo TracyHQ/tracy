@@ -13,7 +13,7 @@
 //   R6  no link or list item inside a fact slot
 //   R7  siblings of a repeat share a role (info cards, one contact fact per card, may each hold their own)
 //   R8  adjacent short slots of one entity and one card on one line are flagged as a cut heading (a taxonomy term,
-//       a whole label of its own, never is)
+//       a whole label of its own, never is; nor is a vertical label, a box at least four times taller than wide)
 //   R9  a fact-like hole blocks (an accepted reason does not lift it: a fact the map misses stays the demo's), except
 //       inside a code sample (<pre>, <code>): "user@example.com" in a log line is code, not the business's
 //
@@ -245,6 +245,9 @@ function r8(slots, pages) {
         ['a', 'button', 'li'].includes(it.tag)
       )
         continue
+      // A vertical label (a caption turned on its side at the edge of a hero: a box at least four times taller than wide)
+      // is not a line of words: it is never half of a heading, whatever sits at its height (JA Fresco 0.1.1).
+      if (rect.h >= rect.w * 4) continue
       boxes.push({ slot, rect })
     }
     boxes.sort((a, b) => a.rect.x - b.rect.x)

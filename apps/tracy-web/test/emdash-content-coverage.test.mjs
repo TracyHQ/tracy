@@ -33,6 +33,8 @@ const RELEASES = [
   ['tracy-diner', '0.1.5', 'tracy-emdash-theme-diner'],
   ['tracy-essence', '0.1.0', 'tracy-emdash-theme-essence'],
   ['tracy-essence', '0.1.1', 'tracy-emdash-theme-essence'],
+  ['tracy-fresco', '0.1.0', 'tracy-emdash-theme-fresco'],
+  ['tracy-fresco', '0.1.1', 'tracy-emdash-theme-fresco'],
   ['tracy-restaurant', '1.0.1', 'tracy-emdash-theme-restaurant'],
   ['tracy-restaurant', '1.0.2', 'tracy-emdash-theme-restaurant'],
   ['tracy-restaurant', '1.0.3', 'tracy-emdash-theme-restaurant'],
@@ -97,6 +99,11 @@ test('JA Diner 0.1.0: nothing is left to fix (every unexplained piece is account
     [step.state, step.code, step.params.holes, step.params.hygiene],
     ['done', 'coverage-ready', 0, 0]
   )
+})
+
+test('JA Fresco 0.1.1: no label rule fails (the vertical hero label is not half of a heading), so the release is ready', () => {
+  const step = road(emdash('tracy-fresco', '0.1.1'), '0.1.1')
+  assert.deepEqual([step.state, step.code], ['done', 'coverage-ready'])
 })
 
 test('JA Restaurant 1.0.1: the dead link the audit found (every demo piece is accounted for) holds the release', () => {
