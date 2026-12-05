@@ -183,7 +183,7 @@ const s: Stamp = Astro.props.stamp ?? stampFor(Astro.request, 'incident_timeline
 	.step-time {
 		padding-right: 6px;
 		background: var(--k-elevated);
-		font-family: var(--font-mono);
+		font-family: var(--k-label-font);
 		font-size: 12px;
 		font-weight: 700;
 		line-height: 1.55;
@@ -192,7 +192,7 @@ const s: Stamp = Astro.props.stamp ?? stampFor(Astro.request, 'incident_timeline
 	}
 	.step-phase {
 		margin: 0 0 8px;
-		font-family: var(--font-mono);
+		font-family: var(--k-label-font);
 		font-size: 10.5px;
 		line-height: 1.55;
 		letter-spacing: 1.5px;
@@ -207,6 +207,7 @@ const s: Stamp = Astro.props.stamp ?? stampFor(Astro.request, 'incident_timeline
 		letter-spacing: -0.4px;
 	}
 	.step-text {
+		text-wrap: pretty;
 		margin: 0;
 		padding-right: 14px;
 		font-size: 14px;
@@ -258,7 +259,7 @@ const s: Stamp = Astro.props.stamp ?? stampFor(Astro.request, 'incident_timeline
 	}
 	.rail-time {
 		margin: 0 0 6px;
-		font-family: var(--font-mono);
+		font-family: var(--k-label-font);
 		font-size: 14px;
 		font-weight: 600;
 		line-height: 1.7;
@@ -316,7 +317,7 @@ const s: Stamp = Astro.props.stamp ?? stampFor(Astro.request, 'incident_timeline
 	}
 	.release-date {
 		padding-top: 2px;
-		font-family: var(--font-mono);
+		font-family: var(--k-label-font);
 		font-size: 12px;
 		line-height: 1.7;
 		color: var(--k-muted);
@@ -327,9 +328,9 @@ const s: Stamp = Astro.props.stamp ?? stampFor(Astro.request, 'incident_timeline
 		margin-bottom: 8px;
 		padding: 3px 10px;
 		border: 1px solid color-mix(in srgb, var(--k-primary) 25%, transparent);
-		border-radius: 999px;
+		border-radius: var(--ds-pill-radius, 999px);
 		background: color-mix(in srgb, var(--k-primary) 8%, transparent);
-		font-family: var(--font-mono);
+		font-family: var(--k-label-font);
 		font-size: 10.5px;
 		line-height: 1;
 		letter-spacing: 1px;
@@ -350,10 +351,14 @@ const s: Stamp = Astro.props.stamp ?? stampFor(Astro.request, 'incident_timeline
 		color: var(--k-text);
 	}
 
-	@media (max-width: 991px) {
+	/* The source keeps four steps in a row until 760px, then one column and no connector (acm/incident-timeline). */
+	@media (max-width: 760px) {
 		.steps {
-			grid-template-columns: repeat(2, minmax(0, 1fr));
-			row-gap: 40px;
+			grid-template-columns: minmax(0, 1fr);
+			row-gap: 32px;
+		}
+		.step-line {
+			display: none;
 		}
 	}
 	@media (max-width: 767px) {
@@ -367,6 +372,10 @@ const s: Stamp = Astro.props.stamp ?? stampFor(Astro.request, 'incident_timeline
 		.steps {
 			grid-template-columns: minmax(0, 1fr);
 			row-gap: 32px;
+		}
+		/* One column: the steps start at the page margin like the heading (the 22px is the gutter between four columns). */
+		.step {
+			padding-inline: 0;
 		}
 		.step-line {
 			display: none;

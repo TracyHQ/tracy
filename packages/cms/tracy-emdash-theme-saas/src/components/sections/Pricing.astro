@@ -42,8 +42,8 @@ const plans = (Array.isArray(data.items) ? data.items : [])
 const hasHead = Boolean(data.eyebrow || data.title || data.meta)
 const hasIncludes = Boolean(data.inc_title || data.inc_desc || data.inc_cta_label)
 
-// The includes line is a "·"-separated list. Each item keeps its trailing separator and never breaks
-// inside, so a wrapped line can't start with a bare separator (lens N-bd3e79).
+// The includes line is a "·"-separated list. Each item is one unbreakable group; the separator before it is drawn by CSS
+// in the gap (see `.inc-desc`), so a wrapped line neither starts nor ends with a bare separator.
 const incItems = String(data.inc_desc ?? '')
   .trim()
   .split(/\s+([·•|])\s+/)
@@ -91,7 +91,7 @@ const live = await liveLinks(Astro.request, splitPath(Astro.url.pathname).locale
 												<span class="check">
 													<Icon name="check" size={17} strokeWidth={2.2} />
 												</span>
-												<span>{feature}</span>
+												<span>{feature.replace(' / ', '\u00a0/ ')}</span>
 											</li>
 										))}
 									</ul>
@@ -107,13 +107,9 @@ const live = await liveLinks(Astro.request, splitPath(Astro.url.pathname).locale
 							{incItems.length > 0 && (
 								<p class="inc-desc" {...s('inc_desc')}>
 									{incItems.map((item, i) => (
-										<>
-											<span class="inc-item">
-												{item.text}
-												{item.sep && ` ${item.sep}`}
-											</span>
-											{i < incItems.length - 1 && ' '}
-										</>
+										<span class="inc-item" data-sep={i > 0 ? incItems[i - 1].sep || undefined : undefined}>
+											{item.text}
+										</span>
 									))}
 								</p>
 							)}
@@ -140,15 +136,55 @@ const live = await liveLinks(Astro.request, splitPath(Astro.url.pathname).locale
 	.plans {
 		display: grid;
 		grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
-		gap: 20px;
+		gap: 0 20px;
 		align-items: stretch;
 	}
+	/* The source holds three columns from 992px, two from 575px up to 991px (the third plan on a row of its own) and one
+	   below. */
+	/* On a wide screen the plans leave the 696px article column and take the page width, so a feature fits one line and the cards share one height. */
+	@media (min-width: 1200px) {
+		.plans {
+			position: relative;
+			left: 50%;
+			width: min(1176px, calc(100vw - 64px));
+			transform: translateX(-50%);
+		}
+	}
+	@media (max-width: 991px) {
+		/* An odd card under two columns spans the row instead of sitting alone beside an empty half. */
+		.plan:last-child:nth-child(odd) {
+			grid-column: 1 / -1;
+		}
+		/* The full-width card sets its list in two columns instead of a narrow list in the left third. */
+		.plan:last-child:nth-child(odd) .features {
+			display: grid;
+			grid-template-columns: repeat(2, minmax(0, 1fr));
+			gap: 10px 32px;
+		}
+		.plans {
+			grid-template-columns: repeat(2, minmax(0, 1fr));
+			row-gap: 20px;
+		}
+	}
+	@media (max-width: 575px) {
+		.plans {
+			grid-template-columns: minmax(0, 1fr);
+		}
+		.plan:last-child:nth-child(odd) .features {
+			display: flex;
+		}
+	}
+	/* The cards share their rows (name, text, price, button, features): the buttons and the lists line up across the plans
+	   whatever each card's text wraps to. */
 	.plan {
 		position: relative;
-		display: flex;
-		flex-direction: column;
+		display: grid;
+		grid-row: span 5;
+		grid-template-rows: subgrid;
+		row-gap: 0;
+		align-content: start;
 		min-width: 0;
-		padding: 30px 26px;
+		padding: 30px 22px;
 		background: var(--k-surface);
 		border: 1px solid var(--k-border);
 		border-radius: var(--radius-card);
@@ -168,10 +204,10 @@ const live = await liveLinks(Astro.request, splitPath(Astro.url.pathname).locale
 		top: -11px;
 		left: 26px;
 		padding: 4px 10px;
-		border-radius: 100px;
+		border-radius: var(--ds-pill-radius, 100px);
 		background: var(--k-primary-fill);
 		color: var(--k-primary-ink);
-		font-family: var(--font-mono);
+		font-family: var(--k-label-font);
 		font-size: 10.5px;
 		line-height: 1.7;
 		font-weight: 700;
@@ -194,7 +230,7 @@ const live = await liveLinks(Astro.request, splitPath(Astro.url.pathname).locale
 		color: var(--k-muted);
 		text-wrap: pretty;
 	}
-	/* If amount and unit don't fit side by side, the unit drops below as one line instead of breaking. */
+	/* The unit sits beside the amount at every card width (12px, card padding 22px: "$29 /mo per host" fits the 219px card); the wrap is only a fallback. */
 	.price {
 		display: flex;
 		flex-wrap: wrap;
@@ -213,8 +249,9 @@ const live = await liveLinks(Astro.request, splitPath(Astro.url.pathname).locale
 	/* The unit sits on the amount's baseline and stays on one line (lens N-24b52d). */
 	.period {
 		padding-top: 18px;
-		font-family: var(--font-mono);
-		font-size: 13px;
+		font-family: var(--k-label-font);
+		font-size: 12px;
+		letter-spacing: -0.2px;
 		line-height: 1.7;
 		color: var(--k-muted);
 		white-space: nowrap;
@@ -276,14 +313,29 @@ const live = await liveLinks(Astro.request, splitPath(Astro.url.pathname).locale
 		font-weight: 700;
 		color: var(--k-heading);
 	}
+	/* The list wraps between items, never inside one, and a separator is drawn in the gap before an item: on a line that starts
+	   with an item the separator falls outside the box and is clipped, so no line starts or ends with a dot. */
 	.inc-desc {
+		display: flex;
+		flex-wrap: wrap;
+		column-gap: 24px;
+		row-gap: 2px;
+		overflow-x: clip;
 		margin: 0;
 		font-size: 14.5px;
 		line-height: 1.65;
 		color: var(--k-text);
 	}
 	.inc-item {
+		position: relative;
 		white-space: nowrap;
+	}
+	.inc-item[data-sep]::before {
+		content: attr(data-sep);
+		position: absolute;
+		left: -15px;
+		width: 6px;
+		text-align: center;
 	}
 	.inc-btn {
 		flex-shrink: 0;
@@ -303,10 +355,15 @@ const live = await liveLinks(Astro.request, splitPath(Astro.url.pathname).locale
 	.inc-btn:hover {
 		border-color: var(--k-primary);
 	}
-	@media (max-width: 767px) {
+	/* The source stacks the button under the text from 860px down (acm/pricing/css/style.css .hx-plan-includes), so the list keeps the full width. */
+	@media (max-width: 860px) {
 		.includes {
 			flex-direction: column;
 			align-items: flex-start;
+		}
+	}
+	@media (max-width: 767px) {
+		.includes {
 			padding: 22px;
 		}
 	}

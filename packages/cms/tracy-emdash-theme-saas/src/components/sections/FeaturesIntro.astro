@@ -82,7 +82,7 @@ const s: Stamp = Astro.props.stamp ?? stampFor(Astro.request, 'features_intro', 
 		flex-direction: column;
 		gap: 14px;
 		padding: 28px;
-		border-radius: 14px;
+		border-radius: var(--ds-card-radius, 14px);
 	}
 	.fi-icon {
 		display: flex;
@@ -90,7 +90,7 @@ const s: Stamp = Astro.props.stamp ?? stampFor(Astro.request, 'features_intro', 
 		justify-content: center;
 		width: 44px;
 		height: 44px;
-		border-radius: 10px;
+		border-radius: var(--ds-card-radius, 10px);
 		color: var(--k-primary);
 		background: color-mix(in srgb, var(--k-primary) 10%, transparent);
 	}
@@ -105,7 +105,7 @@ const s: Stamp = Astro.props.stamp ?? stampFor(Astro.request, 'features_intro', 
 		line-height: 22px;
 	}
 	.fi-stat {
-		font-family: var(--font-mono);
+		font-family: var(--k-label-font);
 		font-size: 12px;
 		line-height: 1.7;
 		letter-spacing: 0.5px;
@@ -120,6 +120,12 @@ const s: Stamp = Astro.props.stamp ?? stampFor(Astro.request, 'features_intro', 
 		margin-top: -4px;
 	}
 
+	/* Three columns inside the 760px article column leave a 165px text box at 768: "OpenTelemetry" at 24px is 169px wide. */
+	@media (max-width: 860px) {
+		.fi--3.is-narrow .fi-title {
+			font-size: 22px;
+		}
+	}
 	@media (max-width: 991px) {
 		.fi--4 .fi-grid {
 			grid-template-columns: repeat(2, minmax(0, 1fr));

@@ -49,6 +49,11 @@ Template: Tracy SaaS (tracy-saas). Default locale: en. Locales: en.
 | sections | repeater | no | Sections |
 | heading | string | no | Heading |
 | sub | string | no | Sub |
+| image | image | no | Page image |
+| category | string | no | Category |
+| author | string | no | Author |
+| author_role | string | no | Author role |
+| date | datetime | no | Date |
 
 ### posts
 

@@ -3,7 +3,7 @@
 This is **Tracy SaaS** (`template.config.json` id `tracy-saas`), Tracy's EmDash template for a
 SaaS/product site: three home variants (Terminal, Blueprint, Signal), feature, pricing, company and
 landing pages composed from editable sections, and a blog with categories, tags, authors, archive and
-search. Demo content is "Helix", a fictional observability product, in English. The design was ported
+search. Demo content is "Helix", a fictional observability product made by "Helix Labs", in English; the site title and the page `<title>` read "Kinetic" (the quickstart's name, `template.config.json` `site.title`), and the personalize tool replaces both with the customer's name. The design was ported
 from the JA Kinetic Joomla 6 quickstart 1.0.0 (see docs/content-rules.md for what that means for release).
 
 Runtime: EmDash 1.1.0 on Astro 7.4.12 with the `@astrojs/node` standalone adapter, SQLite storage, Node

@@ -84,6 +84,31 @@
 					"slug": "sub",
 					"label": "Sub",
 					"type": "string"
+				},
+				{
+					"slug": "image",
+					"label": "Page image",
+					"type": "image"
+				},
+				{
+					"slug": "category",
+					"label": "Category",
+					"type": "string"
+				},
+				{
+					"slug": "author",
+					"label": "Author",
+					"type": "string"
+				},
+				{
+					"slug": "author_role",
+					"label": "Author role",
+					"type": "string"
+				},
+				{
+					"slug": "date",
+					"label": "Date",
+					"type": "datetime"
 				}
 			]
 		},
@@ -2618,7 +2643,11 @@
 					"path": "/pages/helixql",
 					"style": "terminal",
 					"sub": "One query language across metrics, logs, and traces — no context-switching, no four dashboards open at 3am.",
-					"sections": []
+					"sections": [],
+					"category": "field-notes-from-the-on-call",
+					"author": "Marco Vidal",
+					"author_role": "Staff SRE",
+					"date": "2026-06-20T12:00:00.000Z"
 				}
 			},
 			{
@@ -2684,7 +2713,7 @@
 								{
 									"_type": "span",
 									"_key": "k2",
-									"text": "This Privacy Policy explains how Helix collects, uses, and safeguards information when you use our observability platform. This is demo content for the ja_helix template and should be replaced with your organization's actual policy.",
+									"text": "This Privacy Policy explains how Helix collects, uses, and safeguards information when you use our observability platform. This is demo content for the Helix Labs template and should be replaced with your organization's actual policy.",
 									"marks": []
 								}
 							]
@@ -2812,7 +2841,7 @@
 								{
 									"_type": "span",
 									"_key": "k2",
-									"text": "These Terms of Service govern your access to and use of Helix. This is demo content for the ja_helix template and should be replaced with your organization's actual terms.",
+									"text": "These Terms of Service govern your access to and use of Helix. This is demo content for the Helix Labs template and should be replaced with your organization's actual terms.",
 									"marks": []
 								}
 							]
@@ -58682,9 +58711,9 @@
 					"title": "Ship fast. Sleep through the night.",
 					"sub": "Helix unifies metrics, logs and traces into one on-call workflow — so you find the failing span before your users do.",
 					"cta1_label": "Start free",
-					"cta1_link": "#",
+					"cta1_link": "/company/contact",
 					"cta2_label": "helix init",
-					"cta2_link": "#",
+					"cta2_link": "/company/contact",
 					"trust": "Trusted by 2,000+ on-call teams"
 				}
 			},
@@ -58698,9 +58727,9 @@
 					"title": "Ship fast. Sleep through the night.",
 					"sub": "Helix unifies metrics, logs and traces into one on-call workflow — so you find the failing span before your users do.",
 					"cta1_label": "Start free",
-					"cta1_link": "#",
+					"cta1_link": "/company/contact",
 					"cta2_label": "helix init",
-					"cta2_link": "#",
+					"cta2_link": "/company/contact",
 					"trust": "Trusted by 2,000+ on-call teams"
 				}
 			}
@@ -58791,168 +58820,168 @@
 							"group_title": "LANGUAGES & SDKS",
 							"item_name": "Node.js",
 							"item_desc": "Connected",
-							"item_url": "#",
+							"item_url": "/company/contact",
 							"item_icon": "code"
 						},
 						{
 							"group_title": "LANGUAGES & SDKS",
 							"item_name": "Python",
 							"item_desc": "Connected",
-							"item_url": "#",
+							"item_url": "/company/contact",
 							"item_icon": "code"
 						},
 						{
 							"group_title": "LANGUAGES & SDKS",
 							"item_name": "Go",
 							"item_desc": "Connected",
-							"item_url": "#",
+							"item_url": "/company/contact",
 							"item_icon": "code"
 						},
 						{
 							"group_title": "LANGUAGES & SDKS",
 							"item_name": "Java",
 							"item_desc": "Connected",
-							"item_url": "#",
+							"item_url": "/company/contact",
 							"item_icon": "code"
 						},
 						{
 							"group_title": "LANGUAGES & SDKS",
 							"item_name": "Ruby",
 							"item_desc": "Connected",
-							"item_url": "#",
+							"item_url": "/company/contact",
 							"item_icon": "code"
 						},
 						{
 							"group_title": "LANGUAGES & SDKS",
 							"item_name": "Rust",
 							"item_desc": "Connected",
-							"item_url": "#",
+							"item_url": "/company/contact",
 							"item_icon": "code"
 						},
 						{
 							"group_title": "CLOUD & INFRA",
 							"item_name": "AWS",
 							"item_desc": "Connected",
-							"item_url": "#",
+							"item_url": "/company/contact",
 							"item_icon": "cloud"
 						},
 						{
 							"group_title": "CLOUD & INFRA",
 							"item_name": "GCP",
 							"item_desc": "Connected",
-							"item_url": "#",
+							"item_url": "/company/contact",
 							"item_icon": "cloud"
 						},
 						{
 							"group_title": "CLOUD & INFRA",
 							"item_name": "Azure",
 							"item_desc": "Connected",
-							"item_url": "#",
+							"item_url": "/company/contact",
 							"item_icon": "cloud"
 						},
 						{
 							"group_title": "CLOUD & INFRA",
 							"item_name": "Kubernetes",
 							"item_desc": "Connected",
-							"item_url": "#",
+							"item_url": "/company/contact",
 							"item_icon": "container"
 						},
 						{
 							"group_title": "CLOUD & INFRA",
 							"item_name": "Docker",
 							"item_desc": "Connected",
-							"item_url": "#",
+							"item_url": "/company/contact",
 							"item_icon": "container"
 						},
 						{
 							"group_title": "CLOUD & INFRA",
 							"item_name": "Terraform",
 							"item_desc": "Connected",
-							"item_url": "#",
+							"item_url": "/company/contact",
 							"item_icon": "server"
 						},
 						{
 							"group_title": "ALERTING & WORKFLOW",
 							"item_name": "Slack",
 							"item_desc": "Connected",
-							"item_url": "#",
+							"item_url": "/company/contact",
 							"item_icon": "message-square"
 						},
 						{
 							"group_title": "ALERTING & WORKFLOW",
 							"item_name": "PagerDuty",
 							"item_desc": "Connected",
-							"item_url": "#",
+							"item_url": "/company/contact",
 							"item_icon": "bell"
 						},
 						{
 							"group_title": "ALERTING & WORKFLOW",
 							"item_name": "GitHub",
 							"item_desc": "Connected",
-							"item_url": "#",
+							"item_url": "/company/contact",
 							"item_icon": "git-branch"
 						},
 						{
 							"group_title": "ALERTING & WORKFLOW",
 							"item_name": "Jira",
 							"item_desc": "Connected",
-							"item_url": "#",
+							"item_url": "/company/contact",
 							"item_icon": "ticket"
 						},
 						{
 							"group_title": "ALERTING & WORKFLOW",
 							"item_name": "Webhooks",
 							"item_desc": "Connected",
-							"item_url": "#",
+							"item_url": "/company/contact",
 							"item_icon": "webhook"
 						},
 						{
 							"group_title": "ALERTING & WORKFLOW",
 							"item_name": "Grafana",
 							"item_desc": "Connected",
-							"item_url": "#",
+							"item_url": "/company/contact",
 							"item_icon": "chart-line"
 						},
 						{
 							"group_title": "DATA STORES",
 							"item_name": "Postgres",
 							"item_desc": "Connected",
-							"item_url": "#",
+							"item_url": "/company/contact",
 							"item_icon": "server"
 						},
 						{
 							"group_title": "DATA STORES",
 							"item_name": "MySQL",
 							"item_desc": "Connected",
-							"item_url": "#",
+							"item_url": "/company/contact",
 							"item_icon": "server"
 						},
 						{
 							"group_title": "DATA STORES",
 							"item_name": "Redis",
 							"item_desc": "Connected",
-							"item_url": "#",
+							"item_url": "/company/contact",
 							"item_icon": "server"
 						},
 						{
 							"group_title": "DATA STORES",
 							"item_name": "Kafka",
 							"item_desc": "Connected",
-							"item_url": "#",
+							"item_url": "/company/contact",
 							"item_icon": "container"
 						},
 						{
 							"group_title": "DATA STORES",
 							"item_name": "Elasticsearch",
 							"item_desc": "Connected",
-							"item_url": "#",
+							"item_url": "/company/contact",
 							"item_icon": "server"
 						},
 						{
 							"group_title": "DATA STORES",
 							"item_name": "ClickHouse",
 							"item_desc": "Connected",
-							"item_url": "#",
+							"item_url": "/company/contact",
 							"item_icon": "server"
 						}
 					]
@@ -59694,11 +59723,11 @@
 					"title": "Your next incident is coming. Be ready for it.",
 					"sub": "Free for 14 days. No credit card. Pipe your first logs in under five minutes.",
 					"btn1_label": "Start free",
-					"btn1_link": "#",
+					"btn1_link": "/company/contact",
 					"btn2_label": "",
 					"btn2_link": "",
 					"chip": "helix init",
-					"chip_link": "#"
+					"chip_link": "/company/contact"
 				}
 			},
 			{
@@ -59712,7 +59741,7 @@
 					"title": "Your next incident is coming. Be ready for it.",
 					"sub": "Free for 14 days. No credit card. Pipe your first logs in under five minutes.",
 					"btn1_label": "Start free",
-					"btn1_link": "#",
+					"btn1_link": "/company/contact",
 					"btn2_label": "Talk to sales",
 					"btn2_link": "/company/contact"
 				}
@@ -59728,7 +59757,7 @@
 					"title": "Your next incident is coming. Be ready for it.",
 					"sub": "Free for 14 days. No credit card. Pipe your first logs in under five minutes.",
 					"btn1_label": "Start free",
-					"btn1_link": "#",
+					"btn1_link": "/company/contact",
 					"btn2_label": "Talk to sales",
 					"btn2_link": "/company/contact"
 				}
@@ -59760,7 +59789,7 @@
 					"title": "We're hiring",
 					"sub": "Senior engineers and operators who care about fast tools and honest pricing. Remote-first, async by default.",
 					"btn1_label": "See open roles",
-					"btn1_link": "#",
+					"btn1_link": "/company/contact",
 					"btn2_label": "",
 					"btn2_link": ""
 				}
@@ -59776,7 +59805,7 @@
 					"title": "Your next incident is coming. Be ready for it.",
 					"sub": "Free for 14 days. No credit card. Pipe your first logs in under five minutes.",
 					"btn1_label": "Start free",
-					"btn1_link": "#",
+					"btn1_link": "/company/contact",
 					"btn2_label": "Talk to sales",
 					"btn2_link": "/company/contact"
 				}
@@ -59808,7 +59837,7 @@
 					"title": "Your next incident is coming. Be ready for it.",
 					"sub": "Free for 14 days. No credit card. Pipe your first logs in under five minutes.",
 					"btn1_label": "Start free",
-					"btn1_link": "#",
+					"btn1_link": "/company/contact",
 					"btn2_label": "Talk to sales",
 					"btn2_link": "/company/contact"
 				}
@@ -59824,7 +59853,7 @@
 					"title": "Your next incident is coming. Be ready for it.",
 					"sub": "Free for 14 days. No credit card. Pipe your first logs in under five minutes.",
 					"btn1_label": "Start free",
-					"btn1_link": "#",
+					"btn1_link": "/company/contact",
 					"btn2_label": "Talk to sales",
 					"btn2_link": "/company/contact"
 				}
@@ -59840,7 +59869,7 @@
 					"title": "Your next incident is coming. Be ready for it.",
 					"sub": "Free for 14 days. No credit card. Pipe your first logs in under five minutes.",
 					"btn1_label": "Start free",
-					"btn1_link": "#",
+					"btn1_link": "/company/contact",
 					"btn2_label": "Talk to sales",
 					"btn2_link": "/company/contact"
 				}
@@ -59856,7 +59885,7 @@
 					"title": "Your next incident is coming. Be ready for it.",
 					"sub": "Free for 14 days. No credit card. Pipe your first logs in under five minutes.",
 					"btn1_label": "Start free",
-					"btn1_link": "#",
+					"btn1_link": "/company/contact",
 					"btn2_label": "Talk to sales",
 					"btn2_link": "/company/contact"
 				}
@@ -59872,11 +59901,11 @@
 					"title": "Your next incident is coming. Be ready for it.",
 					"sub": "Free for 14 days. No credit card. Pipe your first logs in under five minutes.",
 					"btn1_label": "Start free",
-					"btn1_link": "#",
+					"btn1_link": "/company/contact",
 					"btn2_label": "",
 					"btn2_link": "",
 					"chip": "helix init",
-					"chip_link": "#"
+					"chip_link": "/company/contact"
 				}
 			},
 			{
@@ -59890,11 +59919,11 @@
 					"title": "Your next incident is coming. Be ready for it.",
 					"sub": "Free for 14 days. No credit card. Pipe your first logs in under five minutes.",
 					"btn1_label": "Start free",
-					"btn1_link": "#",
+					"btn1_link": "/company/contact",
 					"btn2_label": "",
 					"btn2_link": "",
 					"chip": "helix init",
-					"chip_link": "#"
+					"chip_link": "/company/contact"
 				}
 			}
 		],
@@ -60018,7 +60047,7 @@
 							"desc": "For side projects and first incidents.",
 							"popular": "",
 							"cta_label": "Start free",
-							"cta_link": "#",
+							"cta_link": "/company/contact",
 							"features": "5 GB ingest / mo\n7-day retention\n3 team members\nHelixQL queries\nCommunity support"
 						},
 						{
@@ -60028,7 +60057,7 @@
 							"desc": "For teams that carry a pager.",
 							"popular": "Most popular",
 							"cta_label": "Start 14-day trial",
-							"cta_link": "#",
+							"cta_link": "/company/contact",
 							"features": "Unlimited ingest\n30-day retention\nUnlimited members\nSmart alert routing\nDeploy-window suppression\nSSO + audit log\nPriority support"
 						},
 						{
@@ -60038,7 +60067,7 @@
 							"desc": "For orgs with compliance and scale needs.",
 							"popular": "",
 							"cta_label": "Contact sales",
-							"cta_link": "#",
+							"cta_link": "/company/contact",
 							"features": "Everything in Team\n1-year retention\nDedicated ingest tier\nSAML + SCIM\nPrivate cloud / BYOC\n99.99% SLA\nNamed support engineer"
 						}
 					]
@@ -60650,7 +60679,7 @@
 						},
 						{
 							"label": "Status",
-							"url": "#"
+							"url": "/company/contact"
 						}
 					]
 				}
@@ -60665,9 +60694,9 @@
 				"data": {
 					"show_signin": "1",
 					"signin_label": "Sign in",
-					"signin_link": "#",
+					"signin_link": "/company/contact",
 					"cta_label": "Start free",
-					"cta_link": "#"
+					"cta_link": "/company/contact"
 				}
 			}
 		],

@@ -205,6 +205,41 @@ if (args.includes('--site-pages')) {
   process.exit(0)
 }
 
+// ── design-system-roles.json: the role scan of the theme source that ships (TCH rule VARS-1) ──
+// A release carries the report as an asset (rule VARS-1 reads it, and only for this version; the road pre-check holds a release
+// without it as "Not scanned yet"). The release step writes it, so no one copies it into the folder afterwards: the scan runs on the
+// packed artifact before anything slow, stops the release while anything VARS-1 would hold is left, and puts the report in the
+// release folder (and in SHA256SUMS); its human summary lands beside the release folder. The scanner is `@tracy/ds-slot` of the
+// build repository, imported only when a release is cut (a closed package holds this tool but never cuts a release).
+/**
+ * @param {string} templateDir the packed artifact (or a checkout) @param {string} releaseDir
+ * @param {string} product @param {string} version
+ */
+async function roleScanFor(templateDir, releaseDir, product, version) {
+  const { releaseRoleScan, roleScanError } = await import('../../../design/tracy-ds-slot/src/release-role-scan.mjs')
+  const r = releaseRoleScan({
+    templateDir,
+    releaseDir,
+    summaryDir: path.dirname(releaseDir),
+    template: product,
+    platform: 'emdash',
+    version
+  })
+  if (r.blockers.length) fail(roleScanError(r, templateDir).message)
+  return r
+}
+const ROLE_SCAN_FILE = 'design-system-roles.json'
+// `--role-scan <dir> --out <new-dir>`: scan that artifact (or checkout) as a release would, write the
+// report into <new-dir>, and stop (exit 1 while it is not clean).
+if (args.includes('--role-scan')) {
+  const dir = path.resolve(opt('--role-scan'))
+  const into = path.resolve(opt('--out') ?? fail('--out <new-dir> required'))
+  const cfg = JSON.parse(readFileSync(path.join(dir, 'template.config.json'), 'utf8'))
+  const r = await roleScanFor(dir, into, cfg.id, opt('--version', cfg.version))
+  console.log(JSON.stringify({ file: r.file, summary: r.summary, unresolved: r.report.unresolved }))
+  process.exit(0)
+}
+
 const artifact = path.resolve(opt('--artifact') ?? fail('--artifact <packed-dir> required'))
 const site = path.resolve(opt('--site') ?? fail('--site <clean-site-dir> required'))
 const reportPath = path.resolve(opt('--report') ?? fail('--report <qa-run>/report.json required'))
@@ -305,6 +340,8 @@ const slug = `${product}-emdash`
 // The artifact must still verify: a hand-edited copy is not the thing the gate measured.
 const v = verifyDistribution(artifact)
 if (v.errors?.length) fail(`artifact does not verify: ${v.errors.join('; ')}`)
+// Before the slow part: a release whose source still hardcodes a role is not cut at all.
+await roleScanFor(artifact, out, product, version)
 // The fleet turns this zip into a running site with `docker build` on the unpacked directory. A
 // package the contract let through without these (an older kit, a hand-written allowlist) packs,
 // uploads and dies on the host at "app.new/Dockerfile: no such file" — measured 16/09/2026 with
@@ -573,7 +610,8 @@ const sums = [
   zipName,
   stateName,
   questionsName,
-  sitePagesName
+  sitePagesName,
+  ROLE_SCAN_FILE
 ]
 writeRelease(
   path.join(out, 'SHA256SUMS'),

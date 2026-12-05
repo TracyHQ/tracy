@@ -14,8 +14,9 @@ Tailwind/reset stays outside the EmDash admin and any host UI. Edit source, not 
 - Theme selector: `html[data-theme]`. `src/layouts/Base.astro` sets the page's default (Blueprint light,
   Terminal and Signal dark) and an inline script restores `localStorage['kinetic-theme']` before first
   paint; the header toggle writes it. The direction comes from the page entry's `style`.
-- Fonts: `src/fonts.json` (Space Grotesk headings, IBM Plex Sans body, JetBrains Mono labels), downloaded
-  at build time by Astro Fonts and served by the site.
+- Fonts: `src/fonts.json` (Space Grotesk headings, IBM Plex Sans body, JetBrains Mono labels), committed
+  as woff2 files in `src/fonts/` (SIL OFL 1.1, notice in `src/fonts/OFL.txt`) and served by the site through Astro Fonts' local
+  provider, so a build never asks a font server for anything and every clean install gets the same files (`tests/fonts-local.test.mjs`).
 
 ## Styles and components
 

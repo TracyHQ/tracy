@@ -117,15 +117,22 @@ const paragraphs =
 	.prose :global(li p) {
 		margin: 0;
 	}
+	/* The source's article quote (`.hx-article .hx-prose blockquote`, single-article.css 10b): 20px from 621px up, 18px below. */
 	.prose :global(blockquote) {
 		margin: 28px 0;
-		padding: 2px 0 2px 18px;
+		padding: 4px 0 4px 22px;
 		border-left: 3px solid var(--k-primary);
 		font-family: var(--font-heading);
-		font-size: 18px;
-		line-height: 1.5;
+		font-size: 20px;
+		line-height: 1.45;
+		letter-spacing: -0.3px;
 		font-weight: 600;
 		color: var(--k-heading);
+	}
+	@media (max-width: 620px) {
+		.prose :global(blockquote) {
+			font-size: 18px;
+		}
 	}
 	/* A quote run is grouped into one blockquote whose blocks render through the same component. */
 	.prose :global(blockquote blockquote) {
@@ -145,10 +152,10 @@ const paragraphs =
 		font-weight: 700;
 	}
 	.prose :global(:not(pre) > code) {
-		font-family: var(--font-mono);
+		font-family: var(--ds-font-mono, var(--font-mono));
 		font-size: 0.88em;
 		padding: 1px 5px;
-		border-radius: 4px;
+		border-radius: 4px; /* ds-keep: inline code chip: a 4px corner of the text it marks, not a card or control */
 		background: var(--k-elevated);
 		color: var(--k-heading);
 	}

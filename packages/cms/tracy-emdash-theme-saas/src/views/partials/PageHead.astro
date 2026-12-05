@@ -5,19 +5,24 @@
  * storage of the page as an article (installer admin, "Uncategorised"), not the page, and are omitted.
  */
 import type { Stamp } from '@/lib/stamps'
+import { href, type Locale } from '@/lib/i18n'
+import { ui } from '@/lib/ui'
 
 interface Props {
   title: string
+  /** The page's language: the breadcrumb's words come from the interface words of that language. */
+  locale: Locale
   /** The page entry's stamps (`src/lib/stamps.ts`); the title is its `title` field. */
   stamp?: Stamp
 }
-const { title, stamp } = Astro.props
+const { title, locale, stamp } = Astro.props
+const w = ui(locale).w
 ---
 
 <header class="page-head k-grid-bg">
 	<div class="k-container page-head-inner">
-		<nav class="crumbs" aria-label="Breadcrumb">
-			<a href="/">Home</a>
+		<nav class="crumbs" aria-label={w.breadcrumb}>
+			<a href={href(locale, '/')}>{w.home}</a>
 			<span aria-hidden="true">/</span>
 			<span aria-current="page">{title}</span>
 		</nav>
@@ -41,7 +46,7 @@ const { title, stamp } = Astro.props
 	.crumbs {
 		display: flex;
 		gap: 6px;
-		font-family: var(--font-mono);
+		font-family: var(--k-label-font);
 		font-size: 12px;
 		color: var(--k-muted);
 	}

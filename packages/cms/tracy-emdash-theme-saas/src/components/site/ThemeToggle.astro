@@ -51,7 +51,7 @@ const { class: className, label = 'Dark mode' } = Astro.props
 		width: 36px;
 		height: 36px;
 		border: 1px solid var(--k-border);
-		border-radius: 9px;
+		border-radius: var(--ds-btn-radius, 9px);
 		background: var(--k-surface);
 		color: var(--k-text);
 		cursor: pointer;

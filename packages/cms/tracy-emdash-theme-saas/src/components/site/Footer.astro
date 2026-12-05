@@ -185,7 +185,7 @@ const newsMarks = islandMarks({ input: $news('placeholder'), button: $news('butt
 		width: 34px;
 		height: 34px;
 		border: 1px solid var(--k-border);
-		border-radius: 8px;
+		border-radius: var(--ds-btn-radius, 8px);
 		color: var(--k-text);
 		transition: border-color 0.15s, color 0.15s;
 	}
@@ -195,7 +195,7 @@ const newsMarks = islandMarks({ input: $news('placeholder'), button: $news('butt
 	}
 	.k-footer-heading {
 		margin: 0 0 10px;
-		font-family: var(--font-mono);
+		font-family: var(--k-label-font);
 		font-size: 11px;
 		font-weight: 400;
 		line-height: 12px;
@@ -254,7 +254,7 @@ const newsMarks = islandMarks({ input: $news('placeholder'), button: $news('butt
 		height: 45px;
 		padding: 13px 14px;
 		border: 1px solid var(--k-border);
-		border-radius: 9px;
+		border-radius: var(--ds-input-radius, 9px);
 		background: var(--k-surface);
 		font: inherit;
 		font-size: 14px;
@@ -264,14 +264,14 @@ const newsMarks = islandMarks({ input: $news('placeholder'), button: $news('butt
 		color: var(--k-muted);
 	}
 	.k-footer :global(.k-news-input:focus-visible) {
-		outline: 2px solid var(--k-primary);
+		outline: 2px solid var(--ds-c-focus-ring, var(--k-primary));
 		outline-offset: 0;
 		border-color: transparent;
 	}
 	.k-footer :global(.k-news-button) {
 		min-height: 45px;
 		padding-inline: 34px;
-		border-radius: 9px;
+		border-radius: var(--ds-btn-radius, 9px);
 		cursor: pointer;
 	}
 	.k-footer :global(.k-news-button:disabled) {

@@ -14,7 +14,7 @@
  * - WordPress: the 404 template (dump `wp_template` 404, else the theme's `templates/404.html`) and
  *   `templates/search.html` carry none; a legal page is a contract page with a slot, or carries none.
  * - EmDash: `site` fields `not_found_*`/`search_*` with a fingerprint have a writing rule; the body
- *   (`content`) of a legal page has `identity`, `copy`, `rewrite` or `blocks` (`labels` translates,
+ *   (`content`, or `body` where the template names its text so) of a legal page has `identity`, `copy`, `rewrite` or `blocks` (`labels` translates,
  *   `replace` renames: neither rewrites it).
  */
 import { demoDatabase } from '../readers/demo-database-tables.js'
@@ -147,7 +147,9 @@ async function emdash(context, problems, open) {
           problems.push(`site.${field} carries demo facts (${hits.join(', ')}) and no rule rewrites it`)
       }
     if (collection === 'pages' && LEGAL.test(String(slug))) {
-      const kinds = covered(collection, slug, 'content')
+      // The text of a page is `content` in most templates and `body` in Tracy SaaS: read the one the entry has.
+      const field = 'content' in data || !('body' in data) ? 'content' : 'body'
+      const kinds = covered(collection, slug, field)
       if (!kinds.some((k) => BODY_KINDS.includes(k)))
         problems.push(
           `the body of pages/${slug} has ${kinds.filter((k) => k !== 'replace').join(', ') || 'no rule'}${kinds.includes('replace') ? ' and the brand replace' : ''}: the demo company's legal text stays`

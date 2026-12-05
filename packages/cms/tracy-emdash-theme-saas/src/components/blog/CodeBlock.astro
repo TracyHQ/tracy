@@ -22,12 +22,12 @@ const { node } = Astro.props
 		margin: 0;
 		padding: 18px 20px;
 		overflow-x: auto;
-		font-family: var(--font-mono);
+		font-family: var(--ds-font-mono, var(--font-mono));
 		font-size: 13.5px;
 		line-height: 1.6;
 		/* Body code reads brighter than panel chrome: the source sets #C9D1CE on this panel in all
 		   three directions and both themes, so tint the panel text toward white rather than fix a hex. */
-		color: color-mix(in srgb, var(--k-panel-text) 53%, #fff);
+		color: color-mix(in srgb, var(--k-panel-text) 53%, #fff); /* ds-keep: text on the always-dark code panel: its own panel text tinted toward white, a shade of the panel, not a role */
 	}
 	code {
 		font: inherit;

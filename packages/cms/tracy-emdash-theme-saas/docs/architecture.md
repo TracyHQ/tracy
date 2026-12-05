@@ -9,7 +9,7 @@ This is an EmDash/Astro application, not a Joomla PHP template or a universal up
 ## Runtime
 
 - `astro.config.mjs`: `output: 'server'`, `@astrojs/node` in `standalone` mode, one locale (`en`),
-  Astro Fonts from `src/fonts.json`, Tailwind 4 through `@tailwindcss/vite`.
+  Astro Fonts (local provider) from `src/fonts.json` and the committed `src/fonts/*.woff2`, Tailwind 4 through `@tailwindcss/vite`.
 - EmDash integration: SQLite at `${SITE_DATA_DIR:-./data}/data.db`, local media storage in `./uploads`
   served from `/_emdash/api/media/file/<storageKey>`. Both directories are created at startup.
 - Plugins registered in `astro.config.mjs`: `@emdash-cms/plugin-audit-log`, `@emdash-cms/plugin-forms`

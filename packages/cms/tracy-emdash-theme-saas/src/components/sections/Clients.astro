@@ -42,6 +42,9 @@ for (const card of cards) {
 const hasHead = Boolean(data.eyebrow || data.title || data.sub)
 // A heading alone is not a strip: with the demo's logos and caption emptied (seed/personalize.json `facts`) it would
 // stand over nothing.
+// Marks per row at three widths, chosen so the rows are even: 12 names at 8 per row would be 8 + 4, here they are 6 + 6.
+const perRow = (max: number) => Math.max(1, Math.ceil(logos.length / Math.ceil(logos.length / max)))
+const stripVars = `--pr-lg:${perRow(7)};--pr-md:${perRow(5)};--pr-sm:${perRow(3)};--rows-lg:${Math.ceil(logos.length / perRow(7)) || 1}`
 const hasStrip = logos.length > 0 || Boolean(data.caption)
 const s: Stamp = Astro.props.stamp ?? stampFor(Astro.request, 'clients', null)
 ---
@@ -102,7 +105,7 @@ const s: Stamp = Astro.props.stamp ?? stampFor(Astro.request, 'clients', null)
 							</div>
 						)}
 						{(data.caption || logos.length > 0) && (
-							<div class="strip">
+							<div class="strip" style={stripVars}>
 								{data.caption && <p class="strip-caption" {...s('caption')}>{data.caption}</p>}
 								{logos.map((logo) =>
 									logo.img ? (
@@ -174,16 +177,41 @@ const s: Stamp = Astro.props.stamp ?? stampFor(Astro.request, 'clients', null)
 		margin-bottom: 28px;
 		text-align: center;
 	}
+	/* Desktop: the caption stands at the left across the rows and the marks fill even rows beside it (as the source lays the label
+	   and the names out); below 992px the caption sits above the rows. Rows are even: 12 names are 6 + 6, never 7 + 5 or 8 + 4. */
 	.strip {
-		display: flex;
-		flex-wrap: wrap;
+		display: grid;
+		grid-template-columns: auto repeat(var(--pr-lg, 7), auto);
 		align-items: center;
 		justify-content: center;
-		gap: 48px;
+		gap: 24px 48px;
+	}
+	.strip-caption {
+		grid-column: 1;
+		grid-row: 1 / span var(--rows-lg, 1);
+		text-align: left;
+	}
+	@media (max-width: 991px) {
+		.strip {
+			grid-template-columns: repeat(var(--pr-md, 5), auto);
+		}
+		.strip-caption {
+			grid-column: 1 / -1;
+			grid-row: auto;
+			text-align: center;
+		}
+	}
+	/* A phone: three columns that share the content width, so no name touches the screen edge. */
+	@media (max-width: 575px) {
+		.strip {
+			grid-template-columns: repeat(var(--pr-sm, 3), minmax(0, 1fr));
+			gap: 20px 12px;
+			justify-items: center;
+		}
 	}
 	.strip-caption {
 		margin: 0;
-		font-family: var(--font-mono);
+		font-family: var(--k-label-font);
 		font-size: 11px;
 		line-height: 1.55;
 		letter-spacing: 1px;
@@ -207,10 +235,9 @@ const s: Stamp = Astro.props.stamp ?? stampFor(Astro.request, 'clients', null)
 	}
 	@media (max-width: 767px) {
 		.strip {
-			gap: 28px;
+			gap: 20px 28px;
 		}
 		.strip-caption {
-			flex-basis: 100%;
 			text-align: center;
 		}
 	}
@@ -232,7 +259,7 @@ const s: Stamp = Astro.props.stamp ?? stampFor(Astro.request, 'clients', null)
 		flex: none;
 		align-items: center;
 		gap: 7px;
-		font-family: var(--font-mono);
+		font-family: var(--ds-font-mono, var(--font-mono));
 		font-size: 11px;
 		line-height: 1.55;
 		letter-spacing: 1.5px;
@@ -273,16 +300,16 @@ const s: Stamp = Astro.props.stamp ?? stampFor(Astro.request, 'clients', null)
 		align-items: center;
 		gap: 16px;
 		white-space: nowrap;
-		font-family: var(--font-mono);
+		font-family: var(--ds-font-mono, var(--font-mono));
 		font-size: 12.5px;
 		line-height: 1.55;
 		letter-spacing: 0.5px;
 	}
 	.tick-item.is-bright {
-		color: color-mix(in srgb, var(--k-panel-text) 55%, white);
+		color: color-mix(in srgb, var(--k-panel-text) 55%, white); /* ds-keep: text on the always-dark ticker panel: its own panel text tinted toward white, a shade of the panel, not a role */
 	}
 	.tick-item.is-dim {
-		color: color-mix(in srgb, var(--k-panel-text) 80%, var(--k-panel));
+		color: var(--k-panel-dim);
 	}
 	.tick-sep {
 		font-size: 12px;
@@ -322,7 +349,7 @@ const s: Stamp = Astro.props.stamp ?? stampFor(Astro.request, 'clients', null)
 	}
 	.integ-group-title {
 		margin: 0 0 16px;
-		font-family: var(--font-mono);
+		font-family: var(--k-label-font);
 		font-size: 11.5px;
 		font-weight: 400;
 		line-height: 1.7;
@@ -332,8 +359,8 @@ const s: Stamp = Astro.props.stamp ?? stampFor(Astro.request, 'clients', null)
 	}
 	.integ-grid {
 		display: grid;
-		/* Content-sized tracks, so a long name ("Elasticsearch") widens its column instead of breaking. */
-		grid-template-columns: repeat(3, auto);
+		/* Equal tracks, as the source's (223px in every group): the three groups line up; a long name ("Elasticsearch") wraps in its card. */
+		grid-template-columns: repeat(3, minmax(0, 1fr));
 		gap: 14px;
 		margin: 0;
 		padding: 0;
@@ -345,7 +372,7 @@ const s: Stamp = Astro.props.stamp ?? stampFor(Astro.request, 'clients', null)
 		gap: 14px;
 		height: 100%;
 		padding: 18px 20px;
-		border-radius: 12px;
+		border-radius: var(--ds-card-radius, 12px);
 		transition: border-color 0.15s;
 	}
 	a.integ-card:hover {
@@ -358,7 +385,7 @@ const s: Stamp = Astro.props.stamp ?? stampFor(Astro.request, 'clients', null)
 		justify-content: center;
 		width: 42px;
 		height: 42px;
-		border-radius: 10px;
+		border-radius: var(--ds-card-radius, 10px);
 		background: color-mix(in srgb, var(--k-primary) 12%, transparent);
 		color: var(--k-primary);
 	}
@@ -374,10 +401,11 @@ const s: Stamp = Astro.props.stamp ?? stampFor(Astro.request, 'clients', null)
 		font-weight: 600;
 		line-height: 1.7;
 		color: var(--k-heading);
+		overflow-wrap: anywhere;
 	}
 	.integ-desc {
 		margin-top: 2px;
-		font-family: var(--font-mono);
+		font-family: var(--k-label-font);
 		font-size: 11px;
 		line-height: 1.7;
 		color: var(--k-muted);
@@ -394,7 +422,7 @@ const s: Stamp = Astro.props.stamp ?? stampFor(Astro.request, 'clients', null)
 		color: var(--k-primary);
 		transform: translateX(2px);
 	}
-	@media (max-width: 767px) {
+	@media (max-width: 768px) {
 		.integ {
 			padding-block: 40px;
 		}

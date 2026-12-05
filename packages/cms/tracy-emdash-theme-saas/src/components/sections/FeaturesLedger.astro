@@ -192,7 +192,7 @@ const s: Stamp = Astro.props.stamp ?? stampFor(Astro.request, 'features_ledger',
 		min-width: 0;
 	}
 	.fl-ruled-idx {
-		font-family: var(--font-mono);
+		font-family: var(--k-label-font);
 		font-size: 14px;
 		line-height: 1;
 		font-weight: 400;
@@ -208,7 +208,7 @@ const s: Stamp = Astro.props.stamp ?? stampFor(Astro.request, 'features_ledger',
 		color: var(--k-heading);
 	}
 	.fl-ruled-count {
-		font-family: var(--font-mono);
+		font-family: var(--k-label-font);
 		font-size: 11px;
 		letter-spacing: 1px;
 		text-transform: uppercase;
@@ -225,7 +225,7 @@ const s: Stamp = Astro.props.stamp ?? stampFor(Astro.request, 'features_ledger',
 		gap: 16px;
 		padding: 20px 28px;
 		border-bottom: 1px solid var(--k-border);
-		font-family: var(--font-mono);
+		font-family: var(--k-label-font);
 	}
 	.fl-list-label {
 		font-size: 13px;
@@ -271,7 +271,7 @@ const s: Stamp = Astro.props.stamp ?? stampFor(Astro.request, 'features_ledger',
 		justify-content: center;
 		width: 46px;
 		height: 46px;
-		border-radius: 11px;
+		border-radius: var(--ds-card-radius, 11px);
 		color: var(--k-primary);
 		background: color-mix(in srgb, var(--k-primary) 12%, transparent);
 	}
@@ -291,7 +291,7 @@ const s: Stamp = Astro.props.stamp ?? stampFor(Astro.request, 'features_ledger',
 		padding: 14px 24px;
 		background: var(--k-elevated);
 		border-bottom: 1px solid var(--k-border);
-		font-family: var(--font-mono);
+		font-family: var(--k-label-font);
 	}
 	.fl-metrics-label {
 		font-size: 11px;
@@ -325,7 +325,7 @@ const s: Stamp = Astro.props.stamp ?? stampFor(Astro.request, 'features_ledger',
 		border-left: 1px solid var(--k-border);
 	}
 	.fl-metric-label {
-		font-family: var(--font-mono);
+		font-family: var(--k-label-font);
 		font-size: 10.5px;
 		letter-spacing: 1px;
 		text-transform: uppercase;
@@ -338,9 +338,10 @@ const s: Stamp = Astro.props.stamp ?? stampFor(Astro.request, 'features_ledger',
 		letter-spacing: -1.5px;
 		font-weight: 700;
 		color: var(--k-heading);
-		overflow-wrap: anywhere;
+		white-space: nowrap;
 	}
 	.fl-metric-desc {
+		text-wrap: pretty;
 		font-size: 13px;
 		line-height: 19px;
 	}
@@ -348,7 +349,7 @@ const s: Stamp = Astro.props.stamp ?? stampFor(Astro.request, 'features_ledger',
 	.fl--band .fl-metrics {
 		background: none;
 		border: 0;
-		border-radius: 0;
+		border-radius: 0; /* ds-keep: a metric band flush with its section: square by design */
 	}
 	.fl--band .fl-metrics-head {
 		background: none;
@@ -365,12 +366,23 @@ const s: Stamp = Astro.props.stamp ?? stampFor(Astro.request, 'features_ledger',
 	/* --- stats --- */
 	.fl-stats {
 		display: grid;
-		grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+		grid-template-columns: repeat(3, minmax(0, 1fr));
 		gap: 16px;
+	}
+	/* The source's stats: 3 columns, 2 up to 620px, 1 up to 560px (acm/features-ledger/css/style.css). */
+	@media (max-width: 620px) {
+		.fl-stats {
+			grid-template-columns: repeat(2, minmax(0, 1fr));
+		}
+	}
+	@media (max-width: 560px) {
+		.fl-stats {
+			grid-template-columns: minmax(0, 1fr);
+		}
 	}
 	.fl-stat {
 		padding: 30px 28px;
-		border-radius: 12px;
+		border-radius: var(--ds-card-radius, 12px);
 	}
 	.fl-stat-value {
 		font-family: var(--font-heading);
@@ -382,7 +394,7 @@ const s: Stamp = Astro.props.stamp ?? stampFor(Astro.request, 'features_ledger',
 	}
 	.fl-stat-label {
 		margin-top: 6px;
-		font-family: var(--font-mono);
+		font-family: var(--k-label-font);
 		font-size: 12px;
 		letter-spacing: 0.5px;
 		text-transform: uppercase;
@@ -410,9 +422,49 @@ const s: Stamp = Astro.props.stamp ?? stampFor(Astro.request, 'features_ledger',
 		line-height: 1.55;
 	}
 
+	/* The source's metric columns from 991px down (acm/features-ledger/css/style.css): tighter cells, a 30px value that stays
+	   on one line ("<400ms", "99.99%", "4,000+" broke at 42px in the 176px cells at 768). */
+	@media (max-width: 991px) {
+		/* A card title with its icon ("Five-minute MTTR") stays on one line in the 224px cards at 768. */
+		.fl-stat {
+			padding-inline: 22px;
+		}
+		.fl--metrics:not(.fl--band) {
+			padding-block: 40px;
+			background: var(--k-elevated);
+			border-block: 1px solid var(--k-border);
+		}
+		/* Beside another ruled band the two rules would read as one doubled seam: the second band's rule is the seam. */
+		.fl--metrics:not(.fl--band):has(+ :global(.k-band)) {
+			border-bottom-width: 0;
+		}
+		:global(.k-band) + .fl--metrics:not(.fl--band),
+		:global(.split) + .fl--metrics:not(.fl--band),
+		:global(.fi--band) + .fl--metrics:not(.fl--band) {
+			border-top-width: 0;
+		}
+		.fl-metric {
+			gap: 8px;
+			padding: 24px 20px;
+		}
+		.fl-metric-value {
+			font-size: 30px;
+			letter-spacing: -1.2px;
+		}
+		.fl-metric-label {
+			font-size: 10px;
+		}
+		.fl-metric-desc {
+			font-size: 12px;
+			line-height: 1.5;
+		}
+	}
 	@media (max-width: 767px) {
 		.fl {
 			padding-block: 56px;
+		}
+		.fl--metrics:not(.fl--band) {
+			padding-block: 40px;
 		}
 		.fl-metrics-head {
 			padding: 14px 20px;
@@ -433,7 +485,8 @@ const s: Stamp = Astro.props.stamp ?? stampFor(Astro.request, 'features_ledger',
 		.fl-metric + .fl-metric {
 			border-left: 0;
 		}
-		.fl-metric:nth-child(2n) {
+		/* Written as a sibling rule so it outranks the desktop divider rule above (Astro scoping makes that one heavier). */
+		.fl-metric + .fl-metric:nth-child(2n) {
 			border-left: 1px solid var(--k-border);
 		}
 		.fl-metric:nth-child(n + 3) {
@@ -470,7 +523,7 @@ const s: Stamp = Astro.props.stamp ?? stampFor(Astro.request, 'features_ledger',
 		.fl-tile {
 			width: 40px;
 			height: 40px;
-			border-radius: 10px;
+			border-radius: var(--ds-card-radius, 10px);
 		}
 		.fl-list-head {
 			padding: 16px 20px;

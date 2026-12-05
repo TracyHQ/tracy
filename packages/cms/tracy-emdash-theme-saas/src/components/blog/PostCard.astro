@@ -2,7 +2,7 @@
 // A post as a bordered card row: optional cover on the left, category, title, excerpt and a meta line
 // whose shape depends on where the card sits (catalog, an author's page, the archive).
 import { href, type Locale } from '@/lib/i18n'
-import { dateMedium, dayMonth, postPath, type Post } from '@/lib/posts'
+import { dateMedium, dayMonth, listExcerpt, postPath, type Post } from '@/lib/posts'
 import { ui } from '@/lib/ui'
 import { fillWords } from '@/lib/ui-words'
 import { stampFor } from '@/lib/stamps'
@@ -31,7 +31,7 @@ const $p = stampFor(Astro.request, 'posts', post)
 	<div class="body">
 		{post.category && <span class="tag">{post.category.label}</span>}
 		<h3 class="title" {...$p('title')}>{post.title}</h3>
-		{post.excerpt && <p class="excerpt" {...$p('excerpt')}>{post.excerpt}</p>}
+		{post.excerpt && <p class="excerpt" {...$p('excerpt')}>{listExcerpt(post.excerpt, 125)}</p>}
 		<span class="meta">{meta.filter(Boolean).join(' · ')}</span>
 	</div>
 </a>
@@ -41,7 +41,7 @@ const $p = stampFor(Astro.request, 'posts', post)
 		display: flex;
 		background: var(--k-surface);
 		border: 1px solid var(--k-border);
-		border-radius: 14px;
+		border-radius: var(--ds-card-radius, 14px);
 		overflow: hidden;
 		transition: border-color 0.15s;
 	}
@@ -69,7 +69,7 @@ const $p = stampFor(Astro.request, 'posts', post)
 		padding: 22px 24px;
 	}
 	.tag {
-		font-family: var(--font-mono);
+		font-family: var(--k-label-font);
 		font-size: 10.5px;
 		line-height: 1.55;
 		letter-spacing: 1px;
@@ -86,11 +86,6 @@ const $p = stampFor(Astro.request, 'posts', post)
 		text-wrap: pretty;
 		transition: color 0.15s;
 	}
-	/* A writer's page lists posts with a one-line excerpt, as the source does. */
-	.author .excerpt {
-		-webkit-line-clamp: 1;
-		line-clamp: 1;
-	}
 	.author .title {
 		font-size: 18px;
 		letter-spacing: -0.2px;
@@ -104,13 +99,13 @@ const $p = stampFor(Astro.request, 'posts', post)
 		line-height: 1.57;
 		color: var(--k-text);
 		display: -webkit-box;
-		-webkit-line-clamp: 2;
-		line-clamp: 2;
+		-webkit-line-clamp: 3;
+		line-clamp: 3;
 		-webkit-box-orient: vertical;
 		overflow: hidden;
 	}
 	.meta {
-		font-family: var(--font-mono);
+		font-family: var(--k-label-font);
 		font-size: 11px;
 		line-height: 1.55;
 		color: var(--k-muted);
