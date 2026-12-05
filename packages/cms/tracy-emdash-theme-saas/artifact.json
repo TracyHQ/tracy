@@ -7,7 +7,7 @@
 		"version": "1.4.19"
 	},
 	"demoContent": "Kinetic",
-	"generatedAt": "2026-12-05T01:37:48.640Z",
+	"generatedAt": "2026-12-05T20:17:27.559Z",
 	"cms": {
 		"name": "emdash",
 		"version": "1.1.0"
@@ -69,15 +69,15 @@
 	},
 	"checksums": {
 		"AGENTS.md": "sha256:7d598f51498088a182ee56e69bb4e701ded351ed1b4a5cfa3f1fa5caeaf352e4",
-		"docs/architecture.md": "sha256:2552a2427543e356dd83b1fd15c61190b0e4a3dd3d995abed9c5a6761ddc8c92",
-		"docs/checks-and-recovery.md": "sha256:d1f3f53ad94493325171c1d14dbc1c1cfa79213bee46be2af6ed6fd4936dd3bf",
-		"docs/content-api.md": "sha256:895fb5fa6088315f55df3e6345ed70ebadd5e721db8c719ff56778bd6a29d9b4",
-		"docs/content-model.md": "sha256:f42ec752b053a5155ad40971c8327158cec04e82917ba0a2039a8193457a164a",
-		"docs/content-rules.md": "sha256:79bd45d56a196d1d2544785aa13a78b98756de9adbbbfe488df4b2c7290bd98c",
-		"docs/design-system.md": "sha256:d63ff19484fb97b368a952c9f78fd30230e44a98770e76ec00f5b776bffce96b",
-		"docs/generated/inventory.json": "sha256:995937a14d8a1099bac820844f576d45ac49fb0f81603f648ad7089d55608b36",
+		"docs/architecture.md": "sha256:29b5259ce79578db5e27b4558c55ed7025aa3ded27f1476328d2cba38a953e68",
+		"docs/checks-and-recovery.md": "sha256:521482f6cdb8f929b67cafb31e1782ee20b1d863e4f3aa7be86a0ef846fff228",
+		"docs/content-api.md": "sha256:2af59e7db807534d66d1d90211dbd6dca9aafffa5e6931673ed9be627d16fa70",
+		"docs/content-model.md": "sha256:30965ed654d1b8f78ff1270cb0e07b213cdf47f3770ddbe9e5c8146b2e3eeb02",
+		"docs/content-rules.md": "sha256:639838d03bd51ed97a954a9b8c3b1539c19dd2b234fd2964a1acbb13c1640cd6",
+		"docs/design-system.md": "sha256:601d0d59ee19ff7e45a5794551ef9f78860e5fc04e6a7428d1d518e4ae31e551",
+		"docs/generated/inventory.json": "sha256:050d9185b86a4317d37009d9a987416321cc38ecf1ea25dac193f133650fb1a1",
 		"docs/generated/inventory.md": "sha256:bba4ad2396446e816eca0d9bd8b39dbc51d14fd10b6167a1d1e2e5b089a1e226",
-		"docs/install.md": "sha256:ccfee15f448a7569cc81b8113ae2bd0652f8db3f07ddef9187027e9611b29340",
+		"docs/install.md": "sha256:aa673a7ad5d66259d58a381aa8d9899b6f91c1207c0c27065b5ba6816b61887c",
 		"docs/languages.md": "sha256:51e9580f7117df4d024b293f40ee7e5e63c8c4b4ec6a76dff26bbfc6c4b64fc8",
 		"template.config.json": "sha256:89eafa38a5048a0c3716995c39d4c325689d6430a66c80c5ee19a3903c2aa7db",
 		"seed/seed.json": "sha256:d6452c438eca28c04d71a1f2343fcf2c90b9ba8d08ce0e2f6251780b0ffdf204",
