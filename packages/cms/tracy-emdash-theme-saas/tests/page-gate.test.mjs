@@ -25,10 +25,19 @@ test('page-records.ts is the same file in every EmDash theme', (t) => {
   }))
   const present = siblings.filter((s) => existsSync(s.file))
   if (!present.length)
-    return t.skip('the sibling themes (tracy-emdash-theme-business, -base) are not part of this package: build-repository-only check')
+    return t.skip(
+      'the sibling themes (tracy-emdash-theme-business, -base) are not part of this package: build-repository-only check'
+    )
   for (const s of present) assert.equal(mine, readFileSync(s.file, 'utf8'), s.name)
   // A sibling that is absent while another is present is a broken checkout, not a closed pack.
-  assert.equal(present.length, siblings.length, `missing sibling theme(s): ${siblings.filter((s) => !present.includes(s)).map((s) => s.name).join(', ')}`)
+  assert.equal(
+    present.length,
+    siblings.length,
+    `missing sibling theme(s): ${siblings
+      .filter((s) => !present.includes(s))
+      .map((s) => s.name)
+      .join(', ')}`
+  )
 })
 
 /** The table `src/lib/link-gate.ts` declares, read from its source (it imports `emdash`, which node cannot load). */

@@ -20,7 +20,9 @@ interface Props {
   currentPath: string
 }
 // The author profile page is a writer's page: the navigation lights Product > Our Writers, as it does for the writer routes.
-const currentPath = Astro.props.currentPath.startsWith('/pages/author') ? '/product/authors' : Astro.props.currentPath
+const currentPath = Astro.props.currentPath.startsWith('/pages/author')
+  ? '/product/authors'
+  : Astro.props.currentPath
 const { chrome } = Astro.props
 const settings = await getSiteSettings()
 const siteTitle = String(settings.title ?? '').trim()

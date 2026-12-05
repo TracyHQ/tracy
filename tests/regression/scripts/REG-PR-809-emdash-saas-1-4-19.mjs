@@ -216,8 +216,10 @@ c.check(
     /Copyright 2019 IBM Corp\. All rights reserved\./.test(text(`${PKG}/src/fonts/OFL.txt`))
 )
 c.check(
-  'S3l the font notice keeps IBM\'s own notice line; the owner-decision exceptions are anchored to exact elements; the page-gate sibling check skips in a closed pack',
-  text(`${PKG}/src/fonts/OFL.txt`).includes('Copyright \u00a9 2017 IBM Corp. with Reserved Font Name "Plex"') &&
+  "S3l the font notice keeps IBM's own notice line; the owner-decision exceptions are anchored to exact elements; the page-gate sibling check skips in a closed pack",
+  text(`${PKG}/src/fonts/OFL.txt`).includes(
+    'Copyright \u00a9 2017 IBM Corp. with Reserved Font Name "Plex"'
+  ) &&
     contract.design.exceptions
       .filter((e) => e.kind.startsWith('owner-decision:'))
       .every((e) => e.match.startsWith('^') && e.match.endsWith('$')) &&
@@ -226,7 +228,9 @@ c.check(
 c.check(
   'S3m the EmDash admin font is a committed local file (emdash fonts: false), and the release step writes the role scan into the release',
   /\bfonts:\s*false\b/.test(text(`${PKG}/astro.config.mjs`)) &&
-    json(`${PKG}/src/fonts-admin.json`).every((f) => f.provider === 'local' && f.cssVariable === '--font-emdash') &&
+    json(`${PKG}/src/fonts-admin.json`).every(
+      (f) => f.provider === 'local' && f.cssVariable === '--font-emdash'
+    ) &&
     existsSync(join(ROOT, `${PKG}/src/fonts/noto-sans-latin.woff2`)) &&
     /await roleScanFor\(artifact, out, product, version\)/.test(text(`${PKG}/tools/release.mjs`)) &&
     /const sums = \[[^\]]*ROLE_SCAN_FILE\s*\]/.test(text(`${PKG}/tools/release.mjs`))

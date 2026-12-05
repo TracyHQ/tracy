@@ -65,15 +65,17 @@ export default defineConfig({
   ],
   // Every font is also cut in the subsets of the languages Tracy writes (`font-subsets.mjs`, LANG-2): a site built in
   // Vietnamese later must not draw its letters from a base letter and a loose accent.
-  fonts: withLanguageSubsets(fonts).concat(adminFonts).map((font) => ({
-    provider: fontProviders.local(),
-    name: font.name,
-    cssVariable: font.cssVariable,
-    options: { variants: font.variants },
-    fallbacks: font.fallbacks,
-    // The admin family keeps the integration's own default (an Arial-metrics fallback face); the design families set it false.
-    ...(font.optimizedFallbacks === undefined ? {} : { optimizedFallbacks: font.optimizedFallbacks })
-  })),
+  fonts: withLanguageSubsets(fonts)
+    .concat(adminFonts)
+    .map((font) => ({
+      provider: fontProviders.local(),
+      name: font.name,
+      cssVariable: font.cssVariable,
+      options: { variants: font.variants },
+      fallbacks: font.fallbacks,
+      // The admin family keeps the integration's own default (an Arial-metrics fallback face); the design families set it false.
+      ...(font.optimizedFallbacks === undefined ? {} : { optimizedFallbacks: font.optimizedFallbacks })
+    })),
   vite: { plugins: [tailwindcss()] },
   devToolbar: { enabled: false }
 })

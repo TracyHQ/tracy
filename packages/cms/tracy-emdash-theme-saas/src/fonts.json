@@ -7,9 +7,7 @@
       {
         "weight": "500",
         "style": "normal",
-        "src": [
-          "./src/fonts/space-grotesk-vietnamese.woff2"
-        ],
+        "src": ["./src/fonts/space-grotesk-vietnamese.woff2"],
         "unicodeRange": [
           "U+0102-0103",
           "U+0110-0111",
@@ -29,9 +27,7 @@
       {
         "weight": "500",
         "style": "normal",
-        "src": [
-          "./src/fonts/space-grotesk-latin-ext.woff2"
-        ],
+        "src": ["./src/fonts/space-grotesk-latin-ext.woff2"],
         "unicodeRange": [
           "U+0100-02BA",
           "U+02BD-02C5",
@@ -55,9 +51,7 @@
       {
         "weight": "500",
         "style": "normal",
-        "src": [
-          "./src/fonts/space-grotesk-latin.woff2"
-        ],
+        "src": ["./src/fonts/space-grotesk-latin.woff2"],
         "unicodeRange": [
           "U+0000-00FF",
           "U+0131",
@@ -83,9 +77,7 @@
       {
         "weight": "600",
         "style": "normal",
-        "src": [
-          "./src/fonts/space-grotesk-vietnamese.woff2"
-        ],
+        "src": ["./src/fonts/space-grotesk-vietnamese.woff2"],
         "unicodeRange": [
           "U+0102-0103",
           "U+0110-0111",
@@ -105,9 +97,7 @@
       {
         "weight": "600",
         "style": "normal",
-        "src": [
-          "./src/fonts/space-grotesk-latin-ext.woff2"
-        ],
+        "src": ["./src/fonts/space-grotesk-latin-ext.woff2"],
         "unicodeRange": [
           "U+0100-02BA",
           "U+02BD-02C5",
@@ -131,9 +121,7 @@
       {
         "weight": "600",
         "style": "normal",
-        "src": [
-          "./src/fonts/space-grotesk-latin.woff2"
-        ],
+        "src": ["./src/fonts/space-grotesk-latin.woff2"],
         "unicodeRange": [
           "U+0000-00FF",
           "U+0131",
@@ -159,9 +147,7 @@
       {
         "weight": "700",
         "style": "normal",
-        "src": [
-          "./src/fonts/space-grotesk-vietnamese.woff2"
-        ],
+        "src": ["./src/fonts/space-grotesk-vietnamese.woff2"],
         "unicodeRange": [
           "U+0102-0103",
           "U+0110-0111",
@@ -181,9 +167,7 @@
       {
         "weight": "700",
         "style": "normal",
-        "src": [
-          "./src/fonts/space-grotesk-latin-ext.woff2"
-        ],
+        "src": ["./src/fonts/space-grotesk-latin-ext.woff2"],
         "unicodeRange": [
           "U+0100-02BA",
           "U+02BD-02C5",
@@ -207,9 +191,7 @@
       {
         "weight": "700",
         "style": "normal",
-        "src": [
-          "./src/fonts/space-grotesk-latin.woff2"
-        ],
+        "src": ["./src/fonts/space-grotesk-latin.woff2"],
         "unicodeRange": [
           "U+0000-00FF",
           "U+0131",
@@ -234,12 +216,7 @@
       }
     ],
     "optimizedFallbacks": false,
-    "fallbacks": [
-      "system-ui",
-      "-apple-system",
-      "Segoe UI",
-      "sans-serif"
-    ]
+    "fallbacks": ["system-ui", "-apple-system", "Segoe UI", "sans-serif"]
   },
   {
     "name": "IBM Plex Sans",
@@ -249,9 +226,7 @@
       {
         "weight": "400",
         "style": "italic",
-        "src": [
-          "./src/fonts/ibm-plex-sans-italic-vietnamese.woff2"
-        ],
+        "src": ["./src/fonts/ibm-plex-sans-italic-vietnamese.woff2"],
         "unicodeRange": [
           "U+0102-0103",
           "U+0110-0111",
@@ -271,9 +246,7 @@
       {
         "weight": "400",
         "style": "italic",
-        "src": [
-          "./src/fonts/ibm-plex-sans-italic-latin-ext.woff2"
-        ],
+        "src": ["./src/fonts/ibm-plex-sans-italic-latin-ext.woff2"],
         "unicodeRange": [
           "U+0100-02BA",
           "U+02BD-02C5",
@@ -297,9 +270,7 @@
       {
         "weight": "400",
         "style": "italic",
-        "src": [
-          "./src/fonts/ibm-plex-sans-italic-latin.woff2"
-        ],
+        "src": ["./src/fonts/ibm-plex-sans-italic-latin.woff2"],
         "unicodeRange": [
           "U+0000-00FF",
           "U+0131",
@@ -325,9 +296,7 @@
       {
         "weight": "500",
         "style": "italic",
-        "src": [
-          "./src/fonts/ibm-plex-sans-italic-vietnamese.woff2"
-        ],
+        "src": ["./src/fonts/ibm-plex-sans-italic-vietnamese.woff2"],
         "unicodeRange": [
           "U+0102-0103",
           "U+0110-0111",
@@ -347,9 +316,7 @@
       {
         "weight": "500",
         "style": "italic",
-        "src": [
-          "./src/fonts/ibm-plex-sans-italic-latin-ext.woff2"
-        ],
+        "src": ["./src/fonts/ibm-plex-sans-italic-latin-ext.woff2"],
         "unicodeRange": [
           "U+0100-02BA",
           "U+02BD-02C5",
@@ -373,9 +340,7 @@
       {
         "weight": "500",
         "style": "italic",
-        "src": [
-          "./src/fonts/ibm-plex-sans-italic-latin.woff2"
-        ],
+        "src": ["./src/fonts/ibm-plex-sans-italic-latin.woff2"],
         "unicodeRange": [
           "U+0000-00FF",
           "U+0131",
@@ -401,9 +366,7 @@
       {
         "weight": "600",
         "style": "italic",
-        "src": [
-          "./src/fonts/ibm-plex-sans-italic-vietnamese.woff2"
-        ],
+        "src": ["./src/fonts/ibm-plex-sans-italic-vietnamese.woff2"],
         "unicodeRange": [
           "U+0102-0103",
           "U+0110-0111",
@@ -423,9 +386,7 @@
       {
         "weight": "600",
         "style": "italic",
-        "src": [
-          "./src/fonts/ibm-plex-sans-italic-latin-ext.woff2"
-        ],
+        "src": ["./src/fonts/ibm-plex-sans-italic-latin-ext.woff2"],
         "unicodeRange": [
           "U+0100-02BA",
           "U+02BD-02C5",
@@ -449,9 +410,7 @@
       {
         "weight": "600",
         "style": "italic",
-        "src": [
-          "./src/fonts/ibm-plex-sans-italic-latin.woff2"
-        ],
+        "src": ["./src/fonts/ibm-plex-sans-italic-latin.woff2"],
         "unicodeRange": [
           "U+0000-00FF",
           "U+0131",
@@ -477,9 +436,7 @@
       {
         "weight": "400",
         "style": "normal",
-        "src": [
-          "./src/fonts/ibm-plex-sans-vietnamese.woff2"
-        ],
+        "src": ["./src/fonts/ibm-plex-sans-vietnamese.woff2"],
         "unicodeRange": [
           "U+0102-0103",
           "U+0110-0111",
@@ -499,9 +456,7 @@
       {
         "weight": "400",
         "style": "normal",
-        "src": [
-          "./src/fonts/ibm-plex-sans-latin-ext.woff2"
-        ],
+        "src": ["./src/fonts/ibm-plex-sans-latin-ext.woff2"],
         "unicodeRange": [
           "U+0100-02BA",
           "U+02BD-02C5",
@@ -525,9 +480,7 @@
       {
         "weight": "400",
         "style": "normal",
-        "src": [
-          "./src/fonts/ibm-plex-sans-latin.woff2"
-        ],
+        "src": ["./src/fonts/ibm-plex-sans-latin.woff2"],
         "unicodeRange": [
           "U+0000-00FF",
           "U+0131",
@@ -553,9 +506,7 @@
       {
         "weight": "500",
         "style": "normal",
-        "src": [
-          "./src/fonts/ibm-plex-sans-vietnamese.woff2"
-        ],
+        "src": ["./src/fonts/ibm-plex-sans-vietnamese.woff2"],
         "unicodeRange": [
           "U+0102-0103",
           "U+0110-0111",
@@ -575,9 +526,7 @@
       {
         "weight": "500",
         "style": "normal",
-        "src": [
-          "./src/fonts/ibm-plex-sans-latin-ext.woff2"
-        ],
+        "src": ["./src/fonts/ibm-plex-sans-latin-ext.woff2"],
         "unicodeRange": [
           "U+0100-02BA",
           "U+02BD-02C5",
@@ -601,9 +550,7 @@
       {
         "weight": "500",
         "style": "normal",
-        "src": [
-          "./src/fonts/ibm-plex-sans-latin.woff2"
-        ],
+        "src": ["./src/fonts/ibm-plex-sans-latin.woff2"],
         "unicodeRange": [
           "U+0000-00FF",
           "U+0131",
@@ -629,9 +576,7 @@
       {
         "weight": "600",
         "style": "normal",
-        "src": [
-          "./src/fonts/ibm-plex-sans-vietnamese.woff2"
-        ],
+        "src": ["./src/fonts/ibm-plex-sans-vietnamese.woff2"],
         "unicodeRange": [
           "U+0102-0103",
           "U+0110-0111",
@@ -651,9 +596,7 @@
       {
         "weight": "600",
         "style": "normal",
-        "src": [
-          "./src/fonts/ibm-plex-sans-latin-ext.woff2"
-        ],
+        "src": ["./src/fonts/ibm-plex-sans-latin-ext.woff2"],
         "unicodeRange": [
           "U+0100-02BA",
           "U+02BD-02C5",
@@ -677,9 +620,7 @@
       {
         "weight": "600",
         "style": "normal",
-        "src": [
-          "./src/fonts/ibm-plex-sans-latin.woff2"
-        ],
+        "src": ["./src/fonts/ibm-plex-sans-latin.woff2"],
         "unicodeRange": [
           "U+0000-00FF",
           "U+0131",
@@ -704,13 +645,7 @@
       }
     ],
     "optimizedFallbacks": false,
-    "fallbacks": [
-      "system-ui",
-      "-apple-system",
-      "Segoe UI",
-      "Roboto",
-      "sans-serif"
-    ]
+    "fallbacks": ["system-ui", "-apple-system", "Segoe UI", "Roboto", "sans-serif"]
   },
   {
     "name": "JetBrains Mono",
@@ -720,9 +655,7 @@
       {
         "weight": "400",
         "style": "normal",
-        "src": [
-          "./src/fonts/jetbrains-mono-vietnamese.woff2"
-        ],
+        "src": ["./src/fonts/jetbrains-mono-vietnamese.woff2"],
         "unicodeRange": [
           "U+0102-0103",
           "U+0110-0111",
@@ -742,9 +675,7 @@
       {
         "weight": "400",
         "style": "normal",
-        "src": [
-          "./src/fonts/jetbrains-mono-latin-ext.woff2"
-        ],
+        "src": ["./src/fonts/jetbrains-mono-latin-ext.woff2"],
         "unicodeRange": [
           "U+0100-02BA",
           "U+02BD-02C5",
@@ -768,9 +699,7 @@
       {
         "weight": "400",
         "style": "normal",
-        "src": [
-          "./src/fonts/jetbrains-mono-latin.woff2"
-        ],
+        "src": ["./src/fonts/jetbrains-mono-latin.woff2"],
         "unicodeRange": [
           "U+0000-00FF",
           "U+0131",
@@ -796,9 +725,7 @@
       {
         "weight": "500",
         "style": "normal",
-        "src": [
-          "./src/fonts/jetbrains-mono-vietnamese.woff2"
-        ],
+        "src": ["./src/fonts/jetbrains-mono-vietnamese.woff2"],
         "unicodeRange": [
           "U+0102-0103",
           "U+0110-0111",
@@ -818,9 +745,7 @@
       {
         "weight": "500",
         "style": "normal",
-        "src": [
-          "./src/fonts/jetbrains-mono-latin-ext.woff2"
-        ],
+        "src": ["./src/fonts/jetbrains-mono-latin-ext.woff2"],
         "unicodeRange": [
           "U+0100-02BA",
           "U+02BD-02C5",
@@ -844,9 +769,7 @@
       {
         "weight": "500",
         "style": "normal",
-        "src": [
-          "./src/fonts/jetbrains-mono-latin.woff2"
-        ],
+        "src": ["./src/fonts/jetbrains-mono-latin.woff2"],
         "unicodeRange": [
           "U+0000-00FF",
           "U+0131",
@@ -872,9 +795,7 @@
       {
         "weight": "600",
         "style": "normal",
-        "src": [
-          "./src/fonts/jetbrains-mono-vietnamese.woff2"
-        ],
+        "src": ["./src/fonts/jetbrains-mono-vietnamese.woff2"],
         "unicodeRange": [
           "U+0102-0103",
           "U+0110-0111",
@@ -894,9 +815,7 @@
       {
         "weight": "600",
         "style": "normal",
-        "src": [
-          "./src/fonts/jetbrains-mono-latin-ext.woff2"
-        ],
+        "src": ["./src/fonts/jetbrains-mono-latin-ext.woff2"],
         "unicodeRange": [
           "U+0100-02BA",
           "U+02BD-02C5",
@@ -920,9 +839,7 @@
       {
         "weight": "600",
         "style": "normal",
-        "src": [
-          "./src/fonts/jetbrains-mono-latin.woff2"
-        ],
+        "src": ["./src/fonts/jetbrains-mono-latin.woff2"],
         "unicodeRange": [
           "U+0000-00FF",
           "U+0131",
@@ -947,11 +864,6 @@
       }
     ],
     "optimizedFallbacks": false,
-    "fallbacks": [
-      "SFMono-Regular",
-      "Menlo",
-      "Consolas",
-      "monospace"
-    ]
+    "fallbacks": ["SFMono-Regular", "Menlo", "Consolas", "monospace"]
   }
 ]

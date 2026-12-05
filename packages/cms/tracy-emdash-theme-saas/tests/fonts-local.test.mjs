@@ -27,13 +27,20 @@ test('astro.config.mjs uses only the local font provider', () => {
 
 test('every font in src/fonts.json is a local font whose files are committed', () => {
   assert.ok(fonts.length >= 4)
-  assert.ok(fonts.some((f) => f.cssVariable === '--font-emdash'), 'the EmDash admin family is declared locally')
+  assert.ok(
+    fonts.some((f) => f.cssVariable === '--font-emdash'),
+    'the EmDash admin family is declared locally'
+  )
   for (const font of fonts) {
     assert.equal(font.provider, 'local', `${font.name}: provider`)
     assert.ok(Array.isArray(font.variants) && font.variants.length > 0, `${font.name}: variants`)
     for (const variant of font.variants)
       for (const src of variant.src) {
-        assert.match(src, /^\.\/src\/fonts\/[\w-]+\.woff2$/, `${font.name}: ${src} must be a committed local file`)
+        assert.match(
+          src,
+          /^\.\/src\/fonts\/[\w-]+\.woff2$/,
+          `${font.name}: ${src} must be a committed local file`
+        )
         const url = new URL(src.replace(/^\.\//, ''), ROOT)
         assert.ok(existsSync(url) && statSync(url).size > 1000, `${font.name}: ${src} exists`)
       }
@@ -70,12 +77,14 @@ const LICENSOR_NOTICES = [
 
 test('src/fonts/OFL.txt keeps every licensor’s own notice line', () => {
   const notice = readFileSync(new URL('src/fonts/OFL.txt', ROOT), 'utf8')
-  for (const line of LICENSOR_NOTICES) assert.ok(notice.includes(line), `OFL.txt lost the licensor notice: ${line}`)
+  for (const line of LICENSOR_NOTICES)
+    assert.ok(notice.includes(line), `OFL.txt lost the licensor notice: ${line}`)
 })
 
 test('the IBM notice lines are the first two lines of the repository’s own copy (skipped where the repository is absent)', (t) => {
   const copy = new URL('../../../apps/tracy-web/src/lib/vision-test-glyphs-OFL.txt', ROOT)
-  if (!existsSync(copy)) return t.skip('apps/tracy-web is not part of this package (a closed pack): nothing to compare with')
+  if (!existsSync(copy))
+    return t.skip('apps/tracy-web is not part of this package (a closed pack): nothing to compare with')
   const [first, second] = readFileSync(copy, 'utf8').split('\n')
   assert.equal(first, LICENSOR_NOTICES[0])
   assert.equal(second, LICENSOR_NOTICES[1])
@@ -90,10 +99,19 @@ test('emdash() does not register its own Google font: fonts is false', () => {
 test('every font file that ships is named in OFL.txt and read from the file', () => {
   const notice = readFileSync(new URL('src/fonts/OFL.txt', ROOT), 'utf8')
   const files = readdirSync(new URL('src/fonts/', ROOT)).filter((f) => f.endsWith('.woff2'))
-  const declared = new Set(fonts.flatMap((f) => f.variants.flatMap((v) => v.src.map((x) => x.replace('./src/fonts/', '')))))
-  assert.deepEqual([...declared].sort(), files.sort(), 'every committed font file is declared, none is left over')
+  const declared = new Set(
+    fonts.flatMap((f) => f.variants.flatMap((v) => v.src.map((x) => x.replace('./src/fonts/', ''))))
+  )
+  assert.deepEqual(
+    [...declared].sort(),
+    files.sort(),
+    'every committed font file is declared, none is left over'
+  )
   for (const file of files) {
     const names = readNameTable(new URL(`src/fonts/${file}`, ROOT).pathname)
-    assert.ok(notice.includes(names[1].replace(/ Light$/, '')), `${file}: family "${names[1]}" is named in OFL.txt`)
+    assert.ok(
+      notice.includes(names[1].replace(/ Light$/, '')),
+      `${file}: family "${names[1]}" is named in OFL.txt`
+    )
   }
 })

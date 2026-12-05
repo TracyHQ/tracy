@@ -13,7 +13,9 @@ const RELEASE = path.join(ROOT, 'tools', 'release.mjs')
 const CONFIG = JSON.parse(readFileSync(path.join(ROOT, 'template.config.json'), 'utf8'))
 // The scanner is `@tracy/ds-slot` of the build repository; a closed package holds the tool but not the scanner.
 const SCANNER = path.join(ROOT, '..', '..', 'design', 'tracy-ds-slot', 'src', 'release-role-scan.mjs')
-const skip = existsSync(SCANNER) ? false : 'the role scanner (packages/design/tracy-ds-slot) is not part of this package: build-repository-only check'
+const skip = existsSync(SCANNER)
+  ? false
+  : 'the role scanner (packages/design/tracy-ds-slot) is not part of this package: build-repository-only check'
 
 function scan(dir) {
   const out = path.join(mkdtempSync(path.join(tmpdir(), 'release-role-scan-')), 'release')

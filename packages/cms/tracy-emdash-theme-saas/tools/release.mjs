@@ -216,7 +216,9 @@ if (args.includes('--site-pages')) {
  * @param {string} product @param {string} version
  */
 async function roleScanFor(templateDir, releaseDir, product, version) {
-  const { releaseRoleScan, roleScanError } = await import('../../../design/tracy-ds-slot/src/release-role-scan.mjs')
+  const { releaseRoleScan, roleScanError } = await import(
+    '../../../design/tracy-ds-slot/src/release-role-scan.mjs'
+  )
   const r = releaseRoleScan({
     templateDir,
     releaseDir,

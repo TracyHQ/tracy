@@ -9,11 +9,69 @@ import { join } from 'node:path'
 import { brotliDecompressSync } from 'node:zlib'
 
 const KNOWN = [
-  'cmap', 'head', 'hhea', 'hmtx', 'maxp', 'name', 'OS/2', 'post', 'cvt ', 'fpgm', 'glyf', 'loca', 'prep', 'CFF ', 'VORG',
-  'EBDT', 'EBLC', 'gasp', 'hdmx', 'kern', 'LTSH', 'PCLT', 'VDMX', 'vhea', 'vmtx', 'BASE', 'GDEF', 'GPOS', 'GSUB', 'EBSC',
-  'JSTF', 'MATH', 'CBDT', 'CBLC', 'COLR', 'CPAL', 'SVG ', 'sbix', 'acnt', 'avar', 'bdat', 'bloc', 'bsln', 'cvar', 'fdsc',
-  'feat', 'fmtx', 'fvar', 'gvar', 'hsty', 'just', 'lcar', 'mort', 'morx', 'opbd', 'prop', 'trak', 'Zapf', 'Silf', 'Glat',
-  'Gloc', 'Feat', 'Sill'
+  'cmap',
+  'head',
+  'hhea',
+  'hmtx',
+  'maxp',
+  'name',
+  'OS/2',
+  'post',
+  'cvt ',
+  'fpgm',
+  'glyf',
+  'loca',
+  'prep',
+  'CFF ',
+  'VORG',
+  'EBDT',
+  'EBLC',
+  'gasp',
+  'hdmx',
+  'kern',
+  'LTSH',
+  'PCLT',
+  'VDMX',
+  'vhea',
+  'vmtx',
+  'BASE',
+  'GDEF',
+  'GPOS',
+  'GSUB',
+  'EBSC',
+  'JSTF',
+  'MATH',
+  'CBDT',
+  'CBLC',
+  'COLR',
+  'CPAL',
+  'SVG ',
+  'sbix',
+  'acnt',
+  'avar',
+  'bdat',
+  'bloc',
+  'bsln',
+  'cvar',
+  'fdsc',
+  'feat',
+  'fmtx',
+  'fvar',
+  'gvar',
+  'hsty',
+  'just',
+  'lcar',
+  'mort',
+  'morx',
+  'opbd',
+  'prop',
+  'trak',
+  'Zapf',
+  'Silf',
+  'Glat',
+  'Gloc',
+  'Feat',
+  'Sill'
 ]
 
 function base128(buf, at) {
@@ -74,7 +132,9 @@ function parseName(t) {
 
 if (import.meta.url === `file://${process.argv[1]}`) {
   const json = process.argv.includes('--json')
-  const dir = process.argv.slice(2).find((a) => !a.startsWith('--')) ?? new URL('../src/fonts/', import.meta.url).pathname
+  const dir =
+    process.argv.slice(2).find((a) => !a.startsWith('--')) ??
+    new URL('../src/fonts/', import.meta.url).pathname
   const rows = readdirSync(dir)
     .filter((f) => f.endsWith('.woff2'))
     .sort()
@@ -83,5 +143,9 @@ if (import.meta.url === `file://${process.argv[1]}`) {
       return { file: f, family: n[1], version: n[5], copyright: n[0], license: n[13], licenseUrl: n[14] }
     })
   if (json) console.log(JSON.stringify(rows, null, 2))
-  else for (const r of rows) console.log(`${r.file}\n  family:    ${r.family}\n  version:   ${r.version}\n  copyright: ${r.copyright}\n  license:   ${r.license}\n  url:       ${r.licenseUrl}`)
+  else
+    for (const r of rows)
+      console.log(
+        `${r.file}\n  family:    ${r.family}\n  version:   ${r.version}\n  copyright: ${r.copyright}\n  license:   ${r.license}\n  url:       ${r.licenseUrl}`
+      )
 }
