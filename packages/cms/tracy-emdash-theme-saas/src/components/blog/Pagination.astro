@@ -25,6 +25,9 @@ const tail = [
   { label: '›', aria: w.nextPage, target: page + 1, off: page === pages },
   { label: '»', aria: w.lastPage, target: pages, off: page === pages }
 ]
+// On a narrow column the window shrinks to the page and its neighbours; the last page and a gap mark stay visible so a reader sees that more pages exist.
+const moreMd = pages > page + 3
+const moreSm = pages > page + 2
 ---
 
 {
@@ -32,13 +35,15 @@ const tail = [
 		<nav class="pager" aria-label={w.pagination}>
 			<ul>
 				{head.map((e) => (
-					<li>{e.off ? <span class="box off" aria-hidden="true">{e.label}</span> : <a class="box" href={url(e.target)} aria-label={e.aria}>{e.label}</a>}</li>
+					<li class={e.target === 1 && e.label === '«' ? 'ends' : undefined}>{e.off ? <span class="box off" aria-hidden="true">{e.label}</span> : <a class="box" href={url(e.target)} aria-label={e.aria}>{e.label}</a>}</li>
 				))}
 				{nums.map((n) => (
-					<li>{n === page ? <span class="box current" aria-current="page">{n}</span> : <a class="box" href={url(n)}>{n}</a>}</li>
+					<li data-d={Math.abs(n - page)}>{n === page ? <span class="box current" aria-current="page">{n}</span> : <a class="box" href={url(n)}>{n}</a>}</li>
 				))}
+				<li class:list={['cgap', { 'md-on': moreMd, 'sm-on': moreSm }]} aria-hidden="true"><span class="box off">…</span></li>
+				<li class:list={['clast', { 'md-on': moreMd, 'sm-on': moreSm }]}><a class="box" href={url(pages)}>{pages}</a></li>
 				{tail.map((e) => (
-					<li>{e.off ? <span class="box off" aria-hidden="true">{e.label}</span> : <a class="box" href={url(e.target)} aria-label={e.aria}>{e.label}</a>}</li>
+					<li class={e.label === '»' ? 'ends' : undefined}>{e.off ? <span class="box off" aria-hidden="true">{e.label}</span> : <a class="box" href={url(e.target)} aria-label={e.aria}>{e.label}</a>}</li>
 				))}
 			</ul>
 			{counter && <p class="counter">{counter}</p>}
@@ -73,9 +78,9 @@ const tail = [
 		height: 36px;
 		padding: 0 10px;
 		border: 1px solid var(--k-border);
-		border-radius: 8px;
+		border-radius: var(--ds-card-radius, 8px);
 		background: var(--k-surface);
-		font-family: var(--font-mono);
+		font-family: var(--k-label-font);
 		font-size: 13px;
 		color: var(--k-text);
 		transition: border-color 0.15s, color 0.15s;
@@ -96,8 +101,47 @@ const tail = [
 	.counter {
 		margin: 0 0 0 auto;
 		white-space: nowrap;
-		font-family: var(--font-mono);
+		font-family: var(--k-label-font);
 		font-size: 12px;
 		color: var(--k-muted);
+	}
+	/* The source's pager is the numbers only. On a narrow column the first/last buttons go and the numbers shrink to the page
+	   and its neighbours, so the row never wraps with a single control alone on the second line. */
+	.cgap,
+	.clast {
+		display: none;
+	}
+	@media (max-width: 991px) {
+		.cgap.md-on,
+		.clast.md-on {
+			display: block;
+		}
+		.ends {
+			display: none;
+		}
+		li[data-d='4'],
+		li[data-d='5'],
+		li[data-d='6'],
+		li[data-d='7'],
+		li[data-d='8'],
+		li[data-d='9'] {
+			display: none;
+		}
+	}
+	@media (max-width: 575px) {
+		.cgap.md-on:not(.sm-on),
+		.clast.md-on:not(.sm-on) {
+			display: none;
+		}
+		li[data-d='3'] {
+			display: none;
+		}
+		ul {
+			gap: 4px;
+		}
+		.box {
+			min-width: 34px;
+			padding: 0 8px;
+		}
 	}
 </style>

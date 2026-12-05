@@ -8,6 +8,7 @@ import type { Style } from '@/lib/sections'
 import Icon from '@/components/Icon.astro'
 import Col from './c/Col.astro'
 import { stampFor, type Stamp } from '@/lib/stamps'
+import { keepCompounds } from '@/lib/utils'
 
 interface Props {
   /** Provenance stamps of this section's entry (`src/lib/stamps.ts`); none when not given. */
@@ -89,9 +90,7 @@ const s: Stamp = Astro.props.stamp ?? stampFor(Astro.request, 'pricing_matrix', 
 									</tr>
 								) : (
 									<tr {...s.block('items')}>
-										<th scope="row" class="label" {...s('items.label')}>
-											{row.label}
-										</th>
+										<th scope="row" class="label" {...s('items.label')} set:html={keepCompounds(row.label)} />
 										{row.cells.map((c, i) => (
 											<td {...s(`items.${columns[i].key}`)}>
 												{c.kind === 'yes' ? (
@@ -155,12 +154,13 @@ const s: Stamp = Astro.props.stamp ?? stampFor(Astro.request, 'pricing_matrix', 
 		overflow-x: auto;
 		background: var(--k-surface);
 		border: 1px solid var(--k-border);
-		border-radius: 12px;
+		border-radius: var(--ds-card-radius, 12px);
 		-webkit-overflow-scrolling: touch;
 	}
 	table {
 		width: 100%;
 		min-width: 500px;
+		table-layout: fixed;
 		border-collapse: collapse;
 		font-size: 15px;
 		line-height: 1.7;
@@ -182,7 +182,7 @@ const s: Stamp = Astro.props.stamp ?? stampFor(Astro.request, 'pricing_matrix', 
 	}
 	.corner {
 		width: 40%;
-		font-family: var(--font-mono);
+		font-family: var(--k-label-font);
 		font-size: 11px;
 		font-weight: 400;
 		letter-spacing: 1px;
@@ -196,7 +196,7 @@ const s: Stamp = Astro.props.stamp ?? stampFor(Astro.request, 'pricing_matrix', 
 	}
 	.group th {
 		padding: 30px 14px 12px;
-		font-family: var(--font-mono);
+		font-family: var(--k-label-font);
 		font-size: 14px;
 		font-weight: 400;
 		letter-spacing: 2px;
@@ -222,6 +222,32 @@ const s: Stamp = Astro.props.stamp ?? stampFor(Astro.request, 'pricing_matrix', 
 	@media (max-width: 767px) {
 		.title {
 			font-size: 24px;
+		}
+	}
+	/* On a phone the table fits its box: the source clips its 418px table at 350px, which hides the Enterprise column and cuts
+	   the Team one mid-word. Here the feature column takes about a third, the cells wrap and nothing is cut. */
+	@media (max-width: 575px) {
+		table {
+			min-width: 0;
+			table-layout: fixed;
+		}
+		th,
+		td {
+			padding: 10px 5px;
+			overflow-wrap: break-word;
+		}
+		.corner {
+			width: 33%;
+		}
+		.col,
+		td,
+		.label {
+			font-size: 11.5px;
+		}
+		.group th {
+			padding: 24px 8px 10px;
+			font-size: 12px;
+			letter-spacing: 1.2px;
 		}
 	}
 </style>

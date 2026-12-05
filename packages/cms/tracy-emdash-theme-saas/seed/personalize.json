@@ -83,8 +83,11 @@
     {
       "find": "Helix",
       "with": "{name}"
-    }
+    },
+    { "find": "Kinetic", "with": "{name}" }
   ],
+  "demoCompanyNames": ["Helix Labs, Inc.", "Helix Labs", "HELIX", "Helix", "Kinetic"],
+  "keptText": ["posts/first-helixql.author"],
   "labelsNote": "The entries whose labels tools/personalize.mjs translates when the root is written in another language than its own (chromeLabelsOf, TCH #1013): the chrome (header, footer, newsletter, support card) whole, and of every page section only its headings and buttons (`fields`), and every page's title (the source of its <title>); the menus are translated beside them. Addresses, names, references and fields another rule writes (copy, blocks, rewrite, facts, identity) are left alone.",
   "labels": [
     {"collection": "header_cta"},
@@ -383,6 +386,153 @@
       "field": "sub",
       "brief": "one sentence under that invitation",
       "maxWords": 24
+    },
+    {
+      "collection": "pages",
+      "slug": "tags",
+      "field": "sub",
+      "brief": "one sentence under the title of the page that lists every tag of the blog",
+      "maxWords": 16
+    },
+    {
+      "collection": "pages",
+      "slug": "all-categories",
+      "field": "sub",
+      "brief": "one sentence under the title of the page that lists every category of the blog",
+      "maxWords": 16
+    },
+    {
+      "collection": "pages",
+      "slug": "search",
+      "field": "sub",
+      "brief": "one sentence under the title of the search page, saying what a visitor can find",
+      "maxWords": 16
+    },
+    {
+      "collection": "pages",
+      "slug": "article-archive",
+      "field": "heading",
+      "brief": "the heading of the page that lists every article by month",
+      "maxWords": 5
+    },
+    {
+      "collection": "pages",
+      "slug": "article-archive",
+      "field": "sub",
+      "brief": "one sentence under the heading of the article archive",
+      "maxWords": 16
+    },
+    {
+      "collection": "pages",
+      "slug": "writers",
+      "field": "sub",
+      "brief": "one sentence under the title of the page that lists the blog's writers",
+      "maxWords": 16
+    },
+    {
+      "collection": "kineticql_split",
+      "slug": "home-helixql-split",
+      "field": "sub",
+      "brief": "one or two sentences saying what the main service gives a visitor, next to its list of benefits",
+      "maxWords": 30
+    },
+    {
+      "collection": "cta",
+      "slug": "pricing-cta",
+      "field": "title",
+      "brief": "the closing call to action of the pricing page: a headline",
+      "maxWords": 9
+    },
+    {
+      "collection": "cta",
+      "slug": "pricing-cta",
+      "field": "sub",
+      "brief": "one sentence under that headline, with no price and no trial term",
+      "maxWords": 24
+    },
+    {
+      "collection": "cta",
+      "slug": "team-cta",
+      "field": "sub",
+      "brief": "one sentence inviting a visitor to get in touch with the team",
+      "maxWords": 24
+    },
+    {
+      "collection": "cta",
+      "slug": "faq-cta",
+      "field": "title",
+      "brief": "the closing call to action of the FAQ page: a headline",
+      "maxWords": 9
+    },
+    {
+      "collection": "cta",
+      "slug": "faq-cta",
+      "field": "sub",
+      "brief": "one sentence under that headline, inviting a visitor to ask what the FAQ does not answer",
+      "maxWords": 24
+    },
+    {
+      "collection": "cta",
+      "slug": "integrations-cta",
+      "field": "sub",
+      "brief": "one sentence under the headline of the closing call to action of the integrations page",
+      "maxWords": 24
+    },
+    {
+      "collection": "cta",
+      "slug": "changelog-cta",
+      "field": "title",
+      "brief": "the closing call to action of the changelog page: a headline",
+      "maxWords": 9
+    },
+    {
+      "collection": "cta",
+      "slug": "changelog-cta",
+      "field": "sub",
+      "brief": "one sentence under that headline",
+      "maxWords": 24
+    },
+    {
+      "collection": "cta",
+      "slug": "team-incident-cta",
+      "field": "title",
+      "brief": "the call to action under the team's story: a headline",
+      "maxWords": 9
+    },
+    {
+      "collection": "cta",
+      "slug": "team-incident-cta",
+      "field": "sub",
+      "brief": "one sentence under that headline",
+      "maxWords": 24
+    },
+    {
+      "collection": "cta",
+      "slug": "article-cta",
+      "field": "title",
+      "brief": "the call to action at the foot of an article: a headline",
+      "maxWords": 9
+    },
+    {
+      "collection": "cta",
+      "slug": "article-cta",
+      "field": "sub",
+      "brief": "one sentence under that headline",
+      "maxWords": 24
+    },
+    {
+      "collection": "faq_support",
+      "slug": "faq-support-card",
+      "field": "sub",
+      "brief": "one sentence saying how the business answers a question a visitor still has, with no promised reply time",
+      "maxWords": 24
+    },
+    {
+      "collection": "newsletter",
+      "slug": "footer-newsletter",
+      "field": "text",
+      "brief": "one sentence inviting a visitor to subscribe to the business's news",
+      "maxWords": 16
     }
   ],
   "blocks": [
@@ -420,9 +570,99 @@
       "field": "items",
       "itemFields": ["q", "a"],
       "brief": "one question a visitor asks this business, with its answer — no prices, no counts"
+    },
+    {
+      "collection": "kineticql_split",
+      "slug": "home-helixql-split",
+      "field": "items",
+      "itemFields": [
+        "bullet_text"
+      ],
+      "brief": "one benefit of the main service, as a short bullet — no numbers, no retention period"
+    },
+    {
+      "collection": "accordion",
+      "slug": "pricing-faq",
+      "field": "items",
+      "itemFields": [
+        "q",
+        "a"
+      ],
+      "brief": "one question a visitor asks about what this business charges or how it bills, with its answer — no prices, no plan names, no numbers"
+    },
+    {
+      "collection": "features_intro",
+      "slug": "about-values",
+      "field": "items",
+      "itemFields": [
+        "item_title",
+        "item_text"
+      ],
+      "brief": "one thing this business believes in or works by, on the about page"
     }
   ],
-  "rewrite": [],
+  "rewrite": [
+    {
+      "collection": "posts",
+      "brief": "one article this business would publish for its customers, about its own field",
+      "fields": [
+        "title",
+        "excerpt",
+        "author_role"
+      ],
+      "body": "body",
+      "bodyWords": 160,
+      "batch": 3,
+      "decides": [
+        "title"
+      ]
+    },
+    {
+      "collection": "writers",
+      "brief": "one writer of this business's blog, described without inventing a career (the writer's name is left for the customer to fill in)",
+      "fields": [
+        "role",
+        "bio",
+        "tagline"
+      ],
+      "batch": 2,
+      "decides": []
+    },
+    {
+      "collection": "pages",
+      "slugs": [
+        "helixql"
+      ],
+      "brief": "one in-depth article page of this business about how its main service works",
+      "fields": [
+        "title",
+        "sub"
+      ],
+      "body": "body",
+      "bodyWords": 200,
+      "batch": 1,
+      "decides": [
+        "title"
+      ]
+    },
+    {
+      "collection": "pages",
+      "slugs": [
+        "privacy-policy",
+        "terms-of-service"
+      ],
+      "brief": "one legal page of this business's website (the privacy notice, or the terms of service)",
+      "keep": true,
+      "keepNote": "The legal pages keep the template's text, as Tracy Business does (its decision 2, 12/10/2026): only the demo company's name changes (the replace rules). No model rewrites them; the customer's lawyer writes them.",
+      "fields": [
+        "sub"
+      ],
+      "body": "body",
+      "bodyWords": 260,
+      "batch": 1,
+      "decides": []
+    }
+  ],
   "facts": [
     {
       "collection": "hero",
@@ -573,6 +813,48 @@
       "slug": "article-cta",
       "field": "chip",
       "why": "the same CLI chip on an article"
+    },
+    {
+      "collection": "clients",
+      "slug": "landing-clients",
+      "field": "ticker",
+      "why": "live numbers on the landing page: events per minute, latency, uptime, certification"
+    },
+    {
+      "collection": "features_intro",
+      "slug": "features-signals",
+      "field": "items",
+      "why": "the demo product's signals with their ingest and retention numbers"
+    },
+    {
+      "collection": "incident_timeline",
+      "slug": "about-story",
+      "field": "items",
+      "why": "the demo company's history year by year: first teams, first funding, scale"
+    },
+    {
+      "collection": "incident_timeline",
+      "slug": "changelog-releases",
+      "field": "items",
+      "why": "the demo product's release notes, version by version"
+    },
+    {
+      "collection": "prose_quote",
+      "slug": "about-prose-quote",
+      "field": "body",
+      "why": "the demo company's founding story: a night, an incident, an outage"
+    },
+    {
+      "collection": "prose_quote",
+      "slug": "about-prose-quote",
+      "field": "quote",
+      "why": "a quote that speaks for the demo company"
+    },
+    {
+      "collection": "contact_block",
+      "slug": "helix-support",
+      "field": "items",
+      "why": "the demo company's support, sales and security mailboxes (support@helix.dev): addresses of a business that does not exist"
     }
   ],
   "hide": [],

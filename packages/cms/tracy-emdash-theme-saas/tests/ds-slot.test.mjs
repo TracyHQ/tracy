@@ -4,7 +4,8 @@
 // per request and Base.astro prints it. Every colour of the theme's three directions × two themes reads
 // `var(--ds-c-<role>, <its own hex>)`: the `--ds-c-*` variables exist only inside that file, so a site
 // wearing no system computes exactly the hex it always did (measured 11/10/2026: 0 of ~4,900 painted
-// values differ on seven pages at 1440 and 390). The terminal panels keep their own dark colours.
+// values differ on seven pages at 1440 and 390). The terminal panels are the page's inverse ground (1.4.19): they read
+// the system's ink, its words on ink and its accent on ink, with their own dark colours as the fallback.
 
 import assert from 'node:assert/strict'
 import { readFileSync } from 'node:fs'
@@ -12,7 +13,7 @@ import { test } from 'node:test'
 
 const read = (/** @type {string} */ rel) => readFileSync(new URL(`../${rel}`, import.meta.url), 'utf8')
 
-// The panel, grid, shadow and tint colours are the template's own under any system.
+// The grid and shadow colours are the template's own under any system; the panel colours have their own test below.
 const OWN = new Set(['grid', 'shadow', 'panel', 'panel-border', 'panel-text', 'panel-accent'])
 
 test('every role colour of every direction and theme reads the slot, with its own hex as the fallback', () => {
@@ -25,8 +26,20 @@ test('every role colour of every direction and theme reads the slot, with its ow
     assert.match(value, /^var\(--ds-c-[a-z-]+, #[0-9a-f]{6}\)$/, `--k-${name}: ${value}`)
   }
   assert.ok(seen >= 70, `only ${seen} slot colours found`)
-  for (const m of tokens.matchAll(/^\t--k-(panel[a-z-]*|grid|shadow): (.+);$/gm))
+  for (const m of tokens.matchAll(/^\t--k-(grid|shadow): (.+);/gm))
     assert.doesNotMatch(m[2], /--ds-c-/, `--k-${m[1]} stays the template's own`)
+})
+
+test('the terminal panels read the ink roles and, with no system worn, are exactly their own colours', () => {
+  const tokens = read('src/styles/tokens.css')
+  const panels = [...tokens.matchAll(/^\t--k-(panel[a-z-]*): (.+);$/gm)]
+  assert.equal(panels.length, 15, 'five panel tokens in each of three directions')
+  for (const [, name, value] of panels) {
+    assert.match(value, /--ds-c-(ink|on-ink|accent-on-ink)/, `--k-${name} reads an ink role`)
+    // every fallback is the template's own hex, and a mixed line falls back to one colour at both ends
+    const hexes = [...value.matchAll(/#[0-9a-f]{6}/g)].map((h) => h[0])
+    assert.ok(hexes.length >= 1 && new Set(hexes).size === 1, `--k-${name}: ${value}`)
+  }
 })
 
 test('primary as a fill takes the worn accent; as text the readable accent', () => {

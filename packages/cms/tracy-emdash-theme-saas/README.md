@@ -10,8 +10,10 @@ Every word, image, menu and number is editable in the EmDash admin. Pages are co
 entries whose order is itself content (`docs/content-model.md`); the look is the template's.
 Identity, locales, form bindings and the SEO audit policy live in `template.config.json`.
 
-Built with **EmDash 0.37** on **Astro 7** (SSR, Node adapter) and **Tailwind CSS 4**.
-Build record and decisions: `tasks/emdash-ja-kinetic/` in the TCH repository (not shipped).
+Built with **EmDash 1.1** on **Astro 7** (SSR, Node adapter) and **Tailwind CSS 4**.
+Build record and decisions: `tasks/emdash-ja-kinetic/` in the TCH repository (not shipped, nor are `qa.contract.json`,
+the design source and the slot contract `emdash-tracy-saas.json`; the commands that need them are marked in
+`docs/checks-and-recovery.md`). The demo's name is both "Helix" (the company in the content) and "Kinetic" (the site title).
 
 Licence: GPL-2.0-or-later (`LICENSE`), released by JoomlArt on 26/10/2026 together with the quickstart
 design, content and images it is ported from (`docs/content-rules.md`, `PROVENANCE.md`).
@@ -36,9 +38,12 @@ changed is kept and reported (exit 3 = entries need a decision).
 ```bash
 pnpm install --frozen-lockfile
 pnpm build
-HOST=127.0.0.1 PORT=4361 node dist/server/entry.mjs &
+HOST=127.0.0.1 PORT=4361 EMDASH_SITE_URL=http://127.0.0.1:4361 node dist/server/entry.mjs &
 tools/bootstrap-site.sh http://127.0.0.1:4361 ./data
 ```
+
+Set `TRACY_OWNER_EMAIL` (and `TRACY_OWNER_NAME`) before bootstrap to get an admin of your own; the account every install
+has is the resident agent, `tracy-agent@tracy.ai`. See `docs/install.md` for signing in (email link, SMTP first).
 
 `tools/clean-install.sh <empty-dir> <port>` does the same from a fresh copy and refuses unsafe destinations.
 

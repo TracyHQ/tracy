@@ -99,8 +99,7 @@ const s: Stamp = Astro.props.stamp ?? stampFor(Astro.request, 'contact_block', n
 		grid-template-columns: 1fr 1fr;
 		align-items: start;
 		gap: 48px;
-		max-width: 1100px;
-		margin-inline: auto;
+		max-width: none;
 	}
 	.cb-card {
 		padding: 32px;
@@ -122,7 +121,7 @@ const s: Stamp = Astro.props.stamp ?? stampFor(Astro.request, 'contact_block', n
 		display: flex;
 		gap: 14px;
 		padding: 22px;
-		border-radius: 14px;
+		border-radius: var(--ds-card-radius, 14px);
 	}
 	.cb-method-icon {
 		display: inline-flex;
@@ -131,7 +130,7 @@ const s: Stamp = Astro.props.stamp ?? stampFor(Astro.request, 'contact_block', n
 		justify-content: center;
 		width: 42px;
 		height: 42px;
-		border-radius: 11px;
+		border-radius: var(--ds-card-radius, 11px);
 		/* Pale tile: the direction's bright accent at 12%, as the source mixes it (D33). */
 		background: color-mix(in srgb, var(--k-tint) 12%, transparent);
 		color: var(--k-primary);
@@ -156,7 +155,7 @@ const s: Stamp = Astro.props.stamp ?? stampFor(Astro.request, 'contact_block', n
 		line-height: 1.5;
 	}
 	.cb-method-email {
-		font-family: var(--font-mono);
+		font-family: var(--k-label-font);
 		font-size: 12.5px;
 		line-height: 25px;
 		color: var(--k-primary);
@@ -172,9 +171,11 @@ const s: Stamp = Astro.props.stamp ?? stampFor(Astro.request, 'contact_block', n
 		gap: 20px;
 		container-type: inline-size;
 	}
+	/* A fieldset does not lay out as a grid reliably (its half fields collapsed to 104px beside the full-width ones), so the
+	   page of fields is a wrapping flex row: a field takes the whole row, a half field takes half of it. */
 	.cb-form :global(.ec-form-page) {
-		display: grid;
-		grid-template-columns: 1fr 1fr;
+		display: flex;
+		flex-wrap: wrap;
 		gap: 28px 14px;
 		margin: 0;
 		padding: 0;
@@ -185,16 +186,16 @@ const s: Stamp = Astro.props.stamp ?? stampFor(Astro.request, 'contact_block', n
 		display: flex;
 		flex-direction: column;
 		gap: 6px;
-		grid-column: span 2;
+		flex: 1 1 100%;
 		min-width: 0;
 	}
 	.cb-form :global(.ec-form-field--half) {
-		grid-column: span 1;
+		flex: 1 1 calc(50% - 7px);
 	}
 	/* Below this the two half fields would be narrower than their own labels: stack instead. */
 	@container (max-width: 320px) {
 		.cb-form :global(.ec-form-field--half) {
-			grid-column: span 2;
+			flex-basis: 100%;
 		}
 	}
 	.cb-form :global(.ec-form-label) {
@@ -214,7 +215,7 @@ const s: Stamp = Astro.props.stamp ?? stampFor(Astro.request, 'contact_block', n
 		width: 100%;
 		padding: 12px 13px;
 		border: 1px solid var(--k-border);
-		border-radius: 9px;
+		border-radius: var(--ds-input-radius, 9px);
 		background: var(--k-bg);
 		font-family: var(--font-sans);
 		font-size: 15px;
@@ -251,7 +252,7 @@ const s: Stamp = Astro.props.stamp ?? stampFor(Astro.request, 'contact_block', n
 		flex: none;
 		margin-top: 1px;
 		padding: 0;
-		border-radius: 5px;
+		border-radius: var(--ds-input-radius, 5px);
 		accent-color: var(--k-primary);
 	}
 	.cb-form :global(.ec-form-help) {
@@ -281,7 +282,7 @@ const s: Stamp = Astro.props.stamp ?? stampFor(Astro.request, 'contact_block', n
 		min-height: 43px;
 		padding: 0 24px;
 		border: 1px solid transparent;
-		border-radius: 9px;
+		border-radius: var(--ds-btn-radius, 9px);
 		background: var(--k-primary-fill);
 		font-family: var(--font-sans);
 		font-size: 14.5px;
@@ -307,7 +308,7 @@ const s: Stamp = Astro.props.stamp ?? stampFor(Astro.request, 'contact_block', n
 	.cb-form :global(.ec-form-status) {
 		padding: 12px 14px;
 		border: 1px solid var(--k-border);
-		border-radius: 9px;
+		border-radius: var(--ds-card-radius, 9px);
 		background: var(--k-elevated);
 		font-size: 14px;
 		line-height: 1.5;

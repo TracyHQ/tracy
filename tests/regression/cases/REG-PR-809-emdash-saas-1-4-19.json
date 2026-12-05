@@ -1,0 +1,40 @@
+{
+  "id": "REG-PR-809-emdash-saas-1-4-19",
+  "kind": "fix",
+  "title": "Tracy SaaS EmDash 1.4.19: every standard role variable is declared (the role scan holds nothing), seed/personalize.json says what writes each piece of demo text, the inner page head reads its breadcrumb words from the interface words, and contracts/1.4.19 and the road rows name the version",
+  "pr": 809,
+  "area": "templates/emdash/saas",
+  "cms": ["em"],
+  "needs": [],
+  "flaky_model": false,
+  "steps": [
+    "S1: In the TCH checkout run `node tests/regression/scripts/REG-PR-809-emdash-saas-1-4-19.mjs` (no database, no stand, no network, no model).",
+    "S2: Read one `ok -`/`not ok -` line per expect; the script exits 0 only when every line is ok."
+  ],
+  "expect": [
+    "The role scan of the theme (the scan the release chain runs, `releaseRoleScan`) holds no item VARS-1 would hold, and the theme reads the heading, focus-ring, input-radius, pill-radius, display-font and body-font roles.",
+    "The always-dark terminal panels are the page's inverse ground: the fifteen `--k-panel*` declarations read `--ds-c-ink`, `--ds-c-on-ink` and `--ds-c-accent-on-ink` and, with no system worn, fall back to exactly their own colours; every role the page has no place for (soft border, disabled, status) is declared `ds-not-used` with a reason; the hero's and the call to action's buttons are centred in their row, so no band stretches them into a pill (CLIP-1).",
+    "Every demo text field of seed/seed.json is written by a rule of seed/personalize.json (identity, copy, blocks, rewrite or facts) except `posts/first-helixql.author`, which keptText names; the legal pages keep the template's text through a `keep` rewrite rule on their `body` field, and the posts are rewritten through theirs.",
+    "demoCompanyNames lists Helix Labs, Inc., Helix Labs, HELIX, Helix and Kinetic, each with a replace rule.",
+    "The inner page head prints no English word in its markup: the breadcrumb's Home and its accessible name come from `ui(locale).w`.",
+    "The routing audit passes on a built site: the masthead band of a framed page is an `h2` (the page head prints the page's one `h1`; unframed pages keep the `h1`), and `audit.maxPages` is 1000 so the crawl of the 240 posts and their lists exhausts its queue.",
+    "The owner's decisions of 2026-12-04 are in: no link field of `seed/site-model.json` is `#` (the buttons that named account pages, the integration cards and the footer Status link lead to `/company/contact`; only the 11 menu group headers of `seed/seed.json` keep `#`); the small labels read `--k-label-font`, which the slot writes from the system's code face or, with none, its body face (`fontVars.label`, tested in `packages/design/tracy-ds-slot/test/font-label.test.mjs`), and code reads `--ds-font-mono`; `docs/content-rules.md` records the three decisions with no person's name.",
+    "The visual gate has no finding left but the accepted source features: the HelixQL page shows its picture (media file, media-map target, page `image` field, StaticPage); a bar call to action after a ruled band keeps its top space; the muted text of Blueprint light and Signal dark reads at least 3.6:1; `qa.contract.json` revision 14 (with the phone mock-up exception: pictures scaled whole, no sideways scroll) carries five bright-border exceptions and the brand mark exception of the owner's decision of 2026-12-05 (recorded in `docs/content-rules.md`, no person named) that cite a decision (the source's own 3px quote rule is two of them), leaves the chrome pairs the source does not recolour out on the Blueprint and Signal homes only, holds no `:visible` parity selector, and declares the Integrations marks icons.",
+    "The reader findings that held are fixed: the featured blog card stacks from 991px (it overflowed a word at 768), the three-column intro band takes a smaller title in the article column, the HelixQL page shows category crumb and pill, byline, date and a 20px quote, the Integrations columns are equal with the source's `</>` mark, the legal pages name the demo company, and the docs name the admin account, the owner variable timing, the SMTP command, EMDASH_SITE_URL, the editability example, the EmDash version and the licence (`tests/docs-tools.test.mjs`).",
+    "The version is 1.4.19 in package.json, template.config.json, docs/generated/inventory.json and the Dockerfile label.",
+    "contracts/1.4.19 holds a design-system-measurement.json of tracy-saas 1.4.19 (contracts/1.4.18 stays), template-profiles.json has the 1.4.19 row, and the ds-slot template's maxVersion is 1.4.19.",
+    "The Customize check reads the field a `rewrite` rule names in `body` as the rewritten one, whatever it is called (ABOUT-2, HIDDEN-1): a legal page whose text sits in `body` fails with no rule and passes with a rewrite rule of that field; one whose text sits in `content` is judged on `content` as before.",
+    "The package's tests of the personalize gate, the slot reads and the theme preference pass."
+  ],
+  "selectors": {
+    "role declarations": "src/styles/tokens.css, src/styles/global.css and the component stylesheets of packages/cms/tracy-emdash-theme-saas",
+    "personalize map": "seed/personalize.json rewrite, copy, blocks, facts, keptText, demoCompanyNames",
+    "grader": "tests/regression/scripts/REG-PR-809-emdash-saas-1-4-19.mjs (one ok line per expect)"
+  },
+  "fence": "the role scan's blockers; the Customize check's reading of rewrite rules (readers/emdash-personalize-coverage.js, rules/hidden-1-system-pages.js); the road rows of a new EmDash version",
+  "run": {
+    "cmd": ["node", "tests/regression/scripts/REG-PR-809-emdash-saas-1-4-19.mjs"],
+    "needs": [],
+    "timeout_s": 300
+  }
+}

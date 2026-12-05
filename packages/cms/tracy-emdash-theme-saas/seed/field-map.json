@@ -735,6 +735,31 @@
 			"source": "group",
 			"target": "repeater",
 			"label": "Items"
+		},
+		"pages.image": {
+			"source": "image",
+			"target": "image",
+			"label": "Page image"
+		},
+		"pages.category": {
+			"source": "text",
+			"target": "string",
+			"label": "Category"
+		},
+		"pages.author": {
+			"source": "text",
+			"target": "string",
+			"label": "Author"
+		},
+		"pages.author_role": {
+			"source": "text",
+			"target": "string",
+			"label": "Author role"
+		},
+		"pages.date": {
+			"source": "date",
+			"target": "datetime",
+			"label": "Date"
 		}
 	}
 }

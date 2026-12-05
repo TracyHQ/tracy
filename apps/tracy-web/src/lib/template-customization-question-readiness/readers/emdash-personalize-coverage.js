@@ -70,7 +70,7 @@ export function coverageOf(personalize) {
           r.collection === collection &&
           // a rule with `slugs` rewrites only those entries of the collection
           (!Array.isArray(r.slugs) || r.slugs.includes(slug)) &&
-          ((r.fields ?? []).includes(field) || (r.body && field === 'content') || field in (r.lists ?? {}))
+          ((r.fields ?? []).includes(field) || (r.body && field === r.body) || field in (r.lists ?? {}))
       )
     )
       kinds.push('rewrite')

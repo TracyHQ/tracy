@@ -5,8 +5,10 @@
  * release is sealed by.
  */
 import assert from 'node:assert/strict'
-import { readFileSync } from 'node:fs'
+import { mkdtempSync, readFileSync } from 'node:fs'
+import { tmpdir } from 'node:os'
 import { test } from 'node:test'
+import path from 'node:path'
 import { fileURLToPath } from 'node:url'
 
 import { loadStandardQuestions } from '../src/lib/build-questions.js'
@@ -339,7 +341,12 @@ test('EmDash: a release whose card does not say contentOnly is not sealed, and i
   assert.equal(snap.sealed, undefined)
 })
 
+// Tracy SaaS is the one template whose fleet-side map (`personalize/tracy-saas`) exists in this repository, and it used to be the
+// one with no card in `packages/cms`. Since 1.4.19 it is a released template like the other eleven and its own `artifact.json` is
+// committed there (the kit's `tools/artifact.mjs` regenerates it; nothing ships it in the zip), so the real `packages/cms` no longer
+// models "only a fleet-side map". That case is modelled with a templates root that holds no card; the next test reads the real card.
 test('EmDash: a packed release with only a fleet-side map is read from that map, and says what it lacks', () => {
+  const noCards = mkdtempSync(path.join(tmpdir(), 'no-template-cards-'))
   const snap = readCapabilities({
     release: {
       tag: 'tracy-saas/emdash-0.x',
@@ -353,11 +360,33 @@ test('EmDash: a packed release with only a fleet-side map is read from that map,
       }
     },
     standardDoc: standard.emdash,
-    emdash: EMDASH
+    emdash: [noCards, EMDASH[1]]
   })
   assert.ok(snap.sources.some((s) => s.kind === 'emdash-personalize'))
   assert.ok(!snap.sources.some((s) => s.kind === 'emdash-artifact'))
   assert.ok(snap.completeness.unresolved.some((u) => u.what.includes('artifact')))
+  assert.equal(snap.consumers.find((c) => c.id === 'template').available, true)
+})
+
+test('EmDash: a released SaaS 1.4.19 is read from its own committed card, ahead of the fleet-side map', () => {
+  const snap = readCapabilities({
+    release: {
+      tag: 'tracy-saas/emdash-0.x',
+      platform: 'emdash',
+      setting: {
+        schemaVersion: 'tracy-setting/v1',
+        platform: 'emdash',
+        version: '1.4.19',
+        template: 'tracy-saas',
+        install: {}
+      }
+    },
+    standardDoc: standard.emdash,
+    emdash: EMDASH
+  })
+  const card = snap.sources.find((s) => s.kind === 'emdash-artifact')
+  assert.ok(card, 'the card of packages/cms/tracy-emdash-theme-saas is a source')
+  assert.ok(!snap.completeness.unresolved.some((u) => u.what.includes('artifact')))
   assert.equal(snap.consumers.find((c) => c.id === 'template').available, true)
 })
 

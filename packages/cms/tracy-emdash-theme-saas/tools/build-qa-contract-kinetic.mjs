@@ -187,7 +187,9 @@ c.source.parity = 'two-sided'
 // r7: framed masthead h1 unpaired on the seven inner pages, asserted by `mast-title-framed` (D28); framed sub
 // rule `mast-sub-framed`; FAQ drops its lede pair (source 15 / 26.25 at 390).
 // r8: three scan:bright-border exceptions for state accents (D29).
-c.revision = 8
+// r9: Blueprint and Signal home leave the chrome pairs the source does not recolour; Integrations' marks are icons, not
+// pictures; two bright-border exceptions for the source's own 3px primary quote rule (docs/content-rules.md).
+c.revision = 9
 c.design.theme = config.qa.theme
 
 // Fonts: the three families of visual-contract §2, self-hosted through Astro Fonts. CDP reports the
@@ -524,8 +526,8 @@ c.design.parity = {
     // is not rendered: both sides absent is silent, and 1440 still compares the same elements. Cost: each
     // empty `:visible` lookup waits out visual-qa's 3s evaluate timeout (~6s per narrow axis, measured).
     // The site selectors reach only Playwright locators (visual-qa.mjs 415/422), never querySelector.
-    navLink: { site: 'header .k-nav-link:visible', source: '#t4-megamenu-mainmenu .nav-link' },
-    headerCta: { site: 'header .k-header-cta:visible', source: '.kinetic-header .hx-cta-pill' },
+    navLink: { site: 'header .k-nav-link', source: '#t4-megamenu-mainmenu .nav-link' },
+    headerCta: { site: 'header .k-header-cta', source: '.kinetic-header .hx-cta-pill' },
     wordmark: { site: 'header .k-wordmark', source: '.kinetic-logo-text' },
     footer: { site: 'footer.k-footer', source: 'footer.kinetic-footer' },
     footerLink: { site: 'footer .k-footer-col a', source: '.hx-foot-col a' },
@@ -597,10 +599,11 @@ const J = '/index.php'
 const INNER_STAND_IN = `${J}/pricing`
 const pageByPath = new Map(seed.content.pages.map((p) => [p.data.path, p]))
 const styleOf = (p) => pageByPath.get(p)?.data?.style ?? 'terminal'
-const home = (id, sitePath, url) => ({
+const home = (id, sitePath, url, unpaired = []) => ({
   id,
   path: sitePath,
   url,
+  unpaired,
   layout: 'home',
   view: 'Sections',
   kind: 'hero',
@@ -633,8 +636,24 @@ const tagRoute = (id, slug, extra = {}) => ({
 })
 const ROUTES = [
   home('home', '/', '/'),
-  home('home-blueprint', '/home-menu/home-blueprint', `${J}/home-menu/home-blueprint`),
-  home('home-signal', '/home-menu/home-signal', `${J}/home-menu/home-signal`),
+  // r9: the source's footer (and, on Signal, its nav link and wordmark) keep the Terminal colours on the Blueprint and
+  // Signal pages: its `body.site-blueprint` / `body.site-signal` rules recolour the content bands and buttons, not the
+  // Joomla footer and header modules (measured 04/12/2026 on the saved pages served at :8216, footer background
+  // rgb(242,245,238) on the Blueprint page against the site's rgb(243,244,248)). The template's chrome follows the
+  // direction, as its tokens say. Those pairs are therefore left out on these two pages only; the same pairs stay
+  // on the Terminal home and every inner page, and every content pair of the two pages is still compared.
+  home('home-blueprint', '/home-menu/home-blueprint', `${J}/home-menu/home-blueprint`, [
+    'footer',
+    'footerLink',
+    'footerHeading'
+  ]),
+  home('home-signal', '/home-menu/home-signal', `${J}/home-menu/home-signal`, [
+    'navLink',
+    'wordmark',
+    'footer',
+    'footerLink',
+    'footerHeading'
+  ]),
   inner('features', '/product/features', `${J}/product/features`),
   // DECISIONS D27 (SOURCE): the masthead sub in the 760px column is line-height 1.75 (29.75px at 17px) on the
   // site, as on the Pricing, Features, FAQ, About and Team sources; Integrations and Changelog set 1.6
@@ -642,7 +661,11 @@ const ROUTES = [
   // pair the sub two-sided; its text is still asserted, under the content id `sub` (not a pair name).
   // D28 (r7, measured :4380 vs :4370 at 390): FAQ's source sub is 15px / 26.25px against the site's framed
   // 16px / 28px, so FAQ drops the lede pair too. Pricing, Features, About and Team match at 1440/768/390.
-  inner('integrations', '/product/integrations', `${J}/product/integrations`, ['lede']),
+  // r9: the source draws each connector's mark as an <img> of a 20px SVG with a fixed lime stroke (24 of them); the template
+  // draws the same glyph as an inline SVG in the direction's accent, so a design system can recolour it (a fixed-colour picture
+  // would keep the template's hue under every system: TDSR ACCENT-LEAK). The marks are data (`item_icon`), not pictures, so the
+  // page's picture count is data-driven; placeholders still fail.
+  { ...inner('integrations', '/product/integrations', `${J}/product/integrations`, ['lede']), images: true },
   inner('changelog', '/product/changelog', `${J}/product/changelog`, ['lede']),
   inner('faq', '/product/faq', `${J}/product/faq`, ['lede']),
   inner('pricing', '/pricing', `${J}/pricing`),
@@ -908,7 +931,9 @@ const contentFor = (r, file, own) => {
             'cta-href',
             'main .hero .k-btn-primary',
             file,
-            decode(cta[1]),
+            // The source's button leads nowhere (`#`): the owner's decision of 2026-12-04 sends every such button to the
+            // Contact page (docs/content-rules.md), so the field is expected to hold that path, not the source's `#`.
+            cta[1] === '#' ? '/company/contact' : decode(cta[1]),
             'hero.<entry>.cta1_link',
             'field',
             'href'

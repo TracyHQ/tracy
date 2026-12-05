@@ -552,7 +552,7 @@ const block = (selector, vars) =>
  */
 /**
  * @param {object} profile
- * @param {{ omit?: string[], templateVars?: Record<string, string>, fontVars?: { body?: string[], display?: string[] }, selectors?: { themeToggle?: string } }} [contract]
+ * @param {{ omit?: string[], templateVars?: Record<string, string>, fontVars?: { body?: string[], display?: string[], label?: string[] }, selectors?: { themeToggle?: string } }} [contract]
  *   a template other than tracy-base (`templates/emdash-*.json`): the names it gives another meaning
  *   (`omit`: Tracy Business's `--color-accent` is a tint), its own variable family pointed at the
  *   worn colours (`templateVars`, reading `--ds-c-*`) and its theme toggle
@@ -734,6 +734,12 @@ function emdashSide(profile, contract) {
   for (const v of contract.fontVars?.body ?? []) if (body && t['--font-sans']) own[v] = t['--font-sans']
   for (const v of contract.fontVars?.display ?? [])
     if (slot['--ds-font-display']) own[v] = slot['--ds-font-display']
+  // the face a template sets its small labels in (eyebrows, tags, links in its code face): the system's code face
+  // when it states one, else its body face; a system that states neither leaves the template's own
+  for (const v of contract.fontVars?.label ?? []) {
+    const face = t['--font-mono'] ?? (body ? t['--font-sans'] : undefined)
+    if (face) own[v] = face
+  }
   for (const k of contract.omit ?? []) delete t[k]
   const vars = Object.fromEntries(
     Object.entries({ ...t, ...slot, ...own }).filter(([, v]) => v && safeValue(String(v)))

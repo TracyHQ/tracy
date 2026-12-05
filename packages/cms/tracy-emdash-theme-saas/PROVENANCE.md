@@ -7,7 +7,7 @@
 | Seed media (`seed/media/`) | copies of the quickstart images actually referenced, keyed by path (`seed/media-map.json`) | JoomlArt's own quickstart images, GPL-2.0-or-later under the same grant |
 | EmDash | `emdash@1.1.0` and `@emdash-cms/*` from npm | MIT |
 | Astro, Tailwind, Radix, lucide, clsx, tailwind-merge, cva, React | npm, exact pins in `package.json` | MIT / ISC (lucide) |
-| Fonts | Space Grotesk, IBM Plex Sans, JetBrains Mono via Astro fonts (Google Fonts provider, downloaded at build, served from the site) | SIL Open Font License 1.1 |
+| Fonts | Space Grotesk, IBM Plex Sans, JetBrains Mono as committed woff2 files in `src/fonts/` (the Google Fonts releases, subsets vietnamese, latin-ext and latin, variable weight), served from the site by Astro's local font provider; notice in `src/fonts/OFL.txt` | SIL Open Font License 1.1 |
 | `tools/*`, `contract/*`, `ingest/{detect-source,from-url,from-wp-spec}.mjs`, `tests/*` | kit of the `tracy-emdash-template` skill 1.5.0 | Tracy |
 | `tools/mint-admin.cjs` | kit copy of Tracy's fleet provisioner | Tracy |
 | `ingest/{normalize-joomla-model,joomla-extra,finish-seed,html-to-portable-text}.mjs`, `seed/compile.config.json`, `tools/forms.json`, `src/**` | written for this template | Tracy, GPL-2.0-or-later with the rest of the package (`LICENSE`) |

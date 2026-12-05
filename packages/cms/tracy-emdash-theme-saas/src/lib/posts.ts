@@ -474,3 +474,22 @@ export const monthLabel = (key: string, tag = 'en') => {
   if (!isEnglish(tag)) return uiDate(tag, new Date(Date.UTC(y, m - 1, 1)), { month: 'long', year: 'numeric' })
   return `${LONG[m - 1] ?? ''} ${y}`
 }
+
+/**
+ * An excerpt for a list: whole words only, ending in an ellipsis when it was shortened. A CSS line clamp cut
+ * mid-word ("metrics fou…"); here the cut lands on a space and a trailing full stop or comma is dropped so no
+ * "...." appears.
+ */
+export function listExcerpt(text: string, max = 150): string {
+  const clean = String(text ?? '')
+    .replace(/\s+/g, ' ')
+    .trim()
+  if (clean.length <= max) return clean
+  const cut = clean.slice(0, max + 1)
+  const at = cut.lastIndexOf(' ')
+  let head = (at > max * 0.6 ? cut.slice(0, at) : clean.slice(0, max)).replace(/[\s.,;:–—-]+$/, '')
+  // Never end on a word that needs the next one ("Catch the slope, not the…").
+  const tail = /\s(?:a|an|the|of|to|in|on|at|by|for|and|or|but|not|with|from|that|is|are|as|so)$/i
+  while (tail.test(head)) head = head.replace(tail, '').replace(/[\s.,;:–—-]+$/, '')
+  return `${head}…`
+}

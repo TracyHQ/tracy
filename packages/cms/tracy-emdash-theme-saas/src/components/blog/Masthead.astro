@@ -16,6 +16,7 @@
  *   article     post, helixql, legal           44 → 38 @860 → 30 @620 (sub 15 @620)
  */
 import type { Attrs } from '@/lib/stamps'
+import { keepCompounds } from '@/lib/utils'
 
 interface Crumb {
   label: string
@@ -54,8 +55,14 @@ const {
   crumbsLabel
 } = Astro.props
 const Eyebrow = eyebrowHref ? 'a' : 'span'
-// The source cuts a long current crumb inside the word at 31 characters, with no space before "…".
-const short = (label: string) => (label.length > 32 ? `${label.slice(0, 31).trimEnd()}…` : label)
+// The source cuts a long current crumb inside a word at 31 characters, with no space before "…".
+// A long current crumb is cut at a whole word (never inside one) and ends in an ellipsis.
+const short = (label: string) => {
+  if (label.length <= 32) return label
+  const cut = label.slice(0, 32)
+  const at = cut.lastIndexOf(' ')
+  return `${(at > 12 ? cut.slice(0, at) : cut.slice(0, 31)).trimEnd()}…`
+}
 ---
 
 <header class:list={['mast', `size-${size}`, { 'k-grid-bg': grid, band, last, 'has-crumbs': crumbs.length > 0 }]}>
@@ -64,7 +71,7 @@ const short = (label: string) => (label.length > 32 ? `${label.slice(0, 31).trim
 			crumbs.length > 0 && (
 				<nav class="crumbs" aria-label={crumbsLabel ?? "Breadcrumb"}>
 					{crumbs.map((c, i) => (
-						<>
+						<span class="crumb">
 							{i > 0 && <span class="sep" aria-hidden="true">/</span>}
 							{c.href ? (
 								<a href={c.href}>{c.label}</a>
@@ -73,13 +80,13 @@ const short = (label: string) => (label.length > 32 ? `${label.slice(0, 31).trim
 									{short(c.label)}
 								</span>
 							)}
-						</>
+						</span>
 					))}
 				</nav>
 			)
 		}
 		{eyebrow && <Eyebrow class="pill" href={eyebrowHref ?? undefined} {...marks.eyebrow}>{eyebrow}</Eyebrow>}
-		<h1 class="title" {...marks.title}>{title}</h1>
+		<h1 class="title" {...marks.title} set:html={keepCompounds(title)} />
 		{sub && <p class="sub" {...marks.sub}>{sub}</p>}
 		<slot />
 	</div>
@@ -103,11 +110,7 @@ const short = (label: string) => (label.length > 32 ? `${label.slice(0, 31).trim
 	.mast.last {
 		border-bottom: 0;
 	}
-	/* Base stretches <main> to fill the viewport; with the footer straight after this head, that
-	   stretch is an empty strip the source does not have. */
-	:global(#main:has(> .mast.last)) {
-		flex: none;
-	}
+	/* Base stretches <main> to the viewport, so on a head-only page (empty search) the footer sits at the window bottom. */
 	/* Soft light from above, tinted by the direction's primary. */
 	.mast::before {
 		content: '';
@@ -134,10 +137,33 @@ const short = (label: string) => (label.length > 32 ? `${label.slice(0, 31).trim
 		align-items: center;
 		gap: 6px;
 		max-width: 100%;
-		font-family: var(--font-mono);
+		font-family: var(--k-label-font);
 		font-size: 12px;
 		line-height: 1.2;
 		color: var(--k-muted);
+	}
+	/* A separator travels with the crumb that follows it, so a wrapped line never ends on "/". */
+	.crumb {
+		display: inline-flex;
+		align-items: center;
+		gap: 6px;
+	}
+	/* On a phone the trail stays on one line and the current page shortens with an ellipsis: no separator can end or start a line. */
+	@media (max-width: 575px) {
+		.crumbs {
+			flex-wrap: nowrap;
+			justify-content: flex-start;
+		}
+		.crumb:last-child {
+			min-width: 0;
+		}
+		.crumb:last-child .current {
+			overflow: hidden;
+			text-overflow: ellipsis;
+		}
+		.crumb:not(:last-child) {
+			white-space: nowrap;
+		}
 	}
 	.crumbs a:first-child {
 		color: var(--k-text);
@@ -166,10 +192,10 @@ const short = (label: string) => (label.length > 32 ? `${label.slice(0, 31).trim
 		align-items: center;
 		gap: 7px;
 		padding: 5px 12px;
-		border-radius: 100px;
+		border-radius: var(--ds-pill-radius, 100px);
 		border: 1px solid color-mix(in srgb, var(--k-primary) 25%, transparent);
 		background: color-mix(in srgb, var(--k-primary) 8%, transparent);
-		font-family: var(--font-mono);
+		font-family: var(--k-label-font);
 		font-size: 11.5px;
 		line-height: 1.55;
 		letter-spacing: 1.5px;
@@ -206,6 +232,11 @@ const short = (label: string) => (label.length > 32 ? `${label.slice(0, 31).trim
 		font-size: 17px;
 		line-height: 1.6;
 		color: var(--k-text);
+	}
+	/* The list sources set the lede at 17px with 26.35px (Blog, Category), 26.996px (Engineering) and 27.2px; 1.575 (26.78px)
+	   is within the parity tolerance of each, measured at 1440 and 768. */
+	.size-list .sub {
+		line-height: 1.575;
 	}
 	.size-article .title {
 		font-size: 44px;

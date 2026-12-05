@@ -4041,6 +4041,12 @@
         "brandReady": true,
         "faviconReady": true,
         "note": "As 1.4.14: 1.4.18 is the 1.4.17 release with the cross-spawn 7.1.0 override (GHSA-ghv9-86vm-4v8m) and the version, nothing else; the header logo spot, the brand settings and the favicon are 1.4.14's, byte for byte."
+      },
+      "1.4.19": {
+        "logos": "pair",
+        "brandReady": true,
+        "faviconReady": true,
+        "note": "As 1.4.14: 1.4.19 is cut from the theme on develop (the Content API reader of 1.4.15 and 1.4.16, the cross-spawn 7.1.0 override) with the design-system role variables declared, the legal, article and landing copy rules of seed/personalize.json and the breadcrumb word read from the interface words; the logo spot, the brand settings and the favicon answer the logo and favicon rules of the Customize your site check as 1.4.14 did (a pair of logos, brand and favicon written by the customer's files)."
       }
     },
     "tracy-morgan/emdash-0.x": {

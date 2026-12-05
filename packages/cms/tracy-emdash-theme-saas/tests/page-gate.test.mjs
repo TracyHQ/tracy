@@ -6,7 +6,7 @@
 // Pages here carry their own nested `path`, so the route table is keyed by path. The pure half
 // (`src/lib/page-records.ts`, the same file in every EmDash theme) runs here; the wiring is held at the SOURCE.
 import assert from 'node:assert/strict'
-import { readFileSync } from 'node:fs'
+import { existsSync, readFileSync } from 'node:fs'
 import path from 'node:path'
 import { test } from 'node:test'
 import { fileURLToPath } from 'node:url'
@@ -16,14 +16,28 @@ import { listedChildren, slugify } from '../src/lib/listed-children.ts'
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..')
 const read = (file) => readFileSync(path.join(ROOT, file), 'utf8')
 
-test('page-records.ts is the same file in every EmDash theme', () => {
+test('page-records.ts is the same file in every EmDash theme', (t) => {
   const mine = read('src/lib/page-records.ts')
-  for (const t of ['business', 'base'])
-    assert.equal(
-      mine,
-      readFileSync(path.join(ROOT, `../tracy-emdash-theme-${t}/src/lib/page-records.ts`), 'utf8'),
-      t
+  // The sibling themes live next to this one in the build repository (`packages/cms/`); a closed pack holds this theme alone.
+  const siblings = ['business', 'base'].map((name) => ({
+    name,
+    file: path.join(ROOT, `../tracy-emdash-theme-${name}/src/lib/page-records.ts`)
+  }))
+  const present = siblings.filter((s) => existsSync(s.file))
+  if (!present.length)
+    return t.skip(
+      'the sibling themes (tracy-emdash-theme-business, -base) are not part of this package: build-repository-only check'
     )
+  for (const s of present) assert.equal(mine, readFileSync(s.file, 'utf8'), s.name)
+  // A sibling that is absent while another is present is a broken checkout, not a closed pack.
+  assert.equal(
+    present.length,
+    siblings.length,
+    `missing sibling theme(s): ${siblings
+      .filter((s) => !present.includes(s))
+      .map((s) => s.name)
+      .join(', ')}`
+  )
 })
 
 /** The table `src/lib/link-gate.ts` declares, read from its source (it imports `emdash`, which node cannot load). */

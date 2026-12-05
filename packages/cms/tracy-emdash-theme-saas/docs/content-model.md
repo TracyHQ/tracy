@@ -9,7 +9,7 @@ stays editable in the CMS rather than as page-sized HTML blobs.
 | Collection | What it owns |
 | --- | --- |
 | `pages` | One entry per URL that is not a blog post: `title`, `path` (the URL, e.g. `/pricing`), `view` (page family, see architecture.md), `style` (`terminal`, `blueprint`, `signal` — colour direction), `filter` (list pages: `category:<term>` or `author:<username>`), `body` (Portable Text, for single-article pages such as the legal pages), `sections` (ordered repeater of `{collection, entry}`) |
-| `hero`, `clients`, `bento`, `incident_timeline`, `kineticql_split`, `features_ledger`, `features_intro`, `testimonials`, `cta`, `page_masthead`, `pricing`, `pricing_matrix`, `accordion`, `faq_support`, `prose_quote`, `teams` | Section entries. Each entry is one block of words, links, numbers and images; the look belongs to the component of its collection. One entry can be listed on several pages. |
+| `hero`, `clients`, `bento`, `incident_timeline`, `kineticql_split`, `features_ledger`, `features_intro`, `testimonials`, `cta`, `page_masthead`, `pricing`, `pricing_matrix`, `accordion`, `faq_support`, `prose_quote`, `teams`, `contact_block` (the Contact page's block; its form is `contact_block/helix-support`, see Forms below) | Section entries. Each entry is one block of words, links, numbers and images; the look belongs to the component of its collection. One entry can be listed on several pages. |
 | `posts` | Blog posts: `title`, `excerpt`, `body` (Portable Text), `date`, `cover` (image), `author` (display name), `author_role`, `featured`; taxonomies `category` and `tag` |
 | `header_cta` | Header buttons (sign-in and primary call to action) |
 | `social` | Footer brand block: brand name, tagline (`heading`), optional logo, social links (`network` is an icon name) |
@@ -28,8 +28,9 @@ Taxonomies: `category` (hierarchical), `tag`; both apply to `posts` and produce
 
 ## Forms
 
-`tools/forms.json` defines `newsletter-en`; `template.config.json → forms.bindings` writes its id into
-`newsletter/footer-newsletter.form_id`. Submissions appear in the admin under the Forms plugin.
+`tools/forms.json` defines two forms and `template.config.json → forms.bindings` writes their ids: `newsletter-{locale}` into
+`newsletter/footer-newsletter.form_id` and `contact-{locale}` into `contact_block/helix-support.form_id` (the Contact page).
+Submissions appear in the admin under the Forms plugin.
 
 ## Where an edit goes
 
