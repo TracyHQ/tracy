@@ -254,6 +254,55 @@ test('a sort control: a link to the same listing in another order, by query or b
   )
 })
 
+test("a date filter: the month rail of an archive is the template's own words, each link told apart by its query", () => {
+  const kit = {
+    pages: [{ id: 'page-archive', path: '/blog/archive', blocks: ['body-archive'] }],
+    blocks: [
+      {
+        id: 'body-archive',
+        links: [
+          { id: 'a1', label: 'All posts 240', target: '/blog/archive' },
+          { id: 'a2', label: 'July 2026 23', target: '/blog/archive?month=2026-07' },
+          { id: 'a3', label: 'June 2026 48', target: '/blog/archive?month=2026-06' },
+          { id: 'a4', label: 'Tracing at scale', target: '/blog/tracing-at-scale' }
+        ]
+      }
+    ],
+    checks: {},
+    errors: []
+  }
+  fixedLinkLabels(kit)
+  assert.deepEqual(
+    kit.blocks[0].links.map((l) => l.fixedLabel?.rule ?? null),
+    ['filter-control', 'filter-control', 'filter-control', null]
+  )
+})
+
+test("a menu item of the map: a footer link's words are the menu's own, whatever other slot prints the same words", () => {
+  const map = {
+    menus: [{ name: 'footer-company', label: 'Company', items: [{ label: 'Team', url: '/company/team' }] }]
+  }
+  const kit = {
+    pages: [],
+    blocks: [
+      {
+        id: 'footer',
+        links: [
+          { id: 'f1', label: 'Team', target: '/company/team' },
+          { id: 'f2', label: 'Careers', target: '/careers' }
+        ]
+      }
+    ],
+    checks: {},
+    errors: []
+  }
+  fixedLinkLabels(kit, map)
+  assert.deepEqual(
+    kit.blocks[0].links.map((l) => l.fixedLabel?.rule ?? null),
+    ['menu-item', null]
+  )
+})
+
 test("a step word cut short from a word of the fixed text is the template's own words", () => {
   const block = {
     id: 'body-tide-tables',

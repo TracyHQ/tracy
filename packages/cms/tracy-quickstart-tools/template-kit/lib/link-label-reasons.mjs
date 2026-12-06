@@ -10,6 +10,11 @@
 //                   star "1" to "5", a slide dot), which the control's script reads;
 //   sort-control    a link opening the same listing in another order (`?orderby=`, `/by,name/dirdesc`): its words
 //                   name a column the CMS sorts by;
+//   filter-control  a link opening the same listing narrowed by a date (`?month=2026-07`, `?year=`): its words are the
+//                   period and the count the template builds from the entries' dates, and the "all" link of the same rail;
+//   menu-item       a link whose words are the label of an item of a menu the content map declares (a footer column
+//                   "Team"): the label is renamed with the menu item, and another slot's equal words (a plan named
+//                   "Team") are a coincidence;
 //   taxonomy-term   a link to a category or tag archive (`/category/news`, `/tag/rye`): its words are the term's
 //                   name, kept in the CMS taxonomy and printed by no content slot; a link of any address whose
 //                   template stamp names the term that prints its words (`stamp.term`, link-stamps.mjs) is one too;
@@ -127,6 +132,19 @@ function sortLink(l, pagePaths) {
   })
 }
 
+const FILTER_WORDS = /[?&](?:month|year|date)=/i
+
+/** The link opens one of the block's pages again narrowed by a date filter: the page path, then a date parameter. */
+function filterLink(l, pagePaths) {
+  if (!l.target) return false
+  const to = String(l.target)
+  return pagePaths.some((p) => {
+    const base = String(p).split('?')[0].replace(/\/$/, '')
+    if (!base || !to.startsWith(base) || to === String(p)) return false
+    return FILTER_WORDS.test(to.slice(base.length))
+  })
+}
+
 /**
  * The archive path of each taxonomy term the content map gives a page: an `itemPages` entry or a listed page named by
  * the term's slot key (EmDash `taxonomy.<name>.<term>`), as path -> term slot key. A theme may serve a category at a
@@ -171,6 +189,10 @@ const REASONS = {
     'an in-page control with no address (a rating star, a slide dot): its number is the value the script reads',
   'sort-control':
     "a listing's sort control: it opens the same listing in another order and names the CMS column",
+  'filter-control':
+    "a listing's date filter: it opens the same listing narrowed to a period; its words are the period and count the template builds from the entries' dates",
+  'menu-item':
+    'a menu item of the content map: its label is renamed with the menu item, and no content slot prints it',
   'taxonomy-term':
     "a category or tag archive link: its words are the term's name in the CMS taxonomy, printed by no content slot",
   'page-control':
@@ -185,6 +207,15 @@ const REASONS = {
  */
 export function fixedLinkLabels(kit, map = null) {
   const termPaths = termPathsOf(map)
+  const menuLabels = new Set()
+  const collect = (items) => {
+    for (const i of items ?? []) {
+      const n = normText(i?.label ?? '')
+      if (n) menuLabels.add(n)
+      collect(i?.children)
+    }
+  }
+  for (const m of map?.menus ?? []) collect(m.items)
   const pathsOf = new Map(kit.blocks.map((b) => [b.id, []]))
   for (const p of kit.pages ?? []) {
     const ids = Array.isArray(p.blocks) ? p.blocks : Object.values(p.blocks ?? {}).flat()
@@ -208,17 +239,34 @@ export function fixedLinkLabels(kit, map = null) {
           ? 'control-value'
           : sortLink(l, pathsOf.get(b.id) ?? [])
             ? 'sort-control'
-            : iconName(l)
-              ? 'icon-name'
-              : texts.length && fixedWords(l.label, texts)
-                ? 'template-words'
-                : taxonomyLink(l, termPaths) || l.stamp?.term
-                  ? 'taxonomy-term'
-                  : pageControl(l)
-                    ? 'page-control'
-                    : null
+            : filterLink(l, pathsOf.get(b.id) ?? [])
+              ? 'filter-control'
+              : iconName(l)
+                ? 'icon-name'
+                : texts.length && fixedWords(l.label, texts)
+                  ? 'template-words'
+                  : l.target && menuLabels.has(normText(l.label ?? ''))
+                    ? 'menu-item'
+                    : taxonomyLink(l, termPaths) || l.stamp?.term
+                      ? 'taxonomy-term'
+                      : pageControl(l)
+                        ? 'page-control'
+                        : null
       if (!rule) continue
       l.fixedLabel = { rule, reason: REASONS[rule] }
+      fixed++
+    }
+    // The rail's own "all" link: the unfiltered address of the listing the other links of the block narrow by date.
+    const narrowed = new Set(
+      (b.links ?? [])
+        .filter((l) => l.fixedLabel?.rule === 'filter-control')
+        .map((l) => String(l.target).split('?')[0].replace(/\/$/, ''))
+    )
+    for (const l of b.links ?? []) {
+      if (l.labelId || l.fixedLabel || !l.target || !hasWords(normText(l.label ?? ''))) continue
+      if (!narrowed.has(String(l.target).split('?')[0].replace(/\/$/, '')) || String(l.target).includes('?'))
+        continue
+      l.fixedLabel = { rule: 'filter-control', reason: REASONS['filter-control'] }
       fixed++
     }
   }

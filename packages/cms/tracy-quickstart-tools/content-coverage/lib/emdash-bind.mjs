@@ -55,10 +55,14 @@ const MONTHS = ['jan', 'feb', 'mar', 'apr', 'may', 'jun', 'jul', 'aug', 'sep', '
 /** The words of a slot sample, plain: markup and line breaks gone. */
 const wordsOf = (sample) => normText(sample)
 
-/** Pieces a sample may be shown in: its whole, each line, each markup-free segment. */
+/** Pieces a sample may be shown in: its whole, each block (a code block spans lines), each line, each markup-free segment. */
 function piecesOf(sample) {
   const whole = wordsOf(sample)
   const out = new Set([whole])
+  for (const block of String(sample ?? '').split(/\n[ \t]*\n+/)) {
+    const n = wordsOf(block)
+    if (n) out.add(n)
+  }
   for (const part of String(sample ?? '').split(/\n+|<br\s*\/?>|<\/?(?:p|li|ul|ol|div|h\d)[^>]*>/gi)) {
     const n = wordsOf(part)
     if (n) out.add(n)
@@ -139,17 +143,29 @@ export function indexOfMap(map) {
       walk(menu, item?.children)
     }
   }
-  for (const m of map?.menus ?? []) walk(m.name, m.items)
+  for (const m of map?.menus ?? []) {
+    walk(m.name, m.items)
+    // A menu's own title (a footer column's heading, `menus[].label`) is edited with the menu, whatever words its items share.
+    const title = normText(m?.label)
+    if (title && title !== normText(m?.name)) menus.set(title, m.name)
+  }
   const links = new Map()
   const phones = new Set()
+  // An address written inside a text slot's words (a list of `network|https://…` lines in one field) is held by that slot.
+  const embedded = new Map()
   for (const s of slots) {
     if (s.type === 'url' && s.sample.trim()) {
       const n = normLink(s.sample, LINK_BASE)
       links.set(n, [...(links.get(n) ?? []), s.key])
     }
-    if (s.type === 'text')
+    if (s.type === 'text') {
       for (const m of String(s.sample).match(/\+?[\d][\d\s().-]{6,}\d/g) ?? [])
         phones.add(m.replace(/\D/g, ''))
+      for (const m of String(s.sample).match(/https?:\/\/[^\s|<>"']+/g) ?? []) {
+        const n = normLink(m, LINK_BASE)
+        embedded.set(n, [...(embedded.get(n) ?? []), s.key])
+      }
+    }
   }
   const routes = new Set((map?.pages ?? []).map((p) => normLink(p.route, LINK_BASE)))
   const terms = new Set(
@@ -157,7 +173,11 @@ export function indexOfMap(map) {
       .filter((s) => s.type === 'term')
       .flatMap((s) => [`/${s.target.term}`, `/${s.target.taxonomy}/${s.target.term}`])
   )
-  return { byKey, byEntity, textual, dated, menus, menuLinks, links, phones, routes, terms }
+  // The words of each rich text slot: a template prints consecutive code blocks of a body in one <pre>.
+  const rich = slots
+    .filter((s) => s.type === 'richtext')
+    .map((s) => ({ key: s.key, words: wordsOf(s.sample) }))
+  return { byKey, byEntity, textual, dated, menus, menuLinks, links, embedded, phones, routes, terms, rich }
 }
 
 /** The template's own words: every string a theme's source or its forms file holds, normalized, in one haystack. */
@@ -346,6 +366,13 @@ export function bindItems(items, index, ctx) {
       Object.assign(item, { status: 'matched', slots: [], matchBy: 'menu', menu: index.menus.get(shown) })
       continue
     }
+    // A code sample (<pre>) is the words of a rich text slot, one code block or several the template prints together.
+    const sample =
+      item.tag === 'pre' && shown.length >= 8 ? index.rich.filter((r) => r.words.includes(shown)) : []
+    if (sample.length > 0) {
+      Object.assign(item, { status: 'matched', slots: sample.map((r) => r.key), matchBy: 'words' })
+      continue
+    }
     const excerpt = excerptOf(shown, index)
     if (excerpt) {
       Object.assign(item, { status: 'matched', slots: excerpt, matchBy: 'excerpt' })
@@ -444,6 +471,7 @@ function bindLink(item, index, ctx) {
       )
   }
   if (index.links.has(norm)) return bound(index.links.get(norm), 'words')
+  if (index.embedded.has(norm)) return bound(index.embedded.get(norm), 'words')
   if (norm.startsWith('mailto:') && index.textual.has(normText(norm.slice(7).split('?')[0])))
     return bound(index.textual.get(normText(norm.slice(7).split('?')[0])), 'words')
   if (norm.startsWith('tel:') && index.phones.has(norm.replace(/\D/g, ''))) return bound([], 'words')

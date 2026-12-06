@@ -152,7 +152,13 @@ export function buildNavigationGroups(reads, { listingTitles, menuLabels, sitePa
       const toPages = g.links.filter((l) => pagePaths.has(sitePathOf(l.href))).length
       // A column whose every link is a profile on a social network holds the business's social profiles (the
       // vocabulary of a list's `holds`, helpers.mjs), not pages of the site.
-      const social = g.links.length > 0 && g.links.every((l) => isSocialProfile(l.href))
+      // A row of glyph links that mixes profiles with a mail or phone link (the e-mail glyph beside the GitHub one) is the
+      // same row.
+      const channel = (l) => /^(?:mailto|tel):/i.test(String(l.href ?? ''))
+      const social =
+        g.links.length > 0 &&
+        g.links.every((l) => isSocialProfile(l.href) || channel(l)) &&
+        g.links.some((l) => isSocialProfile(l.href))
       const holds = listing
         ? 'offerings'
         : social

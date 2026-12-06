@@ -307,3 +307,16 @@ test('crawl seeds skip menu headings, # links, aliases to nothing and unpublishe
     ['/', '/classes']
   )
 })
+
+test('a link narrowing a listing to a month keeps its month; two months are two addresses, a pager position still wins its own key', async () => {
+  const { canonicalPath } = await import('../template-kit/lib/kit-paths.mjs')
+  const site = 'http://site.test'
+  assert.equal(canonicalPath('/blog/archive?month=2026-07', site), '/blog/archive?month=2026-07')
+  assert.notEqual(
+    canonicalPath('/blog/archive?month=2026-06', site),
+    canonicalPath('/blog/archive?month=2026-07', site)
+  )
+  assert.equal(canonicalPath('/blog/archive', site), '/blog/archive')
+  // a value that is not a period token is not kept (a search string, a tracking parameter)
+  assert.equal(canonicalPath('/blog/archive?month=a b%20c%20d%20e%20f%20g%20h', site), '/blog/archive')
+})

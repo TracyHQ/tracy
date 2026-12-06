@@ -353,8 +353,9 @@ export function readDetails() {
       const groups = new Map()
       for (const c of parent.children) {
         const r = c.getBoundingClientRect()
-        // A row not rendered at all (in a closed tab) still counts; a rendered sliver (a spacer) does not.
-        if (c.getClientRects().length && (r.width < 40 || r.height < 20)) continue
+        // A row not rendered at all (in a closed tab) still counts; a rendered sliver (a spacer) does not. A one-line text row
+        // (a ticker item in 13px type is 19px high) is a row: a spacer is a few pixels.
+        if (c.getClientRects().length && (r.width < 40 || r.height < 12)) continue
         // A slider's script clones its cards for the loop and hides the copies from assistive technology: a copy is no row.
         if (c.getAttribute('aria-hidden') === 'true' && parent.closest(SLIDER)) continue
         const k = rowSig(c)

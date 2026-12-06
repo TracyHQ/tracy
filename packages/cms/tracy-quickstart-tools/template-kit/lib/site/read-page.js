@@ -173,8 +173,29 @@ export function readPage({ siteName, contactPattern, cmsBlock }) {
       href: a.getAttribute('href')
     }))
     if (links.length < 2 || navGroups.some((g) => g.el.contains(list))) continue
-    const box = list.closest('[data-kit-block]') ?? list.parentElement
-    const heading = box?.querySelector('h2, h3, h4, h5, h6, .module-title, .widget-title')
+    const HEADINGS = 'h2, h3, h4, h5, h6, .module-title, .widget-title'
+    // The heading of this column: the nearest wrapper of the list that holds a heading and no other list. A footer built
+    // as one block of several columns (EmDash) would otherwise give every column the first heading of the block.
+    const others = [...document.querySelectorAll('ul, ol, nav')].filter(
+      (o) =>
+        o !== list &&
+        !list.contains(o) &&
+        o.closest(FOOTER) &&
+        !o.parentElement?.closest('ul, ol') &&
+        o.querySelectorAll('a').length > 1
+    )
+    const blockRoot = list.closest('[data-kit-block]')
+    let box = list.parentElement
+    // A column drawn as `<nav><h3/><ul/></nav>` holds its heading itself.
+    let heading = list.querySelector(HEADINGS)
+    while (!heading && box && box !== blockRoot && box !== document.body) {
+      if (others.some((o) => box.contains(o) && !list.contains(o))) break
+      heading = box.querySelector(HEADINGS)
+      if (heading) break
+      box = box.parentElement
+    }
+    if (!heading && !others.length)
+      heading = (blockRoot ?? list.parentElement)?.querySelector(HEADINGS) ?? null
     navGroups.push({
       el: list,
       block: blockOf(list),

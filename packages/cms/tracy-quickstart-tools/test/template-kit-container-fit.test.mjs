@@ -129,3 +129,32 @@ test('a heading and a button with the same words are measured as two texts, each
     )
   })
 })
+
+test('a list drawn with separators of the template (a CSS dot between its items) is the slot that holds the words with their dots', async (t) => {
+  const html = `<style>${FACE}.inc{width:400px;margin:0}.inc span+span::before{content:" · "}</style>
+    <div data-kit-block="inc"><p class="inc"><span>Unlimited users</span><span>data export</span></p></div>`
+  await withPage(t, html, 800, async (page) => {
+    const fit = await page.evaluate(readTextFit, {
+      block: 'inc',
+      texts: [{ id: 'inc', text: 'Unlimited users · data export' }]
+    })
+    // 400px of 9.6px characters: 41 characters on one line
+    assert.ok(fit.inc, JSON.stringify(fit))
+    assert.ok(fit.inc.limit >= 38 && fit.inc.limit <= 42, JSON.stringify(fit))
+  })
+})
+
+test("a placeholder is measured against its field's width: the longest text that stays on the one line", async (t) => {
+  const html = `<style>${FACE}input{box-sizing:border-box;width:200px;padding:0 10px;border:0;font:16px "Liberation Mono","DejaVu Sans Mono","Courier New",monospace}</style>
+    <div data-kit-block="news"><input type="email" placeholder="you@company.com"></div>`
+  await withPage(t, html, 800, async (page) => {
+    const fit = await page.evaluate(readTextFit, {
+      block: 'news',
+      texts: [{ id: 'ph', text: 'you@company.com' }]
+    })
+    // 180px of content box, 9.6px a character: 18 characters
+    assert.ok(fit.ph, JSON.stringify(fit))
+    assert.ok(fit.ph.limit >= 17 && fit.ph.limit <= 19, JSON.stringify(fit))
+    assert.equal(fit.ph.allowed, 1)
+  })
+})

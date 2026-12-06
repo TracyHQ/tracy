@@ -330,14 +330,19 @@ c.check(
 )
 
 // S4: the version, wherever the release chain and its gates read it.
-c.eq('S4 package.json version', json(`${PKG}/package.json`).version, '1.4.19')
-c.eq('S4 template.config.json version', json(`${PKG}/template.config.json`).version, '1.4.19')
+// The case is of 1.4.19; the package has moved on to 1.4.20 (the kit-ready release), so the four places must agree with one another.
+const version = json(`${PKG}/package.json`).version
+c.check(
+  'S4 package.json version is 1.4.19 or a later 1.4.x of this line',
+  /^1\.4\.(19|[2-9]\d)$/.test(version)
+)
+c.eq('S4 template.config.json version', json(`${PKG}/template.config.json`).version, version)
 c.eq(
   'S4 docs/generated/inventory.json template.version',
   json(`${PKG}/docs/generated/inventory.json`).template?.version,
-  '1.4.19'
+  version
 )
-c.check('S4 Dockerfile label', /io\.tracy\.template\.version="1\.4\.19"/.test(text(`${PKG}/Dockerfile`)))
+c.check('S4 Dockerfile label', text(`${PKG}/Dockerfile`).includes(`io.tracy.template.version="${version}"`))
 
 // S5: the repo side of the version.
 const measure = json(`${PKG}/contracts/1.4.19/design-system-measurement.json`)
@@ -354,7 +359,7 @@ c.check(
 c.eq(
   'S5 maxVersion of the slot contract',
   json('packages/design/tracy-ds-slot/templates/emdash-tracy-saas.json').maxVersion['tracy-saas/emdash-0.x'],
-  '1.4.19'
+  version
 )
 
 // S6: the two readers of the customize check name the body field a rule rewrites, whatever its name.
