@@ -12,6 +12,9 @@ const ACTION_KEYS = new Set(['task', 'format', 'tmpl', 'print', 'return', 'type'
 // path itself, like `start=0`. Joomla and WordPress read `?page=N` as they always did: not a position.
 const POSITION_KEYS = ['start', 'limitstart', 'page']
 
+/** Query keys that narrow a listing to a period, kept in a link's address. */
+const DATE_FILTER_KEYS = ['month', 'year', 'date']
+
 /**
  * The canonical path of a same-site link, or null when the link is not a page of this site.
  * @param {string} href the link as written in the page
@@ -52,6 +55,13 @@ export function canonicalPath(href, siteUrl, aliasHosts = []) {
       break
     }
   }
+  // A listing narrowed to a period (`?month=2026-07`) is another view of the same page: its links must not collapse into
+  // the page's own address, or a month rail reads as one link repeated.
+  const filters = DATE_FILTER_KEYS.flatMap((k) => {
+    const v = u.searchParams.get(k)
+    return v && /^[\w.-]{1,16}$/.test(v) ? [`${k}=${v}`] : []
+  })
+  if (filters.length) query = `${query ? `${query}&` : '?'}${filters.join('&')}`
   return path.toLowerCase() + query
 }
 

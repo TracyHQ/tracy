@@ -377,3 +377,41 @@ test("footer columns: links that lead to the site's own pages hold pages, whatev
   )
   assert.equal(errors.length, 1)
 })
+
+test('footer columns of one block all stay, and a glyph row of profiles and a mail link holds social profiles (SaaS 1.4.20: three columns of four links read as one)', () => {
+  const link = (label, href) => ({ label, href })
+  const reads = [
+    {
+      pageId: 'page-home',
+      path: '/',
+      navGroups: [
+        {
+          block: 'footer',
+          heading: null,
+          links: [link('', 'https://github.com/x'), link('', 'mailto:hello@x.dev')]
+        },
+        { block: 'footer', heading: 'Product', links: [link('Features', '/f'), link('Pricing', '/p')] },
+        { block: 'footer', heading: 'Company', links: [link('About', '/a'), link('Contact', '/c')] }
+      ]
+    }
+  ]
+  const { navigationGroups: g, errors } = buildNavigationGroups(reads, {
+    listingTitles: new Map(),
+    menuLabels: new Set(['features', 'pricing', 'about', 'contact'])
+  })
+  assert.deepEqual(
+    g.map((x) => [x.heading, x.holds]),
+    [
+      [null, 'socialProfiles'],
+      ['Product', 'pages'],
+      ['Company', 'pages']
+    ]
+  )
+  assert.equal(errors.length, 0)
+  const kept = menuNavigationGroups({ menuBlocks: {} }, g).navigationGroups
+  assert.deepEqual(
+    kept.map((x) => x.heading),
+    [null, 'Product', 'Company'],
+    'a block of several columns keeps each of them'
+  )
+})

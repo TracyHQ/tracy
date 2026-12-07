@@ -20,10 +20,11 @@ regexTarget = "secret"
 regexes = ['''^[0-9a-f]{64}$''']
 
 [[rules.allowlists]]
-description = "Content keys (one JSON key/value per line) in generated quickstart maps, EmDash seeds and site fixtures"
+description = "Content keys (one JSON key/value per line) in generated quickstart and EmDash content maps, EmDash seeds and site fixtures"
 condition = "AND"
 paths = [
   '''(^|/)packages/cms/tracy-wordpress-quickstart/contracts/[^/]+/wp7/[^/]+/(showcase-nav-map|content-map)\.json$''',
+  '''(^|/)packages/cms/tracy-emdash-theme-[a-z0-9-]+/contracts/[^/]+/content-map\.json$''',
   '''(^|/)packages/cms/tracy-emdash-theme-business/seed/seed\.json$''',
   '''(^|/)vendor/emdash/emdash-theme-(bravada|tracy-coral|tracy-editorial)/seed/seed\.json$''',
   '''(^|/)packages/tools/tracy-site-tools/test/fixtures/(replace/emdash/site|emdash/business-en|emdash/kit-slides-v6)\.json$''',

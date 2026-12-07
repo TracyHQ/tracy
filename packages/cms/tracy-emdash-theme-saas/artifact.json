@@ -1,13 +1,13 @@
 {
 	"templateId": "tracy-saas",
 	"label": "Tracy SaaS",
-	"version": "1.4.19",
+	"version": "1.4.20",
 	"package": {
 		"name": "@tracy/emdash-theme-saas",
-		"version": "1.4.19"
+		"version": "1.4.20"
 	},
 	"demoContent": "Kinetic",
-	"generatedAt": "2026-12-05T20:41:07.291Z",
+	"generatedAt": "2026-12-06T10:40:48.001Z",
 	"cms": {
 		"name": "emdash",
 		"version": "1.1.0"
@@ -70,19 +70,19 @@
 	"checksums": {
 		"AGENTS.md": "sha256:7d598f51498088a182ee56e69bb4e701ded351ed1b4a5cfa3f1fa5caeaf352e4",
 		"docs/architecture.md": "sha256:29b5259ce79578db5e27b4558c55ed7025aa3ded27f1476328d2cba38a953e68",
-		"docs/checks-and-recovery.md": "sha256:345f20012cc292e89f24edc65ee0c5654fe8169d5cdf848981b7db85c3042609",
+		"docs/checks-and-recovery.md": "sha256:adc88e1d87426d6eb38dde5dde61600972098ff3ab2f84b2bbbaa5d9c5303704",
 		"docs/content-api.md": "sha256:2af59e7db807534d66d1d90211dbd6dca9aafffa5e6931673ed9be627d16fa70",
 		"docs/content-model.md": "sha256:30965ed654d1b8f78ff1270cb0e07b213cdf47f3770ddbe9e5c8146b2e3eeb02",
 		"docs/content-rules.md": "sha256:639838d03bd51ed97a954a9b8c3b1539c19dd2b234fd2964a1acbb13c1640cd6",
 		"docs/design-system.md": "sha256:601d0d59ee19ff7e45a5794551ef9f78860e5fc04e6a7428d1d518e4ae31e551",
-		"docs/generated/inventory.json": "sha256:050d9185b86a4317d37009d9a987416321cc38ecf1ea25dac193f133650fb1a1",
+		"docs/generated/inventory.json": "sha256:673ff59297a82db2bdc70c1b00ad1ef083f26b731ad6e9ed8ef0e80a939f42a0",
 		"docs/generated/inventory.md": "sha256:bba4ad2396446e816eca0d9bd8b39dbc51d14fd10b6167a1d1e2e5b089a1e226",
-		"docs/install.md": "sha256:aa673a7ad5d66259d58a381aa8d9899b6f91c1207c0c27065b5ba6816b61887c",
+		"docs/install.md": "sha256:82769e34d1d88312abfdf585a24c99c69d0cd55ff6908226230f03a31d172110",
 		"docs/languages.md": "sha256:51e9580f7117df4d024b293f40ee7e5e63c8c4b4ec6a76dff26bbfc6c4b64fc8",
-		"template.config.json": "sha256:89eafa38a5048a0c3716995c39d4c325689d6430a66c80c5ee19a3903c2aa7db",
+		"template.config.json": "sha256:64c3d48c17989de5143b3dac265509164248db8b4407aa820d604804272c887e",
 		"seed/seed.json": "sha256:d6452c438eca28c04d71a1f2343fcf2c90b9ba8d08ce0e2f6251780b0ffdf204",
 		"seed/media-map.json": "sha256:c1d38e79b9c100a34cdfc4d34fd5645199c3782179f59c41f636bf40fdb13f63",
-		"seed/field-map.json": "sha256:260278f9f47645a428e87307fe886777e5e45d977223f068f1c3971396c92c60",
+		"seed/field-map.json": "sha256:f2496c7dc57dca72fa03702145b90502c45119b8b7d004a33f68e42681e402ea",
 		"pnpm-lock.yaml": "sha256:d78c06ac8595fb17e4e86e935fec59a2a89bf6e0a4b312a888a4e090320419eb",
 		"tools/forms.json": "sha256:0569d2bb0f4f243d6620c952bfbef389a13b033a6bbbf5edaf1064c796bbf390",
 		"seed/media/*": "sha256:b54a3ac7bd7c74bf30dce3a51fdc06c98c8bd86ae6dae79ed5c436169f1b2445 (61 files)"

@@ -243,6 +243,47 @@ const holdsWords = (blocks) =>
   )
 
 /**
+ * The seed with the pictures its media map assigns. A theme's seed entries often leave an image field empty: the file is
+ * uploaded and written into the field when the site is seeded (`seed/media-map.json`: `targets[].{collection, slug,
+ * locale, path}`, `path` a field or `items[<i>].<sub>`). Those fields hold a picture all the same, so the content map and
+ * the roles reader see the seed as the seeded site holds it. Only fields of an entry the seed has are filled, and one
+ * that already holds a value is left as it is. The seed given is not changed.
+ * @param {any} seed
+ * @param {any} mediaMap
+ */
+export function withMediaMapPictures(seed, mediaMap) {
+  const items = Array.isArray(mediaMap?.items) ? mediaMap.items : []
+  if (!items.length || !seed?.content) return seed
+  const locale = seed.defaultLocale ?? 'en'
+  const content = {}
+  for (const [collection, entries] of Object.entries(seed.content)) {
+    content[collection] = Array.isArray(entries)
+      ? entries.map((e) => ({ ...e, data: { ...(e?.data ?? {}) } }))
+      : entries
+  }
+  for (const item of items)
+    for (const target of item?.targets ?? []) {
+      if (target?.locale && target.locale !== locale) continue
+      const entry = (Array.isArray(content[target?.collection]) ? content[target.collection] : []).find(
+        (e) => e?.slug === target.slug && (!e.locale || e.locale === locale)
+      )
+      if (!entry) continue
+      const m = /^([a-z0-9_]+)(?:\[(\d+)\]\.([a-z0-9_]+))?$/.exec(String(target.path ?? ''))
+      if (!m) continue
+      const [, field, index, sub] = m
+      const file = String(item.file ?? '')
+      if (index === undefined) {
+        if (!String(entry.data[field] ?? '').trim()) entry.data[field] = file
+      } else if (Array.isArray(entry.data[field]) && entry.data[field][Number(index)]) {
+        const rows = entry.data[field].map((row) => ({ ...row }))
+        if (!String(rows[Number(index)][sub] ?? '').trim()) rows[Number(index)][sub] = file
+        entry.data[field] = rows
+      }
+    }
+  return { ...seed, content }
+}
+
+/**
  * The content-map view of a field map's roles: one slot per entry field (and per repeater item sub-field) that has a
  * role, keyed the way the slot inventory keys them (`<collection>.<slug>.<field>`, `...<field>[<i>].<sub>`,
  * `settings.<field>`), with the `role` and `group` fields of a content-map slot. Feed it to `checkContentMapRoles` and
@@ -342,6 +383,15 @@ export function contentMapOfFieldMap({ seed, fieldMap }) {
         item: 0,
         kind: decl.group?.kind
       })
+      // The term's description (words a listing page prints under its heading) is a slot of its own: its role is
+      // `taxonomyRoles.<name>.descriptionRole`, a paragraph unless the theme says another.
+      if (typeof term.description === 'string' && term.description.trim())
+        slotOf(
+          `${key}.description`,
+          decl.descriptionRole ?? 'editorial.paragraph',
+          null,
+          `taxonomy.${taxonomy.name}`
+        )
     }
   }
 
@@ -391,7 +441,10 @@ export function contentMapOfFieldMap({ seed, fieldMap }) {
  */
 export function fieldMapRolesOf(seedDir, { contract = null } = {}) {
   if (!seedDir) return null
-  const seed = readJson(path.join(seedDir, 'seed.json'))
+  const seed = withMediaMapPictures(
+    readJson(path.join(seedDir, 'seed.json')),
+    readJson(path.join(seedDir, 'media-map.json'))
+  )
   const fieldMap = normalizeFieldMap(readJson(path.join(seedDir, 'field-map.json')), seed)
   if (!fieldMap || !fieldMapDeclaresRoles(fieldMap)) return null
   const contentMap = contentMapOfFieldMap({ seed, fieldMap })

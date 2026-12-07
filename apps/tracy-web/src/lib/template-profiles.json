@@ -4047,6 +4047,12 @@
         "brandReady": true,
         "faviconReady": true,
         "note": "As 1.4.14: 1.4.19 is cut from the theme on develop (the Content API reader of 1.4.15 and 1.4.16, the cross-spawn 7.1.0 override) with the design-system role variables declared, the legal, article and landing copy rules of seed/personalize.json and the breadcrumb word read from the interface words; the logo spot, the brand settings and the favicon answer the logo and favicon rules of the Customize your site check as 1.4.14 did (a pair of logos, brand and favicon written by the customer's files)."
+      },
+      "1.4.20": {
+        "logos": "pair",
+        "brandReady": true,
+        "faviconReady": true,
+        "note": "As 1.4.19: 1.4.20 is the 1.4.19 storefront with the version and the files the road reads: slot roles on every field of seed/field-map.json (place-content-roles/3), seed/slot-limits.json for the texts no box limits, and a content map whose generator gives every picture, term description and embedded address a slot. Nothing a visitor sees changes; 1.4.19 was cut from the theme on develop (the Content API reader of 1.4.15 and 1.4.16, the cross-spawn 7.1.0 override) with the design-system role variables declared, the legal, article and landing copy rules of seed/personalize.json and the breadcrumb word read from the interface words; the logo spot, the brand settings and the favicon answer the logo and favicon rules of the Customize your site check as 1.4.14 did (a pair of logos, brand and favicon written by the customer's files)."
       }
     },
     "tracy-morgan/emdash-0.x": {

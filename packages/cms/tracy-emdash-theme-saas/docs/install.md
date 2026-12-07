@@ -11,7 +11,7 @@ Node >= 22.23.4 (24.11.1 is what the template was built with) and pnpm 11 (`pack
 lockfile. `better-sqlite3`, `esbuild` and `sharp` compile native parts during install.
 
 Also on the machine: `curl` (bootstrap), `rsync` and `lsof` (`tools/clean-install.sh`), and network access during `pnpm
-install` and `pnpm build` (the build downloads the web fonts). A full install from an empty folder takes about 30 seconds.
+install` (the packages; the web fonts ship inside the package in `src/fonts/`, the build downloads none). A full install from an empty folder takes about 30 seconds.
 For the browser tools (`admin-session`, `admin-roundtrip`, `forms-check`, `audit`, `qa`) Playwright needs a Chromium:
 `pnpm exec playwright install chromium`, or point `RENDER_CHROME_PATH=<executable>` (or `RENDER_CHROME_CHANNEL=chrome`) at one. The same variable is needed by `node --test tests/*.test.mjs` (`tests/audit.test.mjs` starts a browser).
 

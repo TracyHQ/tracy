@@ -43,7 +43,51 @@ export function readTextFit({ block, texts }) {
       return have === want || (want.length >= 40 && have.startsWith(want))
     })
     // The innermost element that shows the whole text.
-    return hits.find((el) => !hits.some((h) => h !== el && el.contains(h) && shown(h)) && shown(el)) ?? null
+    const exact =
+      hits.find((el) => !hits.some((h) => h !== el && el.contains(h) && shown(h)) && shown(el)) ?? null
+    if (exact || want.length < 8) return exact
+    // A list the template draws with separators of its own (a CSS `::before` dot between the items of one slot) reads
+    // without them: the same letters and figures in the same order are the same words.
+    const bare = (v) => v.replace(/[^\p{L}\p{N}]+/gu, '')
+    const loose = bare(want)
+    const near = all.filter((el) => {
+      if ([...taken].some((t) => t === el || t.contains(el) || el.contains(t))) return false
+      return bare(norm(el.innerText ?? el.textContent)) === loose
+    })
+    return near.find((el) => !near.some((h) => h !== el && el.contains(h) && shown(h)) && shown(el)) ?? null
+  }
+  // The input whose `placeholder` is this text: the box is the field's own width, one line.
+  const fieldOf = (text, taken = new Set()) => {
+    const want = norm(text)
+    if (!want) return null
+    return (
+      [...root.querySelectorAll('input[placeholder], textarea[placeholder]')].find(
+        (el) => !taken.has(el) && norm(el.getAttribute('placeholder')) === want && shown(el)
+      ) ?? null
+    )
+  }
+  /**
+   * The longest placeholder that stays on the field's one line: the text is measured with the field's own font
+   * (a canvas), against the width of its content box.
+   */
+  const placeholderFit = (el, demo) => {
+    const cs = getComputedStyle(el)
+    const ctx = document.createElement('canvas').getContext('2d')
+    ctx.font = `${cs.fontStyle} ${cs.fontWeight} ${cs.fontSize} ${cs.fontFamily}`
+    const room =
+      el.getBoundingClientRect().width -
+      parseFloat(cs.paddingLeft) -
+      parseFloat(cs.paddingRight) -
+      parseFloat(cs.borderLeftWidth) -
+      parseFloat(cs.borderRightWidth)
+    const fill = (n) => {
+      let t = `${demo} `
+      while (t.length < n) t += `${demo} `
+      return t.slice(0, n)
+    }
+    let n = 0
+    while (n < 400 && ctx.measureText(fill(n + 1)).width <= room) n++
+    return { limit: n, lines: 1, allowed: 1, demo: demo.length }
   }
   const linesOf = (el) => {
     const range = document.createRange()
@@ -63,7 +107,15 @@ export function readTextFit({ block, texts }) {
   const out = {}
   for (const { id, text, lines: wanted } of texts) {
     const el = boxOf(text, used)
-    if (!el) continue
+    if (!el) {
+      const field = fieldOf(text, used)
+      if (field) {
+        used.add(field)
+        const fit = placeholderFit(field, String(text).trim())
+        if (fit.limit > 0 && fit.limit < 400) out[id] = fit
+      }
+      continue
+    }
     used.add(el)
     const saved = el.innerHTML
     // innerText, not textContent: a forced line break (<br>) is a space between the words, never words run together.

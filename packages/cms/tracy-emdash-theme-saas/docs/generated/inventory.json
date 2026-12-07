@@ -4,7 +4,7 @@
   "template": {
     "id": "tracy-saas",
     "label": "Tracy SaaS",
-    "version": "1.4.19"
+    "version": "1.4.20"
   },
   "locales": {
     "default": "en",
@@ -1304,9 +1304,9 @@
   ],
   "inputs": {
     "astro.config.mjs": "sha256:5c7b13345bc12e69dbfac81736f15cf49f14619885feb81e30bffcca7a19eba0",
-    "package.json": "sha256:5bc371679a6abaaf338792e5380e863aa24bb2bce21362cf1c7404ee4aa6608b",
+    "package.json": "sha256:2eb6e7d2822342f9502093c6d028fac5153f36f9a733633f8d8925963f9ed3d0",
     "pnpm-lock.yaml": "sha256:d78c06ac8595fb17e4e86e935fec59a2a89bf6e0a4b312a888a4e090320419eb",
-    "seed/field-map.json": "sha256:260278f9f47645a428e87307fe886777e5e45d977223f068f1c3971396c92c60",
+    "seed/field-map.json": "sha256:f2496c7dc57dca72fa03702145b90502c45119b8b7d004a33f68e42681e402ea",
     "seed/media-map.json": "sha256:c1d38e79b9c100a34cdfc4d34fd5645199c3782179f59c41f636bf40fdb13f63",
     "seed/seed.json": "sha256:d6452c438eca28c04d71a1f2343fcf2c90b9ba8d08ce0e2f6251780b0ffdf204",
     "src/components/blog/AuthorProfile.astro": "sha256:f604236f649fb77e69bb89105e680c8f00be0426d1a06e24085f2aa8a72bf1e1",
@@ -1396,7 +1396,7 @@
     "src/views/Search.astro": "sha256:612767d9738d804e8315e880eed5ab17d50d0994c6cb05060cf96d1fb51616be",
     "src/views/Sections.astro": "sha256:76b6ae2bee68ec91c5927cc3f401212fa59ab20b96046652e0631e1acce5a4d0",
     "src/views/Terms.astro": "sha256:e7c9972f5bfef17f7a27f717db24709a5cb8297278a7cb9f91b1da3624909635",
-    "template.config.json": "sha256:89eafa38a5048a0c3716995c39d4c325689d6430a66c80c5ee19a3903c2aa7db",
+    "template.config.json": "sha256:64c3d48c17989de5143b3dac265509164248db8b4407aa820d604804272c887e",
     "tools/forms.json": "sha256:0569d2bb0f4f243d6620c952bfbef389a13b033a6bbbf5edaf1064c796bbf390",
     "tools/generate-docs.mjs": "sha256:71c09e89379bec8f70ebbf9d1adf3dc280df819a16281d1742fcef09ba13c867"
   }
