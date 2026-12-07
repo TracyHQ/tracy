@@ -1,0 +1,3 @@
+- **The language policy lists the kit lines of the Tracy SaaS 1.4.20 EmDash release** — hano-xbt (with Claude) · #PRNUM · `chore/language-policy-emdash-saas-1-4-20` · 2026-12-07
+  **Affects:** nobody else. The Tracy SaaS 1.4.20 pull request (#811) has a `language-policy` gate that reads the policy from the base branch, so these rows must reach `develop` first.
+  **Why / Measured:** the template kit `contracts/1.4.20/template-kit.json` carries demo slot samples and looks (author and customer names, article titles) with accented letters, middle dots or typographic dashes on 54 lines. This adds 13 rows (the line's sha256 and its count in the file, per indentation). On the #811 head, develop's policy gives 54 findings in that file; with these rows it gives 0.
