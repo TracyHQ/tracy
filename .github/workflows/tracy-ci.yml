@@ -238,7 +238,7 @@ jobs:
       # `.node-version` here and the assert below checks what it installed. Skipped on our runners.
       - name: Set up Node on a GitHub-hosted runner
         if: runner.environment == 'github-hosted'
-        uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
         with:
           node-version-file: .node-version
 
@@ -331,7 +331,7 @@ jobs:
       # `.node-version`. Skipped on our runners, whose image carries it.
       - name: Set up Node on a GitHub-hosted runner
         if: runner.environment == 'github-hosted'
-        uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
         with:
           node-version-file: .node-version
 
@@ -532,7 +532,7 @@ jobs:
       - name: Create repository-scoped CI read token
         id: ci-app
         if: github.event_name != 'pull_request' || github.event.pull_request.head.repo.full_name == github.repository
-        uses: actions/create-github-app-token@64ab729a6294000f5aa4a4bc0b73d1f32bc45510 # v3.3.0
+        uses: actions/create-github-app-token@f418cff399f7aef4c2f0ad47e25ca7a6abbdd6fc # v3.4.0
         with:
           client-id: ${{ vars.TRACY_CI_MERGE_APP_CLIENT_ID }}
           private-key: ${{ secrets.TRACY_CI_MERGE_APP_PRIVATE_KEY }}
@@ -642,7 +642,7 @@ jobs:
       # `.node-version` here and the assert below checks what it installed. Skipped on our runners.
       - name: Set up Node on a GitHub-hosted runner
         if: runner.environment == 'github-hosted'
-        uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
         with:
           node-version-file: .node-version
 
@@ -883,7 +883,7 @@ jobs:
       # install what it carried, and the assert then checks what `setup-node` installed.
       - name: Set up Node on a GitHub-hosted runner
         if: runner.environment == 'github-hosted'
-        uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
         with:
           node-version-file: .node-version
       # The runner image's `php` cli (`tracy-runners@bf07c3a`), for the tests that run real PHP.
@@ -1350,7 +1350,7 @@ jobs:
         run: rm -f "$RUNNER_TEMP/vendor_deploy"
 
       - name: Set up Node from .node-version
-        uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
         with:
           node-version-file: .node-version
 
@@ -1402,7 +1402,7 @@ jobs:
       # GitHub-hosted only (a pull request without `ci:self-hosted`), as in `plan`.
       - name: Set up Node on a GitHub-hosted runner
         if: runner.environment == 'github-hosted'
-        uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
         with:
           node-version-file: .node-version
 
@@ -1483,7 +1483,7 @@ jobs:
       # `.node-version` here and the assert below checks what it installed. Skipped on our runners.
       - name: Set up Node on a GitHub-hosted runner
         if: runner.environment == 'github-hosted'
-        uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
         with:
           node-version-file: .node-version
       # The runner image's `php` cli (`tracy-runners@bf07c3a`), for the tests that run real PHP.
@@ -1599,7 +1599,7 @@ jobs:
 
       - name: Set up Node
         if: steps.submodule.outputs.available == 'true'
-        uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
         with:
           node-version-file: .node-version
 
