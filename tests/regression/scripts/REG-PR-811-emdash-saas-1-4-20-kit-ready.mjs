@@ -1,5 +1,5 @@
 /**
- * REG-PR-999993-emdash-saas-1-4-20-kit-ready: Tracy SaaS 1.4.20 declares its slot roles and limits, the content map its
+ * REG-PR-811-emdash-saas-1-4-20-kit-ready: Tracy SaaS 1.4.20 declares its slot roles and limits, the content map its
  * generator makes gives every picture, term description and embedded address a slot, the measured content coverage has
  * no open hole and no failing label rule, the template kit is the one the contract implies, and the pack is the
  * 1.4.20 one. One `ok -`/`not ok -` line per `expect` of the case. No database, no stand, no network.

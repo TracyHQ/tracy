@@ -1,14 +1,14 @@
 {
-  "id": "REG-PR-999993-emdash-saas-1-4-20-kit-ready",
+  "id": "REG-PR-811-emdash-saas-1-4-20-kit-ready",
   "kind": "fix",
   "title": "Tracy SaaS EmDash 1.4.20: slot roles and limits declared, every picture, term description and embedded address has a slot, content coverage has no open hole and no failing label rule, and the kit is approved with no more errors than JA Fresco 0.1.1",
-  "pr": 999993,
+  "pr": 811,
   "area": "templates/emdash/saas",
   "cms": ["em"],
   "needs": [],
   "flaky_model": false,
   "steps": [
-    "S1: In the TCH checkout run `node tests/regression/scripts/REG-PR-999993-emdash-saas-1-4-20-kit-ready.mjs` (no database, no stand, no network, no model).",
+    "S1: In the TCH checkout run `node tests/regression/scripts/REG-PR-811-emdash-saas-1-4-20-kit-ready.mjs` (no database, no stand, no network, no model).",
     "S2: Read one `ok -`/`not ok -` line per expect; the script exits 0 only when every line is ok."
   ],
   "expect": [
@@ -25,7 +25,7 @@
   },
   "fence": "the files of a contract folder the Road to live reads (template-kit, content-coverage, content-map); the kit zip name; the pack's include list",
   "run": {
-    "cmd": ["node", "tests/regression/scripts/REG-PR-999993-emdash-saas-1-4-20-kit-ready.mjs"],
+    "cmd": ["node", "tests/regression/scripts/REG-PR-811-emdash-saas-1-4-20-kit-ready.mjs"],
     "needs": [],
     "timeout_s": 300
   }
