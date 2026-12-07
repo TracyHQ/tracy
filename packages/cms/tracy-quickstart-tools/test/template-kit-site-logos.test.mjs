@@ -465,6 +465,65 @@ test('a logo inside a block that holds no slot with its file is the site setting
   )
 })
 
+test('a logo found in no block is the frame of the one module whose logo slot holds its file, when no setting does', () => {
+  const extra = {
+    ...map,
+    entities: [...map.entities, { key: 'module-60', kind: 'module', identity: { module: 'mod_custom' } }],
+    slots: [
+      ...map.slots,
+      {
+        key: 'module-60.1',
+        entity: 'module-60',
+        type: 'image',
+        role: 'business.logo',
+        sample: 'images/demo/footer-logo.png'
+      }
+    ]
+  }
+  const reads = [
+    {
+      pageId: 'page-home',
+      theme: null,
+      opening: true,
+      logos: [
+        // A module printed bare (no chrome, no id) in a footer position: the page reader names no block around it.
+        logo('images/demo/footer-logo.png', 'footer', null, null, true, '#ffffff'),
+        // A file two modules type into their content: two holders, so neither is picked.
+        logo('images/demo/badge.png', 'footer', null, null, true, '#ffffff')
+      ]
+    }
+  ]
+  const settings = [{ key: 'site_logo', value: 'images/demo/logo-light.png', prints: [] }]
+  const twice = {
+    ...extra,
+    slots: [
+      ...extra.slots,
+      {
+        key: 'module-61.0',
+        entity: 'module-61',
+        type: 'image',
+        role: 'business.logo',
+        sample: 'images/demo/badge.png'
+      },
+      {
+        key: 'module-62.0',
+        entity: 'module-62',
+        type: 'image',
+        role: 'business.logo',
+        sample: 'images/demo/badge.png'
+      }
+    ]
+  }
+  const { logoSpots } = buildLogoSpots({ reads, map: twice, settings, isFreeHtml: () => true })
+  assert.deepEqual(
+    logoSpots.map((s) => [s.demoFiles[0], s.frameId, s.setting]),
+    [
+      ['images/demo/footer-logo.png', 'block-60.1', null],
+      ['images/demo/badge.png', null, null]
+    ]
+  )
+})
+
 test('a logo with no slot is written by the template setting whose layout prints there, holding its file or empty', () => {
   const reads = [
     {
