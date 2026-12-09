@@ -6288,7 +6288,12 @@ window.__ModuleLoader__.load({
           "workspace.wait.brief": "Bereit\u0020zum\u0020Schreiben.\u0020Starten\u0020Sie\u0020es\u0020oben\u0020unter\u0020Fortschritt.",
           "workspace.wait.build": "Bereit\u0020zum\u0020Bauen.\u0020Starten\u0020Sie\u0020es\u0020oben\u0020unter\u0020Fortschritt.",
           "workspace.wait.research": "Wird\u0020recherchiert.\u0020Der\u0020Fortschritt\u0020steht\u0020oben.",
-          "workspace.wait.site": "Nach\u0020dem\u0020Site-Inhaltsbrief"
+          "workspace.wait.site": "Nach\u0020dem\u0020Site-Inhaltsbrief",
+          "find.buildFailed": "Die\u0020Erstellung\u0020f\u00fcr\u0020{name}\u0020konnte\u0020nicht\u0020starten:\u0020{reason}",
+          "reason.research_not_done": "Die\u0020Recherche\u0020ist\u0020noch\u0020nicht\u0020abgeschlossen.\u0020\u00d6ffnen\u0020Sie\u0020das\u0020Unternehmen,\u0020um\u0020sie\u0020fortzusetzen\u0020oder\u0020neu\u0020zu\u0020recherchieren.",
+          "reason.research_required": "Zuerst\u0020ist\u0020eine\u0020Recherche\u0020n\u00f6tig.\u0020\u00d6ffnen\u0020Sie\u0020das\u0020Unternehmen,\u0020um\u0020es\u0020zu\u0020recherchieren.",
+          "reason.demo_build_daily_limit": "Das\u0020heutige\u0020Erstellungslimit\u0020ist\u0020erreicht.\u0020Versuchen\u0020Sie\u0020es\u0020nach\u002000:00\u0020UTC\u0020erneut.",
+          "reason.build_exists": "Dieses\u0020Unternehmen\u0020hat\u0020bereits\u0020eine\u0020Site\u0020aus\u0020diesem\u0020Template.\u0020\u00d6ffnen\u0020Sie\u0020das\u0020Unternehmen,\u0020um\u0020sie\u0020anzusehen,\u0020oder\u0020entfernen\u0020Sie\u0020sie\u0020zuerst."
         }
       },
       "es": {
@@ -13564,7 +13569,12 @@ window.__ModuleLoader__.load({
           "workspace.wait.brief": "Listo\u0020para\u0020redactar.\u0020In\u00edcialo\u0020en\u0020Progreso,\u0020arriba.",
           "workspace.wait.build": "Listo\u0020para\u0020crear.\u0020In\u00edcialo\u0020en\u0020Progreso,\u0020arriba.",
           "workspace.wait.research": "En\u0020investigaci\u00f3n.\u0020El\u0020progreso\u0020se\u0020muestra\u0020arriba.",
-          "workspace.wait.site": "Despu\u00e9s\u0020del\u0020site\u0020content\u0020brief"
+          "workspace.wait.site": "Despu\u00e9s\u0020del\u0020site\u0020content\u0020brief",
+          "find.buildFailed": "No\u0020se\u0020pudo\u0020iniciar\u0020la\u0020creaci\u00f3n\u0020para\u0020{name}:\u0020{reason}",
+          "reason.research_not_done": "Su\u0020investigaci\u00f3n\u0020no\u0020ha\u0020terminado.\u0020Abre\u0020el\u0020negocio\u0020para\u0020reanudarla\u0020o\u0020investigarlo\u0020de\u0020nuevo.",
+          "reason.research_required": "Primero\u0020necesita\u0020una\u0020investigaci\u00f3n.\u0020Abre\u0020el\u0020negocio\u0020para\u0020investigarlo.",
+          "reason.demo_build_daily_limit": "Se\u0020alcanz\u00f3\u0020el\u0020l\u00edmite\u0020de\u0020creaciones\u0020de\u0020hoy.\u0020Int\u00e9ntalo\u0020de\u0020nuevo\u0020despu\u00e9s\u0020de\u0020las\u002000:00\u0020UTC.",
+          "reason.build_exists": "Este\u0020negocio\u0020ya\u0020tiene\u0020un\u0020site\u0020de\u0020este\u0020template.\u0020Abre\u0020el\u0020negocio\u0020para\u0020verlo,\u0020o\u0020elim\u00ednalo\u0020primero."
         },
         "trajectory": {
           "attachment.imageName": "Imagen\u0020{index}",
@@ -20174,7 +20184,12 @@ window.__ModuleLoader__.load({
           "workspace.wait.brief": "Pr\u00eat\u0020\u00e0\u0020\u00eatre\u0020r\u00e9dig\u00e9.\u0020Lancez-le\u0020dans\u0020Progression\u0020ci-dessus.",
           "workspace.wait.build": "Pr\u00eat\u0020\u00e0\u0020\u00eatre\u0020construit.\u0020Lancez-le\u0020dans\u0020Progression\u0020ci-dessus.",
           "workspace.wait.research": "En\u0020cours\u0020de\u0020recherche.\u0020La\u0020progression\u0020est\u0020affich\u00e9e\u0020ci-dessus.",
-          "workspace.wait.site": "Apr\u00e8s\u0020le\u0020brief\u0020de\u0020contenu\u0020du\u0020site"
+          "workspace.wait.site": "Apr\u00e8s\u0020le\u0020brief\u0020de\u0020contenu\u0020du\u0020site",
+          "find.buildFailed": "Impossible\u0020de\u0020lancer\u0020la\u0020construction\u0020pour\u0020{name}\u0020:\u0020{reason}",
+          "reason.research_not_done": "Sa\u0020recherche\u0020n\u2019est\u0020pas\u0020termin\u00e9e.\u0020Ouvrez\u0020l\u2019entreprise\u0020pour\u0020la\u0020reprendre\u0020ou\u0020la\u0020relancer.",
+          "reason.research_required": "Une\u0020recherche\u0020est\u0020d\u2019abord\u0020n\u00e9cessaire.\u0020Ouvrez\u0020l\u2019entreprise\u0020pour\u0020la\u0020rechercher.",
+          "reason.demo_build_daily_limit": "La\u0020limite\u0020de\u0020constructions\u0020du\u0020jour\u0020est\u0020atteinte.\u0020R\u00e9essayez\u0020apr\u00e8s\u002000:00\u0020UTC.",
+          "reason.build_exists": "Cette\u0020entreprise\u0020a\u0020d\u00e9j\u00e0\u0020un\u0020site\u0020issu\u0020de\u0020ce\u0020template.\u0020Ouvrez\u0020l\u2019entreprise\u0020pour\u0020le\u0020voir,\u0020ou\u0020supprimez-le\u0020d\u2019abord."
         }
       },
       "it": {
@@ -26455,7 +26470,12 @@ window.__ModuleLoader__.load({
           "workspace.wait.brief": "Pronto\u0020per\u0020la\u0020scrittura.\u0020Avviala\u0020in\u0020Avanzamento\u0020sopra.",
           "workspace.wait.build": "Pronto\u0020per\u0020la\u0020creazione.\u0020Avviala\u0020in\u0020Avanzamento\u0020sopra.",
           "workspace.wait.research": "Ricerca\u0020in\u0020corso.\u0020L'avanzamento\u0020\u00e8\u0020mostrato\u0020sopra.",
-          "workspace.wait.site": "Dopo\u0020il\u0020site\u0020content\u0020brief"
+          "workspace.wait.site": "Dopo\u0020il\u0020site\u0020content\u0020brief",
+          "find.buildFailed": "Impossibile\u0020avviare\u0020la\u0020creazione\u0020per\u0020{name}:\u0020{reason}",
+          "reason.research_not_done": "La\u0020ricerca\u0020non\u0020\u00e8\u0020ancora\u0020finita.\u0020Apri\u0020l\u2019attivit\u00e0\u0020per\u0020riprenderla\u0020o\u0020ripetere\u0020la\u0020ricerca.",
+          "reason.research_required": "Serve\u0020prima\u0020una\u0020ricerca.\u0020Apri\u0020l\u2019attivit\u00e0\u0020per\u0020avviarla.",
+          "reason.demo_build_daily_limit": "Il\u0020limite\u0020di\u0020creazioni\u0020di\u0020oggi\u0020\u00e8\u0020stato\u0020raggiunto.\u0020Riprova\u0020dopo\u0020le\u002000:00\u0020UTC.",
+          "reason.build_exists": "Questa\u0020attivit\u00e0\u0020ha\u0020gi\u00e0\u0020un\u0020site\u0020da\u0020questo\u0020template.\u0020Apri\u0020l\u2019attivit\u00e0\u0020per\u0020vederlo,\u0020oppure\u0020rimuovilo\u0020prima."
         }
       },
       "nl": {
@@ -32736,7 +32756,12 @@ window.__ModuleLoader__.load({
           "workspace.wait.brief": "Klaar\u0020om\u0020te\u0020schrijven.\u0020Start\u0020het\u0020bij\u0020Voortgang\u0020hierboven.",
           "workspace.wait.build": "Klaar\u0020om\u0020te\u0020bouwen.\u0020Start\u0020het\u0020bij\u0020Voortgang\u0020hierboven.",
           "workspace.wait.research": "Wordt\u0020onderzocht.\u0020De\u0020voortgang\u0020staat\u0020hierboven.",
-          "workspace.wait.site": "Na\u0020de\u0020site-briefing"
+          "workspace.wait.site": "Na\u0020de\u0020site-briefing",
+          "find.buildFailed": "Kon\u0020de\u0020bouw\u0020voor\u0020{name}\u0020niet\u0020starten:\u0020{reason}",
+          "reason.research_not_done": "Het\u0020onderzoek\u0020is\u0020nog\u0020niet\u0020klaar.\u0020Open\u0020het\u0020bedrijf\u0020om\u0020het\u0020te\u0020hervatten\u0020of\u0020opnieuw\u0020te\u0020onderzoeken.",
+          "reason.research_required": "Eerst\u0020is\u0020onderzoek\u0020nodig.\u0020Open\u0020het\u0020bedrijf\u0020om\u0020het\u0020te\u0020onderzoeken.",
+          "reason.demo_build_daily_limit": "De\u0020bouwlimiet\u0020van\u0020vandaag\u0020is\u0020bereikt.\u0020Probeer\u0020het\u0020opnieuw\u0020na\u002000:00\u0020UTC.",
+          "reason.build_exists": "Dit\u0020bedrijf\u0020heeft\u0020al\u0020een\u0020site\u0020van\u0020deze\u0020template.\u0020Open\u0020het\u0020bedrijf\u0020om\u0020die\u0020te\u0020bekijken,\u0020of\u0020verwijder\u0020die\u0020eerst."
         }
       },
       "zh": {
@@ -38339,7 +38364,12 @@ window.__ModuleLoader__.load({
           "workspace.wait.brief": "\u53ef\u4ee5\u5f00\u59cb\u64b0\u5199\u3002\u8bf7\u5728\u4e0a\u65b9\u7684\u8fdb\u5ea6\u4e2d\u542f\u52a8\u3002",
           "workspace.wait.build": "\u53ef\u4ee5\u5f00\u59cb\u6784\u5efa\u3002\u8bf7\u5728\u4e0a\u65b9\u7684\u8fdb\u5ea6\u4e2d\u542f\u52a8\u3002",
           "workspace.wait.research": "\u6b63\u5728\u8c03\u7814\u3002\u8fdb\u5ea6\u663e\u793a\u5728\u4e0a\u65b9\u3002",
-          "workspace.wait.site": "\u5728\u0020site\u0020\u5185\u5bb9\u0020brief\u0020\u4e4b\u540e"
+          "workspace.wait.site": "\u5728\u0020site\u0020\u5185\u5bb9\u0020brief\u0020\u4e4b\u540e",
+          "find.buildFailed": "\u65e0\u6cd5\u5f00\u59cb\u4e3a\u0020{name}\u0020\u642d\u5efa\uff1a{reason}",
+          "reason.research_not_done": "\u8c03\u7814\u5c1a\u672a\u5b8c\u6210\u3002\u8bf7\u6253\u5f00\u8be5\u5546\u5bb6\u7ee7\u7eed\u8c03\u7814\u6216\u91cd\u65b0\u8c03\u7814\u3002",
+          "reason.research_required": "\u9700\u8981\u5148\u8fdb\u884c\u8c03\u7814\u3002\u8bf7\u6253\u5f00\u8be5\u5546\u5bb6\u5f00\u59cb\u8c03\u7814\u3002",
+          "reason.demo_build_daily_limit": "\u5df2\u8fbe\u5230\u4eca\u65e5\u642d\u5efa\u4e0a\u9650\u3002\u8bf7\u5728\u0020UTC\u002000:00\u0020\u4e4b\u540e\u91cd\u8bd5\u3002",
+          "reason.build_exists": "\u8be5\u5546\u5bb6\u5df2\u6709\u4e00\u4e2a\u7528\u6b64\u0020template\u0020\u642d\u5efa\u7684\u0020site\u3002\u8bf7\u6253\u5f00\u8be5\u5546\u5bb6\u67e5\u770b\uff0c\u6216\u5148\u5c06\u5176\u5220\u9664\u3002"
         }
       }
     }

@@ -1512,5 +1512,10 @@
   "workspace.wait.brief": "Pronto per la scrittura. Avviala in Avanzamento sopra.",
   "workspace.wait.build": "Pronto per la creazione. Avviala in Avanzamento sopra.",
   "workspace.wait.research": "Ricerca in corso. L'avanzamento è mostrato sopra.",
-  "workspace.wait.site": "Dopo il site content brief"
+  "workspace.wait.site": "Dopo il site content brief",
+  "find.buildFailed": "Impossibile avviare la creazione per {name}: {reason}",
+  "reason.research_not_done": "La ricerca non è ancora finita. Apri l’attività per riprenderla o ripetere la ricerca.",
+  "reason.research_required": "Serve prima una ricerca. Apri l’attività per avviarla.",
+  "reason.demo_build_daily_limit": "Il limite di creazioni di oggi è stato raggiunto. Riprova dopo le 00:00 UTC.",
+  "reason.build_exists": "Questa attività ha già un site da questo template. Apri l’attività per vederlo, oppure rimuovilo prima."
 }

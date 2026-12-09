@@ -916,21 +916,28 @@ export function createWebsiteBuilder(deps) {
           'INVALID_REVISION_ID',
           'Send the shown brief’s id as "revisionId", or leave it out; a Retry keeps its own brief.'
         )
+      let published = false
       if (b.fromFind === true) {
         const [research] = await findResearchOf(
           pool,
           [{ provider: opp.provider, providerId: opp.provider_id }],
           who.accountId
         )
-        if (!usableResearch(research) && !(research?.completed_at && research?.own_profile))
+        published = usableResearch(research)
+        if (!published && !(research?.completed_at && research?.own_profile))
           return refuse(c, 409, 'RESEARCH_REQUIRED', 'Research this place before building a demo.')
       }
       // 🔒 A BUILD FROM THE RESEARCH NEEDS THE RESEARCH (local stand 24/10/2026): an agent build was accepted while its
       // research stood paused on a website timeout, froze 0 sources and 0 photos, and the agent built a site of
       // template words. A paused or failed research is resumed or run again first; a Retry continues its own build.
+      // A Find build of a card with no research of its own reads the place's published research instead (the row's
+      // "Researched …", which outlives a deleted card; the brief reads that snapshot, `placeViewOf`). It is accepted
+      // only when the research the build freezes holds a source it read (`researchFromPlace`, `demo-actions.js`).
+      let researchFromPlace = false
       if (b.workflow === 'agent-demo/1' && !b.retryOf) {
         const latest = (await jobsOfOpportunity(pool, opp.id)).find((j) => j.kind === 'research')
-        if (latest?.state !== 'completed')
+        researchFromPlace = published && !latest
+        if (latest?.state !== 'completed' && !researchFromPlace)
           return refuse(
             c,
             409,
@@ -957,6 +964,7 @@ export function createWebsiteBuilder(deps) {
             selection: b.selection,
             workflow: b.workflow,
             chatMode: b.chatMode,
+            ...(researchFromPlace ? { researchFromPlace: true } : {}),
             ...(b.label === undefined ? {} : { label: b.label.trim() }),
             ...(b.revisionId === undefined ? {} : { briefRevisionId: b.revisionId })
           }

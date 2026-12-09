@@ -1512,5 +1512,10 @@
   "workspace.wait.brief": "可以开始撰写。请在上方的进度中启动。",
   "workspace.wait.build": "可以开始构建。请在上方的进度中启动。",
   "workspace.wait.research": "正在调研。进度显示在上方。",
-  "workspace.wait.site": "在 site 内容 brief 之后"
+  "workspace.wait.site": "在 site 内容 brief 之后",
+  "find.buildFailed": "无法开始为 {name} 搭建：{reason}",
+  "reason.research_not_done": "调研尚未完成。请打开该商家继续调研或重新调研。",
+  "reason.research_required": "需要先进行调研。请打开该商家开始调研。",
+  "reason.demo_build_daily_limit": "已达到今日搭建上限。请在 UTC 00:00 之后重试。",
+  "reason.build_exists": "该商家已有一个用此 template 搭建的 site。请打开该商家查看，或先将其删除。"
 }

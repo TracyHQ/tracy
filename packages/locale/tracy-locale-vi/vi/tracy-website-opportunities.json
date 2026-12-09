@@ -1512,5 +1512,10 @@
   "workspace.wait.brief": "Sẵn sàng để viết. Hãy bắt đầu ở mục Tiến độ phía trên.",
   "workspace.wait.build": "Sẵn sàng để dựng. Hãy bắt đầu ở mục Tiến độ phía trên.",
   "workspace.wait.research": "Đang được nghiên cứu. Tiến độ hiển thị ở phía trên.",
-  "workspace.wait.site": "Sau brief nội dung site"
+  "workspace.wait.site": "Sau brief nội dung site",
+  "find.buildFailed": "Không bắt đầu dựng site cho {name} được: {reason}",
+  "reason.research_not_done": "Việc nghiên cứu chưa xong. Hãy mở doanh nghiệp để tiếp tục hoặc nghiên cứu lại.",
+  "reason.research_required": "Cần nghiên cứu trước. Hãy mở doanh nghiệp để nghiên cứu.",
+  "reason.demo_build_daily_limit": "Đã đạt giới hạn lượt dựng hôm nay. Hãy thử lại sau 00:00 UTC.",
+  "reason.build_exists": "Doanh nghiệp này đã có một site từ template này. Hãy mở doanh nghiệp để xem, hoặc xoá site đó trước."
 }

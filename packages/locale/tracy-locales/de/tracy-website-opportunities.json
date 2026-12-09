@@ -1512,5 +1512,10 @@
   "workspace.wait.brief": "Bereit zum Schreiben. Starten Sie es oben unter Fortschritt.",
   "workspace.wait.build": "Bereit zum Bauen. Starten Sie es oben unter Fortschritt.",
   "workspace.wait.research": "Wird recherchiert. Der Fortschritt steht oben.",
-  "workspace.wait.site": "Nach dem Site-Inhaltsbrief"
+  "workspace.wait.site": "Nach dem Site-Inhaltsbrief",
+  "find.buildFailed": "Die Erstellung für {name} konnte nicht starten: {reason}",
+  "reason.research_not_done": "Die Recherche ist noch nicht abgeschlossen. Öffnen Sie das Unternehmen, um sie fortzusetzen oder neu zu recherchieren.",
+  "reason.research_required": "Zuerst ist eine Recherche nötig. Öffnen Sie das Unternehmen, um es zu recherchieren.",
+  "reason.demo_build_daily_limit": "Das heutige Erstellungslimit ist erreicht. Versuchen Sie es nach 00:00 UTC erneut.",
+  "reason.build_exists": "Dieses Unternehmen hat bereits eine Site aus diesem Template. Öffnen Sie das Unternehmen, um sie anzusehen, oder entfernen Sie sie zuerst."
 }

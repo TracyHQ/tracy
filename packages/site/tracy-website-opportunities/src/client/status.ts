@@ -61,7 +61,11 @@ const REASONS = new Set([
   'agent_demo_turn_lost',
   'agent_demo_ended_unchecked',
   'agent_demo_ended_asking',
-  'brief_stale'
+  'brief_stale',
+  'research_not_done',
+  'research_required',
+  'demo_build_daily_limit',
+  'build_exists'
 ])
 
 const JOB_STATES = new Set(['queued', 'running', 'paused', 'blocked', 'failed', 'cancelled', 'completed'])
@@ -104,6 +108,16 @@ export function reasonKey(code: unknown): string | null {
   const lower = code.toLowerCase()
   if (lower === 'http_402') return 'reason.provider_payment_required'
   return REASONS.has(lower) ? `reason.${lower}` : 'reason.other'
+}
+
+/**
+ * Why a press was refused, in words: the code's own reason, else the server's `next` line (English, but it names what
+ * to do), else "Not available".
+ */
+export function refusalReason(t: (key: string) => string, code: unknown, next?: string | null): string {
+  const key = reasonKey(code)
+  if (key !== null && key !== 'reason.other') return t(key)
+  return typeof next === 'string' && next.trim() !== '' ? next : t('reason.other')
 }
 
 export function sourceRow(input: SourceInput): SourceRow {

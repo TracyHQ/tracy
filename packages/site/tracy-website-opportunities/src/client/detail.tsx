@@ -109,7 +109,7 @@ import { usePoll } from './poll.ts'
 import type { RequestIds } from './request-ids.ts'
 import { type PillState, StatusPill } from './status-pill.tsx'
 import { rankingFor, runAction } from './row-actions.ts'
-import { type SourceInput, buildView, reasonKey, shouldPoll } from './status.ts'
+import { type SourceInput, buildView, refusalReason, shouldPoll } from './status.ts'
 import type { Translate } from './strings.ts'
 
 type Body = Record<string, unknown>
@@ -1418,6 +1418,8 @@ export function Build({
   const [status, setStatus] = useState<ReturnType<typeof buildView> | null>(null)
   const [failure, setFailure] = useState<ReturnType<typeof buildFailure>>(null)
   const [startCode, setStartCode] = useState<string | null>(null)
+  /** The server's `next` line of that refusal, for a code with no reason of its own. */
+  const [startNext, setStartNext] = useState<string | null>(null)
   const [logoWait, setLogoWait] = useState(false)
   const beginDemoChat = useDemoChatNavigation(api, true, setLogoWait)
   const [busy, setBusy] = useState(false)
@@ -1446,6 +1448,7 @@ export function Build({
     if (busy) return
     setBusy(true)
     setStartCode(null)
+    setStartNext(null)
     const followChat = beginDemoChat()
     try {
       let accepted = false
@@ -1475,8 +1478,10 @@ export function Build({
         revisionId
       )
       if (outcome.kind === 'demo-chat' && !(await followChat(outcome.actions))) setStartCode('HTTP_500')
-      if (outcome.kind === 'failed') setStartCode(outcome.code)
-      else if (outcome.kind === 'done' && accepted) onStarted()
+      if (outcome.kind === 'failed') {
+        setStartCode(outcome.code)
+        setStartNext(outcome.next ?? null)
+      } else if (outcome.kind === 'done' && accepted) onStarted()
     } finally {
       setBusy(false)
     }
@@ -1487,6 +1492,7 @@ export function Build({
     if (busy || failure === null || failure.actionId === null) return
     setBusy(true)
     setStartCode(null)
+    setStartNext(null)
     const key = `retry-build:${revisionId}:${buildId}`
     const { id: requestId } = ids.begin(key)
     const answer = await api.buildDemo(opportunityId, requestId, failure.actionId)
@@ -1495,6 +1501,7 @@ export function Build({
     setBusy(false)
     if (!answer.ok) {
       setStartCode(answer.code)
+      setStartNext(answer.next ?? null)
       return
     }
     setFailure(null)
@@ -1582,7 +1589,7 @@ export function Build({
       {startCode !== null && (
         <p className="tracy-wo-error" role="alert">
           {t('build.failed', {
-            reason: t(reasonKey(startCode) ?? 'reason.other')
+            reason: refusalReason(t, startCode, startNext)
           })}
         </p>
       )}

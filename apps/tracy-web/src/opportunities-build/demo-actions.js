@@ -12,6 +12,7 @@ import { BUILD_LIVE } from './build-store.js'
 import { STEP_CHAIN_WORKFLOW, stepChainFor } from '../lib/step-chain-switch.js'
 import { failedChainRetryBrief } from '../lib/chain-retry-authority.js'
 import { noteGateOf } from './builds.js'
+import { readsASource } from 'website-opportunities/src/brief-research.js'
 
 const DAY_MS = 86_400_000
 
@@ -406,6 +407,18 @@ export async function acceptDemoActions(
           demoRequest: e.demoRequest
         })
         selection.snapshotAt = new Date(at).toISOString()
+        // A Find build that leans on the place's published research (`route.js`, dev 02/12/2026) is judged on what this
+        // freeze holds, not on the snapshot's own rows: a snapshot whose only collected row is the Google search seed
+        // freezes no source at all, the template-word site the research guard exists against.
+        if (e.researchFromPlace === true && !readsASource(selection.researchInput)) {
+          await client.query('rollback')
+          return refusal(
+            409,
+            'RESEARCH_NOT_DONE',
+            'Finish this place’s research first: resume it, or research again.',
+            { research: null }
+          )
+        }
       }
       const retry = e.retryOf
         ? (

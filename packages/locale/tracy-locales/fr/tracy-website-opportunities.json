@@ -1512,5 +1512,10 @@
   "workspace.wait.brief": "Prêt à être rédigé. Lancez-le dans Progression ci-dessus.",
   "workspace.wait.build": "Prêt à être construit. Lancez-le dans Progression ci-dessus.",
   "workspace.wait.research": "En cours de recherche. La progression est affichée ci-dessus.",
-  "workspace.wait.site": "Après le brief de contenu du site"
+  "workspace.wait.site": "Après le brief de contenu du site",
+  "find.buildFailed": "Impossible de lancer la construction pour {name} : {reason}",
+  "reason.research_not_done": "Sa recherche n’est pas terminée. Ouvrez l’entreprise pour la reprendre ou la relancer.",
+  "reason.research_required": "Une recherche est d’abord nécessaire. Ouvrez l’entreprise pour la rechercher.",
+  "reason.demo_build_daily_limit": "La limite de constructions du jour est atteinte. Réessayez après 00:00 UTC.",
+  "reason.build_exists": "Cette entreprise a déjà un site issu de ce template. Ouvrez l’entreprise pour le voir, ou supprimez-le d’abord."
 }
