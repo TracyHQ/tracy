@@ -95,7 +95,7 @@ const live = await liveLinks(Astro.request, splitPath(Astro.url.pathname).locale
 	.btn {
 		min-height: 46px;
 		padding: 0 26px;
-		border-radius: 10px;
+		border-radius: var(--ds-btn-radius, 10px);
 		font-size: 15px;
 	}
 	.btn :global(svg) {

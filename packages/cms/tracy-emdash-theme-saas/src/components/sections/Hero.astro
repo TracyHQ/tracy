@@ -1,5 +1,6 @@
 ---
 // Home/landing hero: copy column + the direction's terminal panel, on the grid background.
+import { keepCompounds } from '@/lib/utils'
 import type { Style } from '@/lib/sections'
 import Icon from '@/components/Icon.astro'
 import { panelImage } from './a/panel'
@@ -38,7 +39,7 @@ const hasActions = show1 || show2
 		<div class="hero-copy">
 			{data.eyebrow && <p class="k-eyebrow hero-eyebrow" {...s('eyebrow')}>{data.eyebrow}</p>}
 			{data.title && <Heading class="k-h1 hero-title" {...s('title')}>{data.title}</Heading>}
-			{data.sub && <p class="k-sub hero-sub" {...s('sub')}>{data.sub}</p>}
+			{data.sub && <p class="k-sub hero-sub" {...s('sub')} set:html={keepCompounds(data.sub)} />}
 			{
 				hasActions && (
 					<div class="hero-actions">
@@ -129,6 +130,8 @@ const hasActions = show1 || show2
 	.hero-actions {
 		display: flex;
 		flex-wrap: wrap;
+		/* The buttons keep the height of their own rules (min-height 44px): no band stretches them. */
+		align-items: center;
 		gap: 14px;
 	}
 	.hero-btn {
@@ -143,7 +146,7 @@ const hasActions = show1 || show2
 	}
 	.hero-trust {
 		margin: 34px 0 0;
-		font-family: var(--font-mono);
+		font-family: var(--k-label-font);
 		font-size: 12px;
 		line-height: 1.55;
 		letter-spacing: 1.5px;
@@ -154,7 +157,7 @@ const hasActions = show1 || show2
 		display: block;
 		width: 100%;
 		height: auto;
-		border-radius: 12px;
+		border-radius: var(--ds-card-radius, 12px);
 		box-shadow: var(--k-shadow);
 	}
 	@media (max-width: 991px) {

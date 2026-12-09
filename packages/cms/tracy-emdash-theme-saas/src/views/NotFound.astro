@@ -75,7 +75,7 @@ const live = await liveLinks(Astro.request, locale, [blogUrl])
 	}
 	.k-404-btn {
 		padding-inline: 22px;
-		border-radius: 9px;
+		border-radius: var(--ds-btn-radius, 9px);
 	}
 	.k-404-secondary {
 		background: var(--k-surface);

@@ -191,7 +191,7 @@ const s: Stamp = Astro.props.stamp ?? stampFor(Astro.request, 'accordion', null)
 	}
 	.group-label {
 		margin: 0 0 10px;
-		font-family: var(--font-mono);
+		font-family: var(--k-label-font);
 		font-size: 12px;
 		line-height: 1.75;
 		letter-spacing: 1.8px;
@@ -207,7 +207,7 @@ const s: Stamp = Astro.props.stamp ?? stampFor(Astro.request, 'accordion', null)
 		padding: 18px 20px;
 		background: var(--k-surface);
 		border: 1px solid var(--k-border);
-		border-radius: 12px;
+		border-radius: var(--ds-card-radius, 12px);
 		transition: border-color 0.15s;
 	}
 	.is-cards .item:hover,

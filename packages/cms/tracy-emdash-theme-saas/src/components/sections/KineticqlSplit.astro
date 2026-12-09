@@ -131,14 +131,14 @@ const live = await liveLinks(Astro.request, splitPath(Astro.url.pathname).locale
 	.split-cta {
 		margin-top: 26px;
 		padding-inline: 20px;
-		font-family: var(--font-mono);
+		font-family: var(--k-label-font);
 		font-weight: 500;
 	}
 	.split-panel img {
 		display: block;
 		width: 100%;
 		height: auto;
-		border-radius: 12px;
+		border-radius: var(--ds-card-radius, 12px);
 		box-shadow: var(--k-shadow);
 	}
 	@media (max-width: 991px) {

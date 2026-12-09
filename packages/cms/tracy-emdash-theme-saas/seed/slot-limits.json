@@ -1,0 +1,360 @@
+{
+  "$comment": "Limits of text slots that no visible box measures (read by packages/cms/tracy-quickstart-tools/content-coverage/emdash-content-map.mjs into the content map). Generated from the template kit of 1.4.20: a slot no captured page shows is declared nonVisual; a panel that grows downwards takes its longest demo plus three; a box the content audit measured gives its number. A text no page draws in a box has no number.",
+  "limits": [
+    {
+      "slot": "accordion.faq-accordion.items[*].a",
+      "maxCharacters": 173,
+      "from": "an answer opens its panel downwards, so no box caps it; the limit is the longest demo answer of this list (170 characters as stored) plus a margin of three"
+    },
+    {
+      "slot": "accordion.pricing-faq.items[*].a",
+      "maxCharacters": 150,
+      "from": "an answer opens its panel downwards, so no box caps it; the limit is the longest demo answer of this list (147 characters as stored) plus a margin of three"
+    },
+    {
+      "slot": "accordion.pricing-faq.items[*].group",
+      "nonVisual": true,
+      "from": "`group` of a row of `accordion.pricing-faq` is shown by none of the 495 pages the kit captured (the row is empty or not drawn there), so no box limits it"
+    },
+    {
+      "slot": "bento.home-bento.items[*].tile_icon",
+      "nonVisual": true,
+      "from": "`tile_icon` of a row of `bento.home-bento` names an icon or a layout choice and prints no words; no page of the kit shows it as text, so no box limits it"
+    },
+    {
+      "slot": "bento.home-bento.items[*].tile_span",
+      "nonVisual": true,
+      "from": "`tile_span` of a row of `bento.home-bento` names an icon or a layout choice and prints no words; no page of the kit shows it as text, so no box limits it"
+    },
+    {
+      "slot": "bento.landing-bento.items[*].tile_eyebrow",
+      "nonVisual": true,
+      "from": "`tile_eyebrow` of a row of `bento.landing-bento` is shown by none of the 495 pages the kit captured (the row is empty or not drawn there), so no box limits it"
+    },
+    {
+      "slot": "bento.landing-bento.items[*].tile_icon",
+      "nonVisual": true,
+      "from": "`tile_icon` of a row of `bento.landing-bento` names an icon or a layout choice and prints no words; no page of the kit shows it as text, so no box limits it"
+    },
+    {
+      "slot": "bento.landing-bento.items[*].tile_span",
+      "nonVisual": true,
+      "from": "`tile_span` of a row of `bento.landing-bento` names an icon or a layout choice and prints no words; no page of the kit shows it as text, so no box limits it"
+    },
+    {
+      "slot": "bento.landing-bento.items[*].tile_stat",
+      "nonVisual": true,
+      "from": "`tile_stat` of a row of `bento.landing-bento` is shown by none of the 495 pages the kit captured (the row is empty or not drawn there), so no box limits it"
+    },
+    {
+      "slot": "bento.landing-bento.items[*].tile_unit",
+      "nonVisual": true,
+      "from": "`tile_unit` of a row of `bento.landing-bento` is shown by none of the 495 pages the kit captured (the row is empty or not drawn there), so no box limits it"
+    },
+    {
+      "slot": "clients.home-trust-logos.items[*].group_title",
+      "nonVisual": true,
+      "from": "`group_title` of a row of `clients.home-trust-logos` is shown by none of the 495 pages the kit captured (the row is empty or not drawn there), so no box limits it"
+    },
+    {
+      "slot": "clients.home-trust-logos.items[*].item_desc",
+      "nonVisual": true,
+      "from": "`item_desc` of a row of `clients.home-trust-logos` is shown by none of the 495 pages the kit captured (the row is empty or not drawn there), so no box limits it"
+    },
+    {
+      "slot": "clients.home-trust-logos.items[*].item_icon",
+      "nonVisual": true,
+      "from": "`item_icon` of a row of `clients.home-trust-logos` names an icon or a layout choice and prints no words; no page of the kit shows it as text, so no box limits it"
+    },
+    {
+      "slot": "clients.home-trust-logos.items[*].item_name",
+      "nonVisual": true,
+      "from": "`item_name` of a row of `clients.home-trust-logos` is shown by none of the 495 pages the kit captured (the row is empty or not drawn there), so no box limits it"
+    },
+    {
+      "slot": "clients.integrations-logos.items[*].item_icon",
+      "nonVisual": true,
+      "from": "`item_icon` of a row of `clients.integrations-logos` names an icon or a layout choice and prints no words; no page of the kit shows it as text, so no box limits it"
+    },
+    {
+      "slot": "clients.integrations-logos.items[*].logo_name",
+      "nonVisual": true,
+      "from": "`logo_name` of a row of `clients.integrations-logos` is shown by none of the 495 pages the kit captured (the row is empty or not drawn there), so no box limits it"
+    },
+    {
+      "slot": "clients.landing-clients.items[*].group_title",
+      "nonVisual": true,
+      "from": "`group_title` of a row of `clients.landing-clients` is shown by none of the 495 pages the kit captured (the row is empty or not drawn there), so no box limits it"
+    },
+    {
+      "slot": "clients.landing-clients.items[*].item_desc",
+      "nonVisual": true,
+      "from": "`item_desc` of a row of `clients.landing-clients` is shown by none of the 495 pages the kit captured (the row is empty or not drawn there), so no box limits it"
+    },
+    {
+      "slot": "clients.landing-clients.items[*].item_icon",
+      "nonVisual": true,
+      "from": "`item_icon` of a row of `clients.landing-clients` names an icon or a layout choice and prints no words; no page of the kit shows it as text, so no box limits it"
+    },
+    {
+      "slot": "clients.landing-clients.items[*].item_name",
+      "nonVisual": true,
+      "from": "`item_name` of a row of `clients.landing-clients` is shown by none of the 495 pages the kit captured (the row is empty or not drawn there), so no box limits it"
+    },
+    {
+      "slot": "contact_block.helix-support.items[*].icon",
+      "nonVisual": true,
+      "from": "`icon` of a row of `contact_block.helix-support` names an icon or a layout choice and prints no words; no page of the kit shows it as text, so no box limits it"
+    },
+    {
+      "slot": "features_intro.about-values.items[*].icon",
+      "nonVisual": true,
+      "from": "`icon` of a row of `features_intro.about-values` names an icon or a layout choice and prints no words; no page of the kit shows it as text, so no box limits it"
+    },
+    {
+      "slot": "features_intro.about-values.items[*].stat",
+      "nonVisual": true,
+      "from": "`stat` of a row of `features_intro.about-values` is shown by none of the 495 pages the kit captured (the row is empty or not drawn there), so no box limits it"
+    },
+    {
+      "slot": "features_intro.features-signals.items[*].icon",
+      "nonVisual": true,
+      "from": "`icon` of a row of `features_intro.features-signals` names an icon or a layout choice and prints no words; no page of the kit shows it as text, so no box limits it"
+    },
+    {
+      "slot": "features_intro.integrations-how-it-connects.items[*].icon",
+      "nonVisual": true,
+      "from": "`icon` of a row of `features_intro.integrations-how-it-connects` names an icon or a layout choice and prints no words; no page of the kit shows it as text, so no box limits it"
+    },
+    {
+      "slot": "features_intro.integrations-how-it-connects.items[*].stat",
+      "nonVisual": true,
+      "from": "`stat` of a row of `features_intro.integrations-how-it-connects` is shown by none of the 495 pages the kit captured (the row is empty or not drawn there), so no box limits it"
+    },
+    {
+      "slot": "features_ledger.about-stats.items[*].icon",
+      "nonVisual": true,
+      "from": "`icon` of a row of `features_ledger.about-stats` names an icon or a layout choice and prints no words; no page of the kit shows it as text, so no box limits it"
+    },
+    {
+      "slot": "features_ledger.about-stats.items[*].item_title",
+      "nonVisual": true,
+      "from": "`item_title` of a row of `features_ledger.about-stats` is shown by none of the 495 pages the kit captured (the row is empty or not drawn there), so no box limits it"
+    },
+    {
+      "slot": "features_ledger.about-stats.items[*].number",
+      "nonVisual": true,
+      "from": "`number` of a row of `features_ledger.about-stats` is shown by none of the 495 pages the kit captured (the row is empty or not drawn there), so no box limits it"
+    },
+    {
+      "slot": "features_ledger.about-stats.items[*].stat_label",
+      "nonVisual": true,
+      "from": "`stat_label` of a row of `features_ledger.about-stats` is shown by none of the 495 pages the kit captured (the row is empty or not drawn there), so no box limits it"
+    },
+    {
+      "slot": "features_ledger.about-stats.items[*].stat_value",
+      "maxCharacters": 7,
+      "from": "the figure of a card sits in a box measured by the content audit (7 characters at 1440 and 390 px); the other cards of the row share the box"
+    },
+    {
+      "slot": "features_ledger.features-in-production.items[*].icon",
+      "nonVisual": true,
+      "from": "`icon` of a row of `features_ledger.features-in-production` names an icon or a layout choice and prints no words; no page of the kit shows it as text, so no box limits it"
+    },
+    {
+      "slot": "features_ledger.features-in-production.items[*].item_title",
+      "nonVisual": true,
+      "from": "`item_title` of a row of `features_ledger.features-in-production` is shown by none of the 495 pages the kit captured (the row is empty or not drawn there), so no box limits it"
+    },
+    {
+      "slot": "features_ledger.features-in-production.items[*].number",
+      "nonVisual": true,
+      "from": "`number` of a row of `features_ledger.features-in-production` is shown by none of the 495 pages the kit captured (the row is empty or not drawn there), so no box limits it"
+    },
+    {
+      "slot": "features_ledger.features-in-production.items[*].stat_label",
+      "nonVisual": true,
+      "from": "`stat_label` of a row of `features_ledger.features-in-production` is shown by none of the 495 pages the kit captured (the row is empty or not drawn there), so no box limits it"
+    },
+    {
+      "slot": "features_ledger.features-in-production.items[*].stat_value",
+      "maxCharacters": 6,
+      "from": "the figure of a card sits in a box measured by the content audit (6 characters at 1440 and 390 px); the other cards of the row share the box"
+    },
+    {
+      "slot": "features_ledger.features-ledger.items[*].icon",
+      "nonVisual": true,
+      "from": "`icon` of a row of `features_ledger.features-ledger` names an icon or a layout choice and prints no words; no page of the kit shows it as text, so no box limits it"
+    },
+    {
+      "slot": "features_ledger.features-ledger.items[*].stat_label",
+      "nonVisual": true,
+      "from": "`stat_label` of a row of `features_ledger.features-ledger` is shown by none of the 495 pages the kit captured (the row is empty or not drawn there), so no box limits it"
+    },
+    {
+      "slot": "features_ledger.features-ledger.items[*].stat_value",
+      "nonVisual": true,
+      "from": "`stat_value` of a row of `features_ledger.features-ledger` is shown by none of the 495 pages the kit captured (the row is empty or not drawn there), so no box limits it"
+    },
+    {
+      "slot": "features_ledger.home-three-signals.items[*].icon",
+      "nonVisual": true,
+      "from": "`icon` of a row of `features_ledger.home-three-signals` names an icon or a layout choice and prints no words; no page of the kit shows it as text, so no box limits it"
+    },
+    {
+      "slot": "features_ledger.home-three-signals.items[*].item_title",
+      "nonVisual": true,
+      "from": "`item_title` of a row of `features_ledger.home-three-signals` is shown by none of the 495 pages the kit captured (the row is empty or not drawn there), so no box limits it"
+    },
+    {
+      "slot": "features_ledger.home-three-signals.items[*].number",
+      "nonVisual": true,
+      "from": "`number` of a row of `features_ledger.home-three-signals` is shown by none of the 495 pages the kit captured (the row is empty or not drawn there), so no box limits it"
+    },
+    {
+      "slot": "features_ledger.home-three-signals.items[*].stat_value",
+      "maxCharacters": 6,
+      "from": "the figure of a card sits in a box measured by the content audit (6 characters at 1440 and 390 px); the other cards of the row share the box"
+    },
+    {
+      "slot": "features_ledger.landing-ledger.items[*].icon",
+      "nonVisual": true,
+      "from": "`icon` of a row of `features_ledger.landing-ledger` names an icon or a layout choice and prints no words; no page of the kit shows it as text, so no box limits it"
+    },
+    {
+      "slot": "features_ledger.landing-ledger.items[*].number",
+      "nonVisual": true,
+      "from": "`number` of a row of `features_ledger.landing-ledger` is shown by none of the 495 pages the kit captured (the row is empty or not drawn there), so no box limits it"
+    },
+    {
+      "slot": "incident_timeline.about-story.items[*].step_badge",
+      "nonVisual": true,
+      "from": "`step_badge` of a row of `incident_timeline.about-story` is shown by none of the 495 pages the kit captured (the row is empty or not drawn there), so no box limits it"
+    },
+    {
+      "slot": "incident_timeline.about-story.items[*].step_icon",
+      "nonVisual": true,
+      "from": "`step_icon` of a row of `incident_timeline.about-story` names an icon or a layout choice and prints no words; no page of the kit shows it as text, so no box limits it"
+    },
+    {
+      "slot": "incident_timeline.about-story.items[*].step_phase",
+      "nonVisual": true,
+      "from": "`step_phase` of a row of `incident_timeline.about-story` is shown by none of the 495 pages the kit captured (the row is empty or not drawn there), so no box limits it"
+    },
+    {
+      "slot": "incident_timeline.changelog-releases.items[*].step_icon",
+      "nonVisual": true,
+      "from": "`step_icon` of a row of `incident_timeline.changelog-releases` names an icon or a layout choice and prints no words; no page of the kit shows it as text, so no box limits it"
+    },
+    {
+      "slot": "incident_timeline.home-incident-timeline.items[*].step_badge",
+      "nonVisual": true,
+      "from": "`step_badge` of a row of `incident_timeline.home-incident-timeline` is shown by none of the 495 pages the kit captured (the row is empty or not drawn there), so no box limits it"
+    },
+    {
+      "slot": "incident_timeline.home-incident-timeline.items[*].step_icon",
+      "nonVisual": true,
+      "from": "`step_icon` of a row of `incident_timeline.home-incident-timeline` names an icon or a layout choice and prints no words; no page of the kit shows it as text, so no box limits it"
+    },
+    {
+      "slot": "pages.about.sections[*].collection",
+      "nonVisual": true,
+      "from": "`collection` of a row of `pages.about` names an icon or a layout choice and prints no words; no page of the kit shows it as text, so no box limits it"
+    },
+    {
+      "slot": "pages.pricing.sections[*].collection",
+      "nonVisual": true,
+      "from": "`collection` of a row of `pages.pricing` names an icon or a layout choice and prints no words; no page of the kit shows it as text, so no box limits it"
+    },
+    {
+      "slot": "posts.error-budgets-without-the-politics-2026.title",
+      "nonVisual": true,
+      "from": "`title` of a row of `posts.error-budgets-without-the-politics-2026` is shown by none of the 495 pages the kit captured (the row is empty or not drawn there), so no box limits it"
+    },
+    {
+      "slot": "posts.on-call-rotations-that-do-not-burn-people-out-2026.title",
+      "nonVisual": true,
+      "from": "`title` of a row of `posts.on-call-rotations-that-do-not-burn-people-out-2026` is shown by none of the 495 pages the kit captured (the row is empty or not drawn there), so no box limits it"
+    },
+    {
+      "slot": "posts.the-anatomy-of-a-five-minute-mttr.title",
+      "nonVisual": true,
+      "from": "`title` of a row of `posts.the-anatomy-of-a-five-minute-mttr` is shown by none of the 495 pages the kit captured (the row is empty or not drawn there), so no box limits it"
+    },
+    {
+      "slot": "posts.writing-your-first-helixql-query.title",
+      "nonVisual": true,
+      "from": "`title` of a row of `posts.writing-your-first-helixql-query` is shown by none of the 495 pages the kit captured (the row is empty or not drawn there), so no box limits it"
+    },
+    {
+      "slot": "social.footer-brand.items[*].network",
+      "nonVisual": true,
+      "from": "`network` of a row of `social.footer-brand` names an icon or a layout choice and prints no words; no page of the kit shows it as text, so no box limits it"
+    },
+    {
+      "slot": "teams.about-team.items[*].bio",
+      "nonVisual": true,
+      "from": "`bio` of a row of `teams.about-team` is shown by none of the 495 pages the kit captured (the row is empty or not drawn there), so no box limits it"
+    },
+    {
+      "slot": "teams.about-team.items[*].socials",
+      "nonVisual": true,
+      "from": "`socials` of a row of `teams.about-team` is shown by none of the 495 pages the kit captured (the row is empty or not drawn there), so no box limits it"
+    },
+    {
+      "slot": "teams.team-members.items[*].bio",
+      "nonVisual": true,
+      "from": "`bio` of a row of `teams.team-members` is shown by none of the 495 pages the kit captured (the row is empty or not drawn there), so no box limits it"
+    },
+    {
+      "slot": "teams.team-members.items[*].socials",
+      "nonVisual": true,
+      "from": "`socials` of a row of `teams.team-members` is shown by none of the 495 pages the kit captured (the row is empty or not drawn there), so no box limits it"
+    },
+    {
+      "slot": "social.footer-brand.items[*].label",
+      "nonVisual": true,
+      "from": "the label is the accessible name (`aria-label` and `title`) of a social icon link in the footer (Footer.astro): the link draws its glyph, no box holds these words"
+    },
+    {
+      "slot": "pages.helixql.author_role",
+      "nonVisual": true,
+      "from": "the author role of the HelixQL page is printed only inside the page's composed byline line (\"<role> · <date> · <n> min read\", Article.astro `by-meta`), a page none of the kit's 30 captured pages is; the same words the kit finds on the home variants belong to the reviews' own role slots"
+    },
+    {
+      "slot": "testimonials.home-testimonials.items[*].initials",
+      "maxCharacters": 6,
+      "from": "the initials chip of a review card (the home reviews) is a 46 px circle printed when the picture field is empty (Testimonials.astro `t-initials`); measured on the running 1.4.20 site with the kit's readTextFit and its own fallback markup (script `evidence/measure-fallbacks.mjs` in the release folder), at 1440 and 390 px, the smaller number: 6 capital letters run to its edge (the widest capital W; 3 repeats of the demo's PR)"
+    },
+    {
+      "slot": "testimonials.home-testimonials.items[*].role",
+      "maxCharacters": 21,
+      "from": "the role and the company of a review card print in one line, `role, company` (Testimonials.astro `t-meta`, one line): measured on the running 1.4.20 site with the kit's readTextFit and its own fallback markup (script `evidence/measure-fallbacks.mjs` in the release folder), at 1440 and 390 px, the smaller number: 32 characters at 390 px; each slot takes the room the other's longest demo leaves (company Northwind, 9 characters, plus the 2 of the separator)"
+    },
+    {
+      "slot": "testimonials.home-testimonials.items[*].company",
+      "maxCharacters": 18,
+      "from": "the role and the company of a review card print in one line, `role, company` (Testimonials.astro `t-meta`, one line): measured on the running 1.4.20 site with the kit's readTextFit and its own fallback markup (script `evidence/measure-fallbacks.mjs` in the release folder), at 1440 and 390 px, the smaller number: 32 characters at 390 px; each slot takes the room the other's longest demo leaves (role Platform Eng, 12 characters, plus the 2 of the separator)"
+    },
+    {
+      "slot": "testimonials.landing-testimonials.items[*].initials",
+      "maxCharacters": 6,
+      "from": "the initials chip of a review card (the landing reviews) is a 46 px circle printed when the picture field is empty (Testimonials.astro `t-initials`); measured on the running 1.4.20 site with the kit's readTextFit and its own fallback markup (script `evidence/measure-fallbacks.mjs` in the release folder), at 1440 and 390 px, the smaller number: 6 capital letters run to its edge (the widest capital W; 3 repeats of the demo's PR)"
+    },
+    {
+      "slot": "testimonials.landing-testimonials.items[*].role",
+      "maxCharacters": 21,
+      "from": "the role and the company of a review card print in one line, `role, company` (Testimonials.astro `t-meta`, one line): measured on the running 1.4.20 site with the kit's readTextFit and its own fallback markup (script `evidence/measure-fallbacks.mjs` in the release folder), at 1440 and 390 px, the smaller number: 32 characters at 390 px; each slot takes the room the other's longest demo leaves (company Northwind, 9 characters, plus the 2 of the separator)"
+    },
+    {
+      "slot": "testimonials.landing-testimonials.items[*].company",
+      "maxCharacters": 18,
+      "from": "the role and the company of a review card print in one line, `role, company` (Testimonials.astro `t-meta`, one line): measured on the running 1.4.20 site with the kit's readTextFit and its own fallback markup (script `evidence/measure-fallbacks.mjs` in the release folder), at 1440 and 390 px, the smaller number: 32 characters at 390 px; each slot takes the room the other's longest demo leaves (role Platform Eng, 12 characters, plus the 2 of the separator)"
+    },
+    {
+      "slot": "teams.about-team.items[*].initials",
+      "maxCharacters": 3,
+      "from": "the initials chip of a team card is a 62 px circle printed when the picture field is empty (Teams.astro `avatar chip`); measured on the running 1.4.20 site with the kit's readTextFit and its own fallback markup (script `evidence/measure-fallbacks.mjs` in the release folder), at 1440 and 390 px, the smaller number: 3 capital letters run to its edge (the widest capital W)"
+    }
+  ]
+}

@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "id": "tracy-saas",
-  "revision": 8,
+  "revision": 14,
   "pending": [],
   "locales": ["en"],
   "defaultLocale": "en",
@@ -2418,11 +2418,11 @@
           "source": ".hx-mast-head .hx-eyebrow"
         },
         "navLink": {
-          "site": "header .k-nav-link:visible",
+          "site": "header .k-nav-link",
           "source": "#t4-megamenu-mainmenu .nav-link"
         },
         "headerCta": {
-          "site": "header .k-header-cta:visible",
+          "site": "header .k-header-cta",
           "source": ".kinetic-header .hx-cta-pill"
         },
         "wordmark": {
@@ -2466,6 +2466,36 @@
         "match": "^a\\.active$",
         "reason": "selected tag chip on tag pages: primary border marks the active filter; a state accent in both themes, not a leaked light border",
         "decision": "tasks/emdash-ja-kinetic/DECISIONS.md D29"
+      },
+      {
+        "kind": "scan:bright-border",
+        "match": "^figure\\.quote$",
+        "reason": "the About quote: the source draws the same 3px primary rule on its left (`.acm-prose-quote .hx-prose-quote`, templates/ja_kinetic/acm/prose-quote/css/style.css); a state accent in both themes, not a leaked light border",
+        "decision": "packages/cms/tracy-emdash-theme-saas/docs/content-rules.md, Accepted source features of 2026-12-04"
+      },
+      {
+        "kind": "scan:bright-border",
+        "match": "^blockquote\\.$",
+        "reason": "a quote inside an article body: the source draws the same 3px primary rule (`.hx-article .hx-prose blockquote`, templates/ja_kinetic/css/single-article.css, section 10b); a state accent in both themes, not a leaked light border",
+        "decision": "packages/cms/tracy-emdash-theme-saas/docs/content-rules.md, Accepted source features of 2026-12-04"
+      },
+      {
+        "kind": "owner-decision:brand-mark",
+        "match": "^a\\.k-brand$",
+        "reason": "the template keeps its own pulse-line brand mark in the header and the footer; the source's leaf glyph is a quickstart image and a customer replaces the mark with their own logo (LEE notes on the mark close on this decision)",
+        "decision": "packages/cms/tracy-emdash-theme-saas/docs/content-rules.md, Owner decisions of 2026-12-05"
+      },
+      {
+        "kind": "owner-decision:phone-mockups",
+        "match": "^div\\.(hero-visual|split-panel|tile-media)$",
+        "reason": "an illustration, scaled whole as in the source: on a phone every terminal and mock-up window is one picture scaled to the column, with no sideways scroll; the small text inside it is accepted",
+        "decision": "packages/cms/tracy-emdash-theme-saas/docs/content-rules.md, Owner decisions of 2026-12-05"
+      },
+      {
+        "kind": "owner-decision:pixel-differences",
+        "match": "^(div\\.plans|article\\.plan|article\\.plan\\.is-popular|div\\.includes|p\\.inc-desc|span\\.inc-item|figure\\.k-card\\.t-card\\.t-card--lg|nav\\.pager|nav\\.browse|div\\.k-card\\.tile\\.is-row|svg\\.tile-spark|h3\\.fl-stat-title|main\\.flex-1)$",
+        "reason": "the template's own layout, differences at pixel level that a customer does not need to match the source: plan cards on the page width, the includes list wrapping without a separator, the large testimonial card centred, the compact pager, tag chips in the Browse strip, the two small home feature cards stacking the icon at 768 and 390 (beside the title at 1440, as in the source), the blank band under the empty search head (footer at the window bottom), the landing 768 Unified telemetry trend line, the Five-minute MTTR title wrapping at 768 in light and dark (the source wraps it too); exactly these nine and nothing broader",
+        "decision": "packages/cms/tracy-emdash-theme-saas/docs/content-rules.md, Owner decisions of 2026-12-05"
       }
     ]
   },
@@ -2660,9 +2690,6 @@
         "navLink",
         "headerCta",
         "wordmark",
-        "footer",
-        "footerLink",
-        "footerHeading",
         "h1",
         "lede",
         "heroCta",
@@ -2766,21 +2793,7 @@
         "btn-primary-signal",
         "h1-hero"
       ],
-      "parity": [
-        "navLink",
-        "headerCta",
-        "wordmark",
-        "footer",
-        "footerLink",
-        "footerHeading",
-        "h1",
-        "lede",
-        "heroCta",
-        "eyebrow",
-        "bentoH2",
-        "splitH2",
-        "timelineH2"
-      ],
+      "parity": ["headerCta", "h1", "lede", "heroCta", "eyebrow", "bentoH2", "splitH2", "timelineH2"],
       "layout": "home",
       "content": [
         {
@@ -3007,7 +3020,8 @@
           "attribute": "text",
           "expected": "Ship telemetry from any language, cloud or framework. OpenTelemetry-native, with 80+ first-party connectors."
         }
-      ]
+      ],
+      "images": "placeholders"
     },
     {
       "id": "changelog",
@@ -3594,7 +3608,7 @@
           "owner": "field",
           "binding": "hero.<entry>.cta1_link",
           "attribute": "href",
-          "expected": "#"
+          "expected": "/company/contact"
         }
       ]
     },

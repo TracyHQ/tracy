@@ -46,9 +46,9 @@ const mediaOf = (v) => (typeof v === 'string' ? v : typeof v?.url === 'string' ?
 export function logoPlacesOf(files) {
   const places = []
   for (const [file, text] of Object.entries(files)) {
-    if (!/logoSpots\(\s*\w+\s*,\s*'(?:themed|dark)'/.test(text ?? '')) continue
+    if (!/logoSpots\(\s*\w+\s*,\s*['"](?:themed|dark)['"]/.test(text ?? '')) continue
     const where = /footer/i.test(file) ? 'footer' : /header/i.test(file) ? 'header' : 'other'
-    const dark = /logoSpots\(\s*\w+\s*,\s*'dark'/.test(text)
+    const dark = /logoSpots\(\s*\w+\s*,\s*['"]dark['"]/.test(text)
     places.push({ where, layout: file, dark })
   }
   return places

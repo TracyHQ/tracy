@@ -5,6 +5,7 @@
  */
 import type { Style } from '@/lib/sections'
 import { stampFor, type Stamp } from '@/lib/stamps'
+import { keepCompounds } from '@/lib/utils'
 
 interface Props {
   /** Provenance stamps of this section's entry (`src/lib/stamps.ts`); none when not given. */
@@ -16,6 +17,8 @@ interface Props {
   narrow?: boolean
 }
 const { data, narrow = false } = Astro.props
+// Inside the framed column the page head already prints the page's one h1: the band's title is the next level.
+const Title = narrow ? 'h2' : 'h1'
 const align = data.align === 'left' ? 'left' : 'center'
 const s: Stamp = Astro.props.stamp ?? stampFor(Astro.request, 'page_masthead', null)
 ---
@@ -31,7 +34,7 @@ const s: Stamp = Astro.props.stamp ?? stampFor(Astro.request, 'page_masthead', n
 							{data.eyebrow}
 						</p>
 					)}
-					{data.title && <h1 class="pm-title" {...s('title')}>{data.title}</h1>}
+					{data.title && <Title class="pm-title" {...s('title')} set:html={keepCompounds(data.title)} />}
 					{data.sub && <p class="pm-sub" {...s('sub')}>{data.sub}</p>}
 				</header>
 			</div>
@@ -127,6 +130,14 @@ const s: Stamp = Astro.props.stamp ?? stampFor(Astro.request, 'page_masthead', n
 		/* The source's article column keeps a 20px inset from the viewport on phones. */
 		.pm.is-narrow {
 			margin-inline: 20px;
+		}
+	}
+	/* In the article column the band is a 760px box under a full-width page header: its grid and glow fade out at the sides, so no
+	   hard vertical edge stands against the page (dark side, 1440 and 768). */
+	@media (min-width: 768px) {
+		.pm.is-narrow {
+			-webkit-mask-image: linear-gradient(to right, transparent, #000 56px, #000 calc(100% - 56px), transparent);
+			mask-image: linear-gradient(to right, transparent, #000 56px, #000 calc(100% - 56px), transparent);
 		}
 	}
 </style>

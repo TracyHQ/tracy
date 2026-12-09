@@ -19,7 +19,11 @@ interface Props {
   chrome: Chrome
   currentPath: string
 }
-const { chrome, currentPath } = Astro.props
+// The author profile page is a writer's page: the navigation lights Product > Our Writers, as it does for the writer routes.
+const currentPath = Astro.props.currentPath.startsWith('/pages/author')
+  ? '/product/authors'
+  : Astro.props.currentPath
+const { chrome } = Astro.props
 const settings = await getSiteSettings()
 const siteTitle = String(settings.title ?? '').trim()
 // The customer's logo (core `settings.logo`, the footer brand entry's `logo_dark`): the header follows the theme.
@@ -161,7 +165,7 @@ const mobileMarks = islandMarks({ signin: $h('signin_label'), cta: $h('cta_label
 		gap: 6px;
 		padding: 8px 12px;
 		border: 0;
-		border-radius: 8px;
+		border-radius: var(--ds-btn-radius, 8px);
 		background: transparent;
 		font-family: var(--font-sans);
 		font-size: 14px;
@@ -199,7 +203,7 @@ const mobileMarks = islandMarks({ signin: $h('signin_label'), cta: $h('cta_label
 		padding: 28px;
 		background: var(--k-surface);
 		border: 1px solid var(--k-border);
-		border-radius: 14px;
+		border-radius: var(--ds-card-radius, 14px);
 		box-shadow: var(--k-shadow);
 		animation: k-mega-in 0.16s ease-out;
 	}
@@ -220,7 +224,7 @@ const mobileMarks = islandMarks({ signin: $h('signin_label'), cta: $h('cta_label
 		display: block;
 		margin-bottom: 16px;
 		padding-bottom: 8px;
-		font-family: var(--font-mono);
+		font-family: var(--k-label-font);
 		font-size: 11px;
 		font-weight: 600;
 		line-height: 11px;
@@ -239,7 +243,7 @@ const mobileMarks = islandMarks({ signin: $h('signin_label'), cta: $h('cta_label
 	}
 	.k-header :global(.k-mega-link) {
 		display: block;
-		border-radius: 6px;
+		border-radius: var(--ds-btn-radius, 6px);
 		font-size: 14px;
 		line-height: 1.55;
 		color: var(--k-text);
@@ -266,7 +270,7 @@ const mobileMarks = islandMarks({ signin: $h('signin_label'), cta: $h('cta_label
 		width: 36px;
 		height: 36px;
 		border: 1px solid var(--k-border);
-		border-radius: 9px;
+		border-radius: var(--ds-btn-radius, 9px);
 		background: var(--k-surface);
 		color: var(--k-heading);
 		cursor: pointer;
@@ -376,7 +380,7 @@ const mobileMarks = islandMarks({ signin: $h('signin_label'), cta: $h('cta_label
 		width: 100%;
 		padding: 13px 14px;
 		border: 1px solid var(--k-border);
-		border-radius: 10px;
+		border-radius: var(--ds-btn-radius, 10px);
 		background: var(--k-bg);
 		font-family: var(--font-heading);
 		font-size: 16px;
@@ -399,7 +403,7 @@ const mobileMarks = islandMarks({ signin: $h('signin_label'), cta: $h('cta_label
 	}
 	.k-header :global(.k-drawer-label) {
 		padding: 12px 2px 4px;
-		font-family: var(--font-mono);
+		font-family: var(--k-label-font);
 		font-size: 11px;
 		font-weight: 600;
 		letter-spacing: 1.5px;

@@ -1,6 +1,6 @@
 # Installation
 
-Read ../AGENTS.md. Requirements: Node >= 22.23.4, pnpm 11.9.0 via corepack, an empty destination folder.
+Read ../AGENTS.md. Requirements: Node >= 22.23.4, pnpm 11.9.0 via corepack, and a copy of this package folder to run the commands in. The commands install, build and start the site inside that folder (they write `node_modules/`, `dist/`, `data/` and `uploads/` there); `tools/clean-install.sh <dir> <port>` makes the copy itself and needs a new or empty target.
 
 ```bash
 pnpm install --frozen-lockfile

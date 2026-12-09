@@ -1,0 +1,32 @@
+{
+  "id": "REG-PR-811-emdash-saas-1-4-20-kit-ready",
+  "kind": "fix",
+  "title": "Tracy SaaS EmDash 1.4.20: slot roles and limits declared, every picture, term description and embedded address has a slot, content coverage has no open hole and no failing label rule, and the kit is approved with no more errors than JA Fresco 0.1.1",
+  "pr": 811,
+  "area": "templates/emdash/saas",
+  "cms": ["em"],
+  "needs": [],
+  "flaky_model": false,
+  "steps": [
+    "S1: In the TCH checkout run `node tests/regression/scripts/REG-PR-811-emdash-saas-1-4-20-kit-ready.mjs` (no database, no stand, no network, no model).",
+    "S2: Read one `ok -`/`not ok -` line per expect; the script exits 0 only when every line is ok."
+  ],
+  "expect": [
+    "contracts/1.4.20 holds content-map.json, content-coverage.json, template-kit.json and design-system-measurement.json; the map is the one the theme's seed, field map, slot limits and content API map generate (`emdash-content-map.mjs --check` exits 0), declares a role on every slot (place-content-roles/3) and keeps the picture, term-description and code-sample slots.",
+    "content-coverage.json is a file the server can judge, names the content map beside it by sha256 and the contract id tracy-saas/emdash-0.x/1.4.20, was measured on a complete crawl, has no open hole (every hole carries a reason of 12 characters or more) and every label rule R2 to R9 is at 0.",
+    "The kit is of tracy-saas 1.4.20 and records the page of each section; kitZipName(kit) is template-kit-tracy-saas-1.4.20.zip; the kit is approved by hano-xbt with no more errors than JA Fresco 0.1.1 (13), all of the classes approved EmDash kits carry (not-on-platform, missing); the road step reads it with no template gap open.",
+    "The pack says 1.4.20 in package.json, template.config.json and the Dockerfile, and does not carry contracts/.",
+    "The road, capabilities, field-map roles, label rules and EmDash coverage tests pass."
+  ],
+  "selectors": {
+    "contract folder": "packages/cms/tracy-emdash-theme-saas/contracts/1.4.20",
+    "kit zip": "template-kit-tracy-saas-1.4.20.zip",
+    "road step": "apps/tracy-web/scripts/template-kit-step.mjs"
+  },
+  "fence": "the files of a contract folder the Road to live reads (template-kit, content-coverage, content-map); the kit zip name; the pack's include list",
+  "run": {
+    "cmd": ["node", "tests/regression/scripts/REG-PR-811-emdash-saas-1-4-20-kit-ready.mjs"],
+    "needs": [],
+    "timeout_s": 300
+  }
+}

@@ -209,7 +209,13 @@ test('the pack is what /ops reads: every page points at a packed shot, approval 
     const described = JSON.parse(readFileSync(packFile, 'utf8'))
     assert.equal(described.approval, null)
     assert.equal(judge(described).code, 'kit-not-approved', 'looks are text: they never need an approval')
-    const { pack } = approvePack(out, 'a-reviewer', '2031-01-01T00:00:00.000Z')
+    const { pack, approval } = approvePack(
+      out,
+      'a-reviewer',
+      '2031-01-01T00:00:00.000Z',
+      'prepared by a tool under a standing rule'
+    )
+    assert.equal(approval.note, 'prepared by a tool under a standing rule', 'the note says who prepared it')
     assert.notEqual(pack.sha256, first.sha256, 'the approval is in the zip')
     const approved = JSON.parse(readFileSync(packFile, 'utf8'))
     assert.deepEqual(judge(approved), { state: 'done', code: 'kit-approved' })

@@ -81,6 +81,18 @@
     },
     {
       "file": "tools/release.mjs",
+      "template": "tracy-emdash-theme-saas",
+      "declarations": [
+        "roleScanFor",
+        "ROLE_SCAN_FILE",
+        "sums",
+        "stmt:f1036167b9",
+        "stmt:c66996a54f"
+      ],
+      "why": "Since 05/12/2026 (Tracy SaaS 1.4.19, release r25) the release step itself writes design-system-roles.json (rule VARS-1; the road pre-check holds a release without it as Not scanned yet), as the Base and Business entries above already declare, so nobody copies it into the release folder after the fact (that copy was lost when a folder was replaced). The scanner and the role list are TCH's (@tracy/ds-slot), so they cannot ship in the kit. Narrower than those entries on purpose: SaaS imports the scanner lazily inside roleScanFor (a dynamic import, only when a release is cut or --role-scan runs), so the closed package, which holds this tool but not packages/design, still runs tests/release-site-pages.test.mjs; the scan runs before the slow part and stops the release while VARS-1 would hold anything; ROLE_SCAN_FILE is listed in the sums of SHA256SUMS. NAMED, not whole-file: every other statement of this file must still match the kit."
+    },
+    {
+      "file": "tools/release.mjs",
       "template": "tracy-emdash-theme-base",
       "declarations": [
         "import ../../../site/tracy-site-build-core/src/tracy-setting.mjs",

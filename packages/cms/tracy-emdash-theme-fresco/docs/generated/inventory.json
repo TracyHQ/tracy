@@ -4,7 +4,7 @@
   "template": {
     "id": "tracy-fresco",
     "label": "JA Fresco",
-    "version": "0.1.0"
+    "version": "0.1.1"
   },
   "locales": {
     "default": "en",
@@ -1280,18 +1280,18 @@
   ],
   "inputs": {
     "astro.config.mjs": "sha256:7a1ec752715daaa9a161fd45da67f6dd85a078f84c170c47a8f2868c0409fe51",
-    "package.json": "sha256:60917531c8943ab8ff7dc25bc13da582235b772fe1555bb0212adf94b9f640fd",
+    "package.json": "sha256:0b100188b4d6e8afdabb3d34929544e0f6b6a4b4be9bf94f7e7fb9f8bff2f8e4",
     "pnpm-lock.yaml": "sha256:6f41f8c744b1f3df518b12d407345484cc28f54cbe6c36659ffd2723b4705190",
     "seed/field-map.json": "sha256:b202b22d001d8f4991a6f669979afee8e1ed7709ba687cd3a3f95bb8c09b1f3c",
     "seed/media-map.json": "sha256:1cb781eaa3b99e31b41e6800f151d2f03e7988ab1f8741605b61993b4e9b6ab3",
-    "seed/seed.json": "sha256:37b04d7f4f2d109981313a4747136fd7fd800669c3384b47ea30bf2a985a361c",
-    "src/components/blocks/FeaturesAbout.astro": "sha256:fcb6689e1e9d4c84410f67636cd112ea98f87633acc12256c8e0d7a7d5ea618e",
+    "seed/seed.json": "sha256:ae5a9270885f9cb0019a28e3d5628274bd3b69bfa06f6236377a4bdfa10606d4",
+    "src/components/blocks/FeaturesAbout.astro": "sha256:6461179bb4fb2d2f0d557315b46815468b6c128400b8f403e5d1086be4766709",
     "src/components/blocks/FeaturesTiles.astro": "sha256:99c81c4ae36c5511b35a7ddab6b377c8549cf4051c256d1e978a7c25aedca65d",
     "src/components/blocks/GalleryCarousel.astro": "sha256:1020bdd1bdcb15e81093ab770b95b626fc428ec00eec495b4100b4a3d322bdcb",
     "src/components/blocks/GalleryGrid.astro": "sha256:8e045e90eadff470557768827951f81e87afd5cc8124dea3358266154a6db636",
     "src/components/blocks/HappyHours.astro": "sha256:60e203b217459670c655f691048c3788634b535c97c1a18cff523dc431e9a4ca",
     "src/components/blocks/Hero.astro": "sha256:387035812d730676ea4188e92a789605eac49c3608e98146a473ccc61cbc9e88",
-    "src/components/blocks/Masthead.astro": "sha256:08457666219cdc8df492f59d00c456d276ee9238cde90b6a4ed1152dd47738c4",
+    "src/components/blocks/Masthead.astro": "sha256:178309f55bd64d24452e6237fc600117d2023c5f2d46f3642a951830ec0bf315",
     "src/components/blocks/MenuCards.astro": "sha256:258bec58f847514c896c92be36e0d9d9a3b4cc08c041fece1d7858a36e280d58",
     "src/components/blocks/MenuImageList.astro": "sha256:45bec2210e82cd0e01d6ff16eeb8c9f0379e9d3c14b4881422d79817c73259f9",
     "src/components/blocks/MenuList.astro": "sha256:b7fde2fa110df474aedf9c057990c43af3ac788c14e26acdc18a1c363e37af4e",
@@ -1354,7 +1354,7 @@
     "src/styles/blocks/features.css": "sha256:09c4afa326f60164f6da80bff6044d4453eb39eb0cfea0d0f820a22f0c498ed7",
     "src/styles/blocks/gallery-grid.css": "sha256:cbf000e26686b8dac0b5f73f073d807242de4b70261451ddc826a187ad4d804c",
     "src/styles/blocks/gallery.css": "sha256:3d3fdf8afcfa563331cfea12efde9738f8da85ccf7e1b6ffcc079c4b637153df",
-    "src/styles/blocks/happyhours.css": "sha256:971b4cac17758de5231e2c3f371e3a2d5b9e0d1a30a7f3b44dc7d968bd66cac1",
+    "src/styles/blocks/happyhours.css": "sha256:bd8d48010b1daec7719f13530fccfb73ae57274f4bfe94ea55abcf445ad731ce",
     "src/styles/blocks/hero.css": "sha256:dcc11d3752a20c0d77c65357f27562c9c2a7def3ecf2b710a8225ed50db8b05b",
     "src/styles/blocks/menu-image.css": "sha256:33794171719d0b59a862d45b5278326998caf4f24c95501e35db0119a5d645c0",
     "src/styles/blocks/menu.css": "sha256:3ed9c5b64c80f94854223a9c3da15218f9a3e38bab42c8f91af5446025100633",
@@ -1367,9 +1367,9 @@
     "src/styles/pages/post.css": "sha256:ffafbc044eeb2f5a64f14c9146acdfbb64bfee18de2a49ceeea2e180803b925c",
     "src/styles/pages/search.css": "sha256:0b7e5a069672ea3bad6fb8f9bb3a51cd6da61d620021857269c44b5cfb8d5c0e",
     "src/styles/tokens.css": "sha256:9bfbe50f31d748d0e260fb49237ee566a7d5ed6c3dbd33b969518d014cd16277",
-    "src/views/About.astro": "sha256:b1f27b4793a59785370d82834b38e1c01ca69e69e6858beb99a1f15764b44f9d",
+    "src/views/About.astro": "sha256:f8134fdbeeb77851a7c22f7cb42f2659a25307c463f23dc9cad7e2e3bcdb7854",
     "src/views/BlogList.astro": "sha256:6b917fbeb23fffd65a1cf900ea44ee5df6c5ad7226cae62dc62943b147ae7366",
-    "src/views/Chiefs.astro": "sha256:f26ff542484fc63ba3a1a6272a8be53224aa6201501e344d8c61f400f1e89f8f",
+    "src/views/Chiefs.astro": "sha256:37475a04775e587deff47b7a30d4ed37006fe4277ce41615231dfc370cf17c81",
     "src/views/Contact.astro": "sha256:148ed2e1fa178efcbb9bbb551a53e9fbbec1c62f2d285a421750b4c7c1bf8c07",
     "src/views/GalleryPage.astro": "sha256:3ecf156a88638bedac69996a51f8fbad743fbd0bb633e7d741ddeb0908fc7a05",
     "src/views/Home.astro": "sha256:d2c0b46f2af4276e7ea15cb57070f3788d60e194ce0d88a745a7372de68983aa",
@@ -1378,7 +1378,7 @@
     "src/views/Offer.astro": "sha256:2f04e1b152088da24dc53708236dd78f30341274924d17387845224d0b713a90",
     "src/views/Post.astro": "sha256:a837aeb30af1c6ae35db8740efda1a1035855f9975ed43617a23dca8629718a3",
     "src/views/Search.astro": "sha256:aa5f18ddbc32af9d573a5f40cc546b9dab9005558c663fd3497a050d775446db",
-    "template.config.json": "sha256:09871f79ca4f26827f4f8bad3da5680c7373bd052f726c50cf6c4d75dc955b37",
+    "template.config.json": "sha256:c13b1660875d584c997a48752fa1f816cda1f2ddc4aa02ffd804857e8f84a22f",
     "tools/forms.json": "sha256:1556e5870494f7795f554ee336b37a7674d78ed1f1b904a308e4785dee1195f9",
     "tools/generate-docs.mjs": "sha256:71c09e89379bec8f70ebbf9d1adf3dc280df819a16281d1742fcef09ba13c867"
   }

@@ -778,6 +778,48 @@ test('forms: a visible form text is the plugin\'s only when it equals a whole la
   assert.equal(run(['name', 'surname'], 'Name *').class, 'core')
 })
 
+test("binder: a menu's own title (a footer column heading) is bound even when no word of it is in another menu", () => {
+  const map = {
+    slots: [],
+    menus: [
+      { name: 'primary', label: 'Primary', items: [{ label: 'Product', url: '/p' }] },
+      { name: 'footer-dev', label: 'Developers', items: [{ label: 'API reference', url: '/api' }] }
+    ]
+  }
+  const [title, link, other] = bindItems(
+    [item('Developers'), item('API reference'), item('Developer experience')],
+    indexOfMap(map),
+    { source: SOURCE, origin: 'http://site.test' }
+  )
+  assert.deepEqual([title.status, title.matchBy, title.menu], ['matched', 'menu', 'footer-dev'])
+  assert.equal(link.status, 'matched')
+  assert.equal(other.status, 'hole')
+})
+
+test('a code sample: a <pre> that prints one code block of a body, or several together, is words of the rich text slot', () => {
+  const map = {
+    slots: [
+      {
+        key: 'posts.p.body',
+        entity: 'posts.p',
+        type: 'richtext',
+        sample:
+          "Run it:\n\n$ hx query 'from traces'\n\nbin  p95\n2026-04-23T14:00:00Z  210ms\n\nThen read the result."
+      }
+    ]
+  }
+  const run = (value) =>
+    bindItems([item(value, { tag: 'pre', selector: 'pre' })], indexOfMap(map), {
+      source: SOURCE,
+      origin: 'http://site.test'
+    })[0]
+  // two consecutive code blocks of the body, printed in one <pre>
+  const both = run("$ hx query 'from traces' bin p95 2026-04-23T14:00:00Z 210ms")
+  assert.deepEqual([both.status, both.slots], ['matched', ['posts.p.body']])
+  // a <pre> with words the body does not hold stays a hole
+  assert.equal(run('$ rm -rf everything and then some').status, 'hole')
+})
+
 test('media index: a record id is never a file key (the route serves the storage key); both reproduced cases are holes', async () => {
   mediaOf = await indexWith({
     cards: [
