@@ -612,10 +612,22 @@ export async function acceptDemoActions(
         'update wo_demo_usage set used = used + $3 where account_id = $1 and day = $2::date and kind = $4',
         [accountId, day, fresh.length, usageKind]
       )
+    // A Retry or a replay of an action whose build exists already reads as its build ran (`demoActionShape`).
+    const workflows = new Map(
+      (
+        await client.query(
+          `select a.id, ${BUILD_WORKFLOW_SQL} as build_workflow from wo_demo_action a where a.id = any($1)`,
+          [actions.map((a) => a.id)]
+        )
+      ).rows.map((r) => [r.id, r.build_workflow])
+    )
     await client.query('commit')
     return {
       status: 202,
-      body: { actions: actions.map(demoActionShape), usage: demoUsageAt(used + fresh.length, limit, at) }
+      body: {
+        actions: actions.map((a) => demoActionShape({ ...a, build_workflow: workflows.get(a.id) ?? null })),
+        usage: demoUsageAt(used + fresh.length, limit, at)
+      }
     }
   } catch (error) {
     await client.query('rollback').catch(() => {})
@@ -625,8 +637,19 @@ export async function acceptDemoActions(
   }
 }
 
+/**
+ * The workflow its build's receipt names, as `build_workflow` for `demoActionShape`: SQL over `wo_demo_action a`. Every
+ * read that shapes an action selects it this way (accept and its replay, one action, the list), so they all label it
+ * alike; null while the action has no build yet.
+ */
+export const BUILD_WORKFLOW_SQL = `(select w.receipt->>'workflow' from wo_build w
+  where w.account_id = a.account_id and w.request_id = a.build_request_id)`
+
 export function demoActionShape(a) {
-  const agentDemo = a.selection?.workflow === AGENT_DEMO
+  // A build that ran on the step chain says so from its own receipt (`build_workflow`, joined by the reads below),
+  // never from today's switch, so an old action reads as it ran. It has no chat: the chain writes the site itself.
+  const stepChain = a.selection?.workflow === AGENT_DEMO && a.build_workflow === STEP_CHAIN_WORKFLOW
+  const agentDemo = a.selection?.workflow === AGENT_DEMO && !stepChain
   const chat =
     agentDemo && a.chat_site_key && a.chat_session_id
       ? {
@@ -646,13 +669,17 @@ export function demoActionShape(a) {
     ...(a.protocol === 'quality-v1' ? { protocol: a.protocol } : {}),
     ...(agentDemo
       ? { workflow: AGENT_DEMO, chat, ...(a.selection?.chatMode ? { chatMode: a.selection.chatMode } : {}) }
-      : {}),
+      : stepChain
+        ? { workflow: STEP_CHAIN_WORKFLOW }
+        : {}),
     step: a.step,
     error: a.error ?? null,
     ...(a.error === 'BRIEF_NOT_READY' && a.selection?.readiness ? { readiness: a.selection.readiness } : {}),
     // A build that went past its brief's block as a trial site: what a full version still needs (builds.js).
     ...(a.selection?.trial ? { trial: { checks: a.selection.trial.checks ?? [] } } : {}),
-    ...(agentDemo && !a.selection?.chatMode && a.chat_site_key ? { siteKey: a.chat_site_key } : {}),
+    ...((agentDemo || stepChain) && !a.selection?.chatMode && a.chat_site_key
+      ? { siteKey: a.chat_site_key }
+      : {}),
     acceptedAt: a.accepted_at,
     updatedAt: a.updated_at
   }
@@ -661,7 +688,8 @@ export function demoActionShape(a) {
 // Only a receipted, server-created session is a navigation destination. The accepted action's
 // reserved session ID alone does not prove its site workspace or chat exists yet.
 const ACTION_WITH_CHAT = `select a.*, case when b.demo_deleted_at is null then b.site_key end as chat_site_key,
-  case when b.demo_deleted_at is null then coalesce(b.content#>>'{agentDemo,clientChat,sessionId}', b.handoff->>'sessionId') end as chat_session_id
+  case when b.demo_deleted_at is null then coalesce(b.content#>>'{agentDemo,clientChat,sessionId}', b.handoff->>'sessionId') end as chat_session_id,
+  ${BUILD_WORKFLOW_SQL} as build_workflow
   from wo_demo_action a left join wo_build b
     on b.account_id=a.account_id and b.request_id=a.build_request_id`
 

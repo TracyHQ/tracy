@@ -457,6 +457,8 @@ function qaAcceptanceWorld({ rejectMarker = false, beforeBuildLock = null } = {}
       state.used += args[2]
       return result()
     }
+    // The answer's label reads the build's receipt (`BUILD_WORKFLOW_SQL`); this fixture's build has none.
+    if (q.startsWith('select a.id, (select w.receipt')) return result()
     throw new Error(`Unexpected acceptance fixture query: ${q}`)
   }
   return {

@@ -414,3 +414,20 @@ test('the estimate pill explains itself on hover, and the build estimate is an o
   )
   assert.match(html, /\[stepper\.estimate\.build\]</)
 })
+
+test('a step chain build that stopped reads one plain sentence on the band, with its code as a secondary detail', () => {
+  const brief = { id: 'b-1', n: 1, createdAt: '2026-11-09T09:00:00Z' }
+  const stopped = { step: 'plan', code: 'CHAIN_BENCH_CHECK_FAILED', writeCode: 'STEP_NINE_CHECK_FAILED' }
+  const html = draw({ research: RESEARCHED, brief, demo: 'review', demoStopped: stopped })
+  assert.match(
+    html,
+    /\[stepper\.build\.stopped\.plan\] \[stepper\.build\.stopped\.checkFailed\] \[stepper\.build\.stopped\.next\]<span class="tracy-wo-muted"> \(CHAIN_BENCH_CHECK_FAILED\)<\/span>/
+  )
+  assert.doesNotMatch(html, /stepper\.build\.needsReview|STEP_NINE/)
+  // Without a stop the band keeps its review line, exactly as before.
+  const before = draw({ research: RESEARCHED, brief, demo: 'review' })
+  assert.match(
+    before,
+    /<p class="tracy-wo-band-line" title="\[stepper\.build\.needsReview\]">\[stepper\.build\.needsReview\]<\/p>/
+  )
+})

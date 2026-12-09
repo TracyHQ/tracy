@@ -8,7 +8,7 @@
 import assert from 'node:assert/strict'
 import { test } from 'node:test'
 
-import { reviewChipOf, stepperView } from '../src/client/stepper-model.ts'
+import { reviewChipOf, stepLineText, stepperView } from '../src/client/stepper-model.ts'
 
 const RESEARCHED = { state: 'done', researchedAt: '2026-11-09T11:22:00Z', done: true }
 const BRIEF = { id: 'b-3', n: 3, createdAt: '2026-11-09T12:00:00Z' }
@@ -164,4 +164,79 @@ test('a stale brief still counts as a brief: Build demo, never Make content brie
     demo: 'none'
   })
   assert.equal(view.action?.kind, 'build')
+})
+
+// Dev 02/12/2026, tracy-diner on EmDash: the chain stopped at the page plan and the write did not land, and step 3 read
+// only "its last check found problems" with nothing to review. It now says where the build stopped, and STEP_NINE_CHECK_FAILED
+// (a write that may have landed, then failed its final check) says the check did not pass, never that text was kept.
+test('a step chain build that stopped says at which step, and that the final check of the write did not pass', () => {
+  const stopped = { step: 'plan', code: 'CHAIN_BENCH_CHECK_FAILED', writeCode: 'STEP_NINE_CHECK_FAILED' }
+  const view = stepperView({ research: RESEARCHED, brief: BRIEF, demo: 'review', demoStopped: stopped })
+  assert.equal(view.current, 'build')
+  assert.equal(view.review, true)
+  assert.equal(view.errorKey, null)
+  assert.equal(view.lineKey, 'stepper.build.stopped.plan')
+  assert.deepEqual(view.lineMore, {
+    keys: ['stepper.build.stopped.checkFailed', 'stepper.build.stopped.next'],
+    code: 'CHAIN_BENCH_CHECK_FAILED'
+  })
+  assert.deepEqual(view.action, { kind: 'retry-build', labelKey: 'action.tryAgain' })
+  assert.equal(
+    stepLineText(view, (key) => `[${key}]`),
+    '[stepper.build.stopped.plan] [stepper.build.stopped.checkFailed] [stepper.build.stopped.next]'
+  )
+  // A write that ended done adds no sentence about text; the write itself carries its own code.
+  const plain = stepperView({
+    research: RESEARCHED,
+    brief: BRIEF,
+    demo: 'review',
+    demoStopped: { step: 'copy' }
+  })
+  assert.deepEqual(plain.lineMore, { keys: ['stepper.build.stopped.next'], code: null })
+  const write = stepperView({
+    research: RESEARCHED,
+    brief: BRIEF,
+    demo: 'review',
+    demoStopped: { step: 'write', code: 'STEP_NINE_CHECK_FAILED', writeCode: 'STEP_NINE_CHECK_FAILED' }
+  })
+  assert.equal(write.lineKey, 'stepper.build.stopped.write')
+  assert.equal(write.lineMore?.code, 'STEP_NINE_CHECK_FAILED')
+})
+
+test('a build without a chain stop reads exactly as before', () => {
+  for (const demoStopped of [undefined, null, {}, { step: 'rm -rf' }, { step: 'plan', code: 'a sentence' }]) {
+    const view = stepperView({ research: RESEARCHED, brief: BRIEF, demo: 'review', demoStopped })
+    if (demoStopped?.step === 'plan') {
+      // A known step with an odd code still names the step, never the odd code.
+      assert.equal(view.lineMore?.code, null)
+      continue
+    }
+    assert.equal(view.lineKey, 'stepper.build.needsReview', JSON.stringify(demoStopped))
+    assert.equal(view.lineMore, null)
+  }
+  // A passing build and a failed agent-demo action are untouched by a stop the server would never send with them.
+  const ready = { step: 'plan', code: null, writeCode: null }
+  assert.equal(
+    stepperView({ research: RESEARCHED, brief: BRIEF, demo: 'ready', demoStopped: ready }).lineMore,
+    null
+  )
+  const failed = stepperView({ research: RESEARCHED, brief: BRIEF, demo: 'failed', demoStopped: ready })
+  assert.equal(failed.errorKey, 'stepper.build.failed')
+  assert.equal(failed.lineMore, null)
+})
+
+test('only a write stopped before writing says template text was not replaced; any other write code names the check', () => {
+  const more = (writeCode) =>
+    stepperView({
+      research: RESEARCHED,
+      brief: BRIEF,
+      demo: 'review',
+      demoStopped: { step: 'plan', code: 'CHAIN_BENCH_CHECK_FAILED', writeCode }
+    }).lineMore?.keys[0]
+  for (const code of ['CONTRACT_MISMATCH', 'TOO_MANY_SLOTS', 'BAD_FILE', 'MISSING_FILE', 'INSPECT_REFUSED'])
+    assert.equal(more(code), 'stepper.build.stopped.textNotReplaced', code)
+  // The baseline could not be proven: the final check never ran, so it is not said to have failed.
+  assert.equal(more('STEP_NINE_BASELINE_UNPROVEN'), 'stepper.build.stopped.checkNotRun')
+  for (const code of ['STEP_NINE_CHECK_FAILED', 'SOMETHING_NEW'])
+    assert.equal(more(code), 'stepper.build.stopped.checkFailed', code)
 })

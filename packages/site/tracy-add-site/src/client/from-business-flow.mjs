@@ -389,8 +389,9 @@ export async function followBusiness({
       if (business.phase === 'build' && business.action?.id) {
         const action = business.action
         if (action.state === 'failed') return { failed: action.error ?? 'BUILD_FAILED' }
-        // Server-owned builds have no brief for a browser to submit. Follow the same durable action.
-        if (action.workflow === 'agent-demo/1' && !action.chatMode) {
+        // Server-owned builds have no brief for a browser to submit. Follow the same durable action. A step chain
+        // build reads `step-chain/1` once its build exists, and has no chat either.
+        if ((action.workflow === 'agent-demo/1' || action.workflow === 'step-chain/1') && !action.chatMode) {
           if (action.state === 'completed' && typeof action.siteKey === 'string' && action.siteKey) {
             open(`/${encodeURIComponent(action.siteKey)}`)
             return { opened: true }

@@ -7,6 +7,7 @@ import { DEFAULT_WO_OPS_SETTINGS } from 'website-opportunities/src/wo-settings.j
 import { acceptDemoActions, demoActionOf } from '../src/opportunities-build/demo-actions.js'
 import { createDemoRunner } from '../src/opportunities-build/demo-runner.js'
 import { revisionForAction } from '../src/opportunities-build/revisions.js'
+import { createWebsiteBuilder } from '../src/opportunities-build/route.js'
 import { STEP_CHAIN_WORKFLOW } from '../src/lib/step-chain-switch.js'
 import { fileDb } from './_db.mjs'
 import { LOST_PLACING, restartBrief } from '../src/sites/brief-store.js'
@@ -31,7 +32,13 @@ afterEach(() => {
 })
 
 /** A fictional account, place and create door: the door records what it was asked and makes a site. */
-async function world(template, { chainMeasurement = true } = {}) {
+async function world(
+  template,
+  {
+    chainMeasurement = true,
+    chainTimings = { chain: { ending: 'complete', steps: [{ step: 'write', outcome: 'done' }] } }
+  } = {}
+) {
   const pool = db.pool
   const account = (
     await pool.query("insert into account(email) values ('builder@test.example') returning id")
@@ -75,12 +82,7 @@ async function world(template, { chainMeasurement = true } = {}) {
         await pool.query(
           `insert into site_brief(site_key,account_id,platform,quickstart,brief,state,timings)
            values ('harbor-gym.localhost',$1,$2,$3,'{}','applied',$4::jsonb)`,
-          [
-            account,
-            template.cms,
-            template.quickstart,
-            JSON.stringify({ chain: { ending: 'complete', steps: [{ step: 'write', outcome: 'done' }] } })
-          ]
+          [account, template.cms, template.quickstart, JSON.stringify(chainTimings)]
         )
       return Response.json({ siteKey: 'harbor-gym.localhost', jobId: 'job-test' }, { status: 201 })
     }
@@ -212,6 +214,28 @@ test(
       (await w.pool.query('select * from wo_demo_action where id=$1', [w.parent.id])).rows[0],
       w.parent
     )
+  }
+)
+
+test(
+  'a Retry of a chain build and its replay answer step-chain/1, as a later read of the action does',
+  opts,
+  async () => {
+    const w = await historicalChain()
+    assert.equal((await demoActionOf(w.pool, w.account, w.parent.id)).workflow, STEP_CHAIN_WORKFLOW)
+    const accepted = await w.retry()
+    assert.equal(accepted.status, 202, JSON.stringify(accepted.body))
+    const replay = await w.retry()
+    const id = accepted.body.actions[0].id
+    assert.equal(replay.body.actions[0].id, id)
+    for (const action of [
+      accepted.body.actions[0],
+      replay.body.actions[0],
+      await demoActionOf(w.pool, w.account, id)
+    ]) {
+      assert.equal(action.workflow, STEP_CHAIN_WORKFLOW)
+      assert.equal(Object.hasOwn(action, 'chat'), false)
+    }
   }
 )
 
@@ -495,6 +519,8 @@ test(
     const action = (await w.pool.query('select * from wo_demo_action')).rows[0]
     assert.equal(action.selection.chatMode, undefined)
     assert.equal(accepted.body.actions[0].chatMode, undefined)
+    // No build exists yet when a fresh press is accepted: it reads as it was pressed.
+    assert.equal(accepted.body.actions[0].workflow, 'agent-demo/1')
     await w.run()
     assert.equal(w.created.length, 1)
     const revision = (await w.pool.query('select * from wo_revision')).rows[0]
@@ -522,6 +548,88 @@ test('a done host build without the chain measurement cannot hand over as QA pas
   const build = (await w.pool.query('select qa from wo_build')).rows[0]
   assert.equal(build.qa.state, 'failed')
   assert.equal(w.messages.length, 0)
+})
+
+/** The opportunity's demo as the Details door reads it (`listedDemoOf`), and its latest action. */
+async function demoRead(w) {
+  const builder = createWebsiteBuilder({ config: { origin: 'http://localhost' }, pool: w.pool })
+  return (await builder.listedDemoOf(w.account, [w.opportunity])).get(w.opportunity)
+}
+
+// Dev 02/12/2026, tracy-diner on EmDash: the chain stopped at the page plan and the write did not land, yet the action
+// read `workflow: agent-demo/1` and the Details page had nothing to review. The action names the chain, and the demo
+// read names where it stopped, in bounded codes only.
+test('a failed chain build reads as the chain and says where it stopped', opts, async () => {
+  const w = await world(CHAIN, {
+    chainTimings: {
+      chain: {
+        ending: 'soft-failure',
+        failedStep: 'plan',
+        steps: [
+          {
+            step: 'plan',
+            outcome: 'failed',
+            code: 'CHAIN_BENCH_CHECK_FAILED',
+            error: 'free text the seller never sees'
+          },
+          {
+            step: 'write',
+            outcome: 'failed',
+            diagnostics: {
+              write: { causeCode: 'STEP_NINE_CHECK_FAILED', notLanded: [{ slot: 'hero.title', why: 'x' }] }
+            }
+          }
+        ]
+      }
+    }
+  })
+  await w.press()
+  await w.run()
+  const row = (await w.pool.query('select id, status, error from wo_demo_action')).rows[0]
+  assert.deepEqual([row.status, row.error], ['failed', 'QA_NEEDS_REVIEW'])
+  const action = await demoActionOf(w.pool, w.account, row.id)
+  assert.equal(action.workflow, STEP_CHAIN_WORKFLOW)
+  assert.equal(Object.hasOwn(action, 'chat'), false)
+  assert.equal(Object.hasOwn(action, 'chatMode'), false)
+  const read = await demoRead(w)
+  assert.equal(read.demoAction.workflow, STEP_CHAIN_WORKFLOW)
+  assert.deepEqual(read.demo.stopped, {
+    step: 'plan',
+    code: 'CHAIN_BENCH_CHECK_FAILED',
+    writeCode: 'STEP_NINE_CHECK_FAILED'
+  })
+  assert.equal(read.demo.qa, 'failed')
+  assert.deepEqual(read.demo.findings, [])
+  // Free text and slot lists stay on the chain measurement, and the build summary does not carry the stop.
+  assert.doesNotMatch(JSON.stringify(read), /free text|hero\.title|notLanded/)
+  assert.equal(Object.hasOwn(read.latestBuild, 'stopped'), false)
+})
+
+test('a passing chain build reads as the chain with no stop', opts, async () => {
+  const w = await world(CHAIN)
+  await w.press()
+  await w.run()
+  const read = await demoRead(w)
+  assert.equal(read.demoAction.state, 'completed')
+  assert.equal(read.demoAction.workflow, STEP_CHAIN_WORKFLOW)
+  assert.equal((await demoActionOf(w.pool, w.account, read.demoAction.id)).siteKey, 'harbor-gym.localhost')
+  assert.equal(read.demo.qa, 'passed')
+  assert.equal(Object.hasOwn(read.demo, 'stopped'), false)
+  // A failed QA that the chain did not record (no `qa.chain`) names no stop either.
+  await w.pool.query(`update wo_build set qa = '{"state":"failed"}'::jsonb`)
+  assert.equal(Object.hasOwn((await demoRead(w)).demo, 'stopped'), false)
+})
+
+test('an agent-demo build keeps its workflow and its chat', opts, async () => {
+  const w = await world(OTHER)
+  await w.press()
+  await w.run()
+  const id = (await w.pool.query('select id from wo_demo_action')).rows[0].id
+  const action = await demoActionOf(w.pool, w.account, id)
+  assert.equal(action.workflow, 'agent-demo/1')
+  assert.equal(action.chatMode, 'client-send/1')
+  assert.ok(Object.hasOwn(action, 'chat'))
+  assert.equal((await demoRead(w)).demoAction.workflow, 'agent-demo/1')
 })
 
 test('a template that is not on the chain keeps the agent-demo build and its chat', opts, async () => {

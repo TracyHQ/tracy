@@ -89,6 +89,26 @@ export function chainFailureLine(failure) {
   return `Build stopped at ${step}${code ? ` (${code})` : ''}${write}`
 }
 
+/**
+ * Where a failed chain build stopped, for the seller's demo read (`opportunities-build/route.js` `listedDemo`): the
+ * bounded fields the demo runner kept on `wo_build.qa.chain` (`chainFailureOf`), checked again on the way out so only a
+ * known step and code shapes leave. Null when nothing names a step, as for a passing build or one never on the chain.
+ * @param {{ failedStep?: unknown, failedCode?: unknown, writeCode?: unknown } | null | undefined} failure
+ * @returns {{ step: string, code: string | null, writeCode: string | null } | null}
+ */
+export function chainStopOf(failure) {
+  if (!failure || typeof failure !== 'object') return null
+  const writeCode = codeOf(failure.writeCode ?? null)
+  const named = typeof failure.failedStep === 'string' ? failure.failedStep : null
+  if (named === null && writeCode === null) return null
+  const step = named === null ? 'write' : [...CHAIN_IDS, 'site'].includes(named) ? named : 'unknown'
+  return {
+    step,
+    code: codeOf(failure.failedCode ?? null) ?? (step === 'write' ? writeCode : null),
+    writeCode
+  }
+}
+
 /** Whether a brief row's run is still going. @param {string | null | undefined} state */
 export const chainRunOpen = (state) => OPEN_STATES.includes(String(state))
 

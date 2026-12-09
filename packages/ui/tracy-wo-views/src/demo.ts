@@ -14,6 +14,8 @@ export interface DemoFacts {
   /** The QA gate's state (`passed`, `failed`, …) or null. */
   qa: string | null
   build: { status: 'building' | 'done' | 'failed'; startedAt: string | null }
+  /** A failed step chain build: the step it stopped at and its bounded codes; absent on any other build. */
+  stopped?: { step: string; code: string | null; writeCode: string | null }
 }
 
 export type DemoView =
