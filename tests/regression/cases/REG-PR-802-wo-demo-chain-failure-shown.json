@@ -1,0 +1,50 @@
+{
+  "id": "REG-PR-802-wo-demo-chain-failure-shown",
+  "kind": "fix",
+  "title": "A Website Opportunities demo built on the step chain reads step-chain/1, and a failed one names on Details the step where it stopped",
+  "pr": 802,
+  "area": "website-opportunities/demo-build",
+  "cms": ["any"],
+  "needs": ["postgres"],
+  "flaky_model": false,
+  "steps": [
+    "S1: Against a disposable PostgreSQL database in TEST_DATABASE_URL, press Build on a step chain template whose chain measurement stops at plan (CHAIN_BENCH_CHECK_FAILED) with a write that ends failed (STEP_NINE_CHECK_FAILED), run the demo runner, then read the action (demoActionOf) and the opportunity's demo (listedDemoOf).",
+    "S2: Accept a Retry of a chain build and replay it; read the accepted action again. Run a passing chain build and an agent-demo build and read their actions.",
+    "S3: Build the Details stepper view and render the Progress band for a demo in review with demo.stopped {step: plan, code: CHAIN_BENCH_CHECK_FAILED, writeCode: STEP_NINE_CHECK_FAILED}, for each write code, and with no stop."
+  ],
+  "expect": [
+    "S1: the action reads workflow step-chain/1 with no chat; the demo carries stopped {step: plan, code: CHAIN_BENCH_CHECK_FAILED, writeCode: STEP_NINE_CHECK_FAILED}; no free text or slot names from the chain measurement appear in the read.",
+    "S2: the Retry's accept answer, its replay and a later read all say step-chain/1; a passing chain build reads step-chain/1 with no stopped; an agent-demo action keeps agent-demo/1 and its chat; a fresh press reads agent-demo/1 until its build exists.",
+    "S3: step 3's line is stepper.build.stopped.plan followed by the write's sentence (checkFailed for STEP_NINE_CHECK_FAILED and unknown codes, checkNotRun for STEP_NINE_BASELINE_UNPROVEN, textNotReplaced only for the five pre-write codes) and stepper.build.stopped.next, with the code as a secondary detail; without a stop the line stays stepper.build.needsReview."
+  ],
+  "selectors": {
+    "doors": "GET /api/website-opportunities/demo/actions/:actionId, GET /api/website-opportunities/:id (demo.stopped)",
+    "code": "apps/tracy-web/src/opportunities-build/demo-actions.js demoActionShape + BUILD_WORKFLOW_SQL; apps/tracy-web/src/lib/wo-chain-builds.js chainStopOf; packages/site/tracy-website-opportunities/src/client/stepper-model.ts chainStopLine"
+  },
+  "evidence": "dev 02/12/2026: Ca-men on tracy-diner/emdash-0.x failed on the step chain; the action read agent-demo/1 and the Details page named no step; /ops/wo said 'Build stopped at plan (CHAIN_BENCH_CHECK_FAILED); write: STEP_NINE_CHECK_FAILED'",
+  "fence": "The action label comes from the build's stored receipt (wo_build.receipt.workflow via BUILD_WORKFLOW_SQL) on every read that shapes an action, never from the live switch; the demo read exposes only the bounded failure the runner stored on wo_build.qa.chain, re-checked by chainStopOf; the stepper maps those bounded codes to fixed translated sentences.",
+  "run": {
+    "cmd": [
+      "node",
+      "--test",
+      "--test-reporter=tap",
+      "--test-concurrency=1",
+      "packages/site/tracy-website-opportunities/test/client-stepper.test.mjs",
+      "packages/site/tracy-website-opportunities/test/client-progress-band.test.mjs",
+      "apps/tracy-web/test/wo-step-chain-handoff.test.mjs"
+    ],
+    "needs": ["postgres"],
+    "timeout_s": 300,
+    "tests": [
+      "a step chain build that stopped says at which step, and that the final check of the write did not pass",
+      "a build without a chain stop reads exactly as before",
+      "only a write stopped before writing says template text was not replaced; any other write code names the check",
+      "a step chain build that stopped reads one plain sentence on the band, with its code as a secondary detail",
+      "a failed chain build reads as the chain and says where it stopped",
+      "a passing chain build reads as the chain with no stop",
+      "an agent-demo build keeps its workflow and its chat",
+      "a Retry of a chain build and its replay answer step-chain/1, as a later read of the action does",
+      "a Build press on a chain template asks for the chain workflow with the research revision and sends no chat"
+    ]
+  }
+}

@@ -8,7 +8,13 @@
 import assert from 'node:assert/strict'
 import { after, before, beforeEach, test } from 'node:test'
 import { mintSession, SESSION_COOKIE } from '../src/lib/session.js'
-import { chainFailureLine, chainFailureOf, listChainBuilds, SLOW_FACTOR } from '../src/lib/wo-chain-builds.js'
+import {
+  chainFailureLine,
+  chainFailureOf,
+  chainStopOf,
+  listChainBuilds,
+  SLOW_FACTOR
+} from '../src/lib/wo-chain-builds.js'
 import { woOpsRoutes } from '../src/ops/wo.js'
 import { briefOf, restartBrief } from '../src/sites/brief-store.js'
 import { fileDb } from './_db.mjs'
@@ -386,4 +392,31 @@ test('a failed chain is named by its first failed step and code; free text and o
   // Nothing named: no line, so /ops/wo keeps its older wording.
   assert.equal(chainFailureLine(chainFailureOf({ steps: [] })), null)
   assert.equal(chainFailureLine(null), null)
+})
+
+test("the seller's demo read gets where a chain stopped in bounded fields only", () => {
+  const stored = {
+    failedStep: 'plan',
+    failedCode: 'CHAIN_BENCH_CHECK_FAILED',
+    writeCode: 'STEP_NINE_CHECK_FAILED'
+  }
+  assert.deepEqual(chainStopOf({ ...stored, briefState: 'applied', writeOutcome: 'failed' }), {
+    step: 'plan',
+    code: 'CHAIN_BENCH_CHECK_FAILED',
+    writeCode: 'STEP_NINE_CHECK_FAILED'
+  })
+  // Only the write named: it stopped at the write, with the write's code.
+  assert.deepEqual(chainStopOf({ failedStep: null, failedCode: null, writeCode: 'STEP_NINE_CHECK_FAILED' }), {
+    step: 'write',
+    code: 'STEP_NINE_CHECK_FAILED',
+    writeCode: 'STEP_NINE_CHECK_FAILED'
+  })
+  // A stored value outside the known shapes leaves as `unknown`, never as itself.
+  assert.deepEqual(chainStopOf({ failedStep: '<b>x</b>', failedCode: 'a sentence', writeCode: null }), {
+    step: 'unknown',
+    code: 'unknown',
+    writeCode: null
+  })
+  for (const none of [null, undefined, 'failed', {}, { failedStep: null, writeCode: null }])
+    assert.equal(chainStopOf(none), null, JSON.stringify(none))
 })
