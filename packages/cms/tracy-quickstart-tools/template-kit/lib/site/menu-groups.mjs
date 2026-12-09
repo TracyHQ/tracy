@@ -38,11 +38,15 @@ export function menuNavigationGroups(map, readGroups = []) {
       field: 'site.navigationGroups',
       reason: 'the content map has no menuBlocks; only the link columns read on the pages are listed'
     })
-  const readBy = new Map(readGroups.map((g) => [g.block, g]))
+  // Several link columns may sit in one block (a footer drawn as one block): each stays, the first of a block is the one
+  // a menu block of that name takes.
+  const readBy = new Map()
+  for (const g of readGroups) readBy.set(g.block, [...(readBy.get(g.block) ?? []), g])
   const groups = blocks.map((b) => {
     const id = neutralKey(b.block)
-    const read = readBy.get(id)
-    readBy.delete(id)
+    const [read, ...rest] = readBy.get(id) ?? []
+    if (rest.length) readBy.set(id, rest)
+    else readBy.delete(id)
     const items = (b.items ?? []).map(itemOf)
     const g = {
       id: `nav-${id}`,
@@ -69,6 +73,6 @@ export function menuNavigationGroups(map, readGroups = []) {
         })
     return g
   })
-  const pageOnly = [...readBy.values()].map((g) => ({ ...g, from: 'page' }))
+  const pageOnly = [...readBy.values()].flat().map((g) => ({ ...g, from: 'page' }))
   return { navigationGroups: [...groups, ...pageOnly], errors }
 }

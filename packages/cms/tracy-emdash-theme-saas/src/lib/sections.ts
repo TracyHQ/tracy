@@ -3,6 +3,7 @@
 // sections are therefore editable in the admin (DECISIONS D7); layout stays in the components.
 import { getEmDashCollection, getEmDashEntry } from 'emdash'
 import type { Locale } from './i18n'
+import { mediaUrl } from './media'
 
 export type Style = 'terminal' | 'blueprint' | 'signal'
 
@@ -21,6 +22,14 @@ export interface ComposedPage {
   filter: string
   /** Pages that show one article (legal pages, the HelixQL deep-dive): Portable Text blocks. */
   body: any[]
+  /** The picture a single-article page shows above its body (the HelixQL deep-dive); null when none. */
+  image: string | null
+  imageAlt: string
+  /** A single-article page's category slug, byline name and role, and date (the HelixQL deep-dive); empty when none. */
+  category: string
+  author: string
+  authorRole: string
+  date: Date | null
   sections: Array<{ collection: string; entry: string; data: Record<string, any> }>
 }
 
@@ -56,6 +65,12 @@ export async function loadPageByPath(locale: Locale, path: string): Promise<Comp
     sub: data.sub ?? '',
     filter: data.filter ?? '',
     body: Array.isArray(data.body) ? data.body : [],
+    image: mediaUrl(data.image),
+    imageAlt: data.image?.alt ?? '',
+    category: String(data.category ?? '').trim(),
+    author: String(data.author ?? '').trim(),
+    authorRole: String(data.author_role ?? '').trim(),
+    date: data.date && !Number.isNaN(new Date(data.date).getTime()) ? new Date(data.date) : null,
     sections: loaded.filter((s): s is NonNullable<typeof s> => s !== null)
   }
 }

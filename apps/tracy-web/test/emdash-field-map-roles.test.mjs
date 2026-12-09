@@ -12,7 +12,8 @@ import {
   contentMapOfFieldMap,
   fieldMapRolesOf,
   isCopylessField,
-  normalizeFieldMap
+  normalizeFieldMap,
+  withMediaMapPictures
 } from '../src/lib/emdash-field-map-roles.js'
 import { baseHashOf, sha256 } from '../src/lib/slot-roles.js'
 import { checkAllSlotRoles } from '../../../scripts/slot-roles/check.mjs'
@@ -381,4 +382,42 @@ test('a version 3 field map: a link without a role, or a slot declaration that n
     }).errors,
     []
   )
+})
+
+test('withMediaMapPictures: the media map fills an empty picture field of an entry the seed has, and nothing else', () => {
+  const seed = {
+    defaultLocale: 'en',
+    content: {
+      posts: [
+        { slug: 'a', data: { cover: '' } },
+        { slug: 'b', data: { cover: 'kept.jpg' } }
+      ],
+      cards: [{ slug: 'c', data: { items: [{ photo: '' }, { photo: 'own.jpg' }] } }]
+    }
+  }
+  const mediaMap = {
+    items: [
+      {
+        file: 'blog/one.jpg',
+        targets: [
+          { collection: 'posts', slug: 'a', locale: 'en', path: 'cover' },
+          { collection: 'posts', slug: 'b', locale: 'en', path: 'cover' },
+          { collection: 'posts', slug: 'missing', locale: 'en', path: 'cover' },
+          { collection: 'cards', slug: 'c', locale: 'en', path: 'items[0].photo' },
+          { collection: 'cards', slug: 'c', locale: 'en', path: 'items[1].photo' },
+          { collection: 'posts', slug: 'a', locale: 'de', path: 'cover' }
+        ]
+      }
+    ]
+  }
+  const filled = withMediaMapPictures(seed, mediaMap)
+  assert.equal(filled.content.posts[0].data.cover, 'blog/one.jpg')
+  assert.equal(filled.content.posts[1].data.cover, 'kept.jpg')
+  assert.deepEqual(
+    filled.content.cards[0].data.items.map((r) => r.photo),
+    ['blog/one.jpg', 'own.jpg']
+  )
+  // the seed given is not changed
+  assert.equal(seed.content.posts[0].data.cover, '')
+  assert.equal(withMediaMapPictures(seed, null), seed)
 })

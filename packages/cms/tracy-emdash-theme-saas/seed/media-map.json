@@ -2107,6 +2107,20 @@
 					"path": "image_signal"
 				}
 			]
+		},
+		{
+			"key": "kinetic/article-kineticql-hero",
+			"file": "kinetic/article-kineticql-hero.png",
+			"alt": "HelixQL query plan joining metrics, logs and traces",
+			"mime": "image/png",
+			"targets": [
+				{
+					"collection": "pages",
+					"slug": "helixql",
+					"locale": "en",
+					"path": "image"
+				}
+			]
 		}
 	]
 }

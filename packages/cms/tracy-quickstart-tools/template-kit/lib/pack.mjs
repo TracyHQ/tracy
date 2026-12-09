@@ -290,7 +290,7 @@ export function zipPack(out, name) {
  * made again and the full template-kit.json records the new zip.
  * @returns {{approval: object, pack: object}}
  */
-export function approvePack(out, by, at = new Date().toISOString()) {
+export function approvePack(out, by, at = new Date().toISOString(), note = null) {
   const dir = join(out, 'pack')
   const file = join(dir, 'template-kit.json')
   const packKit = readIfJson(file)
@@ -308,7 +308,8 @@ export function approvePack(out, by, at = new Date().toISOString()) {
         .map((i) => i.path)
         .join(', ')}`
     )
-  packKit.approval = { by, at, imagesSha256: imagesDigest(packKit.images) }
+  // `note`: who prepared the approval and under what rule, when `by` is the login the approval is recorded for.
+  packKit.approval = { by, at, imagesSha256: imagesDigest(packKit.images), ...(note ? { note } : {}) }
   writeFileSync(file, `${JSON.stringify(packKit, null, 2)}\n`)
   const fullFile = join(out, 'template-kit.json')
   const full = JSON.parse(readFileSync(fullFile, 'utf8'))

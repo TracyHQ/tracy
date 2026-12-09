@@ -15,7 +15,8 @@ interface Props {
 }
 const { name, size = 20, strokeWidth = 1.8, class: className } = Astro.props
 // Names stored in content outlive lucide's renames; map the old name instead of rewriting content.
-const RENAMED: Record<string, string> = { filter: 'funnel' }
+// `code` is the source's `</>` mark (its icon-code.svg), which lucide names `code-xml`; lucide's own `code` has no slash.
+const RENAMED: Record<string, string> = { filter: 'funnel', code: 'code-xml' }
 const pascal = String(RENAMED[String(name ?? '').trim()] ?? name ?? '')
   .trim()
   .split('-')

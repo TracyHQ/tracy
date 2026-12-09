@@ -17,6 +17,29 @@
 		background: var(--k-bg);
 		color: var(--k-text);
 	}
+	/* The page is a min-height column: the main area takes what is left, so the footer sits at the bottom of a short page
+	   (the Tailwind class flex-1 on <main> was not in the compiled sheet: flex-grow computed 0). */
+	/* The Tailwind classes on this wrapper (flex, min-h-screen, flex-col) are not in the compiled sheet. */
+	.k-page {
+		display: flex;
+		flex-direction: column;
+		min-height: 100vh;
+	}
+	main#main {
+		flex: 1 1 auto;
+	}
+	/* Headings break into balanced lines and paragraphs avoid a one-word last line (lens notes: "team", "memory", "asked."). */
+	h1 {
+		text-wrap: pretty;
+	}
+	h2,
+	h3 {
+		text-wrap: balance;
+	}
+	p,
+	li {
+		text-wrap: pretty;
+	}
 	body {
 		margin: 0;
 		background: var(--k-bg);
@@ -41,7 +64,7 @@
 		color: var(--k-primary-ink);
 	}
 	:focus-visible {
-		outline: 2px solid var(--k-primary);
+		outline: 2px solid var(--ds-c-focus-ring, var(--k-primary));
 		outline-offset: 2px;
 	}
 	mark {
@@ -93,7 +116,7 @@ html:not([data-theme="dark"]) .brand-when-dark {
 		background-size: 32px 32px;
 	}
 	.k-eyebrow {
-		font-family: var(--font-mono);
+		font-family: var(--k-label-font);
 		font-size: 12.5px;
 		line-height: 1.55;
 		letter-spacing: 2px;
@@ -180,7 +203,7 @@ html:not([data-theme="dark"]) .brand-when-dark {
 		color: var(--k-primary-ink);
 	}
 	.k-btn-ghost {
-		font-family: var(--font-mono);
+		font-family: var(--k-label-font);
 		border-radius: var(--radius-ghost);
 		border-color: var(--k-border);
 		background: transparent;
@@ -206,9 +229,9 @@ html:not([data-theme="dark"]) .brand-when-dark {
 	.k-panel {
 		background: var(--k-panel);
 		border: 1px solid var(--k-panel-border);
-		border-radius: 12px;
+		border-radius: var(--ds-card-radius, 12px);
 		color: var(--k-panel-text);
-		font-family: var(--font-mono);
+		font-family: var(--ds-font-mono, var(--font-mono));
 		box-shadow: var(--k-shadow);
 		overflow: hidden;
 	}
@@ -221,9 +244,9 @@ html:not([data-theme="dark"]) .brand-when-dark {
 		align-items: center;
 		gap: 6px;
 		padding: 4px 10px;
-		border-radius: 999px;
+		border-radius: var(--ds-pill-radius, 999px);
 		border: 1px solid var(--k-border);
-		font-family: var(--font-mono);
+		font-family: var(--k-label-font);
 		font-size: 11px;
 		letter-spacing: 1px;
 		text-transform: uppercase;

@@ -152,7 +152,7 @@ const s: Stamp = Astro.props.stamp ?? stampFor(Astro.request, 'teams', null)
 		min-width: 0;
 		background: var(--k-surface);
 		border: 1px solid var(--k-border);
-		border-radius: 14px;
+		border-radius: var(--ds-card-radius, 14px);
 		transition: border-color 0.15s;
 	}
 	.card:hover {
@@ -190,7 +190,7 @@ const s: Stamp = Astro.props.stamp ?? stampFor(Astro.request, 'teams', null)
 	}
 	.role {
 		margin: 0;
-		font-family: var(--font-mono);
+		font-family: var(--k-label-font);
 		line-height: 1.75;
 		color: var(--k-muted);
 	}
@@ -215,7 +215,7 @@ const s: Stamp = Astro.props.stamp ?? stampFor(Astro.request, 'teams', null)
 		width: 32px;
 		height: 32px;
 		border: 1px solid var(--k-border);
-		border-radius: 8px;
+		border-radius: var(--ds-btn-radius, 8px);
 		transition:
 			border-color 0.15s,
 			color 0.15s;

@@ -54,6 +54,17 @@ node tools/admin-session.mjs --site http://127.0.0.1:4361 --email tracy-agent@tr
 `admin-session.mjs` saves a Playwright storage state that `admin-roundtrip.mjs`, `forms-check.mjs` and
 `qa.mjs --storage-state` reuse. `forms-check.mjs` reads Mailpit on `127.0.0.1:8025` only.
 
+`admin-roundtrip.mjs` edits one text field through the admin page and restores it. It needs the admin address of the entry
+and the field's input id: the address is `/_emdash/admin/content/<collection>/<entry id>` (the entry id is `data.item.id` of
+`GET /_emdash/api/content/<collection>/<slug>` with the agent token), the input id is `field-<field name>`:
+
+```bash
+ID=$(curl -s -H "authorization: Bearer $(cat data/tracy-agent.token)" http://127.0.0.1:4361/_emdash/api/content/features_intro/about-intro | node -e 'let s="";process.stdin.on("data",d=>s+=d).on("end",()=>console.log(JSON.parse(s).data.item.id))')
+node tools/admin-roundtrip.mjs --site http://127.0.0.1:4361 --storage-state admin-state.json \
+  --entry /_emdash/admin/content/features_intro/$ID --field field-title --public /about --out roundtrip.json
+node tools/forms-check.mjs http://127.0.0.1:4361 admin-state.json forms.json   # the contact form end to end (needs the Mailpit above)
+```
+
 ## Day to day
 
 **Public addresses** (the router is `src/pages/[...path].astro`, the page table `src/lib/page-routes.json`): `/`, `/menu`, `/about`, `/gallery`, `/chiefs`, `/offer`, `/contact`, `/blog` (`?page=N`), `/search?q=`, and posts at `/blog/<slug>`. An unknown path answers 404 with the 404 view.
@@ -89,7 +100,7 @@ The answer keys are the question ids of `seed/questions.json`: `name`, `language
 | `src/styles/` | `tokens.css` and `global.css` with `pages/*.css`; no reset, no admin styling |
 | `src/fonts.json`, `src/fonts/` | font declarations; Playfair Display and Roboto woff2 files |
 | `ingest/`, `contract/` | rebuild of the seed from the source (`ingest/rebuild-seed.sh`), the contract builder and the model validator |
-| `tools/` | importer (`seed-apply.mjs`), acceptance (`qa.mjs`, `qa-contract.mjs`, `qa-receipt.mjs`, `distribution.mjs`), backup/restore, `recovery-check.mjs`, `forms-check.mjs` |
+| `tools/` | importer (`seed-apply.mjs`), acceptance (`qa.mjs`, `qa-contract.mjs`, `qa-receipt.mjs`, `distribution.mjs`), backup/restore, `recovery-check.mjs`, `forms-check.mjs`, `audit.mjs` and `audit-site.mjs` |
 | `docs/`, `AGENTS.md` | guidance for a maintenance agent |
 | `qa.contract.json`, `source/`, `inventory/`, `evidence/` | the acceptance contract, the source mirror, its inventory and the acceptance evidence: repository checkout only, not shipped |
 | `DECISIONS.md`, `STATUS.md` | decisions taken and the state of the port (in the repository; they do not ship in the release pack) |

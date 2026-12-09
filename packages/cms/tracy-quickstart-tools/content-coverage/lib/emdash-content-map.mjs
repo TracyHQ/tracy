@@ -28,7 +28,8 @@ import {
   defaultLocaleEntries,
   isCopylessField,
   normalizeFieldMap,
-  subFieldsOf
+  subFieldsOf,
+  withMediaMapPictures
 } from '../../../../../apps/tracy-web/src/lib/emdash-field-map-roles.js'
 
 export const EMDASH_MAP_SCHEMA = 'tracy-quickstart-content-map/emdash/v1'
@@ -77,6 +78,11 @@ function plainOfPortableText(blocks) {
     // A picture block's caption is words a page prints under the picture.
     if (block?._type === 'image' && typeof block.caption === 'string' && block.caption.trim())
       out.push(block.caption.trim())
+    // A code block is words a page prints in a `<pre>`: the text of the code, held by the body that holds the block.
+    if (block?._type === 'code' && typeof block.code === 'string' && block.code.trim()) {
+      out.push(block.code.trim())
+      continue
+    }
     const text = wordsOfBlock(block)
     if (text.trim()) out.push(text.trim())
   }
@@ -173,17 +179,20 @@ function declareLimits(slots, file) {
 }
 
 /**
- * @param {{ seed: any, fieldMap: any, contentApiMap?: any, slotLimits?: any, template: string, version: string }} input
+ * @param {{ seed: any, fieldMap: any, contentApiMap?: any, slotLimits?: any, mediaMap?: any, template: string, version: string }} input
  * @returns {any} the content map
  */
 export function emdashContentMapOf({
-  seed,
+  seed: rawSeed,
   fieldMap: rawFieldMap,
   contentApiMap = null,
   slotLimits = null,
+  mediaMap = null,
   template,
   version
 }) {
+  // The seed as the seeded site holds it: the pictures the media map assigns to empty image fields are there.
+  const seed = withMediaMapPictures(rawSeed, mediaMap)
   const fieldMap = normalizeFieldMap(rawFieldMap, seed)
   const roles = contentMapOfFieldMap({ seed, fieldMap })
   if (roles.errors?.length) throw new Error(`field-map.json: ${roles.errors.join('; ')}`)
@@ -303,6 +312,17 @@ export function emdashContentMapOf({
         label: `${taxonomy.labelSingular ?? taxonomy.name}: ${term.label ?? term.slug}`,
         ...declaredOf(roleSlots.get(`${entity}.${term.slug}`))
       })
+      // A term's description is words a listing page prints under its heading; a customer edits it with the term.
+      if (typeof term.description === 'string' && term.description.trim())
+        slots.push({
+          key: `${entity}.${term.slug}.description`,
+          entity,
+          target: { taxonomy: taxonomy.name, term: term.slug, field: 'description' },
+          type: 'text',
+          sample: term.description,
+          label: `${taxonomy.labelSingular ?? taxonomy.name}: ${term.label ?? term.slug} — description`,
+          ...declaredOf(roleSlots.get(`${entity}.${term.slug}.description`))
+        })
     }
   }
 
@@ -345,6 +365,9 @@ export function emdashContentMapOfTheme(themeDir) {
       fieldMap: readJson(join(seedDir, 'field-map.json')),
       contentApiMap: existsSync(apiFile) ? readJson(apiFile) : null,
       slotLimits: existsSync(limitsFile) ? readJson(limitsFile) : null,
+      mediaMap: existsSync(join(seedDir, 'media-map.json'))
+        ? readJson(join(seedDir, 'media-map.json'))
+        : null,
       template,
       version: String(pkg.version)
     })
@@ -384,7 +407,8 @@ export function carryMeasured(previous, built) {
     return {
       ...slot,
       ...(old.fit ? { fit: old.fit } : {}),
-      ...(old.customize ? { customize: old.customize } : {})
+      // The keep flag follows the role (ADR 0040): a slot whose role changed does not keep the old role's flag.
+      ...(old.customize && !slot.customize && old.role === slot.role ? { customize: old.customize } : {})
     }
   })
   const out = { ...built, slots }

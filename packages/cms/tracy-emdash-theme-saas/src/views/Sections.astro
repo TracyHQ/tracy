@@ -23,7 +23,14 @@ interface Props {
 const { chrome, page } = Astro.props
 const framed = page.view === 'page'
 const ARTICLE_CTA = 'article-cta'
-const articleCta = framed ? await loadSection(chrome.locale, 'cta', ARTICLE_CTA) : null
+const articleCtaEntry = framed ? await loadSection(chrome.locale, 'cta', ARTICLE_CTA) : null
+// The closing call to action of a framed page is not repeated when the page's own last section already says the same
+// thing (Pricing ended with two cards of one headline, the source puts its related posts between them).
+const last = page.sections.at(-1)
+const articleCta =
+  articleCtaEntry && last?.collection === 'cta' && last.data?.title === articleCtaEntry.title
+    ? null
+    : articleCtaEntry
 const first = page.sections[0]?.data
 const description = first?.sub ?? null
 const Cta = SECTION_COMPONENTS.cta
@@ -35,7 +42,7 @@ const $ = stampsFor(Astro.request)
 
 <Base chrome={chrome} title={page.path === '/' ? '' : page.title} description={description} currentPath={page.path} style={page.style}>
 	<PageOwner stamp={$page} />
-	{framed && <PageHead title={page.title} stamp={$page} />}
+	{framed && <PageHead title={page.title} locale={chrome.locale} stamp={$page} />}
 	<div class:list={[{ 'k-narrow': framed }]}>
 		{
 			page.sections.map((section, index) => {

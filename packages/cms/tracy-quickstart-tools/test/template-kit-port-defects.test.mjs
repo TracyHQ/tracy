@@ -332,6 +332,15 @@ test('H: --write carries fit, customize, slotFitVersion and fitGroups over for u
   assert.equal(map.slotFitVersion, 'slot-fit/1')
   assert.deepEqual(Object.keys(map.fitGroups), ['a.row'])
   assert.equal(carryMeasured(null, built).kept, 0)
+  // The keep flag follows the role: a slot that was kept under a keep role and is now a replace role keeps no flag.
+  const roled = carryMeasured(
+    {
+      slots: [s('r.1', 'PR', { role: 'editorial.design_element', customize: 'keep', fit: { maxChars: 3 } })]
+    },
+    { slots: [s('r.1', 'PR', { role: 'person.initials' })] }
+  ).map.slots[0]
+  assert.equal(roled.customize, undefined)
+  assert.deepEqual(roled.fit, { maxChars: 3 }, 'its measured box is still its own')
   // A row removed from a group: its measured bounds (`items: 2`) are stale and are not carried.
   const fewer = { slots: [s('a.1', 'one', { group: { id: 'a.row.0', item: 0 } })] }
   const was = {

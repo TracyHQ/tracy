@@ -185,7 +185,8 @@ const EMDASH_CONTRACTS = [
   ['tracy-restaurant', '1.0.5'],
   ['tracy-diner', '0.1.5'],
   ['tracy-essence', '0.1.1'],
-  ['tracy-fresco', '0.1.0'],
+  ['tracy-fresco', '0.1.1'],
+  ['tracy-saas', '1.4.20'],
   ['tracy-base', '0.5.10'],
   ['tracy-business', '1.7.27']
 ]
@@ -201,6 +202,9 @@ for (const [template, version] of EMDASH_CONTRACTS) {
     const release = roadRow(template, version, contracts)
     const kit = kitOfRelease(release, contracts)
     if (kit.state !== 'read') return // no kit committed for this template: nothing to judge (base, business)
+    // A kit made after `sectionsOfPage` was recorded (JA Fresco 0.1.1) has nothing unrecorded to warn about: its own
+    // road test and the kit-step dry run judge it.
+    if (kit.doc.sectionsOfPage) return
     // The committed kit predates `sectionsOfPage`: the step warns that it is unrecorded rather than guess the page of
     // a section, and the warn does not hold the release.
     const unrecorded = KIT_MODULES_CHECK.judge(release, { contracts })

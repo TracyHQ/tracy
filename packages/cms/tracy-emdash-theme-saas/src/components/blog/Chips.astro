@@ -43,8 +43,8 @@ const { items, size = 'md' } = Astro.props
 		gap: 8px;
 		padding: 5px 10px;
 		border: 1px solid var(--k-border);
-		border-radius: 100px;
-		font-family: var(--font-mono);
+		border-radius: var(--ds-pill-radius, 100px);
+		font-family: var(--k-label-font);
 		font-size: 12px;
 		line-height: 1.55;
 		color: var(--k-text);

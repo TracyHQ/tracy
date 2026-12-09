@@ -16,7 +16,7 @@
 //   cli.mjs measure-min ... --list <id> --page <path> --max <rows> [--block <id>] [--rows <css>] [--row-kind items]
 //                 [--note <why>]   (an override: a person's measurement of one list; the pipeline keeps it)
 //   cli.mjs sheet --out <dir> [--review]   (HTML pages of the kit's own images; nothing is shot)
-//   cli.mjs approve --out <dir> --by <login>   (ONLY a person, after the review sheet: seals the PACK's image set,
+//   cli.mjs approve --out <dir> --by <login> [--note <who prepared it>]   (ONLY a person, after the review sheet: seals the PACK's image set,
 //                 in pack/template-kit.json, the file committed beside the contract)
 //   cli.mjs relabel --out <dir> --contract <dir>   (the link labels of the template-kit.json in --out settled
 //                 again from the content map: labelId or a fixed-text reason per link; no browser, no capture, no image)
@@ -180,7 +180,7 @@ async function sheet(o, out) {
 /** A person's approval of the image set they looked at; refused when any image on disk differs from the kit. */
 function approve(o, out) {
   if (!str(o.by)) throw new Error('approve needs --by <login>')
-  const { approval, pack } = approvePack(out, o.by)
+  const { approval, pack } = approvePack(out, o.by, undefined, str(o.note))
   console.log(
     `pack approved by ${o.by}: ${pack.images} images, ${approval.imagesSha256}; ${pack.file} ${pack.sha256}`
   )
@@ -490,7 +490,11 @@ async function main() {
     if (!str(o.list) || !str(o.page) || !Number(o.max))
       throw new Error('measure-min needs --list, --page and --max')
     const listId = o.list
-    const source = (str(o.block) ?? listId.split('.')[0]).replace(/^block-/, 'module-')
+    const named = str(o.block) ?? listId.split('.')[0]
+    // A block the capture knows (an EmDash `block-<page>-<part>`) is tagged with the source name it recorded; any other
+    // name is a Joomla module id (`block-12` -> `module-12`).
+    const source =
+      readIf(join(out, 'capture-index.json'))?.blocks?.[named]?.source ?? named.replace(/^block-/, 'module-')
     const evidence = await measureMin({
       chromium: await chromiumOf(),
       siteUrl: o.site,

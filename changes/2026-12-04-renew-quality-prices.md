@@ -1,0 +1,3 @@
+- **The model price table is re-verified and valid until 2027-01-03** — hano-xbt (with Claude) · #805 · `chore/renew-quality-prices` · 2026-12-04
+  **Affects:** every pull request. `wo-quality-prices-expiry-guard` fails once the table has under 7 days left, which turned `tests web 1/3` red on all open pull requests.
+  **Why / Measured:** the DeepSeek pricing page still lists the same peak prices per 1M tokens (deepseek-flash: $0.006 cache hit, $0.3 input, $1.2 output; deepseek-v4-pro: $0.044, $1.32, $3.96), and the vision guide still caps an image at 1024 tokens. Only `verifiedAt` and `validUntil` change.

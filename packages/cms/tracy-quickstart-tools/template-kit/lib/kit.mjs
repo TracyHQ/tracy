@@ -96,6 +96,13 @@ export function buildKit({
     })
   const owners = new Map()
   const kindByPath = new Map()
+  // An EmDash entry of an article type (a post) is served at a path whose last segment is its slug.
+  const articleSlugs = new Set(
+    (map.entities ?? [])
+      .filter((e) => e.kind === 'entry' && e.contentType === 'article' && e.identity?.slug)
+      .map((e) => String(e.identity.slug).toLowerCase())
+  )
+  const lastSegment = (p) => String(p).split('?')[0].split('/').filter(Boolean).at(-1)?.toLowerCase() ?? ''
   const pathOfBody = new Map()
   const pagePaths = capture.pages.map((p) => p.path)
   const allPages = capture.pages.map((p) => {
@@ -228,7 +235,9 @@ export function buildKit({
           repeats: rec.widths[widths[0]]?.details?.repeats,
           pageSizeControl: rec.widths[widths[0]]?.details?.pageSizeControl ?? null,
           pagePaths,
-          isItemPage: (p) => String(kindByPath.get(p) ?? '').startsWith('article'),
+          // A path the map names an article, though no captured page is at it (an entry a listing links to).
+          isItemPage: (p) =>
+            String(kindByPath.get(p) ?? '').startsWith('article') || articleSlugs.has(lastSegment(p)),
           siteUrl,
           aliasHosts
         })

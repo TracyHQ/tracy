@@ -11,9 +11,12 @@
  * (`accent-text`); the places that FILL with primary read `--k-primary-fill` (the accent itself), the
  * pair of `--k-primary-ink`. The terminal panels keep their own dark colours under any system.
  */
+/* ds-not-used: --ds-c-border-soft — every line of the page is the one border weight, --k-border; the faint grid is a tint of the ink (ds-keep) */
+/* ds-not-used: --ds-c-disabled-bg, --ds-c-disabled-fg — a disabled button or field is drawn at reduced opacity, it has no ground or text colour of its own */
+/* ds-not-used: --ds-c-success, --ds-c-success-bg, --ds-c-success-text, --ds-c-warn, --ds-c-warn-bg, --ds-c-warn-text, --ds-c-danger, --ds-c-danger-bg, --ds-c-danger-text, --ds-c-info, --ds-c-info-bg, --ds-c-info-text — the site draws no status colours: a form's confirmation and error boxes are drawn in the border and primary roles */
 @theme {
-	--font-heading: var(--font-space-grotesk), system-ui, sans-serif;
-	--font-sans: var(--font-ibm-plex-sans), system-ui, sans-serif;
+	--font-heading: var(--ds-font-display, var(--font-space-grotesk), system-ui, sans-serif);
+	--font-sans: var(--ds-font-body, var(--font-ibm-plex-sans), system-ui, sans-serif);
 	--font-mono: var(--font-jetbrains-mono), ui-monospace, monospace;
 
 	--color-bg: var(--k-bg);
@@ -40,14 +43,17 @@
 	--color-ring: var(--k-primary);
 	--color-input: var(--k-border);
 
-	--radius-btn: 8px;
-	--radius-ghost: 9px;
-	--radius-card: 16px;
+	--radius-btn: var(--ds-btn-radius, 8px);
+	--radius-ghost: var(--ds-btn-radius, 9px);
+	--radius-card: var(--ds-card-radius, 16px);
 	--container-site: 1240px;
 }
 
 /* Primary as a FILL (buttons, active pills, dots): the worn accent, else the block's own primary. */
 :root {
+	/* The face of the small labels (eyebrows, tags, meta lines, links) is the code face; a worn system that states no code
+	   face sets them in its body face (the slot's `fontVars.label`). Code, the terminal panels and their ticker read the system's code face, else a generic monospace (--ds-font-mono). */
+	--k-label-font: var(--font-mono);
 	--k-primary-fill: var(--ds-c-accent, var(--k-primary));
 	--k-primary-fill-hover: var(--ds-c-accent-hover, var(--k-primary-hover));
 }
@@ -59,24 +65,29 @@ html[data-style="terminal"] {
 	--k-surface: var(--ds-c-surface, #ffffff);
 	--k-elevated: var(--ds-c-surface-warm, #f2f5ee);
 	--k-text: var(--ds-c-fg, #46514b);
-	--k-heading: var(--ds-c-fg, #10140f);
+	--k-heading: var(--ds-c-heading, #10140f);
 	--k-muted: var(--ds-c-muted, #7c877f);
 	--k-border: var(--ds-c-border, #e4e8e0);
 	--k-primary: var(--ds-c-accent-text, #4d7c0f);
 	--k-primary-ink: var(--ds-c-accent-on, #ffffff);
 	--k-primary-hover: var(--ds-c-accent-text-hover, #3f6a0a);
 	--k-accent: var(--ds-c-accent-text, #65a30d);
-	--k-grid: rgba(16, 20, 15, 0.04);
+	--k-grid: rgba(16, 20, 15, 0.04); /* ds-keep: faint line of the background grid, a few percent of the ink: depth, not a role */
 	--k-shadow: 0 18px 44px -20px rgba(20, 30, 15, 0.2);
 	--k-logo: var(--ds-c-accent-text, #4d7c0f);
 	/* Pale tints in light (icon tiles, initials avatars, hero glow) mix the direction's BRIGHT accent, as the
 	   source does (#F3FCE5 = lime #A3E635 over the page) — not the darker light-theme primary. DECISIONS D33. */
 	--k-tint: var(--ds-c-accent, #a3e635);
-	/* The terminal and code panels stay dark in both themes (source: hero and query panels). */
-	--k-panel: #0f1311;
-	--k-panel-border: #232a27;
-	--k-panel-text: #9aa6a1;
-	--k-panel-accent: #a3e635;
+	/* The terminal and code panels stay dark in both themes (source: hero and query panels): they are the page's
+	   inverse ground, so a worn system paints them with its own ink, its words on ink and its accent on ink. The panel's
+	   line is the words' colour at 15% over the ink; with no system both ends fall back to the template's own line.
+	   The dimmed ticker words are the template's 80% mix of its panel text over its panel as the fallback, and the words'
+	   own colour under a system: a mid-grey ink cannot carry a dimmer line (Airbnb, 3.99:1 against the template's 5.2). */
+	--k-panel: var(--ds-c-ink, #0f1311);
+	--k-panel-border: color-mix(in srgb, var(--ds-c-on-ink, #232a27) 15%, var(--ds-c-ink, #232a27));
+	--k-panel-text: var(--ds-c-on-ink, #9aa6a1);
+	--k-panel-dim: var(--ds-c-on-ink, #7e8984);
+	--k-panel-accent: var(--ds-c-accent-on-ink, #a3e635);
 	color-scheme: light;
 }
 html[data-style="terminal"][data-theme="dark"],
@@ -85,14 +96,14 @@ html:not([data-style])[data-theme="dark"] {
 	--k-surface: var(--ds-c-surface, #121614);
 	--k-elevated: var(--ds-c-surface-warm, #0f1311);
 	--k-text: var(--ds-c-fg, #9aa6a1);
-	--k-heading: var(--ds-c-fg, #f2f5f3);
+	--k-heading: var(--ds-c-heading, #f2f5f3);
 	--k-muted: var(--ds-c-muted, #5f6b66);
 	--k-border: var(--ds-c-border, #232a27);
 	--k-primary: var(--ds-c-accent-text, #a3e635);
 	--k-primary-ink: var(--ds-c-accent-on, #0a0d0c);
 	--k-primary-hover: var(--ds-c-accent-text-hover, #bcf25a);
 	--k-accent: var(--ds-c-accent-text, #65a30d);
-	--k-grid: rgba(255, 255, 255, 0.035);
+	--k-grid: rgba(255, 255, 255, 0.035); /* ds-keep: faint line of the background grid, a few percent of the ink: depth, not a role */
 	--k-shadow: 0 20px 50px -18px rgba(0, 0, 0, 0.6);
 	--k-logo: var(--ds-c-accent-text, #a3e635);
 	--k-tint: var(--ds-c-accent, #a3e635);
@@ -105,35 +116,36 @@ html[data-style="blueprint"] {
 	--k-surface: var(--ds-c-surface, #ffffff);
 	--k-elevated: var(--ds-c-surface-warm, #f3f4f8);
 	--k-text: var(--ds-c-fg, #57606e);
-	--k-heading: var(--ds-c-fg, #0f1117);
-	--k-muted: var(--ds-c-muted, #9aa1ad);
+	--k-heading: var(--ds-c-heading, #0f1117);
+	--k-muted: var(--ds-c-muted, #78808e);
 	--k-border: var(--ds-c-border, #e4e7ec);
 	--k-primary: var(--ds-c-accent-text, #4f46e5);
 	--k-primary-ink: var(--ds-c-accent-on, #ffffff);
 	--k-primary-hover: var(--ds-c-accent-text-hover, #3f37cf);
 	--k-accent: var(--ds-c-accent-text, #7c3aed);
-	--k-grid: rgba(79, 70, 229, 0.05);
+	--k-grid: rgba(79, 70, 229, 0.05); /* ds-keep: faint line of the background grid, a few percent of the ink: depth, not a role */
 	--k-shadow: 0 20px 50px -18px rgba(15, 17, 23, 0.16);
 	--k-logo: var(--ds-c-accent-text, #4f46e5);
 	--k-tint: var(--ds-c-accent, #6366f1);
-	--k-panel: #12141e;
-	--k-panel-border: #242838;
-	--k-panel-text: #9aa1b3;
-	--k-panel-accent: #7c7ef5;
+	--k-panel: var(--ds-c-ink, #12141e);
+	--k-panel-border: color-mix(in srgb, var(--ds-c-on-ink, #242838) 15%, var(--ds-c-ink, #242838));
+	--k-panel-text: var(--ds-c-on-ink, #9aa1b3);
+	--k-panel-dim: var(--ds-c-on-ink, #7f8595);
+	--k-panel-accent: var(--ds-c-accent-on-ink, #7c7ef5);
 }
 html[data-style="blueprint"][data-theme="dark"] {
 	--k-bg: var(--ds-c-bg, #0b0d14);
 	--k-surface: var(--ds-c-surface, #12141e);
 	--k-elevated: var(--ds-c-surface-warm, #161925);
 	--k-text: var(--ds-c-fg, #9aa1b3);
-	--k-heading: var(--ds-c-fg, #eef0f6);
+	--k-heading: var(--ds-c-heading, #eef0f6);
 	--k-muted: var(--ds-c-muted, #646b7d);
 	--k-border: var(--ds-c-border, #242838);
 	--k-primary: var(--ds-c-accent-text, #6366f1);
 	--k-primary-ink: var(--ds-c-accent-on, #ffffff);
 	--k-primary-hover: var(--ds-c-accent-text-hover, #7c7ef5);
 	--k-accent: var(--ds-c-accent-text, #a78bfa);
-	--k-grid: rgba(99, 102, 241, 0.08);
+	--k-grid: rgba(99, 102, 241, 0.08); /* ds-keep: faint line of the background grid, a few percent of the ink: depth, not a role */
 	--k-shadow: 0 20px 50px -18px rgba(0, 0, 0, 0.55);
 	--k-logo: var(--ds-c-accent-text, #7c7ef5);
 	--k-tint: var(--ds-c-accent, #6366f1);
@@ -146,35 +158,36 @@ html[data-style="signal"] {
 	--k-surface: var(--ds-c-surface, #ffffff);
 	--k-elevated: var(--ds-c-surface-warm, #edf3f8);
 	--k-text: var(--ds-c-fg, #41506a);
-	--k-heading: var(--ds-c-fg, #06121f);
+	--k-heading: var(--ds-c-heading, #06121f);
 	--k-muted: var(--ds-c-muted, #7d8aa0);
 	--k-border: var(--ds-c-border, #dbe5ee);
 	--k-primary: var(--ds-c-accent-text, #0891b2);
 	--k-primary-ink: var(--ds-c-accent-on, #ffffff);
 	--k-primary-hover: var(--ds-c-accent-text-hover, #0b7e9b);
 	--k-accent: var(--ds-c-accent-text, #6366f1);
-	--k-grid: rgba(8, 145, 178, 0.06);
+	--k-grid: rgba(8, 145, 178, 0.06); /* ds-keep: faint line of the background grid, a few percent of the ink: depth, not a role */
 	--k-shadow: 0 18px 44px -20px rgba(6, 18, 31, 0.18);
 	--k-logo: var(--ds-c-accent-text, #0891b2);
 	--k-tint: var(--ds-c-accent, #22d3ee);
-	--k-panel: #0f1626;
-	--k-panel-border: #1e2a41;
-	--k-panel-text: #93a0b8;
-	--k-panel-accent: #22d3ee;
+	--k-panel: var(--ds-c-ink, #0f1626);
+	--k-panel-border: color-mix(in srgb, var(--ds-c-on-ink, #1e2a41) 15%, var(--ds-c-ink, #1e2a41));
+	--k-panel-text: var(--ds-c-on-ink, #93a0b8);
+	--k-panel-dim: var(--ds-c-on-ink, #79849b);
+	--k-panel-accent: var(--ds-c-accent-on-ink, #22d3ee);
 }
 html[data-style="signal"][data-theme="dark"] {
 	--k-bg: var(--ds-c-bg, #0a0f1a);
 	--k-surface: var(--ds-c-surface, #0f1626);
 	--k-elevated: var(--ds-c-surface-warm, #121a2c);
 	--k-text: var(--ds-c-fg, #93a0b8);
-	--k-heading: var(--ds-c-fg, #eaf1fb);
-	--k-muted: var(--ds-c-muted, #566179);
+	--k-heading: var(--ds-c-heading, #eaf1fb);
+	--k-muted: var(--ds-c-muted, #67738b);
 	--k-border: var(--ds-c-border, #1e2a41);
 	--k-primary: var(--ds-c-accent-text, #22d3ee);
 	--k-primary-ink: var(--ds-c-accent-on, #04141a);
 	--k-primary-hover: var(--ds-c-accent-text-hover, #56e0f4);
 	--k-accent: var(--ds-c-accent-text, #818cf8);
-	--k-grid: rgba(34, 211, 238, 0.06);
+	--k-grid: rgba(34, 211, 238, 0.06); /* ds-keep: faint line of the background grid, a few percent of the ink: depth, not a role */
 	--k-shadow: 0 20px 50px -18px rgba(0, 0, 0, 0.6);
 	--k-logo: var(--ds-c-accent-text, #22d3ee);
 	--k-tint: var(--ds-c-accent, #22d3ee);

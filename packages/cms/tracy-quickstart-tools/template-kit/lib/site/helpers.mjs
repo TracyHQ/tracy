@@ -3,7 +3,7 @@
 // value, or null with no guess when the measure does not say.
 
 const SOCIAL_HOSTS =
-  /(?:^|\.)(?:facebook|fb|instagram|twitter|x|t|telegram|tiktok|youtube|youtu|linkedin|pinterest|threads|wa|whatsapp|zalo|vk|snapchat|tumblr|discord|behance|dribbble)\.(?:com|me|be|net|org|me)$/i
+  /(?:^|\.)(?:facebook|fb|instagram|twitter|x|t|telegram|tiktok|youtube|youtu|linkedin|pinterest|threads|wa|whatsapp|zalo|vk|snapchat|tumblr|discord|behance|dribbble|github|gitlab|medium|reddit)\.(?:com|me|be|net|org|me)$/i
 const SOCIAL_ROLE = /^contact\.social_(?:url|label)$/
 const PERSON_ROLE = /^person\./
 const CONTROL_LABEL =

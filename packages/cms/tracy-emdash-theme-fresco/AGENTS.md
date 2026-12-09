@@ -1,6 +1,6 @@
 # Installed template: agent instructions
 
-This is **JA Fresco** (`tracy-fresco`, version 0.1.0): Tracy's EmDash restaurant template ported from JoomlArt's Joomla 6 template JA Fresco. EmDash 1.1.0 on Astro 7.4.12 (SSR, Node adapter), Tailwind CSS 4, English only. Identity and wiring: `template.config.json`; pins: `package.json`, `pnpm-lock.yaml`.
+This is **JA Fresco** (`tracy-fresco`, version 0.1.1): Tracy's EmDash restaurant template ported from JoomlArt's Joomla 6 template JA Fresco. EmDash 1.1.0 on Astro 7.4.12 (SSR, Node adapter), Tailwind CSS 4, English only. Identity and wiring: `template.config.json`; pins: `package.json`, `pnpm-lock.yaml`.
 
 Read docs/architecture.md before changing the application. Use docs/install.md for
 an empty-target install and docs/content-api.md before touching CMS state. Identify

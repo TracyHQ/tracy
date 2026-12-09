@@ -110,6 +110,8 @@ const hasActions = show1 || show2 || Boolean(data.chip)
 	.cta-actions {
 		display: flex;
 		flex-wrap: wrap;
+		/* The buttons keep the height of their own rules (min-height 46px): no band stretches them. */
+		align-items: center;
 		justify-content: center;
 		gap: 14px;
 		margin-top: 30px;
@@ -146,7 +148,7 @@ const hasActions = show1 || show2 || Boolean(data.chip)
 		border: 1px solid var(--k-panel-border);
 		background: var(--k-panel);
 		color: var(--k-panel-text);
-		font-family: var(--font-mono);
+		font-family: var(--ds-font-mono, var(--font-mono));
 		font-size: 14px;
 		white-space: nowrap;
 	}
@@ -168,7 +170,7 @@ const hasActions = show1 || show2 || Boolean(data.chip)
 	/* --- card --- */
 	.cta--card .cta-inner {
 		padding: 60px 40px;
-		border-radius: 20px;
+		border-radius: var(--ds-card-radius, 20px);
 		background:
 			radial-gradient(110% 90% at 72% 0%, color-mix(in srgb, var(--k-primary) 12%, transparent), transparent 75%),
 			linear-gradient(var(--k-elevated), var(--k-surface));
@@ -280,10 +282,19 @@ const hasActions = show1 || show2 || Boolean(data.chip)
 	.cta--bar.is-narrow {
 		padding-block: 0 72px;
 	}
+	/* A bar straight after a tinted, ruled band keeps the bar's own 40px above it: its top edge would otherwise sit on the
+	   band's bottom rule and the two lines would read as one doubled seam (Integrations). */
+	:global(.fi--band) + .cta--bar.is-narrow {
+		padding-top: 40px;
+	}
 	@media (max-width: 767px) {
 		/* The source's article column keeps a 20px inset from the viewport on phones. */
 		.cta.is-narrow {
 			margin-inline: 20px;
+		}
+		/* The 20px margin is the inset; the container's own gutter would double it to 40px. */
+		.cta.is-narrow > :global(.k-container) {
+			padding-inline: 0;
 		}
 		.cta.is-narrow .cta-title {
 			font-size: 22px;

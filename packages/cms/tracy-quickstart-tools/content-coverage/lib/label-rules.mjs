@@ -13,7 +13,8 @@
 //   R6  no link or list item inside a fact slot
 //   R7  siblings of a repeat share a role (info cards, one contact fact per card, may each hold their own)
 //   R8  adjacent short slots of one entity and one card on one line are flagged as a cut heading (a taxonomy term,
-//       a whole label of its own, never is)
+//       a whole label of its own, never is; nor is a vertical label, a box at least four times taller than wide; nor
+//       is a slot the map declares a label, a button label or a design element; nor are two items of one repeat; nor a table cell, which is a whole text of its own)
 //   R9  a fact-like hole blocks (an accepted reason does not lift it: a fact the map misses stays the demo's), except
 //       inside a code sample (<pre>, <code>): "user@example.com" in a log line is code, not the business's
 //
@@ -217,6 +218,16 @@ function r7(repeats) {
   return out
 }
 
+/** Roles that declare a whole text of its own (a menu or table label, a button, a numbered marker), never half a heading. */
+const WHOLE_TEXT_ROLES = new Set([
+  'editorial.menu_label',
+  'editorial.button_label',
+  'editorial.design_element'
+])
+/** `items[3].stat` and `items[4].stat` are two items of one repeat: its key with the item numbers taken out is equal. */
+const keyShape = (key) => String(key).replace(/\[\d+\]/g, '[]')
+const twoItemsOfOneRepeat = (a, b) => a.key !== b.key && keyShape(a.key) === keyShape(b.key)
+
 /** Adjacent short slots of one entity on one line: the pieces of one heading cut in words. */
 function r8(slots, pages) {
   const byKey = new Map(slots.map((s) => [s.key, s]))
@@ -241,10 +252,14 @@ function r8(slots, pages) {
         !rect ||
         !slot.entity ||
         slot.type === 'term' ||
+        WHOLE_TEXT_ROLES.has(slot.role) ||
         !short(it.value) ||
-        ['a', 'button', 'li'].includes(it.tag)
+        ['a', 'button', 'li', 'td', 'th'].includes(it.tag)
       )
         continue
+      // A vertical label (a caption turned on its side at the edge of a hero: a box at least four times taller than wide)
+      // is not a line of words: it is never half of a heading, whatever sits at its height (JA Fresco 0.1.1).
+      if (rect.h >= rect.w * 4) continue
       boxes.push({ slot, rect })
     }
     boxes.sort((a, b) => a.rect.x - b.rect.x)
@@ -255,6 +270,7 @@ function r8(slots, pages) {
         const sameLine = Math.abs(a.rect.y - b.rect.y) <= height * 0.25
         const gap = b.rect.x - (a.rect.x + a.rect.w)
         if (a.slot.entity !== b.slot.entity || a.slot.key === b.slot.key || !sameLine) continue
+        if (twoItemsOfOneRepeat(a.slot, b.slot)) continue
         // Two cards side by side (the names of two team members in a row): one heading is never cut across cards.
         if (a.slot.group?.id && b.slot.group?.id && a.slot.group.id !== b.slot.group.id) continue
         if (gap < -2 || gap > height * 1.5) continue

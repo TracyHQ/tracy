@@ -96,7 +96,7 @@ const headMarks = { title: $page(page.heading ? 'heading' : 'title'), sub: $page
 		padding: 26px 24px;
 		background: var(--k-surface);
 		border: 1px solid var(--k-border);
-		border-radius: 14px;
+		border-radius: var(--ds-card-radius, 14px);
 		transition: border-color 0.15s;
 	}
 	.card:hover {
@@ -114,13 +114,13 @@ const headMarks = { title: $page(page.heading ? 'heading' : 'title'), sub: $page
 		justify-content: center;
 		width: 44px;
 		height: 44px;
-		border-radius: 11px;
+		border-radius: var(--ds-card-radius, 11px);
 		/* Pale tint of the direction's bright accent (source #F3FCE5 on the white card) — D33. */
 		background: color-mix(in srgb, var(--k-tint) 13%, transparent);
 		color: var(--k-primary);
 	}
 	.count {
-		font-family: var(--font-mono);
+		font-family: var(--k-label-font);
 		font-size: 12px;
 		color: var(--k-muted);
 	}

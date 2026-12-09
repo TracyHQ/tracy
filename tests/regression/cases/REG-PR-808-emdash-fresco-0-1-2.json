@@ -1,0 +1,32 @@
+{
+  "id": "REG-PR-808-emdash-fresco-0-1-2",
+  "kind": "fix",
+  "title": "JA Fresco 0.1.1 content coverage: the label rule R8 no longer reads the vertical hero label as half of a heading, and the contract measured again shows 0 failing label rules with the map unchanged",
+  "pr": 808,
+  "area": "templates/emdash/fresco",
+  "cms": ["em"],
+  "needs": [],
+  "flaky_model": false,
+  "steps": [
+    "S1: In the TCH checkout run `node --test packages/cms/tracy-quickstart-tools/test/content-label-rules.test.mjs apps/tracy-web/test/emdash-content-coverage.test.mjs` (no database, no stand, no network).",
+    "S2: Read packages/cms/tracy-emdash-theme-fresco/contracts/0.1.1/content-coverage.json and run `node scripts/slot-roles/check.mjs packages/cms/tracy-emdash-theme-fresco/contracts/0.1.1`."
+  ],
+  "expect": [
+    "Every test of S1 passes: a box at least four times taller than wide is never half of a cut heading (the Fresco hero label), the same two boxes laid flat are still flagged, and the Road to live step for JA Fresco 0.1.1 is done / coverage-ready.",
+    "labelRules of the 0.1.1 coverage file count 0 on every rule R2 to R9, no hole lacks a reason, and the file names the map by its sha256; the slot roles check passes."
+  ],
+  "selectors": {
+    "rule": "packages/cms/tracy-quickstart-tools/content-coverage/lib/label-rules.mjs r8",
+    "road step": "apps/tracy-web/src/lib/content-coverage/road-step.js coverage-live-labels"
+  },
+  "fence": "R8 of the label rules; the coverage file the Road to live reads for an EmDash release",
+  "run": {
+    "cmd": [
+      "bash",
+      "-c",
+      "node --test packages/cms/tracy-quickstart-tools/test/content-label-rules.test.mjs apps/tracy-web/test/emdash-content-coverage.test.mjs && node scripts/slot-roles/check.mjs packages/cms/tracy-emdash-theme-fresco/contracts/0.1.1 && node -e \"const c=require('./packages/cms/tracy-emdash-theme-fresco/contracts/0.1.1/content-coverage.json');const f=Object.entries(c.labelRules.rules).filter(([,r])=>r.count);const h=c.holes.filter(x=>!x.accepted);const s=require('crypto').createHash('sha256').update(require('fs').readFileSync('./packages/cms/tracy-emdash-theme-fresco/contracts/0.1.1/content-map.json')).digest('hex');if(f.length||h.length||s!==c.contract.contentMapSha256){console.error('not ok',f,h.length,s);process.exit(1)};console.log('ok - 0 failing label rules, 0 unexplained holes, map sha matches')\""
+    ],
+    "needs": [],
+    "timeout_s": 300
+  }
+}

@@ -496,6 +496,20 @@ test('the header logo an EmDash site settings door writes is no missing frame (J
   )
 })
 
+test('a theme that writes its logoSpots call with double quotes is read the same', () => {
+  const files = {
+    'src/components/site/Header.astro': '<BrandLogo spots={logoSpots(logos, "themed")} />',
+    'src/components/site/Footer.astro': "<BrandLogo spots={logoSpots(logos, 'dark')} />"
+  }
+  assert.deepEqual(
+    logoPlacesOf(files).map((p) => [p.where, p.dark]),
+    [
+      ['header', false],
+      ['footer', true]
+    ]
+  )
+})
+
 test('a footer drawn on ink prints the dark logo only', () => {
   const files = { 'src/components/site/Header.astro': HEADER, 'src/components/site/Footer.astro': FOOTER }
   assert.deepEqual(

@@ -27,6 +27,7 @@ import {
   countBy,
   dateMedium,
   dateShort,
+  listExcerpt,
   loadTerms,
   pageHref,
   postPath,
@@ -207,7 +208,7 @@ const headMarks = writer
 										<div class="row-main">
 											{p.category && <span class="row-cat">{p.category.label}</span>}
 											<h3 class="row-h" {...$('posts', p)('title')}>{p.title}</h3>
-											{p.excerpt && <p class="row-excerpt" {...$('posts', p)('excerpt')}>{p.excerpt}</p>}
+											{p.excerpt && <p class="row-excerpt" {...$('posts', p)('excerpt')}>{listExcerpt(p.excerpt, 120)}</p>}
 										</div>
 										<div class="row-meta">
 											<span>{p.author}</span>
@@ -272,21 +273,19 @@ const headMarks = writer
 		background: var(--k-elevated);
 		border-bottom: 1px solid var(--k-border);
 	}
+	/* The strip wraps onto further lines instead of overflowing, so no topic is cut. A separator is drawn in the gap before a
+	   topic: on a line that starts with a topic it falls outside the list box and is clipped, so no line starts or ends with a
+	   dot. At every width the strip wraps, so every topic shows. */
 	.browse-inner {
 		display: flex;
-		align-items: center;
+		align-items: flex-start;
 		gap: 20px;
 		padding-block: 14px;
-		overflow-x: auto;
-		scrollbar-width: none;
-		white-space: nowrap;
-	}
-	.browse-inner::-webkit-scrollbar {
-		display: none;
 	}
 	.browse-label {
 		flex: none;
-		font-family: var(--font-mono);
+		padding-top: 3px;
+		font-family: var(--k-label-font);
 		font-size: 11px;
 		letter-spacing: 1.5px;
 		text-transform: uppercase;
@@ -294,26 +293,32 @@ const headMarks = writer
 	}
 	.browse ul {
 		display: flex;
-		align-items: center;
-		gap: 16px;
+		flex: 1 1 0;
+		flex-wrap: wrap;
+		min-width: 0;
+		column-gap: 24px;
+		row-gap: 6px;
+		overflow-x: clip;
 		margin: 0;
 		padding: 0;
 		list-style: none;
 	}
 	.browse li {
-		display: flex;
-		align-items: center;
-		gap: 16px;
+		position: relative;
 	}
 	.browse li + li::before {
 		content: '';
+		position: absolute;
+		top: 0.6em;
+		left: -14px;
 		width: 4px;
 		height: 4px;
 		border-radius: 50%;
 		background: var(--k-primary-fill);
 	}
 	.browse a {
-		font-family: var(--font-mono);
+		white-space: nowrap;
+		font-family: var(--k-label-font);
 		font-size: 13px;
 		line-height: 1.55;
 		color: var(--k-text);
@@ -345,14 +350,14 @@ const headMarks = writer
 		color: var(--k-heading);
 	}
 	.feat-num {
-		font-family: var(--font-mono);
+		font-family: var(--k-label-font);
 		font-size: 14px;
 		font-weight: 400;
 		letter-spacing: 0;
 		color: var(--k-primary);
 	}
 	.feat-note {
-		font-family: var(--font-mono);
+		font-family: var(--k-label-font);
 		font-size: 11px;
 		letter-spacing: 1px;
 		text-transform: uppercase;
@@ -391,7 +396,7 @@ const headMarks = writer
 		padding: 36px;
 	}
 	.feat-cat {
-		font-family: var(--font-mono);
+		font-family: var(--k-label-font);
 		font-size: 12px;
 		letter-spacing: 1px;
 		text-transform: uppercase;
@@ -420,7 +425,7 @@ const headMarks = writer
 	}
 	.feat-meta {
 		margin-top: 4px;
-		font-family: var(--font-mono);
+		font-family: var(--k-label-font);
 		font-size: 12.5px;
 		color: var(--k-muted);
 	}
@@ -447,7 +452,7 @@ const headMarks = writer
 	}
 	.rail-title {
 		margin-bottom: 8px;
-		font-family: var(--font-mono);
+		font-family: var(--k-label-font);
 		font-size: 12px;
 		letter-spacing: 1px;
 		text-transform: uppercase;
@@ -455,7 +460,7 @@ const headMarks = writer
 	}
 	.rail a {
 		padding: 9px 12px;
-		border-radius: 8px;
+		border-radius: var(--ds-btn-radius, 8px);
 		font-size: 14.5px;
 		line-height: 1.55;
 		color: var(--k-muted);
@@ -487,7 +492,7 @@ const headMarks = writer
 		color: var(--k-heading);
 	}
 	.list-count {
-		font-family: var(--font-mono);
+		font-family: var(--k-label-font);
 		font-size: 12px;
 		color: var(--k-muted);
 		white-space: nowrap;
@@ -502,7 +507,7 @@ const headMarks = writer
 		border-top: 1px solid var(--k-border);
 	}
 	.row-num {
-		font-family: var(--font-mono);
+		font-family: var(--k-label-font);
 		font-size: 18px;
 		line-height: 1.2;
 		color: var(--k-muted);
@@ -510,7 +515,7 @@ const headMarks = writer
 	.row-cat {
 		display: block;
 		margin-bottom: 8px;
-		font-family: var(--font-mono);
+		font-family: var(--k-label-font);
 		font-size: 11.5px;
 		line-height: 1.55;
 		letter-spacing: 1px;
@@ -535,7 +540,7 @@ const headMarks = writer
 		line-height: 1.5;
 		color: var(--k-text);
 		display: -webkit-box;
-		-webkit-line-clamp: 2;
+		-webkit-line-clamp: 3;
 		-webkit-box-orient: vertical;
 		overflow: hidden;
 	}
@@ -544,7 +549,7 @@ const headMarks = writer
 		flex-direction: column;
 		align-items: flex-end;
 		gap: 3px;
-		font-family: var(--font-mono);
+		font-family: var(--k-label-font);
 		font-size: 12px;
 		line-height: 1.55;
 		color: var(--k-muted);
@@ -584,11 +589,11 @@ const headMarks = writer
 		padding: 20px;
 		background: var(--k-surface);
 		border: 1px solid var(--k-border);
-		border-radius: 14px;
+		border-radius: var(--ds-card-radius, 14px);
 	}
 	.box-h {
 		margin-bottom: 12px;
-		font-family: var(--font-mono);
+		font-family: var(--k-label-font);
 		font-size: 10.5px;
 		letter-spacing: 1.5px;
 		text-transform: uppercase;
@@ -601,7 +606,7 @@ const headMarks = writer
 		gap: 12px;
 		margin: 0 -8px;
 		padding: 6px 8px;
-		border-radius: 8px;
+		border-radius: var(--ds-card-radius, 8px);
 		font-size: 14px;
 		line-height: 1.55;
 		color: var(--k-text);
@@ -614,7 +619,7 @@ const headMarks = writer
 		background: color-mix(in srgb, var(--k-primary) 8%, transparent);
 	}
 	.box-count {
-		font-family: var(--font-mono);
+		font-family: var(--k-label-font);
 		font-size: 11px;
 		color: var(--k-muted);
 	}
@@ -626,6 +631,14 @@ const headMarks = writer
 		}
 		.rail {
 			display: none;
+		}
+		/* The source stacks the featured card from 991px down (`.hx-featcard`, page-221.css): picture above the text. */
+		.feat-card {
+			flex-direction: column;
+		}
+		.feat-media {
+			flex: none;
+			height: 170px;
 		}
 	}
 	@media (max-width: 767px) {

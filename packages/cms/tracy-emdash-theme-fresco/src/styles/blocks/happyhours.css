@@ -20,13 +20,13 @@
 	.fr-hh.hh-1 .fr-hh-info { border: 1px solid rgba(255, 255, 255, .5); padding: 4px; position: relative; margin: 96px 0 32px; } /* ds-keep: translucent shade, scrim or one-off glyph over a photograph or a dark panel: the pair keeps the template value under every system */
 	.fr-hh.hh-1 .fr-hh-info-inner { border: 1px solid rgba(255, 255, 255, .5); padding: 32px 16px 16px; } /* ds-keep: translucent shade, scrim or one-off glyph over a photograph or a dark panel: the pair keeps the template value under every system */
 	.fr-hh.hh-1 .fr-hh-badge { display: block; border-radius: 50%; padding: 5px; position: absolute; top: -60px; left: 50%; transform: translateX(-50%); }
-	.fr-hh.hh-1 .fr-hh-badge-text { width: 100px; height: 100px; padding: 16px; border: 2px solid var(--color-accent-on); border-radius: 50%; font-size: 30px; }
+	.fr-hh.hh-1 .fr-hh-badge-text { width: 100px; height: 100px; padding: 16px; border: 2px solid #fff; border-radius: 50%; font-size: 30px; } /* ds-keep: the source draws this ring white whatever the page colours */
 	.fr-hh.hh-1 .fr-hh-txt { font-size: 28px; margin: 32px 0; }
 
 	/* style 2: a circle on the panel corner */
 	.fr-hh.hh-2 .fr-hh-panel { position: relative; padding-top: 64px; }
 	.fr-hh.hh-2 .fr-hh-badge { border-radius: 50%; padding: 5px; position: absolute; right: -32px; top: -56px; z-index: 2; }
-	.fr-hh.hh-2 .fr-hh-badge-text { width: 120px; height: 120px; padding: 24px; border: 2px solid var(--color-accent-on); border-radius: 50%; font-weight: 400; font-size: 30px; }
+	.fr-hh.hh-2 .fr-hh-badge-text { width: 120px; height: 120px; padding: 24px; border: 2px solid #fff; border-radius: 50%; font-weight: 400; font-size: 30px; } /* ds-keep: the source draws this ring white whatever the page colours */
 
 	/* style 3: a ribbon on the left edge */
 	.fr-hh.hh-3 .fr-hh-panel { position: relative; text-align: left; padding-top: 128px; }

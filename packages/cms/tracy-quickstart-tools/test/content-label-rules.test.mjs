@@ -442,6 +442,83 @@ test('R8: adjacent short slots of one entity on one line are flagged as a cut he
   assert.deepEqual(rule(res, 'R8').keys, ['h.a + h.b'])
 })
 
+test('R8: two items of one repeat side by side, and a slot declared a label, a button or a design element, are not a cut heading (SaaS stats, pricing matrix)', () => {
+  const map = cleanMap()
+  map.slots.push(
+    text('stats.s.items[0].value', '97%', 'editorial.heading', { entity: 'stats.s' }),
+    text('stats.s.items[1].value', '42ms', 'editorial.heading', { entity: 'stats.s' }),
+    text('p.eyebrow', '(01)', 'editorial.design_element', { entity: 'p.plans' }),
+    text('p.title', 'Plans', 'editorial.heading', { entity: 'p.plans' }),
+    text('p.col1', 'Free', 'editorial.menu_label', { entity: 'p.plans' }),
+    text('p.col2', 'Team', 'editorial.heading', { entity: 'p.plans' })
+  )
+  const pages = [
+    {
+      url: 'https://site.example/',
+      items: [
+        item('97%', 'stats.s.items[0].value', { x: 100, y: 200, w: 70, h: 40 }),
+        item('42ms', 'stats.s.items[1].value', { x: 176, y: 200, w: 70, h: 40 }),
+        item('(01)', 'p.eyebrow', { x: 100, y: 400, w: 40, h: 30 }),
+        item('Plans', 'p.title', { x: 146, y: 400, w: 60, h: 30 }),
+        item('Free', 'p.col1', { x: 300, y: 400, w: 40, h: 30 }),
+        item('Team', 'p.col2', { x: 346, y: 400, w: 40, h: 30 })
+      ]
+    }
+  ]
+  assert.deepEqual(fails(labelRulesOf({ map, pages })), [])
+})
+
+test('R8: the cells of one table row side by side are whole texts of their own, never half a heading', () => {
+  const map = cleanMap()
+  map.slots.push(
+    text('m.label', 'Monthly ingest', 'package.name', {
+      entity: 'matrix.m',
+      group: grp('matrix.m.items.1', 1, 'package')
+    }),
+    text('m.free', '10 GB', 'package.feature_item', {
+      entity: 'matrix.m',
+      group: grp('matrix.m.items.1', 1, 'package')
+    }),
+    text('m.team', '1 TB', 'package.feature_item', {
+      entity: 'matrix.m',
+      group: grp('matrix.m.items.1', 1, 'package')
+    })
+  )
+  const row = (tag) => [
+    item('Monthly ingest', 'm.label', { x: 100, y: 200, w: 60, h: 30 }, tag),
+    item('10 GB', 'm.free', { x: 166, y: 200, w: 40, h: 30 }, tag),
+    item('1 TB', 'm.team', { x: 212, y: 200, w: 40, h: 30 }, tag)
+  ]
+  assert.deepEqual(
+    fails(labelRulesOf({ map, pages: [{ url: 'https://site.example/', items: row('td') }] })),
+    []
+  )
+  assert.ok(
+    fails(labelRulesOf({ map, pages: [{ url: 'https://site.example/', items: row('span') }] })).includes('R8')
+  )
+})
+
+test('R8: a vertical label beside a title at its height is not a cut heading (JA Fresco hero: "Welcome to Fresco" turned on its side)', () => {
+  const map = cleanMap()
+  map.slots.push(
+    text('hero.label', 'Welcome to fresco', 'editorial.heading', { entity: 'hero.home' }),
+    text('hero.title', 'Restaurant & Fresco', 'editorial.heading', { entity: 'hero.home' })
+  )
+  const pages = [
+    {
+      url: 'https://site.example/',
+      items: [
+        item('Welcome to fresco', 'hero.label', { x: 48, y: 405, w: 24, h: 231 }),
+        item('Restaurant & Fresco', 'hero.title', { x: 306, y: 374, w: 829, h: 117 })
+      ]
+    }
+  ]
+  assert.deepEqual(fails(labelRulesOf({ map, pages })), [])
+  // the same two boxes laid flat are still one line of a cut heading
+  pages[0].items[0] = item('Welcome to fresco', 'hero.label', { x: 48, y: 374, w: 231, h: 24 })
+  assert.deepEqual(fails(labelRulesOf({ map, pages })), ['R8'])
+})
+
 test('R8: the terms of a tag cloud on one line are whole labels, never a cut heading (JA Restaurant EmDash)', () => {
   // An EmDash content map writes every term of a taxonomy as its own `term` slot of the entity `taxonomy.<name>`; the
   // tags of a post sit side by side on one line, and each is a whole label of its own (1.0.2: "fish + menus").
