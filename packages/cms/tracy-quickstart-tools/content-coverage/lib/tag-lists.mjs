@@ -54,10 +54,26 @@ export function tagListsOf({ map, findings }) {
   if (!byAlias.size) return { itemLists }
   const slotsByKey = new Map((map.slots ?? []).map((s) => [s.key, s]))
   const candidates = new Set(entities.filter((e) => e.kind === 'article').map((e) => e.key))
+  // A path that continues the route of a category menu page is a category or article view under it: a child
+  // category may share the tag's alias and its title (JA Essence: category "health" under category-style-4 and the
+  // tag "health"), and it shows more cards, so the alias and the heading alone would take it for the tag's page.
+  const segs = (v) =>
+    String(v ?? '')
+      .split('?')[0]
+      .split('/')
+      .filter((s) => s && s !== 'index.php')
+  const categoryRoutes = (map.pages ?? [])
+    .filter((p) => /[?&]view=categor(?:y|ies)(?:&|$)/.test(String(p.link ?? '')))
+    .map((p) => segs(p.route).join('/'))
+    .filter(Boolean)
+  const underCategory = (url) => {
+    const path = `/${segs(pathOfHref(url)).join('/')}/`
+    return categoryRoutes.some((r) => path.startsWith(`/${r}/`))
+  }
   /** @type {Map<string, any>} */
   const best = new Map()
   for (const p of findings?.pages ?? []) {
-    if ((p.mapPages ?? []).length || laterPage(p.url)) continue
+    if ((p.mapPages ?? []).length || laterPage(p.url) || underCategory(p.url)) continue
     const tag = byAlias.get(lastSegment(pathOfHref(p.url)))
     if (!tag) continue
     const title = normText(

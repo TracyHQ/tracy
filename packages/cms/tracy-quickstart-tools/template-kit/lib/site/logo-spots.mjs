@@ -87,7 +87,15 @@ export function buildLogoSpots({ reads, map, settings, isFreeHtml }) {
     // prints it itself, so only its own logo slot can change it.
     const blockPrints =
       g.block && (map.slots ?? []).some((s) => s.entity === g.block && fileOf(s.sample) === g.file)
-    const slot = own[0] ?? (blockPrints ? null : pickByTheme(siteLevel, g.themeClass))
+    // A logo in no block the page reader found (a module printed bare, with no chrome and no id, in a template
+    // position: JA Essence's footer info module): the one module whose logo slot holds its file prints it, when no
+    // site-level slot and no template setting holds the file too.
+    const holders = new Set(slots.filter((s) => s.file === g.file).map((s) => s.entity))
+    const bare =
+      !g.block && !siteLevel.length && holders.size === 1 && !settings.some((s) => s.value === g.file)
+        ? slots.find((s) => s.file === g.file && s.entity.startsWith('module-'))
+        : null
+    const slot = own[0] ?? bare ?? (blockPrints ? null : pickByTheme(siteLevel, g.themeClass))
     // No slot: a template logo setting whose layout prints here, holding this file or empty (the page shows the
     // layout's stand-in, a drawn mark or the name), is what writes this logo.
     const byLayout =

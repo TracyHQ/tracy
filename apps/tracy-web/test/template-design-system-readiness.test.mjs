@@ -227,12 +227,12 @@ test('CSS-2 counts what a second pass really adds: a swap the tokenizer undoes i
 })
 
 test('SLOT-2: a version newer than the last one checked is refused by the door, and says how to move maxVersion', async () => {
-  // The newest checked version moves each time a release is measured (1.0.10 since TEXT-1 batch 2, 21/10/2026).
-  const report = await checkRelease(essence('1.0.11', { 'css/template.css': TOKENIZED }))
+  // The newest checked version moves each time a release is measured (1.0.11 since its readiness run, 30/11/2026).
+  const report = await checkRelease(essence('1.0.12', { 'css/template.css': TOKENIZED }))
   const slot2 = resultOf(report, 'SLOT-2')
   assert.equal(slot2.status, 'fail')
-  assert.match(slot2.message, /1\.0\.11 is newer than the last version .* was checked on \(1\.0\.10\)/)
-  assert.match(slot2.fix, /move maxVersion\["quickstart\/ja-essence\/j6"\] to 1\.0\.11/)
+  assert.match(slot2.message, /1\.0\.12 is newer than the last version .* was checked on \(1\.0\.11\)/)
+  assert.match(slot2.fix, /move maxVersion\["quickstart\/ja-essence\/j6"\] to 1\.0\.12/)
   const older = await checkRelease(essence('1.0.5', { 'css/template.css': TOKENIZED }))
   assert.match(
     resultOf(older, 'SLOT-2').message,

@@ -885,6 +885,18 @@ const fullInventory = () => {
     })
   )
   inv.modules_menu.push({ id: '3', moduleid: '9', menuid: '101' })
+  // JA Essence's featured news layout prints each category's picture from its params; `classes` is a CSS class.
+  inv.categories = [
+    category('8', {
+      params: JSON.stringify({
+        category_layout: '',
+        image:
+          'images/category/item-1.jpg#joomlaImage://local-images/category/item-1.jpg?width=341&height=341',
+        image_alt: 'Health',
+        classes: 'cat-purple'
+      })
+    })
+  ]
   inv.menu = [
     menu('101', {
       params: JSON.stringify({
@@ -1109,6 +1121,8 @@ test('--full-coverage declares the rest of what a visitor reads, each kept from 
     'module-9 params title-btn text Start practicing keep',
     'module-9 params link-btn url #classes keep',
     'category-8 title  text Blog keep',
+    'category-8 params image image images/category/item-1.jpg#joomlaImage://local-images/category/item-1.jpg?width=341&height=341 keep',
+    'category-8 params image_alt text Health keep',
     'menuItem-101 params page_title text JA Boxing Gym keep',
     'menuItem-101 params menu-meta_description text Boxing studio keep',
     'contact-1 name  text GET IN TOUCH keep',
@@ -1132,7 +1146,9 @@ test('--full-coverage declares the rest of what a visitor reads, each kept from 
     'count',
     'bg-color',
     'header_class',
-    'float_intro'
+    'float_intro',
+    'classes',
+    'category_layout'
   ])
     assert.ok(!slots.some((s) => s.split(' ')[2].split('|').includes(name)), `${name} is not content`)
   // Joomla's tag tree root is not a tag a visitor reads.

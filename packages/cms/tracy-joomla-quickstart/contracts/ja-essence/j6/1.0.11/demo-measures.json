@@ -1,0 +1,1315 @@
+{
+  "schemaVersion": "tracy-demo-measures/v1",
+  "quickstart": {
+    "slug": "ja-essence",
+    "version": "1.0.11"
+  },
+  "widths": [
+    1440,
+    390
+  ],
+  "pages": [
+    "/",
+    "/pages/user/login-form",
+    "/pages/user/registration-form",
+    "/pages/j-content/category-blog",
+    "/pages/j-content/featured-articles",
+    "/pages/j-content/author-listting",
+    "/contact",
+    "/home/home-2",
+    "/home/home-3",
+    "/detail/layout-1",
+    "/detail/layout-2",
+    "/detail/layout-3",
+    "/detail/video",
+    "/detail/gallery",
+    "/category/category-style-1",
+    "/home/home-4",
+    "/category/category-style-2",
+    "/category/category-style-3",
+    "/pages/j-content/tagged-items",
+    "/category/category-style-4",
+    "/home/home-5",
+    "/home/home-1",
+    "/resources",
+    "/lifestyle",
+    "/category/category-style-2/architectural-wonders-line-art-in-buildings-and-landscapes",
+    "/pages/j-content/category-blog/beauty-in-simplicity-exploring-line-art",
+    "/category/category-style-2/beyond-black-and-white-adding-colors-to-line-art",
+    "/category/category-style-1/capturing-essence-expressive-line-art-techniques",
+    "/category/category-style-1/dancing-with-lines-dynamic-line-art-expressions",
+    "/category/category-style-1/embracing-minimalism-line-art-creations",
+    "/category/category-style-1/drawing-with-elegance-the-art-of-line-work",
+    "/category/category-style-1/mindful-eating-for-weight-management",
+    "/?start=6",
+    "/?start=12",
+    "/component/tags/tag/lifestyle",
+    "/component/tags/tag/health",
+    "/component/tags/tag/technology",
+    "/component/tags/tag/video",
+    "/component/tags/tag/travel",
+    "/pages/j-content/category-blog/healthy-eating-tips-for-busy-professionals",
+    "/component/tags/tag/design",
+    "/pages/j-content/category-blog/exercise-routines-for-overall-fitness",
+    "/pages/j-content/category-blog?start=5",
+    "/pages/j-content/featured-articles?start=7",
+    "/pages/j-content/featured-articles?start=14",
+    "/pages/j-content/featured-articles?start=21",
+    "/resources/whimsical-wonders-imaginative-line-art-creations",
+    "/resources/natures-intricacy-botanical-line-art-explorations",
+    "/resources/sketching-stories-narrative-elements-in-line-art",
+    "/pages/j-content/author-listting/author/alfonso cortez",
+    "/pages/j-content/author-listting/author/trevor patrick",
+    "/pages/j-content/author-listting/author/eula ward",
+    "/pages/j-content/author-listting/author/laverne robbins",
+    "/pages/j-content/author-listting/author/woodrow ortega",
+    "/pages/j-content/author-listting/author/faith singleton",
+    "/pages/j-content/author-listting?start=6",
+    "/home/home-2?start=6",
+    "/home/home-2?start=12",
+    "/category/category-style-1/the-power-of-lines-creating-impactful-line-art",
+    "/category/category-style-1/fluid-lines-infinite-possibilities-line-art-inspirations",
+    "/resources/abstract-wonders-exploring-line-art-composition",
+    "/category/category-style-1/from-lines-to-life-mastering-the-art-of-line-drawing",
+    "/lifestyle/mental-health-and-well-being-strategies",
+    "/lifestyle/essential-nutrients-for-optimal-health",
+    "/pages/j-content/category-blog/vintage-inspired-martini-cocktail-glasses",
+    "/category/category-style-1?start=9",
+    "/pages/j-content/author-listting/author/adrian perez",
+    "/pages/j-content/author-listting/author/maxine palmer",
+    "/category/category-style-2/sketching-stories-narrative-elements-in-line-art",
+    "/home/home-4?start=8",
+    "/category/category-style-2/the-beauty-of-symmetry-symmetrical-line-art-designs",
+    "/category/category-style-2/organic-geometry-exploring-geometric-line-art",
+    "/category/category-style-2/line-art-portraits-capturing-emotions-with-lines",
+    "/category/category-style-2/natures-intricacy-botanical-line-art-explorations",
+    "/category/category-style-2?start=6",
+    "/pages/j-content/category-blog/harmony-in-lines-balancing-elements-in-line-art",
+    "/pages/j-content/category-blog/dancing-with-lines-dynamic-line-art-expressions",
+    "/pages/j-content/category-blog/fluid-lines-infinite-possibilities-line-art-inspirations",
+    "/category/category-style-4/design/architectural-wonders-line-art-in-buildings-and-landscapes",
+    "/resources/architectural-wonders-line-art-in-buildings-and-landscapes",
+    "/category/category-style-3/beauty-in-simplicity-exploring-line-art",
+    "/category/category-style-4/design/beyond-black-and-white-adding-colors-to-line-art",
+    "/category/category-style-4/health/capturing-essence-expressive-line-art-techniques",
+    "/resources/capturing-essence-expressive-line-art-techniques",
+    "/category/category-style-3/dancing-with-lines-dynamic-line-art-expressions",
+    "/category/category-style-4/fashion/dancing-with-lines-dynamic-line-art-expressions",
+    "/category/category-style-4/health/drawing-with-elegance-the-art-of-line-work",
+    "/category/category-style-4/health/embracing-minimalism-line-art-creations",
+    "/pages/j-content/tagged-items?start=20",
+    "/pages/j-content/tagged-items?start=40",
+    "/category/category-style-4/health",
+    "/category/category-style-4/health/harmony-in-lines-balancing-elements-in-line-art",
+    "/category/category-style-4/design",
+    "/category/category-style-4?start=6",
+    "/category/category-style-4/fashion",
+    "/home/home-5?start=4",
+    "/home/home-5?start=8",
+    "/home/home-1?start=6",
+    "/home/home-1?start=12",
+    "/home/home-1?start=18",
+    "/lifestyle/natural-remedies-for-common-ailments",
+    "/lifestyle/fitness-tips-for-a-healthy-lifestyle",
+    "/lifestyle/mindful-eating-for-weight-management",
+    "/category/category-style-2/outlining-creativity-line-art-for-illustrations-and-designs",
+    "/category/category-style-2/whimsical-wonders-imaginative-line-art-creations",
+    "/category/category-style-1/harmony-in-lines-balancing-elements-in-line-art",
+    "/component/tags/tag/lifestyle?start=20",
+    "/component/tags/tag/lifestyle?start=40",
+    "/component/tags/tag/health?start=20",
+    "/component/tags/tag/health?start=40",
+    "/component/tags/tag/technology?start=20",
+    "/component/tags/tag/technology?start=40",
+    "/category/category-style-3/vintage-inspired-martini-cocktail-glasses",
+    "/category/category-style-3/exercise-routines-for-overall-fitness",
+    "/category/category-style-3/fluid-lines-infinite-possibilities-line-art-inspirations",
+    "/category/category-style-4/fashion/fluid-lines-infinite-possibilities-line-art-inspirations",
+    "/category/category-style-3/harmony-in-lines-balancing-elements-in-line-art",
+    "/component/tags/tag/design?start=20",
+    "/category/category-style-4/design/organic-geometry-exploring-geometric-line-art",
+    "/category/category-style-4/fashion/harmony-in-lines-balancing-elements-in-line-art",
+    "/pages/j-content/author-listting/author/trevor patrick?start=4",
+    "/pages/j-content/author-listting/author/eula ward?start=4",
+    "/pages/j-content/author-listting/author/laverne robbins?start=4",
+    "/pages/j-content/author-listting/author/laverne robbins?start=8",
+    "/pages/j-content/author-listting/author/shelia ortiz",
+    "/pages/j-content/author-listting/author/adrian perez?start=4",
+    "/pages/j-content/author-listting/author/maxine palmer?start=4",
+    "/category/category-style-3/healthy-eating-tips-for-busy-professionals",
+    "/pages/j-content/author-listting/author/shelia ortiz?start=4"
+  ],
+  "status": "red",
+  "groups": [
+    {
+      "name": "main-heading",
+      "status": "green",
+      "checked": 129,
+      "failures": [
+        {
+          "group": "main-heading",
+          "page": "/",
+          "width": null,
+          "measured": "no main heading",
+          "level": "warn",
+          "reason": "No main heading a visitor can read"
+        },
+        {
+          "group": "main-heading",
+          "page": "/index.php/pages/user/login-form",
+          "width": null,
+          "measured": "no main heading",
+          "level": "warn",
+          "reason": "No main heading a visitor can read"
+        },
+        {
+          "group": "main-heading",
+          "page": "/index.php/pages/user/registration-form",
+          "width": null,
+          "measured": "no main heading",
+          "level": "warn",
+          "reason": "No main heading a visitor can read"
+        },
+        {
+          "group": "main-heading",
+          "page": "/index.php/pages/j-content/category-blog",
+          "width": null,
+          "measured": "no main heading",
+          "level": "warn",
+          "reason": "No main heading a visitor can read"
+        },
+        {
+          "group": "main-heading",
+          "page": "/index.php/pages/j-content/featured-articles",
+          "width": null,
+          "measured": "no main heading",
+          "level": "warn",
+          "reason": "No main heading a visitor can read"
+        },
+        {
+          "group": "main-heading",
+          "page": "/index.php/pages/j-content/author-listting",
+          "width": null,
+          "measured": "no main heading",
+          "level": "warn",
+          "reason": "No main heading a visitor can read"
+        },
+        {
+          "group": "main-heading",
+          "page": "/index.php/contact",
+          "width": null,
+          "measured": "no main heading",
+          "level": "warn",
+          "reason": "No main heading a visitor can read"
+        },
+        {
+          "group": "main-heading",
+          "page": "/index.php/home/home-2",
+          "width": null,
+          "measured": "no main heading",
+          "level": "warn",
+          "reason": "No main heading a visitor can read"
+        },
+        {
+          "group": "main-heading",
+          "page": "/index.php/home/home-3",
+          "width": null,
+          "measured": "no main heading",
+          "level": "warn",
+          "reason": "No main heading a visitor can read"
+        },
+        {
+          "group": "main-heading",
+          "page": "/index.php/detail/layout-1",
+          "width": null,
+          "measured": "no main heading",
+          "level": "warn",
+          "reason": "No main heading a visitor can read"
+        },
+        {
+          "group": "main-heading",
+          "page": "/index.php/detail/layout-2",
+          "width": null,
+          "measured": "no main heading",
+          "level": "warn",
+          "reason": "No main heading a visitor can read"
+        },
+        {
+          "group": "main-heading",
+          "page": "/index.php/detail/layout-3",
+          "width": null,
+          "measured": "no main heading",
+          "level": "warn",
+          "reason": "No main heading a visitor can read"
+        },
+        {
+          "group": "main-heading",
+          "page": "/index.php/detail/video",
+          "width": null,
+          "measured": "no main heading",
+          "level": "warn",
+          "reason": "No main heading a visitor can read"
+        },
+        {
+          "group": "main-heading",
+          "page": "/index.php/detail/gallery",
+          "width": null,
+          "measured": "no main heading",
+          "level": "warn",
+          "reason": "No main heading a visitor can read"
+        },
+        {
+          "group": "main-heading",
+          "page": "/index.php/home/home-4",
+          "width": null,
+          "measured": "no main heading",
+          "level": "warn",
+          "reason": "No main heading a visitor can read"
+        },
+        {
+          "group": "main-heading",
+          "page": "/index.php/pages/j-content/tagged-items",
+          "width": null,
+          "measured": "no main heading",
+          "level": "warn",
+          "reason": "No main heading a visitor can read"
+        },
+        {
+          "group": "main-heading",
+          "page": "/index.php/category/category-style-4",
+          "width": null,
+          "measured": "no main heading",
+          "level": "warn",
+          "reason": "No main heading a visitor can read"
+        },
+        {
+          "group": "main-heading",
+          "page": "/index.php/home/home-5",
+          "width": null,
+          "measured": "no main heading",
+          "level": "warn",
+          "reason": "No main heading a visitor can read"
+        },
+        {
+          "group": "main-heading",
+          "page": "/index.php/home/home-1",
+          "width": null,
+          "measured": "no main heading",
+          "level": "warn",
+          "reason": "No main heading a visitor can read"
+        },
+        {
+          "group": "main-heading",
+          "page": "/index.php/category/category-style-2/architectural-wonders-line-art-in-buildings-and-landscapes",
+          "width": null,
+          "measured": "no main heading",
+          "level": "warn",
+          "reason": "No main heading a visitor can read"
+        },
+        {
+          "group": "main-heading",
+          "page": "/index.php/pages/j-content/category-blog/beauty-in-simplicity-exploring-line-art",
+          "width": null,
+          "measured": "no main heading",
+          "level": "warn",
+          "reason": "No main heading a visitor can read"
+        },
+        {
+          "group": "main-heading",
+          "page": "/index.php/category/category-style-2/beyond-black-and-white-adding-colors-to-line-art",
+          "width": null,
+          "measured": "no main heading",
+          "level": "warn",
+          "reason": "No main heading a visitor can read"
+        },
+        {
+          "group": "main-heading",
+          "page": "/index.php/category/category-style-1/capturing-essence-expressive-line-art-techniques",
+          "width": null,
+          "measured": "no main heading",
+          "level": "warn",
+          "reason": "No main heading a visitor can read"
+        },
+        {
+          "group": "main-heading",
+          "page": "/index.php/category/category-style-1/dancing-with-lines-dynamic-line-art-expressions",
+          "width": null,
+          "measured": "no main heading",
+          "level": "warn",
+          "reason": "No main heading a visitor can read"
+        },
+        {
+          "group": "main-heading",
+          "page": "/index.php/category/category-style-1/embracing-minimalism-line-art-creations",
+          "width": null,
+          "measured": "no main heading",
+          "level": "warn",
+          "reason": "No main heading a visitor can read"
+        },
+        {
+          "group": "main-heading",
+          "page": "/index.php/category/category-style-1/drawing-with-elegance-the-art-of-line-work",
+          "width": null,
+          "measured": "no main heading",
+          "level": "warn",
+          "reason": "No main heading a visitor can read"
+        },
+        {
+          "group": "main-heading",
+          "page": "/index.php/category/category-style-1/mindful-eating-for-weight-management",
+          "width": null,
+          "measured": "no main heading",
+          "level": "warn",
+          "reason": "No main heading a visitor can read"
+        },
+        {
+          "group": "main-heading",
+          "page": "/index.php/?start=6",
+          "width": null,
+          "measured": "no main heading",
+          "level": "warn",
+          "reason": "No main heading a visitor can read"
+        },
+        {
+          "group": "main-heading",
+          "page": "/index.php/?start=12",
+          "width": null,
+          "measured": "no main heading",
+          "level": "warn",
+          "reason": "No main heading a visitor can read"
+        },
+        {
+          "group": "main-heading",
+          "page": "/index.php/component/tags/tag/lifestyle",
+          "width": null,
+          "measured": "no main heading",
+          "level": "warn",
+          "reason": "No main heading a visitor can read"
+        },
+        {
+          "group": "main-heading",
+          "page": "/index.php/component/tags/tag/health",
+          "width": null,
+          "measured": "no main heading",
+          "level": "warn",
+          "reason": "No main heading a visitor can read"
+        },
+        {
+          "group": "main-heading",
+          "page": "/index.php/component/tags/tag/technology",
+          "width": null,
+          "measured": "no main heading",
+          "level": "warn",
+          "reason": "No main heading a visitor can read"
+        },
+        {
+          "group": "main-heading",
+          "page": "/index.php/component/tags/tag/video",
+          "width": null,
+          "measured": "no main heading",
+          "level": "warn",
+          "reason": "No main heading a visitor can read"
+        },
+        {
+          "group": "main-heading",
+          "page": "/index.php/component/tags/tag/travel",
+          "width": null,
+          "measured": "no main heading",
+          "level": "warn",
+          "reason": "No main heading a visitor can read"
+        },
+        {
+          "group": "main-heading",
+          "page": "/index.php/pages/j-content/category-blog/healthy-eating-tips-for-busy-professionals",
+          "width": null,
+          "measured": "no main heading",
+          "level": "warn",
+          "reason": "No main heading a visitor can read"
+        },
+        {
+          "group": "main-heading",
+          "page": "/index.php/component/tags/tag/design",
+          "width": null,
+          "measured": "no main heading",
+          "level": "warn",
+          "reason": "No main heading a visitor can read"
+        },
+        {
+          "group": "main-heading",
+          "page": "/index.php/pages/j-content/category-blog/exercise-routines-for-overall-fitness",
+          "width": null,
+          "measured": "no main heading",
+          "level": "warn",
+          "reason": "No main heading a visitor can read"
+        },
+        {
+          "group": "main-heading",
+          "page": "/index.php/pages/j-content/category-blog?start=5",
+          "width": null,
+          "measured": "no main heading",
+          "level": "warn",
+          "reason": "No main heading a visitor can read"
+        },
+        {
+          "group": "main-heading",
+          "page": "/index.php/pages/j-content/featured-articles?start=7",
+          "width": null,
+          "measured": "no main heading",
+          "level": "warn",
+          "reason": "No main heading a visitor can read"
+        },
+        {
+          "group": "main-heading",
+          "page": "/index.php/pages/j-content/featured-articles?start=14",
+          "width": null,
+          "measured": "no main heading",
+          "level": "warn",
+          "reason": "No main heading a visitor can read"
+        },
+        {
+          "group": "main-heading",
+          "page": "/index.php/pages/j-content/featured-articles?start=21",
+          "width": null,
+          "measured": "no main heading",
+          "level": "warn",
+          "reason": "No main heading a visitor can read"
+        },
+        {
+          "group": "main-heading",
+          "page": "/index.php/resources/whimsical-wonders-imaginative-line-art-creations",
+          "width": null,
+          "measured": "no main heading",
+          "level": "warn",
+          "reason": "No main heading a visitor can read"
+        },
+        {
+          "group": "main-heading",
+          "page": "/index.php/resources/natures-intricacy-botanical-line-art-explorations",
+          "width": null,
+          "measured": "no main heading",
+          "level": "warn",
+          "reason": "No main heading a visitor can read"
+        },
+        {
+          "group": "main-heading",
+          "page": "/index.php/resources/sketching-stories-narrative-elements-in-line-art",
+          "width": null,
+          "measured": "no main heading",
+          "level": "warn",
+          "reason": "No main heading a visitor can read"
+        },
+        {
+          "group": "main-heading",
+          "page": "/index.php/pages/j-content/author-listting/author/alfonso%20cortez",
+          "width": null,
+          "measured": "no main heading",
+          "level": "warn",
+          "reason": "No main heading a visitor can read"
+        },
+        {
+          "group": "main-heading",
+          "page": "/index.php/pages/j-content/author-listting/author/trevor%20patrick",
+          "width": null,
+          "measured": "no main heading",
+          "level": "warn",
+          "reason": "No main heading a visitor can read"
+        },
+        {
+          "group": "main-heading",
+          "page": "/index.php/pages/j-content/author-listting/author/eula%20ward",
+          "width": null,
+          "measured": "no main heading",
+          "level": "warn",
+          "reason": "No main heading a visitor can read"
+        },
+        {
+          "group": "main-heading",
+          "page": "/index.php/pages/j-content/author-listting/author/laverne%20robbins",
+          "width": null,
+          "measured": "no main heading",
+          "level": "warn",
+          "reason": "No main heading a visitor can read"
+        },
+        {
+          "group": "main-heading",
+          "page": "/index.php/pages/j-content/author-listting/author/woodrow%20ortega",
+          "width": null,
+          "measured": "no main heading",
+          "level": "warn",
+          "reason": "No main heading a visitor can read"
+        },
+        {
+          "group": "main-heading",
+          "page": "/index.php/pages/j-content/author-listting/author/faith%20singleton",
+          "width": null,
+          "measured": "no main heading",
+          "level": "warn",
+          "reason": "No main heading a visitor can read"
+        },
+        {
+          "group": "main-heading",
+          "page": "/index.php/pages/j-content/author-listting?start=6",
+          "width": null,
+          "measured": "no main heading",
+          "level": "warn",
+          "reason": "No main heading a visitor can read"
+        },
+        {
+          "group": "main-heading",
+          "page": "/index.php/home/home-2?start=6",
+          "width": null,
+          "measured": "no main heading",
+          "level": "warn",
+          "reason": "No main heading a visitor can read"
+        },
+        {
+          "group": "main-heading",
+          "page": "/index.php/home/home-2?start=12",
+          "width": null,
+          "measured": "no main heading",
+          "level": "warn",
+          "reason": "No main heading a visitor can read"
+        },
+        {
+          "group": "main-heading",
+          "page": "/index.php/category/category-style-1/the-power-of-lines-creating-impactful-line-art",
+          "width": null,
+          "measured": "no main heading",
+          "level": "warn",
+          "reason": "No main heading a visitor can read"
+        },
+        {
+          "group": "main-heading",
+          "page": "/index.php/category/category-style-1/fluid-lines-infinite-possibilities-line-art-inspirations",
+          "width": null,
+          "measured": "no main heading",
+          "level": "warn",
+          "reason": "No main heading a visitor can read"
+        },
+        {
+          "group": "main-heading",
+          "page": "/index.php/resources/abstract-wonders-exploring-line-art-composition",
+          "width": null,
+          "measured": "no main heading",
+          "level": "warn",
+          "reason": "No main heading a visitor can read"
+        },
+        {
+          "group": "main-heading",
+          "page": "/index.php/category/category-style-1/from-lines-to-life-mastering-the-art-of-line-drawing",
+          "width": null,
+          "measured": "no main heading",
+          "level": "warn",
+          "reason": "No main heading a visitor can read"
+        },
+        {
+          "group": "main-heading",
+          "page": "/index.php/lifestyle/mental-health-and-well-being-strategies",
+          "width": null,
+          "measured": "no main heading",
+          "level": "warn",
+          "reason": "No main heading a visitor can read"
+        },
+        {
+          "group": "main-heading",
+          "page": "/index.php/lifestyle/essential-nutrients-for-optimal-health",
+          "width": null,
+          "measured": "no main heading",
+          "level": "warn",
+          "reason": "No main heading a visitor can read"
+        },
+        {
+          "group": "main-heading",
+          "page": "/index.php/pages/j-content/category-blog/vintage-inspired-martini-cocktail-glasses",
+          "width": null,
+          "measured": "no main heading",
+          "level": "warn",
+          "reason": "No main heading a visitor can read"
+        },
+        {
+          "group": "main-heading",
+          "page": "/index.php/pages/j-content/author-listting/author/adrian%20perez",
+          "width": null,
+          "measured": "no main heading",
+          "level": "warn",
+          "reason": "No main heading a visitor can read"
+        },
+        {
+          "group": "main-heading",
+          "page": "/index.php/pages/j-content/author-listting/author/maxine%20palmer",
+          "width": null,
+          "measured": "no main heading",
+          "level": "warn",
+          "reason": "No main heading a visitor can read"
+        },
+        {
+          "group": "main-heading",
+          "page": "/index.php/category/category-style-2/sketching-stories-narrative-elements-in-line-art",
+          "width": null,
+          "measured": "no main heading",
+          "level": "warn",
+          "reason": "No main heading a visitor can read"
+        },
+        {
+          "group": "main-heading",
+          "page": "/index.php/home/home-4?start=8",
+          "width": null,
+          "measured": "no main heading",
+          "level": "warn",
+          "reason": "No main heading a visitor can read"
+        },
+        {
+          "group": "main-heading",
+          "page": "/index.php/category/category-style-2/the-beauty-of-symmetry-symmetrical-line-art-designs",
+          "width": null,
+          "measured": "no main heading",
+          "level": "warn",
+          "reason": "No main heading a visitor can read"
+        },
+        {
+          "group": "main-heading",
+          "page": "/index.php/category/category-style-2/organic-geometry-exploring-geometric-line-art",
+          "width": null,
+          "measured": "no main heading",
+          "level": "warn",
+          "reason": "No main heading a visitor can read"
+        },
+        {
+          "group": "main-heading",
+          "page": "/index.php/category/category-style-2/line-art-portraits-capturing-emotions-with-lines",
+          "width": null,
+          "measured": "no main heading",
+          "level": "warn",
+          "reason": "No main heading a visitor can read"
+        },
+        {
+          "group": "main-heading",
+          "page": "/index.php/category/category-style-2/natures-intricacy-botanical-line-art-explorations",
+          "width": null,
+          "measured": "no main heading",
+          "level": "warn",
+          "reason": "No main heading a visitor can read"
+        },
+        {
+          "group": "main-heading",
+          "page": "/index.php/pages/j-content/category-blog/harmony-in-lines-balancing-elements-in-line-art",
+          "width": null,
+          "measured": "no main heading",
+          "level": "warn",
+          "reason": "No main heading a visitor can read"
+        },
+        {
+          "group": "main-heading",
+          "page": "/index.php/pages/j-content/category-blog/dancing-with-lines-dynamic-line-art-expressions",
+          "width": null,
+          "measured": "no main heading",
+          "level": "warn",
+          "reason": "No main heading a visitor can read"
+        },
+        {
+          "group": "main-heading",
+          "page": "/index.php/pages/j-content/category-blog/fluid-lines-infinite-possibilities-line-art-inspirations",
+          "width": null,
+          "measured": "no main heading",
+          "level": "warn",
+          "reason": "No main heading a visitor can read"
+        },
+        {
+          "group": "main-heading",
+          "page": "/index.php/category/category-style-4/design/architectural-wonders-line-art-in-buildings-and-landscapes",
+          "width": null,
+          "measured": "no main heading",
+          "level": "warn",
+          "reason": "No main heading a visitor can read"
+        },
+        {
+          "group": "main-heading",
+          "page": "/index.php/resources/architectural-wonders-line-art-in-buildings-and-landscapes",
+          "width": null,
+          "measured": "no main heading",
+          "level": "warn",
+          "reason": "No main heading a visitor can read"
+        },
+        {
+          "group": "main-heading",
+          "page": "/index.php/category/category-style-3/beauty-in-simplicity-exploring-line-art",
+          "width": null,
+          "measured": "no main heading",
+          "level": "warn",
+          "reason": "No main heading a visitor can read"
+        },
+        {
+          "group": "main-heading",
+          "page": "/index.php/category/category-style-4/design/beyond-black-and-white-adding-colors-to-line-art",
+          "width": null,
+          "measured": "no main heading",
+          "level": "warn",
+          "reason": "No main heading a visitor can read"
+        },
+        {
+          "group": "main-heading",
+          "page": "/index.php/category/category-style-4/health/capturing-essence-expressive-line-art-techniques",
+          "width": null,
+          "measured": "no main heading",
+          "level": "warn",
+          "reason": "No main heading a visitor can read"
+        },
+        {
+          "group": "main-heading",
+          "page": "/index.php/resources/capturing-essence-expressive-line-art-techniques",
+          "width": null,
+          "measured": "no main heading",
+          "level": "warn",
+          "reason": "No main heading a visitor can read"
+        },
+        {
+          "group": "main-heading",
+          "page": "/index.php/category/category-style-3/dancing-with-lines-dynamic-line-art-expressions",
+          "width": null,
+          "measured": "no main heading",
+          "level": "warn",
+          "reason": "No main heading a visitor can read"
+        },
+        {
+          "group": "main-heading",
+          "page": "/index.php/category/category-style-4/fashion/dancing-with-lines-dynamic-line-art-expressions",
+          "width": null,
+          "measured": "no main heading",
+          "level": "warn",
+          "reason": "No main heading a visitor can read"
+        },
+        {
+          "group": "main-heading",
+          "page": "/index.php/category/category-style-4/health/drawing-with-elegance-the-art-of-line-work",
+          "width": null,
+          "measured": "no main heading",
+          "level": "warn",
+          "reason": "No main heading a visitor can read"
+        },
+        {
+          "group": "main-heading",
+          "page": "/index.php/category/category-style-4/health/embracing-minimalism-line-art-creations",
+          "width": null,
+          "measured": "no main heading",
+          "level": "warn",
+          "reason": "No main heading a visitor can read"
+        },
+        {
+          "group": "main-heading",
+          "page": "/index.php/pages/j-content/tagged-items?start=20",
+          "width": null,
+          "measured": "no main heading",
+          "level": "warn",
+          "reason": "No main heading a visitor can read"
+        },
+        {
+          "group": "main-heading",
+          "page": "/index.php/pages/j-content/tagged-items?start=40",
+          "width": null,
+          "measured": "no main heading",
+          "level": "warn",
+          "reason": "No main heading a visitor can read"
+        },
+        {
+          "group": "main-heading",
+          "page": "/index.php/category/category-style-4/health",
+          "width": null,
+          "measured": "no main heading",
+          "level": "warn",
+          "reason": "No main heading a visitor can read"
+        },
+        {
+          "group": "main-heading",
+          "page": "/index.php/category/category-style-4/health/harmony-in-lines-balancing-elements-in-line-art",
+          "width": null,
+          "measured": "no main heading",
+          "level": "warn",
+          "reason": "No main heading a visitor can read"
+        },
+        {
+          "group": "main-heading",
+          "page": "/index.php/category/category-style-4/design",
+          "width": null,
+          "measured": "no main heading",
+          "level": "warn",
+          "reason": "No main heading a visitor can read"
+        },
+        {
+          "group": "main-heading",
+          "page": "/index.php/category/category-style-4?start=6",
+          "width": null,
+          "measured": "no main heading",
+          "level": "warn",
+          "reason": "No main heading a visitor can read"
+        },
+        {
+          "group": "main-heading",
+          "page": "/index.php/category/category-style-4/fashion",
+          "width": null,
+          "measured": "no main heading",
+          "level": "warn",
+          "reason": "No main heading a visitor can read"
+        },
+        {
+          "group": "main-heading",
+          "page": "/index.php/home/home-5?start=4",
+          "width": null,
+          "measured": "no main heading",
+          "level": "warn",
+          "reason": "No main heading a visitor can read"
+        },
+        {
+          "group": "main-heading",
+          "page": "/index.php/home/home-5?start=8",
+          "width": null,
+          "measured": "no main heading",
+          "level": "warn",
+          "reason": "No main heading a visitor can read"
+        },
+        {
+          "group": "main-heading",
+          "page": "/index.php/home/home-1?start=6",
+          "width": null,
+          "measured": "no main heading",
+          "level": "warn",
+          "reason": "No main heading a visitor can read"
+        },
+        {
+          "group": "main-heading",
+          "page": "/index.php/home/home-1?start=12",
+          "width": null,
+          "measured": "no main heading",
+          "level": "warn",
+          "reason": "No main heading a visitor can read"
+        },
+        {
+          "group": "main-heading",
+          "page": "/index.php/home/home-1?start=18",
+          "width": null,
+          "measured": "no main heading",
+          "level": "warn",
+          "reason": "No main heading a visitor can read"
+        },
+        {
+          "group": "main-heading",
+          "page": "/index.php/lifestyle/natural-remedies-for-common-ailments",
+          "width": null,
+          "measured": "no main heading",
+          "level": "warn",
+          "reason": "No main heading a visitor can read"
+        },
+        {
+          "group": "main-heading",
+          "page": "/index.php/lifestyle/fitness-tips-for-a-healthy-lifestyle",
+          "width": null,
+          "measured": "no main heading",
+          "level": "warn",
+          "reason": "No main heading a visitor can read"
+        },
+        {
+          "group": "main-heading",
+          "page": "/index.php/lifestyle/mindful-eating-for-weight-management",
+          "width": null,
+          "measured": "no main heading",
+          "level": "warn",
+          "reason": "No main heading a visitor can read"
+        },
+        {
+          "group": "main-heading",
+          "page": "/index.php/category/category-style-2/outlining-creativity-line-art-for-illustrations-and-designs",
+          "width": null,
+          "measured": "no main heading",
+          "level": "warn",
+          "reason": "No main heading a visitor can read"
+        },
+        {
+          "group": "main-heading",
+          "page": "/index.php/category/category-style-2/whimsical-wonders-imaginative-line-art-creations",
+          "width": null,
+          "measured": "no main heading",
+          "level": "warn",
+          "reason": "No main heading a visitor can read"
+        },
+        {
+          "group": "main-heading",
+          "page": "/index.php/category/category-style-1/harmony-in-lines-balancing-elements-in-line-art",
+          "width": null,
+          "measured": "no main heading",
+          "level": "warn",
+          "reason": "No main heading a visitor can read"
+        },
+        {
+          "group": "main-heading",
+          "page": "/index.php/component/tags/tag/lifestyle?start=20",
+          "width": null,
+          "measured": "no main heading",
+          "level": "warn",
+          "reason": "No main heading a visitor can read"
+        },
+        {
+          "group": "main-heading",
+          "page": "/index.php/component/tags/tag/lifestyle?start=40",
+          "width": null,
+          "measured": "no main heading",
+          "level": "warn",
+          "reason": "No main heading a visitor can read"
+        },
+        {
+          "group": "main-heading",
+          "page": "/index.php/component/tags/tag/health?start=20",
+          "width": null,
+          "measured": "no main heading",
+          "level": "warn",
+          "reason": "No main heading a visitor can read"
+        },
+        {
+          "group": "main-heading",
+          "page": "/index.php/component/tags/tag/health?start=40",
+          "width": null,
+          "measured": "no main heading",
+          "level": "warn",
+          "reason": "No main heading a visitor can read"
+        },
+        {
+          "group": "main-heading",
+          "page": "/index.php/component/tags/tag/technology?start=20",
+          "width": null,
+          "measured": "no main heading",
+          "level": "warn",
+          "reason": "No main heading a visitor can read"
+        },
+        {
+          "group": "main-heading",
+          "page": "/index.php/component/tags/tag/technology?start=40",
+          "width": null,
+          "measured": "no main heading",
+          "level": "warn",
+          "reason": "No main heading a visitor can read"
+        },
+        {
+          "group": "main-heading",
+          "page": "/index.php/category/category-style-3/vintage-inspired-martini-cocktail-glasses",
+          "width": null,
+          "measured": "no main heading",
+          "level": "warn",
+          "reason": "No main heading a visitor can read"
+        },
+        {
+          "group": "main-heading",
+          "page": "/index.php/category/category-style-3/exercise-routines-for-overall-fitness",
+          "width": null,
+          "measured": "no main heading",
+          "level": "warn",
+          "reason": "No main heading a visitor can read"
+        },
+        {
+          "group": "main-heading",
+          "page": "/index.php/category/category-style-3/fluid-lines-infinite-possibilities-line-art-inspirations",
+          "width": null,
+          "measured": "no main heading",
+          "level": "warn",
+          "reason": "No main heading a visitor can read"
+        },
+        {
+          "group": "main-heading",
+          "page": "/index.php/category/category-style-4/fashion/fluid-lines-infinite-possibilities-line-art-inspirations",
+          "width": null,
+          "measured": "no main heading",
+          "level": "warn",
+          "reason": "No main heading a visitor can read"
+        },
+        {
+          "group": "main-heading",
+          "page": "/index.php/category/category-style-3/harmony-in-lines-balancing-elements-in-line-art",
+          "width": null,
+          "measured": "no main heading",
+          "level": "warn",
+          "reason": "No main heading a visitor can read"
+        },
+        {
+          "group": "main-heading",
+          "page": "/index.php/component/tags/tag/design?start=20",
+          "width": null,
+          "measured": "no main heading",
+          "level": "warn",
+          "reason": "No main heading a visitor can read"
+        },
+        {
+          "group": "main-heading",
+          "page": "/index.php/category/category-style-4/design/organic-geometry-exploring-geometric-line-art",
+          "width": null,
+          "measured": "no main heading",
+          "level": "warn",
+          "reason": "No main heading a visitor can read"
+        },
+        {
+          "group": "main-heading",
+          "page": "/index.php/category/category-style-4/fashion/harmony-in-lines-balancing-elements-in-line-art",
+          "width": null,
+          "measured": "no main heading",
+          "level": "warn",
+          "reason": "No main heading a visitor can read"
+        },
+        {
+          "group": "main-heading",
+          "page": "/index.php/pages/j-content/author-listting/author/trevor%20patrick?start=4",
+          "width": null,
+          "measured": "no main heading",
+          "level": "warn",
+          "reason": "No main heading a visitor can read"
+        },
+        {
+          "group": "main-heading",
+          "page": "/index.php/pages/j-content/author-listting/author/eula%20ward?start=4",
+          "width": null,
+          "measured": "no main heading",
+          "level": "warn",
+          "reason": "No main heading a visitor can read"
+        },
+        {
+          "group": "main-heading",
+          "page": "/index.php/pages/j-content/author-listting/author/laverne%20robbins?start=4",
+          "width": null,
+          "measured": "no main heading",
+          "level": "warn",
+          "reason": "No main heading a visitor can read"
+        },
+        {
+          "group": "main-heading",
+          "page": "/index.php/pages/j-content/author-listting/author/laverne%20robbins?start=8",
+          "width": null,
+          "measured": "no main heading",
+          "level": "warn",
+          "reason": "No main heading a visitor can read"
+        },
+        {
+          "group": "main-heading",
+          "page": "/index.php/pages/j-content/author-listting/author/shelia%20ortiz",
+          "width": null,
+          "measured": "no main heading",
+          "level": "warn",
+          "reason": "No main heading a visitor can read"
+        },
+        {
+          "group": "main-heading",
+          "page": "/index.php/pages/j-content/author-listting/author/adrian%20perez?start=4",
+          "width": null,
+          "measured": "no main heading",
+          "level": "warn",
+          "reason": "No main heading a visitor can read"
+        },
+        {
+          "group": "main-heading",
+          "page": "/index.php/pages/j-content/author-listting/author/maxine%20palmer?start=4",
+          "width": null,
+          "measured": "no main heading",
+          "level": "warn",
+          "reason": "No main heading a visitor can read"
+        },
+        {
+          "group": "main-heading",
+          "page": "/index.php/category/category-style-3/healthy-eating-tips-for-busy-professionals",
+          "width": null,
+          "measured": "no main heading",
+          "level": "warn",
+          "reason": "No main heading a visitor can read"
+        },
+        {
+          "group": "main-heading",
+          "page": "/index.php/pages/j-content/author-listting/author/shelia%20ortiz?start=4",
+          "width": null,
+          "measured": "no main heading",
+          "level": "warn",
+          "reason": "No main heading a visitor can read"
+        }
+      ]
+    },
+    {
+      "name": "empty-frames",
+      "status": "green",
+      "checked": 129,
+      "failures": []
+    },
+    {
+      "name": "text-overflow",
+      "status": "green",
+      "checked": 129,
+      "failures": []
+    },
+    {
+      "name": "orphan-row",
+      "status": "red",
+      "checked": 129,
+      "failures": [
+        {
+          "group": "orphan-row",
+          "page": "/index.php/pages/j-content/author-listting/author/alfonso%20cortez",
+          "width": 1440,
+          "measured": "div.content-item",
+          "level": "block",
+          "reason": "1 cards on the last row of 3, leaving 776 px empty",
+          "selector": "div.content-item"
+        },
+        {
+          "group": "orphan-row",
+          "page": "/index.php/pages/j-content/author-listting/author/trevor%20patrick",
+          "width": 1440,
+          "measured": "div.content-item",
+          "level": "block",
+          "reason": "1 cards on the last row of 3, leaving 776 px empty",
+          "selector": "div.content-item"
+        },
+        {
+          "group": "orphan-row",
+          "page": "/index.php/pages/j-content/author-listting/author/eula%20ward",
+          "width": 1440,
+          "measured": "div.content-item",
+          "level": "block",
+          "reason": "1 cards on the last row of 3, leaving 776 px empty",
+          "selector": "div.content-item"
+        },
+        {
+          "group": "orphan-row",
+          "page": "/index.php/pages/j-content/author-listting/author/laverne%20robbins",
+          "width": 1440,
+          "measured": "div.content-item",
+          "level": "block",
+          "reason": "1 cards on the last row of 3, leaving 776 px empty",
+          "selector": "div.content-item"
+        },
+        {
+          "group": "orphan-row",
+          "page": "/index.php/pages/j-content/author-listting/author/woodrow%20ortega",
+          "width": 1440,
+          "measured": "div.content-item",
+          "level": "block",
+          "reason": "1 cards on the last row of 3, leaving 776 px empty",
+          "selector": "div.content-item"
+        },
+        {
+          "group": "orphan-row",
+          "page": "/index.php/pages/j-content/author-listting/author/faith%20singleton",
+          "width": 1440,
+          "measured": "div.content-item",
+          "level": "block",
+          "reason": "1 cards on the last row of 3, leaving 776 px empty",
+          "selector": "div.content-item"
+        },
+        {
+          "group": "orphan-row",
+          "page": "/index.php/pages/j-content/author-listting/author/adrian%20perez",
+          "width": 1440,
+          "measured": "div.content-item",
+          "level": "block",
+          "reason": "1 cards on the last row of 3, leaving 776 px empty",
+          "selector": "div.content-item"
+        },
+        {
+          "group": "orphan-row",
+          "page": "/index.php/pages/j-content/author-listting/author/maxine%20palmer",
+          "width": 1440,
+          "measured": "div.content-item",
+          "level": "block",
+          "reason": "1 cards on the last row of 3, leaving 776 px empty",
+          "selector": "div.content-item"
+        },
+        {
+          "group": "orphan-row",
+          "page": "/index.php/pages/j-content/author-listting/author/laverne%20robbins?start=4",
+          "width": 1440,
+          "measured": "div.content-item",
+          "level": "block",
+          "reason": "1 cards on the last row of 3, leaving 776 px empty",
+          "selector": "div.content-item"
+        },
+        {
+          "group": "orphan-row",
+          "page": "/index.php/pages/j-content/author-listting/author/shelia%20ortiz",
+          "width": 1440,
+          "measured": "div.content-item",
+          "level": "block",
+          "reason": "1 cards on the last row of 3, leaving 776 px empty",
+          "selector": "div.content-item"
+        }
+      ]
+    },
+    {
+      "name": "blank-footer-column",
+      "status": "green",
+      "checked": 129,
+      "failures": []
+    }
+  ],
+  "accepted": [
+    {
+      "family": "demo-orphan-row",
+      "page": "/index.php/pages/j-content/author-listting/author/alfonso%20cortez",
+      "width": 1440,
+      "reason": "Essence's listing pages keep a short last row on the left, as its Author listing page does; how many articles an author has is the customer's choice.",
+      "by": "psychomafia-tiger"
+    },
+    {
+      "family": "demo-orphan-row",
+      "page": "/index.php/pages/j-content/author-listting/author/trevor%20patrick",
+      "width": 1440,
+      "reason": "Essence's listing pages keep a short last row on the left, as its Author listing page does; how many articles an author has is the customer's choice.",
+      "by": "psychomafia-tiger"
+    },
+    {
+      "family": "demo-orphan-row",
+      "page": "/index.php/pages/j-content/author-listting/author/eula%20ward",
+      "width": 1440,
+      "reason": "Essence's listing pages keep a short last row on the left, as its Author listing page does; how many articles an author has is the customer's choice.",
+      "by": "psychomafia-tiger"
+    },
+    {
+      "family": "demo-orphan-row",
+      "page": "/index.php/pages/j-content/author-listting/author/laverne%20robbins",
+      "width": 1440,
+      "reason": "Essence's listing pages keep a short last row on the left, as its Author listing page does; how many articles an author has is the customer's choice.",
+      "by": "psychomafia-tiger"
+    },
+    {
+      "family": "demo-orphan-row",
+      "page": "/index.php/pages/j-content/author-listting/author/woodrow%20ortega",
+      "width": 1440,
+      "reason": "Essence's listing pages keep a short last row on the left, as its Author listing page does; how many articles an author has is the customer's choice.",
+      "by": "psychomafia-tiger"
+    },
+    {
+      "family": "demo-orphan-row",
+      "page": "/index.php/pages/j-content/author-listting/author/faith%20singleton",
+      "width": 1440,
+      "reason": "Essence's listing pages keep a short last row on the left, as its Author listing page does; how many articles an author has is the customer's choice.",
+      "by": "psychomafia-tiger"
+    },
+    {
+      "family": "demo-orphan-row",
+      "page": "/index.php/pages/j-content/author-listting/author/adrian%20perez",
+      "width": 1440,
+      "reason": "Essence's listing pages keep a short last row on the left, as its Author listing page does; how many articles an author has is the customer's choice.",
+      "by": "psychomafia-tiger"
+    },
+    {
+      "family": "demo-orphan-row",
+      "page": "/index.php/pages/j-content/author-listting/author/maxine%20palmer",
+      "width": 1440,
+      "reason": "Essence's listing pages keep a short last row on the left, as its Author listing page does; how many articles an author has is the customer's choice.",
+      "by": "psychomafia-tiger"
+    },
+    {
+      "family": "demo-orphan-row",
+      "page": "/index.php/pages/j-content/author-listting/author/laverne%20robbins?start=4",
+      "width": 1440,
+      "reason": "Essence's listing pages keep a short last row on the left, as its Author listing page does; how many articles an author has is the customer's choice.",
+      "by": "psychomafia-tiger"
+    },
+    {
+      "family": "demo-orphan-row",
+      "page": "/index.php/pages/j-content/author-listting/author/shelia%20ortiz",
+      "width": 1440,
+      "reason": "Essence's listing pages keep a short last row on the left, as its Author listing page does; how many articles an author has is the customer's choice.",
+      "by": "psychomafia-tiger"
+    }
+  ]
+}

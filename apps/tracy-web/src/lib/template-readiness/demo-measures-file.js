@@ -11,8 +11,13 @@
  *     "widths": [1440, 390],
  *     "pages": ["/", ...],
  *     "status": "green" | "red" | "unmeasured",
- *     "groups": [ { "name", "status", "checked", "reason"?, "failures": [ { group, page, width, measured, level, reason } ] } ]
+ *     "groups": [ { "name", "status", "checked", "reason"?, "failures": [ { group, page, width, measured, level, reason } ] } ],
+ *     "accepted"?: [ { "family", "page", "width", "reason", "by" } ]
  *   }
+ *
+ * `accepted` is written by a person, never measured: a block fault of fault family `family` (`demo-orphan-row`, ...) at
+ * `page` and `width` that the template keeps on purpose, with why and who decided, as the kit's `gap-accepts.json` and
+ * `reach-accepts.json` are. The command keeps it when it measures again.
  */
 import { readFileSync } from 'node:fs'
 import path from 'node:path'
@@ -45,6 +50,14 @@ export function demoMeasuresProblem(doc) {
   for (const g of doc.groups) {
     if (typeof g?.name !== 'string' || typeof g?.status !== 'string') return 'a group has no name or status'
     if (!Array.isArray(g.failures)) return `group ${g.name} has no failures list`
+  }
+  if (doc.accepted !== undefined) {
+    if (!Array.isArray(doc.accepted)) return 'accepted is not a list'
+    for (const a of doc.accepted) {
+      const named = ['family', 'page', 'reason', 'by'].every((k) => typeof a?.[k] === 'string' && a[k].trim())
+      if (!named || typeof a.width !== 'number')
+        return 'an accepted fault does not name its family, page, width, reason and who accepted it'
+    }
   }
   return null
 }

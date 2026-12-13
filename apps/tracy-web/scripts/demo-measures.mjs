@@ -17,6 +17,7 @@
  * map's pages by slug, `demo-pages-of-contract.js`) unless `--pages-file`
  * names a JSON array of paths; the quickstart slug and version are the kit's. The site must be a fresh quickstart nobody
  * has written to. The file keeps what was found and where (path, width, the words seen), never the site's address.
+ * A file already there keeps its `accepted` list (faults a person kept on purpose, `demo-measures-file.js`).
  * Exit code 0 when the file was written and the demo is clean, 1 when written with faults or unmeasured groups, 2 when
  * nothing was written.
  */
@@ -33,6 +34,15 @@ import {
 import { DEMO_MEASURES_FILE } from '../src/lib/template-readiness/demo-measures-file.js'
 import { measureDemo } from '../src/site-check/demo-measures.js'
 import { underIndexHost } from '../src/site-check/host-measure.js'
+
+/** The `accepted` list of the file already there, if any. */
+function previousAccepted(file) {
+  try {
+    return JSON.parse(readFileSync(file, 'utf8')).accepted
+  } catch {
+    return undefined
+  }
+}
 
 const USAGE = `usage: ${DEMO_MEASURES_COMMAND}\n`
 
@@ -168,7 +178,9 @@ export async function main(
     await reader.close?.()
   }
   const file = path.join(values.contract, DEMO_MEASURES_FILE)
-  writeFileSync(file, `${JSON.stringify(doc, null, 2)}\n`)
+  // The faults a person accepted are a decision, not a measure: measuring again keeps them.
+  const accepted = previousAccepted(file)
+  writeFileSync(file, `${JSON.stringify(accepted ? { ...doc, accepted } : doc, null, 2)}\n`)
   out(`${measuresText(doc)}\nwrote ${DEMO_MEASURES_FILE}\n`)
   return doc.status === 'green' ? 0 : 1
 }

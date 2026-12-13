@@ -1,0 +1,432 @@
+{
+  "schemaVersion": "tracy-quickstart-showcase-nav/joomla/v1",
+  "profileVersion": "1.0.0",
+  "contract": "ja-essence/j6/1.0.11",
+  "baseHash": "85ea038a9d20c61ae54a3fcc6148578d9c58e1845b5c92b391a2d1e4fd73cb76",
+  "baseFiles": {
+    "manifest.json": "0d3356c9a40644a0e860bd25c670fb4c4f007cb4c8af2be8950ee65e42a857f9",
+    "content-map.json": "2b82df9c1f5a2866c41b3a363a720dd2bbf51e210856b1d59335e6dc4f56d5eb",
+    "presentation-lock.json": "91b2f2cc7b73eb3b0b71c83f325072edfacc36e37adf5f4fe3d9d04ee80192b9"
+  },
+  "inputs": {},
+  "decisionsHash": "b1f5733a85c312c939d703aaa4f9135f283f918bb19bea3c5fe50d6d70eab148",
+  "status": "checked",
+  "operations": [
+    {
+      "op": "menuItem.param",
+      "key": "menuItem-105",
+      "identity": {
+        "path": "pages/j-content",
+        "menutype": "mainmenu",
+        "language": "*"
+      },
+      "label": "J! Content",
+      "path": "menu_show",
+      "from": "1",
+      "to": "0",
+      "rule": "hide.empty-heading",
+      "reason": "a heading whose every entry leaves the navigation"
+    },
+    {
+      "op": "menuItem.param",
+      "key": "menuItem-109",
+      "identity": {
+        "path": "pages/j-pages/error-page",
+        "menutype": "mainmenu",
+        "language": "*"
+      },
+      "label": "Error Page",
+      "path": "menu_show",
+      "from": "1",
+      "to": "0",
+      "rule": "hide.kit-screen",
+      "reason": "the template's own \"Error Page\" screen"
+    },
+    {
+      "op": "menuItem.param",
+      "key": "menuItem-110",
+      "identity": {
+        "path": "pages/j-pages/offline-pages",
+        "menutype": "mainmenu",
+        "language": "*"
+      },
+      "label": "Offline Pages",
+      "path": "menu_show",
+      "from": "1",
+      "to": "0",
+      "rule": "hide.kit-screen",
+      "reason": "the template's own \"Offline Pages\" screen"
+    },
+    {
+      "op": "menuItem.param",
+      "key": "menuItem-111",
+      "identity": {
+        "path": "pages/j-pages/typography",
+        "menutype": "mainmenu",
+        "language": "*"
+      },
+      "label": "Typography",
+      "path": "menu_show",
+      "from": "1",
+      "to": "0",
+      "rule": "hide.kit-screen",
+      "reason": "the template's own \"Typography\" screen"
+    },
+    {
+      "op": "menuItem.param",
+      "key": "menuItem-113",
+      "identity": {
+        "path": "pages/j-content/category-blog",
+        "menutype": "mainmenu",
+        "language": "*"
+      },
+      "label": "Category Blog",
+      "path": "menu_show",
+      "from": "1",
+      "to": "0",
+      "rule": "hide.kit-branch",
+      "reason": "inside \"J! Content\", the template's Joomla sample-pages branch"
+    },
+    {
+      "op": "menuItem.param",
+      "key": "menuItem-114",
+      "identity": {
+        "path": "pages/j-content/featured-articles",
+        "menutype": "mainmenu",
+        "language": "*"
+      },
+      "label": "Featured Articles",
+      "path": "menu_show",
+      "from": "1",
+      "to": "0",
+      "rule": "hide.sample-listing",
+      "reason": "a sample listing (com_content view=featured) in a showcase branch"
+    },
+    {
+      "op": "menuItem.param",
+      "key": "menuItem-115",
+      "identity": {
+        "path": "pages/j-content/author-listting",
+        "menutype": "mainmenu",
+        "language": "*"
+      },
+      "label": "Author listting",
+      "path": "menu_show",
+      "from": "1",
+      "to": "0",
+      "rule": "hide.kit-branch",
+      "reason": "inside \"J! Content\", the template's Joomla sample-pages branch"
+    },
+    {
+      "op": "menuItem.param",
+      "key": "menuItem-133",
+      "identity": {
+        "path": "home/home-2",
+        "menutype": "mainmenu",
+        "language": "*"
+      },
+      "label": "Home 2",
+      "path": "menu_show",
+      "from": "1",
+      "to": "0",
+      "rule": "hide.home-branch-variant",
+      "reason": "another demo of the home page: under mainmenu/home"
+    },
+    {
+      "op": "menuItem.param",
+      "key": "menuItem-136",
+      "identity": {
+        "path": "detail/layout-1",
+        "menutype": "mainmenu",
+        "language": "*"
+      },
+      "label": "Layout 1",
+      "path": "menu_show",
+      "from": "1",
+      "to": "0",
+      "rule": "hide.decision",
+      "reason": "\"Layout 1\" opens one fixed demo article to show an article-detail layout of the template, a sample detail screen under the \"Detail\" showcase heading, not a page of the customer's business (the 25/10/2026 product decision that removes sample entries from customer menus, as for JA Kinetic 1.0.12 menuItem-254); the article stays published and reachable from every list and module that shows it"
+    },
+    {
+      "op": "menuItem.param",
+      "key": "menuItem-137",
+      "identity": {
+        "path": "detail/layout-2",
+        "menutype": "mainmenu",
+        "language": "*"
+      },
+      "label": "Layout 2",
+      "path": "menu_show",
+      "from": "1",
+      "to": "0",
+      "rule": "hide.decision",
+      "reason": "\"Layout 2\" opens one fixed demo article to show an article-detail layout of the template, a sample detail screen under the \"Detail\" showcase heading, not a page of the customer's business (the 25/10/2026 product decision that removes sample entries from customer menus, as for JA Kinetic 1.0.12 menuItem-254); the article stays published and reachable from every list and module that shows it"
+    },
+    {
+      "op": "menuItem.param",
+      "key": "menuItem-138",
+      "identity": {
+        "path": "detail/layout-3",
+        "menutype": "mainmenu",
+        "language": "*"
+      },
+      "label": "Layout 3",
+      "path": "menu_show",
+      "from": "1",
+      "to": "0",
+      "rule": "hide.decision",
+      "reason": "\"Layout 3\" opens one fixed demo article to show an article-detail layout of the template, a sample detail screen under the \"Detail\" showcase heading, not a page of the customer's business (the 25/10/2026 product decision that removes sample entries from customer menus, as for JA Kinetic 1.0.12 menuItem-254); the article stays published and reachable from every list and module that shows it"
+    },
+    {
+      "op": "menuItem.param",
+      "key": "menuItem-143",
+      "identity": {
+        "path": "home/home-4",
+        "menutype": "mainmenu",
+        "language": "*"
+      },
+      "label": "Home 4",
+      "path": "menu_show",
+      "from": "1",
+      "to": "0",
+      "rule": "hide.home-branch-variant",
+      "reason": "another demo of the home page: under mainmenu/home"
+    },
+    {
+      "op": "menuItem.param",
+      "key": "menuItem-146",
+      "identity": {
+        "path": "pages/j-content/tagged-items",
+        "menutype": "mainmenu",
+        "language": "*"
+      },
+      "label": "Tagged Items",
+      "path": "menu_show",
+      "from": "1",
+      "to": "0",
+      "rule": "hide.sample-listing",
+      "reason": "a sample listing (com_tags view=tag) in a showcase branch"
+    },
+    {
+      "op": "menuItem.param",
+      "key": "menuItem-148",
+      "identity": {
+        "path": "home/home-5",
+        "menutype": "mainmenu",
+        "language": "*"
+      },
+      "label": "Home 5",
+      "path": "menu_show",
+      "from": "1",
+      "to": "0",
+      "rule": "hide.home-branch-variant",
+      "reason": "another demo of the home page: under mainmenu/home"
+    },
+    {
+      "op": "menuItem.param",
+      "key": "menuItem-150",
+      "identity": {
+        "path": "home/home-1",
+        "menutype": "mainmenu",
+        "language": "*"
+      },
+      "label": "Home 1",
+      "path": "menu_show",
+      "from": "1",
+      "to": "0",
+      "rule": "hide.home-branch-variant",
+      "reason": "another demo of the home page: under mainmenu/home"
+    }
+  ],
+  "kept": [
+    {
+      "key": "menuItem-101",
+      "label": "Home",
+      "where": "mainmenu/home",
+      "rule": "keep.holds-kept-entry",
+      "reason": "holds the home page menuItem-134"
+    },
+    {
+      "key": "menuItem-102",
+      "label": "Pages",
+      "where": "mainmenu/pages",
+      "rule": "keep.default",
+      "reason": "no rule hides it"
+    },
+    {
+      "key": "menuItem-103",
+      "label": "User",
+      "where": "mainmenu/pages/user",
+      "rule": "keep.default",
+      "reason": "no rule hides it"
+    },
+    {
+      "key": "menuItem-104",
+      "label": "J!Pages",
+      "where": "mainmenu/pages/j-pages",
+      "rule": "keep.holds-kept-entry",
+      "reason": "a sample-pages heading that holds menuItem-112, which stays"
+    },
+    {
+      "key": "menuItem-106",
+      "label": "Login Form",
+      "where": "mainmenu/pages/user/login-form",
+      "rule": "keep.functional-default",
+      "reason": "opens com_users (view=login): a working feature stays unless decided"
+    },
+    {
+      "key": "menuItem-107",
+      "label": "Registration Form",
+      "where": "mainmenu/pages/user/registration-form",
+      "rule": "keep.functional-default",
+      "reason": "opens com_users (view=registration): a working feature stays unless decided"
+    },
+    {
+      "key": "menuItem-108",
+      "label": "User Profile",
+      "where": "mainmenu/pages/user/user-profile",
+      "rule": "keep.functional-default",
+      "reason": "opens com_users (view=profile): a working feature stays unless decided"
+    },
+    {
+      "key": "menuItem-112",
+      "label": "Smart Search",
+      "where": "mainmenu/pages/j-pages/smart-search",
+      "rule": "keep.functional-default",
+      "reason": "opens com_finder (view=search): a working feature stays unless decided"
+    },
+    {
+      "key": "menuItem-117",
+      "label": "Contact",
+      "where": "mainmenu/contact",
+      "rule": "keep.functional-default",
+      "reason": "opens com_contact (view=contact): a working feature stays unless decided"
+    },
+    {
+      "key": "menuItem-134",
+      "label": "Home 3",
+      "where": "mainmenu/home/home-3",
+      "rule": "keep.homepage",
+      "reason": "home page"
+    },
+    {
+      "key": "menuItem-135",
+      "label": "Detail",
+      "where": "mainmenu/detail",
+      "rule": "keep.default",
+      "reason": "no rule hides it"
+    },
+    {
+      "key": "menuItem-139",
+      "label": "Video",
+      "where": "mainmenu/detail/video",
+      "rule": "keep.default",
+      "reason": "no rule hides it"
+    },
+    {
+      "key": "menuItem-140",
+      "label": "Gallery",
+      "where": "mainmenu/detail/gallery",
+      "rule": "keep.default",
+      "reason": "no rule hides it"
+    },
+    {
+      "key": "menuItem-141",
+      "label": "#Category",
+      "where": "mainmenu/category",
+      "rule": "keep.default",
+      "reason": "no rule hides it"
+    },
+    {
+      "key": "menuItem-142",
+      "label": "Category Style 1",
+      "where": "mainmenu/category/category-style-1",
+      "rule": "keep.decision",
+      "reason": "\"Category Style 1\" opens the Health category, one of the four news sections of the site (categories 9-12) and the only menu route to it; its label is a menu-label slot Tracy rewrites, so the entry stays as a section link of the customer site"
+    },
+    {
+      "key": "menuItem-144",
+      "label": "Category Style 2",
+      "where": "mainmenu/category/category-style-2",
+      "rule": "keep.decision",
+      "reason": "\"Category Style 2\" opens the Design category, one of the four news sections of the site (categories 9-12) and the only menu route to it; its label is a menu-label slot Tracy rewrites, so the entry stays as a section link of the customer site"
+    },
+    {
+      "key": "menuItem-145",
+      "label": "Category Style 3",
+      "where": "mainmenu/category/category-style-3",
+      "rule": "keep.decision",
+      "reason": "\"Category Style 3\" opens the Fashion category, one of the four news sections of the site (categories 9-12) and the only menu route to it; its label is a menu-label slot Tracy rewrites, so the entry stays as a section link of the customer site"
+    },
+    {
+      "key": "menuItem-147",
+      "label": "Category Style 4",
+      "where": "mainmenu/category/category-style-4",
+      "rule": "keep.decision",
+      "reason": "\"Category Style 4\" opens the Blog category, one of the four news sections of the site (categories 9-12) and the only menu route to it; its label is a menu-label slot Tracy rewrites, so the entry stays as a section link of the customer site"
+    },
+    {
+      "key": "menuItem-151",
+      "label": "Edit User Profile",
+      "where": "mainmenu/pages/user/edit-user-profile",
+      "rule": "keep.functional-default",
+      "reason": "opens com_users (view=profile): a working feature stays unless decided"
+    },
+    {
+      "key": "menuItem-152",
+      "label": "Health",
+      "where": "category/health",
+      "rule": "keep.default",
+      "reason": "no rule hides it"
+    },
+    {
+      "key": "menuItem-153",
+      "label": "Design",
+      "where": "category/design",
+      "rule": "keep.default",
+      "reason": "no rule hides it"
+    },
+    {
+      "key": "menuItem-154",
+      "label": "Fashion",
+      "where": "category/fashion",
+      "rule": "keep.default",
+      "reason": "no rule hides it"
+    },
+    {
+      "key": "menuItem-156",
+      "label": "Resources",
+      "where": "category/resources",
+      "rule": "keep.default",
+      "reason": "no rule hides it"
+    },
+    {
+      "key": "menuItem-157",
+      "label": "Lifestyle",
+      "where": "category/lifestyle",
+      "rule": "keep.default",
+      "reason": "no rule hides it"
+    },
+    {
+      "key": "module-123",
+      "label": "Footer Menu",
+      "where": "mod_menu@footer-menu",
+      "rule": "keep.default",
+      "reason": "renders category: 5 entries stay"
+    },
+    {
+      "key": "module-137",
+      "label": "Menu",
+      "where": "mod_menu@off-canvas",
+      "rule": "keep.default",
+      "reason": "renders mainmenu: 19 entries stay"
+    }
+  ],
+  "unresolved": [],
+  "counts": {
+    "menuItems": 15,
+    "modules": 0,
+    "kept": 26,
+    "unresolved": 0
+  }
+}

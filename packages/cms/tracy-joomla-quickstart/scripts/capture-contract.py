@@ -400,6 +400,13 @@ def declare_everything(kind,row,add):
  elif kind=='category':
   declare_text(add,'title',row.get('title'),title+' / title')
   declare_html(add,'description',row.get('description'),title+' / description')
+  # The category's picture and its words, which a category list or featured news layout prints (JA Essence's Home 2),
+  # after the others so their keys stay. `classes` and `category_layout` are settings, not content.
+  try:params=json.loads(row.get('params') or '{}')
+  except ValueError:params={}
+  for k,typ in (('image','image'),('image_alt','text')):
+   v=params.get(k) if isinstance(params,dict) else None
+   if isinstance(v,str) and v.strip():add('params',typ,v,jsonPath=[k],label=title+' / '+k,customize='keep')
  elif kind=='menuItem':
   try:params=json.loads(row.get('params') or '{}')
   except ValueError:params={}

@@ -206,6 +206,49 @@ test('an orphan card row and a blank footer column each have their own code', as
   assert.equal(judgedFooter.params.count, 3, 'once per page')
 })
 
+test('a fault a person accepted with a reason no longer holds the release; an unaccepted one still does', async () => {
+  const orphan = fakeHost((m) =>
+    m.width === 1440 && (m.path === '/classes' || m.path === '/about-us')
+      ? { ...m, orphanRows: [{ selector: 'div.class-grid', perRow: 3, lastRow: 1, rows: 2, gap: 780 }] }
+      : m
+  )
+  const doc = await measureDemo({ host: orphan.host, pages: PAGES, quickstart: QUICKSTART })
+  const accept = (page) => ({
+    family: 'demo-orphan-row',
+    page,
+    width: 1440,
+    reason: 'The listing keeps its short row on the left.',
+    by: 'founder'
+  })
+  const both = judge({ ...doc, accepted: [accept('/classes'), accept('/about-us')] })
+  assert.deepEqual([both.state, both.code], ['done', 'demo-measures-clean'])
+  assert.equal(both.params.accepted, 2)
+  // One accepted: the other fault still holds, and only it is counted.
+  const one = judge({ ...doc, accepted: [accept('/classes')] })
+  assert.deepEqual([one.state, one.code, one.params.count], ['todo', 'demo-orphan-row', 1])
+  assert.equal(one.params.faults[0].page, '/about-us')
+  // An accept at another width, or of another family, accepts nothing.
+  assert.equal(
+    judge({ ...doc, accepted: [{ ...accept('/classes'), width: 390 }, accept('/about-us')] }).code,
+    'demo-orphan-row'
+  )
+  assert.equal(
+    judge({ ...doc, accepted: [{ ...accept('/classes'), family: 'demo-overflow' }, accept('/about-us')] })
+      .code,
+    'demo-orphan-row'
+  )
+  // An accept with no reason or no one who accepted it makes the file unreadable, never green.
+  assert.equal(
+    judge({ ...doc, accepted: [{ ...accept('/classes'), reason: '' }] }).code,
+    'demo-measure-invalid'
+  )
+  assert.equal(
+    judge({ ...doc, accepted: [{ ...accept('/classes'), by: undefined }] }).code,
+    'demo-measure-invalid'
+  )
+  assert.equal(judge({ ...doc, accepted: 'all' }).code, 'demo-measure-invalid')
+})
+
 test('a page with no main heading only warns in the site check, so the demo stays done and says it', async () => {
   const { host } = fakeHost((m) => (m.path === '/about-us' ? { ...m, mainHeadings: [] } : m))
   const doc = await measureDemo({ host, pages: PAGES, quickstart: QUICKSTART })
@@ -356,6 +399,17 @@ test("the command writes demo-measures.json beside the contract from the kit's p
     assert.doesNotMatch(written, /example\.test/)
     const judged = DEMO_MEASURES_CHECK.judge(release(), { contracts: c.contracts }, {})
     assert.deepEqual([judged.state, judged.code], ['todo', 'demo-overflow'])
+    // Measured again, the file keeps the faults a person accepted: they are a decision, not a measure.
+    const accepted = [{ family: 'demo-overflow', page: '/', width: 390, reason: 'kept', by: 'founder' }]
+    writeFileSync(path.join(c.dir, DEMO_MEASURES_FILE), JSON.stringify({ ...JSON.parse(written), accepted }))
+    await main(['--contract', c.dir, '--base', 'https://demo.example.test'], {
+      out: () => {},
+      hostOf: async () => ({ host })
+    })
+    assert.deepEqual(
+      JSON.parse(readFileSync(path.join(c.dir, DEMO_MEASURES_FILE), 'utf8')).accepted,
+      accepted
+    )
     let said = ''
     assert.equal(await main(['--contract', c.dir], { err: (s) => (said += s) }), 2)
     assert.match(said, /usage/)

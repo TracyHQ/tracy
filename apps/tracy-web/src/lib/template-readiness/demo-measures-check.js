@@ -13,8 +13,11 @@
  *   todo demo-orphan-row          a card row whose last line holds fewer, left a hole │ names every one found)
  *   todo demo-blank-footer-column a footer column that prints nothing                 ┘
  *                                 { contract, families, count, faults, fix }
- *   done demo-measures-clean      { contract, pages, warnings }: no block failure (a warning, such as a page with no
- *                                 main heading, needs a person's eye and is counted, as on a built site)
+ *   done demo-measures-clean      { contract, pages, warnings, accepted }: no block failure left (a warning, such as a
+ *                                 page with no main heading, needs a person's eye and is counted, as on a built site)
+ *
+ * A block fault the file's `accepted` list names (same family, page and width, with a reason and who accepted it) is a
+ * kept layout, not a fault: it holds nothing and is counted in `accepted`.
  *
  * The faults are the template's: nothing was written to the demo, so the fix is a template (quickstart) release. Which
  * fault is a block and which a warning is the site check's own level; this file adds no rule. A release already shown
@@ -93,7 +96,10 @@ export function judgeDemoMeasures(release, world) {
         command
       }
     }
-  const faults = groups.flatMap((g) =>
+  const accepts = doc.accepted ?? []
+  const isAccepted = (f) =>
+    accepts.some((a) => a.family === f.family && a.page === f.page && a.width === f.width)
+  const found = groups.flatMap((g) =>
     g.failures
       .filter((f) => f.level === 'block')
       .map((f) => ({
@@ -104,6 +110,7 @@ export function judgeDemoMeasures(release, world) {
         reason: f.reason
       }))
   )
+  const faults = found.filter((f) => !isAccepted(f))
   if (faults.length) {
     const families = Object.values(FAULT_FAMILIES).filter((code) => faults.some((f) => f.family === code))
     return {
@@ -122,7 +129,12 @@ export function judgeDemoMeasures(release, world) {
   return {
     state: 'done',
     code: 'demo-measures-clean',
-    params: { contract, pages: Array.isArray(doc.pages) ? doc.pages.length : 0, warnings }
+    params: {
+      contract,
+      pages: Array.isArray(doc.pages) ? doc.pages.length : 0,
+      warnings,
+      accepted: found.length
+    }
   }
 }
 

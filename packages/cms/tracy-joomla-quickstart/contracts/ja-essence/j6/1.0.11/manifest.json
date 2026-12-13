@@ -1,0 +1,43 @@
+{
+  "schemaVersion": "tracy-quickstart-contract/v1",
+  "id": "ja-essence/j6/1.0.11",
+  "platform": "joomla",
+  "template": "ja_essence",
+  "quickstart": {
+    "schemaVersion": "tracy-quickstart/v1",
+    "product": "ja-essence",
+    "id": "quickstart/ja-essence/j6",
+    "version": "1.0.11",
+    "platform": "joomla",
+    "cms": {
+      "name": "joomla",
+      "version": "6.1.1"
+    },
+    "template": "ja_essence",
+    "framework": "t4",
+    "prefix": "jd_",
+    "parts": {
+      "webroot": {
+        "file": "ja-essence-j6-webroot-1.0.11.tar.gz",
+        "bytes": 57564203,
+        "sha256": "1c24542c05eccd1e074f0c768b2b229d9fe04900f2761b00cdf0c2405b6db852"
+      },
+      "database": {
+        "file": "ja-essence-j6-database-1.0.11.sql.gz",
+        "bytes": 103296,
+        "sha256": "0cc1f042a81aa846c2f347425acfccbab8b4881ae882b29d3c1a7c7102ba8192"
+      }
+    },
+    "passwordsBlanked": true,
+    "createdAt": "2026-11-30T03:47:56.790Z",
+    "builtFrom": {
+      "site": "ja-essence-j6-r1130",
+      "tag": "quickstart/ja-essence/j6",
+      "by": "tracy-dev"
+    },
+    "release": "quickstart/ja-essence/j6",
+    "repository": "JoomlArt-Products/joomlart-products"
+  },
+  "coworkContractVersion": "0.24.98",
+  "mode": "content-recommendation"
+}

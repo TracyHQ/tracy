@@ -12,7 +12,8 @@ node packages/cms/tracy-quickstart-tools/template-kit/cli.mjs approve --out "$KI
 ```
 
 It writes `approval: { by, at, imagesSha256 }` into the pack's `template-kit.json`, exactly as JA Boxing records it.
-Every accept the run wrote (`gap-accepts.json`, `reach-accepts.json`, `accepted` in `content-coverage.json`) carries
+Every accept the run wrote (`gap-accepts.json`, `reach-accepts.json`, `accepted` in `content-coverage.json` and in
+`demo-measures.json`) carries
 its reason and `by` the same login. Copy the pack's `template-kit.json` beside the contract. Read the verdict once more:
 every piece `done`, exit 0.
 
